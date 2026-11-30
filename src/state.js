@@ -50,7 +50,11 @@
  }
 
  function activeQuest(state, questData){
-  return questData.quests.find(q => q.item === state.item) || questData.quests[0];
+  const quests = questData.quests;
+  const item = migrateItem(state.item);
+  const legacyId = {lamp:'voyage-1-lamps', hat:'voyage-2-hats'}[item];
+  return quests.find(q => q.id === state.questId) || quests.find(q => q.id === legacyId)
+   || quests.find(q => q.item === item) || quests[0];
  }
 
  function fresh(questData = DEFAULT_QUESTS){
@@ -64,7 +68,8 @@
    sender: null, dest: null, cargo: null, help: emptyHelp(questData),
    heard: {}, exposed: {}, corrected: {}, speechHelp: 0,
    item: firstQuest.item, lit: [], stamp: false, memories: [], observations: [], commitments: {},
-   legacyLamp: false, legacyReview: false, reviewPerson: null, reviewDone: false, crossing: null
+   legacyLamp: false, legacyReview: false, reviewPerson: null, reviewDone: false, crossing: null,
+   strapSeen: false, cove: null, invitationOpened: false
   };
  }
 
@@ -73,8 +78,9 @@
 
  function migrateSaved(saved, questData = DEFAULT_QUESTS){
   if(!saved?.requests || !Array.isArray(saved.observations)) return null;
-  if(saved.version === 3) return saved;
   const base = fresh(questData);
+  const quest = activeQuest(saved, questData);
+  if(saved.version === 3) return {...base, ...saved, questId:quest.id, item:quest.item};
   const firstQuest = questData.quests[0];
   const mappedRequests = {};
   for(const [k, v] of Object.entries(saved.requests)) mappedRequests[migrateResident(k)] = v;
@@ -82,27 +88,44 @@
    if(!mappedRequests[p]) mappedRequests[p] = drawFrom(firstQuest.colors);
   }
   const mappedLit = (saved.lit || []).map(migrateResident).filter((v, i, a) => a.indexOf(v) === i);
-  const mappedItem = migrateItem(saved.item || firstQuest.item);
+  const remapPeople = values => Object.fromEntries(Object.entries(values || {}).map(
+   ([person, value]) => [migrateResident(person), value]
+  ));
+  const mapRecord = row => {
+   const mapped = {...row};
+   for(const key of ['person','destination']) if(mapped[key]) mapped[key] = migrateResident(mapped[key]);
+   if(mapped.item) mapped.item = migrateItem(mapped.item);
+   return mapped;
+  };
+  const commitments = {};
+  for(const [key, row] of Object.entries(saved.commitments || {})){
+   const mapped = mapRecord(row);
+   const mappedKey = key === row.item + '-' + row.person ? mapped.item + '-' + mapped.person : key;
+   commitments[mappedKey] = mapped;
+  }
   const migrated = {
    ...base,
    ...saved,
    version: 3,
-   item: mappedItem,
-   questId: (questData.quests.find(q => q.item === mappedItem) || firstQuest).id,
+   item: quest.item,
+   questId: quest.id,
    requests: mappedRequests,
    lit: mappedLit,
    sender: saved.sender ? migrateResident(saved.sender) : null,
    dest: saved.dest ? migrateResident(saved.dest) : null,
    reviewPerson: (saved.reviewPerson || saved.scarfPerson) ? migrateResident(saved.reviewPerson || saved.scarfPerson) : null,
    reviewDone: Boolean(saved.reviewDone || saved.scarfDone),
-   help: emptyHelp(questData),
+   help: {...base.help, ...remapPeople(saved.help)},
+   heard: remapPeople(saved.heard), exposed: remapPeople(saved.exposed),
+   corrected: remapPeople(saved.corrected), played: remapPeople(saved.played),
+   memories: (saved.memories || []).map(mapRecord),
    legacyLamp: saved.version === 1 || Boolean(saved.legacyLamp),
    legacyReview: (saved.version === 1 && saved.item === 'scarf') || Boolean(saved.legacyScarf || saved.legacyReview),
    legacyObservations: saved.version === 1 ? saved.observations : (saved.legacyObservations || []),
    observations: saved.version === 1
     ? []
-    : saved.observations.map(o => ({...o, person: migrateResident(o.person), item: migrateItem(o.item)})),
-   commitments: saved.version === 1 ? {} : (saved.commitments || {})
+    : saved.observations.map(mapRecord),
+   commitments: saved.version === 1 ? {} : commitments
   };
   if(migrated.phase === 'under') migrated.phase = 'bridge';
   return migrated;
