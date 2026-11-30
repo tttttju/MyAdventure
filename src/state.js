@@ -50,6 +50,14 @@
   };
  }
 
+ function newCove(quest, scene){
+  const color = drawFrom(quest.colors);
+  const target = quest.candidates.find(obj => obj.color === color && obj.item === quest.item);
+  const candidates = shuffle(quest.candidates.filter(obj => obj.item === quest.item || obj.color === color));
+  return {challengeId:quest.challengeId || 'frog-bag-1', target, candidates, scene,
+   plays:0, heard:false, answerShown:false, operationHelp:false, returned:false, playbackFailed:false};
+ }
+
  function migrateResident(id){ return id === 'rabbit' ? 'duck' : id; }
  function migrateItem(id){ return id === 'scarf' ? 'hat' : id; }
 
@@ -131,7 +139,7 @@
  const api = {
   SAVE_KEY, DEFAULT_QUESTS, DEFAULT_VOCAB,
   dateKey, shuffle, drawFrom, emptyHelp, activeQuest,
-  fresh, migrateResident, migrateItem, migrateSaved, loadSave, saveState
+  fresh, newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState
  };
 
  if(typeof module !== 'undefined' && module.exports) module.exports = api;

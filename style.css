@@ -88,3 +88,13 @@ dialog::backdrop{background:#16362763;backdrop-filter:blur(3px)}
  .world[data-phase="mail"] .place:not(.home):not(.lit)::before{display:none}
  .bridge{left:58%;top:37%;width:15%}
 }
+
+#riverLight,#storyPicture,#reedStrap,#reedCove{position:absolute}
+#riverLight{left:27%;top:44%;width:35%;height:40%;object-fit:contain;pointer-events:none}
+#reedStrap{left:64%;top:62%;width:clamp(46px,8vw,110px);min-height:44px;border:0;background:transparent;padding:0}
+#reedStrap img{width:100%;display:block}
+#storyPicture{inset:8% 10%;width:80%;height:84%;object-fit:contain;filter:drop-shadow(0 6px 18px #173e3666)}
+.story-closeup>.scene-art{filter:brightness(.65)}
+.story-closeup>.place,.story-closeup>.bridge,.story-closeup>.vessel,.story-closeup>.map-title,.story-closeup>.mapfoot,
+.in-cove>:not(#reedCove){visibility:hidden}
+#reedCove{inset:0;z-index:3}

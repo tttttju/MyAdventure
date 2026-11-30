@@ -9,6 +9,7 @@ const itemsMap = () => questData.items;
 const colorsMap = () => questData.colors;
 const activeQuest = () => GameState.activeQuest(state, questData);
 const peopleList = () => activeQuest().residents;
+const coveQuest = () => questData.quests.find(q => q.id === 'voyage-3-frog-bag');
 const colorList = () => activeQuest().colors;
 const residentName = id => residentsMap()[id]?.name || id;
 const residentZh = id => residentsMap()[id]?.zhName || id;
@@ -43,16 +44,18 @@ function observe(skill, word, level, person){
  }));
 }
 const objectName = () => itemZh(state.item);
-function stopSound(){ if(audio){ audio.pause(); audio = null; } }
+function stopSound(){ if(audio){ audio.onended = audio.onerror = null; audio.pause(); audio = null; } }
 function say(key, failed, finished){
  stopSound();
  const clip = new Audio(voiceUrl(key));
  audio = clip;
- clip.onended = () => { if(audio === clip) finished?.(); };
- clip.play().catch(() => {
+ clip.onended = () => { if(audio === clip){ audio = null; finished?.(); } };
+ const onFailure = () => {
   if(audio !== clip) return;
-  failed?.(); note = '声音未能播放。请检查扬声器后重听。'; store(); render();
- });
+  audio = null; failed?.(); note = '声音未能播放。请检查扬声器后重听。'; store(); render();
+ };
+ clip.onerror = onFailure;
+ clip.play().catch(onFailure);
 }
 function playLetter(person, repeat = false){
  state.sender = person;
@@ -113,6 +116,7 @@ function depart(person, method){
 }
 function arrive(){ state.phase = 'deliver'; state.crossing = null; note = ''; update(); say('guide-deliver'); }
 function deliver(){
+ if(state.phase !== 'deliver') return;
  const p = state.dest;
  if(state.requests[p] !== state.cargo){
   state.phase = 'mismatch'; state.corrected[p] = true; event('wrong_delivery', {person: p});
@@ -124,13 +128,16 @@ function deliver(){
  if(q.lightsHouses){
   if(!state.lit.includes(p)) state.lit.push(p);
   if(state.lit.length === q.residents.length) state.postDay = GameState.dateKey();
- } else {
+ } else if(q.mode === 'review_single'){
   state.reviewDone = true;
+  state.reviewPerson = p;
+  state.hatColor = state.requests[p];
  }
  say(p + '-thanks', null, () => say('guide-thanks')); update();
 }
 function home(){
  const q = activeQuest();
+ if(q.mode === 'review_single' && state.reviewDone && coveQuest()){ introduceFrog(); return; }
  state.phase = state.reviewDone || (q.lightsHouses && state.lit.length === q.residents.length) ? 'complete' : 'mail';
  state.dest = null; state.sender = null; state.cargo = null; state.speechHelp = 0; note = ''; update(); say('guide-' + state.phase);
 }
@@ -152,6 +159,83 @@ function review(){
  state.heard = {}; state.played = {}; state.exposed = {}; state.corrected = {};
  state.sender = null; state.dest = null; state.cargo = null; note = ''; update(); say('guide-mail');
 }
+function introduceFrog(){
+ const quest = coveQuest();
+ const hat = state.memories.filter(row => row.type === 'delivery' && row.item === 'hat').at(-1);
+ state.reviewPerson = hat?.person || state.reviewPerson;
+ state.hatColor = hat?.color || state.hatColor || state.requests[state.reviewPerson];
+ state.questId = quest.id; state.item = quest.item; state.phase = 'intro';
+ state.dest = state.sender = state.cargo = null;
+ note = ''; update(); say(quest.voices.intro[state.reviewPerson]);
+}
+
+function enterCove(){
+ if(state.phase !== 'intro') return;
+ if(!state.cove) state.cove = GameState.newCove(activeQuest(), ReedCove.initial());
+ stopSound(); state.phase = 'cove'; note = ''; update();
+}
+
+function playFrog(){
+ const c = state.cove;
+ if(state.phase !== 'cove' || c.returned) return;
+ c.plays++; c.playbackFailed = false; note = ''; store();
+ const key = activeQuest().voices.messages[c.target.color];
+ say(key, () => { c.playbackFailed = true; }, () => {
+  if(state.phase === 'cove' && state.cove === c){ c.heard = true; store(); }
+ });
+}
+
+function confirmReturn(id){
+ const c = state.cove;
+ if(state.phase !== 'cove' || !c || id !== c.scene.heldId) return false;
+ const selected = c.candidates.find(obj => obj.id === id);
+ if(!selected) return false;
+ if(c.returned) return id === c.target.id;
+ const key = state.questId + ':' + c.challengeId;
+ if(!state.commitments[key]){
+  const trial = {
+   questId:state.questId, challengeId:c.challengeId, target:c.target, selected,
+   candidates:c.candidates, heard:c.heard, repeat:c.plays > 1, playbackFailed:c.playbackFailed,
+   answerShown:c.answerShown, operationHelp:c.operationHelp, time:new Date().toISOString()
+  };
+  const observation = Assessment.evaluateCoveTrial(trial, state.commitments[key]);
+  state.commitments[key] = trial;
+  if(observation) state.observations.push(observation);
+ }
+ const correct = id === c.target.id;
+ if(correct){ c.returned = true; event('bag_returned', {questId:state.questId, id}); }
+ store();
+ return correct;
+}
+
+function openInvitation(){
+ if(state.phase !== 'cove' || !state.cove?.returned || state.invitationOpened) return;
+ stopSound(); state.invitationOpened = true; state.phase = 'invitation';
+ event('bird_invitation'); note = ''; update();
+}
+
+let mountedCove = null;
+function syncCove(){
+ const container = $('reedCove');
+ if(state.phase !== 'cove'){
+  if(mountedCove){ mountedCove = null; ReedCove.close(); }
+  container.hidden = true; return;
+ }
+ const c = state.cove;
+ container.hidden = false;
+ if(mountedCove === c) return;
+ mountedCove = c;
+ ReedCove.open(container, c.scene, {quest:activeQuest(), candidates:c.candidates, target:c.target, invitation:c.returned}, {
+  onChange: scene => { if(mountedCove === c){ c.scene = scene; store(); } },
+  onListen: playFrog, onConfirm: confirmReturn, onOpenInvitation: openInvitation
+ });
+}
+
+function inspectStrap(){
+ if(state.phase !== 'thanks' || state.strapSeen) return;
+ state.strapSeen = true; event('reed_strap'); state.phase = 'strap'; note = ''; update();
+}
+
 function update(){ store(); render(); }
 function action(label, fn, classes = '', content = null){
  const el = document.createElement('button'); el.type = 'button'; el.className = 'action ' + classes;
@@ -183,6 +267,18 @@ function guideKey(){
  return state.phase;
 }
 function instructions(language){
+ if(['intro','cove','strap','invitation'].includes(state.phase)){
+  const q = coveQuest();
+  let key;
+  if(state.phase === 'cove'){
+   state.cove.operationHelp = true;
+   const step = state.cove.scene.heldId ? 'return' : state.cove.scene.route ? 'pickup' : 'approach';
+   key = q.voices[language][step];
+  } else if(state.phase === 'intro' && language === 'guide') key = q.voices.intro[state.reviewPerson];
+  else key = q.voices[language][state.phase] || q.voices[language].approach;
+  note = language === 'zh' ? phaseCopy()[3] : '';
+  event('instructions', {phase:state.phase, language}); update(); say(key); return;
+ }
  const key = guideKey();
  if(language === 'guide' && state.phase === 'route') state.speechHelp = Math.max(state.speechHelp, 1);
  note = language === 'zh' ? phaseCopy()[3] : '';
@@ -191,6 +287,10 @@ function instructions(language){
 function hint(){ instructions('zh'); }
 function answerClue(){
  const p = state.sender;
+ if(state.phase === 'cove' && !state.cove.returned){
+  state.cove.answerShown = true; note = '青蛙要找' + colorZh(state.cove.target.color) + '色的包。';
+  event('answer_clue', {questId:state.questId}); update(); say(activeQuest().voices.answers[state.cove.target.color]); return;
+ }
  if(state.phase === 'load'){
   state.exposed[p] = true; note = '糖糖说：信里要' + colorZh(state.requests[p]) + objectName() + '。';
   event('answer_clue', {person: p, item: state.item}); say('zh-' + state.requests[p] + '-' + state.item);
@@ -202,6 +302,10 @@ function answerClue(){
 function phaseCopy(){
  const who = residentName(state.dest), item = state.item;
  switch(state.phase){
+ case 'strap': return ['River lights', 'Something in the reeds…', 'A strap is caught in the reeds.', '灯光照出了一截包带。可以回家了。'];
+ case 'intro': return [residentName(state.reviewPerson), 'Come and meet Frog!', 'Follow your friend to Reed Cove.', '跟着戴帽子的朋友去芦苇湾找青蛙。'];
+ case 'cove': return ['Reed Cove', 'Frog lost something.', 'Listen to Frog. Bring your find back to the dock.', '听青蛙的留言，靠近物件拿起，可以换，最后回码头交还。'];
+ case 'invitation': return ['Frog', 'A birthday invitation!', 'A bird and a cake! Our next letter is for Bird.', '邀请函上画着小鸟和蛋糕。下一趟要给小鸟送信。'];
  case 'mail': return ['Tangtang', activeQuest().lightsHouses ? 'You have mail!' : 'A new letter!', 'Open a letter and listen.', '选一封信，听听居民需要什么。'];
  case 'load': return [residentName(state.sender) + '’s letter', 'Which ' + item + '?', 'Tap one to put it on the boat.', '点货物装船，再点另一件可以换货。'];
  case 'route': return ['Captain', 'Where to?', 'Say where you want to go, or tap a friend.', '说出目的地，由家长确认，也可以直接点头像指路。'];
@@ -223,11 +327,13 @@ function render(){
  const totalHouses = questData.quests[0].residents.length;
  $('count').textContent = state.lit.length + ' / ' + totalHouses + ' lit';
  $('choices').replaceChildren();
- $('answerHint').hidden = !['load','route'].includes(state.phase);
+ $('answerHint').hidden = !['load','route'].includes(state.phase) && !(state.phase === 'cove' && !state.cove.returned);
  $('answerHint').setAttribute('aria-label', state.phase === 'route' ? 'Hear an example' : 'Hear an answer clue');
  $('choices').classList.toggle('mail-ready', state.phase === 'mail');
  $('dockGoods').hidden = state.phase !== 'load';
  $('world').dataset.phase = state.phase;
+ syncCove();
+ renderStoryArt();
  const crossing = state.phase === 'bridge';
  $('world').classList.toggle('in-crossing', crossing);
  if(crossing){
@@ -260,7 +366,7 @@ function render(){
  const locNames = {home:'Post Office', bridge:'Moon Bridge', under:'Moon Bridge'};
  for(const [id, r] of Object.entries(residentsMap())) locNames[id] = r.place;
  $('location').textContent = '◇  ' + (locNames[pos] || pos);
- for(const p of peopleList()){
+ for(const p of questData.quests[0].residents){
   $('world').classList.toggle(p + '-lit', state.lit.includes(p));
   const el = document.querySelector('.place.' + p);
   if(el){ el.classList.toggle('lit', state.lit.includes(p)); el.classList.toggle('active', p === state.dest); }
@@ -300,11 +406,44 @@ function render(){
   if(alt && available(alt)) choose('Visit ' + residentName(alt), () => depart(alt, 'gesture'));
   choose('Listen again', () => say(state.dest + '-' + state.requests[state.dest]));
  } else if(state.phase === 'thanks'){
-  choose('Read your letter', journal); choose('Sail home', home, 'primary');
+  choose('Read your letter', journal);
+  if(activeQuest().lightsHouses && coveQuest() && state.lit.length === totalHouses && !state.strapSeen){
+   choose('Look in the reeds', inspectStrap);
+  }
+  choose('Sail home', home, 'primary');
+ } else if(state.phase === 'strap'){
+  choose('Sail home', home, 'primary');
+ } else if(state.phase === 'intro'){
+  choose('Go to Reed Cove', enterCove, 'primary');
+  choose('Listen again', () => say(activeQuest().voices.intro[state.reviewPerson]));
+ } else if(state.phase === 'cove'){
+  choose('Back to the bank', () => { stopSound(); state.phase = 'intro'; note = ''; update(); });
+ } else if(state.phase === 'invitation'){
+  choose('Journal', journal); choose('Play again', restartDialog);
  } else {
+  if(state.reviewDone && activeQuest().mode === 'review_single' && coveQuest()) choose('Meet Frog', introduceFrog, 'primary');
   if(activeQuest().lightsHouses && state.postDay < GameState.dateKey()) choose('Open new mail', review, 'primary');
   choose('Journal', journal); choose('Play again', restartDialog);
  }
+}
+function renderStoryArt(){
+ const q = coveQuest();
+ const world = $('world');
+ const strap = $('reedStrap');
+ const finalLight = activeQuest().lightsHouses && state.lit.length === questData.quests[0].residents.length;
+ strap.hidden = !(q && finalLight && ['thanks','strap'].includes(state.phase));
+ if(!strap.hidden) strap.querySelector('img').src = q.art.strap;
+ const glow = $('riverLight');
+ glow.hidden = !(q && activeQuest().lightsHouses && state.lit.length && ['thanks','strap','complete'].includes(state.phase));
+ if(!glow.hidden) glow.src = q.art.lit;
+ const picture = $('storyPicture');
+ let art, alt;
+ if(state.phase === 'intro'){ art = q.art.intro[state.reviewPerson]?.[state.hatColor]; alt = residentName(state.reviewPerson) + ' wearing the delivered hat'; }
+ if(state.phase === 'invitation'){ art = q.art.invitation; alt = 'A birthday invitation with Bird and a cake'; }
+ picture.hidden = !art;
+ if(art){ picture.src = art; picture.alt = alt; }
+ world.classList.toggle('story-closeup', Boolean(art));
+ world.classList.toggle('in-cove', state.phase === 'cove');
 }
 function collect(){ if(state.crossing?.stage !== 'under' || state.stamp) return; state.stamp = true; event('stamp'); note = 'Stamp added to your journal.'; update(); }
 function show(title, body, actions = []){
@@ -321,6 +460,14 @@ function journal(){
   const p = document.createElement('p');
   p.textContent = '✉ ' + residentName(r.person) + '　' + itemReply(r.item);
   $('dialogBody').append(p);
+ }
+ if(state.strapSeen || state.invitationOpened){
+  const entries = [];
+  if(state.strapSeen) entries.push('A strap in the moonlit reeds.');
+  if(state.invitationOpened) entries.push('Bird’s birthday invitation.');
+  for(const line of entries){
+   const p = document.createElement('p'); p.textContent = line; $('dialogBody').append(p);
+  }
  }
  if(state.stamp) $('dialogBody').append(document.createTextNode('✦ Moon Bridge stamp'));
 }
@@ -353,6 +500,7 @@ $('vessel').onclick = () => {
  else if(state.phase === 'thanks' || state.phase === 'mismatch') home();
  else instructions('zh');
 };
+$('reedStrap').onclick = inspectStrap;
 $('bridge').onclick = () => instructions('zh');
 $('narrate').onclick = () => instructions('guide');
 $('answerHint').onclick = answerClue;
@@ -396,10 +544,13 @@ if(state.phase === 'route' && peopleList().filter(available).length === 1){
  state.phase = 'load';
 }
 
+window.addEventListener('focus', () => { if(state.phase === 'complete') render(); });
 store(); render();
 show('Moonlight Post', '', [action('Play', () => {
  $('dialog').close();
  if(state.phase === 'load') listenAgain();
  else if(state.phase === 'route') say('where');
- else say('guide-' + guideKey());
+ else if(state.phase === 'intro') say(activeQuest().voices.intro[state.reviewPerson]);
+ else if(state.phase === 'cove') say(activeQuest().voices.guide.approach);
+ else if(!['strap','invitation'].includes(state.phase)) say('guide-' + guideKey());
 }, 'primary start-trip', '<span aria-hidden="true">▶</span> Play')]);
