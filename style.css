@@ -90,7 +90,9 @@ dialog::backdrop{background:#16362763;backdrop-filter:blur(3px)}
 }
 
 #riverLight,#storyPicture,#reedStrap,#reedCove{position:absolute}
-#riverLight{left:27%;top:44%;width:35%;height:40%;object-fit:contain;pointer-events:none}
+#riverLight{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 64%;z-index:-1;pointer-events:none}
+.homebound>.duck,.homebound>.bear,.homebound>.bridge,.homebound>.vessel,.homebound>.shine,.homebound>.map-title{visibility:hidden}
+.world[data-phase="strap"] #reedStrap{width:clamp(86px,16vw,180px);top:48%}
 #reedStrap{left:64%;top:62%;width:clamp(46px,8vw,110px);min-height:44px;border:0;background:transparent;padding:0}
 #reedStrap img{width:100%;display:block}
 #storyPicture{inset:8% 10%;width:80%;height:84%;object-fit:contain;filter:drop-shadow(0 6px 18px #173e3666)}
