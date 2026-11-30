@@ -27,6 +27,30 @@
   return 'independent';
  }
 
+ function evaluateCoveTrial(trial, priorCommitment){
+  if(!trial?.questId || !trial?.challengeId || priorCommitment) return null;
+  const target = trial.target || {};
+  const selected = trial.selected || {};
+  const candidates = trial.candidates || [];
+  const enoughChoices = candidates.length > 1;
+  const selectedIsCandidate = candidates.some(candidate => candidate.id === selected.id);
+  const targetIsCandidate = candidates.some(candidate => candidate.id === target.id);
+  if(!trial.heard || !enoughChoices || !selectedIsCandidate || !targetIsCandidate) return null;
+  let level = null;
+  if(selected.color !== target.color) level = 'incorrect';
+  else if(trial.answerShown) level = 'after_hint';
+  else if(trial.repeat) level = 'after_repeat';
+  else level = 'independent';
+  return {
+   skill:'listen', level, word: target.color + ' ' + target.item,
+   questId:trial.questId, challengeId:trial.challengeId,
+   item:target.item, person:'frog', target:{...target}, selected:{...selected},
+   candidates:candidates.map(candidate => ({...candidate})),
+   heard:trial.heard === true, repeat:trial.repeat === true,
+   answerShown:trial.answerShown === true, time:trial.time || new Date().toISOString()
+  };
+ }
+
  function createObservation({skill, word, level, person, item, questId, startersVocab, time}){
   const normalized = String(word || '').toLowerCase();
   return {
@@ -88,6 +112,7 @@
   SPEECH_HELP_ORDER,
   isInStarters,
   evaluateListeningTrial,
+  evaluateCoveTrial,
   createObservation,
   summarizeStartersProgress
  };

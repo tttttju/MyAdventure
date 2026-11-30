@@ -8,6 +8,7 @@ const Assessment = require('../src/assessment.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const questsData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/quests.json'), 'utf8'));
+const baselineQuests = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/quests-baseline.json'), 'utf8'));
 const startersVocab = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/starters-vocab.json'), 'utf8'));
 
 // 1. Independent color draws produce all 4 combinations.
@@ -55,6 +56,30 @@ assert.equal(Assessment.evaluateListeningTrial({heard: true, color: 'blue', requ
 assert.equal(Assessment.evaluateListeningTrial({heard: true, color: 'blue', requested: 'blue', repeat: true}), 'after_repeat');
 assert.equal(Assessment.evaluateListeningTrial({heard: true, color: 'blue', requested: 'blue'}), 'independent');
 
+// 4. First cove handoff retains the exact combination and excludes retry evidence.
+const coveTrial = {
+ questId:'voyage-3-frog-bag', challengeId:'frog-bag-1',
+ target:{id:'red-bag',color:'red',item:'bag'},
+ selected:{id:'red-bag',color:'red',item:'bag'},
+ candidates:[
+  {id:'red-bag',color:'red',item:'bag'},
+  {id:'blue-bag',color:'blue',item:'bag'},
+  {id:'red-hat',color:'red',item:'hat'}
+ ], heard:true, repeat:false, answerShown:false, time:'2026-11-30T00:00:00.000Z'
+};
+const coveObservation = Assessment.evaluateCoveTrial(coveTrial, null);
+assert.equal(coveObservation.level, 'independent');
+assert.equal(coveObservation.word, 'red bag');
+assert.equal(coveObservation.selected.id, 'red-bag');
+assert.equal(Assessment.evaluateCoveTrial({...coveTrial, selected:{id:'blue-bag',color:'blue',item:'bag'}}, coveObservation), null);
+assert.equal(Assessment.evaluateCoveTrial({...coveTrial, candidates:[coveTrial.candidates[0]], selected:coveTrial.target}, null), null);
+assert.equal(Assessment.evaluateCoveTrial({...coveTrial, heard:false}, null), null);
+const firstWrong = Assessment.evaluateCoveTrial({...coveTrial, selected:{id:'blue-bag',color:'blue',item:'bag'}}, null);
+assert.equal(firstWrong.level, 'incorrect');
+assert.equal(Assessment.evaluateCoveTrial(coveTrial, firstWrong), null);
+assert.equal(Assessment.evaluateCoveTrial({...coveTrial, repeat:true}, null).level, 'after_repeat');
+assert.equal(Assessment.evaluateCoveTrial({...coveTrial, answerShown:true}, null).level, 'after_hint');
+
 // 4. Starters progress summary requires >= 2 distinct contexts for masteredListen and filters out non-Starters words.
 const obs = [
  Assessment.createObservation({skill: 'listen', word: 'blue', level: 'independent', person: 'duck', item: 'lamp', questId: 'voyage-1-lamps', startersVocab}),
@@ -71,7 +96,14 @@ assert.deepEqual(summary.masteredListen, ['blue']);
 assert.deepEqual(summary.singleListen, ['red']);
 assert.deepEqual(summary.speakIndependent, ['duck']);
 assert.equal(summary.seenCount, 3);
-assert.equal(summary.plannedCount, 6);
+const plannedWords = new Set([
+ ...Object.values(questsData.residents).filter(r => r.inStarters).map(r => r.vocabWord),
+ ...Object.values(questsData.colors).filter(c => c.inStarters).map(c => c.vocabWord),
+ ...Object.values(questsData.items).filter(i => i.inStarters).map(i => i.vocabWord)
+]);
+assert.equal(summary.plannedCount, plannedWords.size);
+const baselineSummary = Assessment.summarizeStartersProgress([], baselineQuests, startersVocab);
+assert.equal(baselineSummary.plannedCount, 6, 'Baseline quest fixture should retain the original planned vocabulary count');
 assert.equal(summary.totalStarters, startersVocab.totalWords);
 
 console.log('PASS: state, legacy migration, listening evaluation, and Starters progress summary');

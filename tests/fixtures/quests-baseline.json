@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "title": "Moonlight Post",
+  "residents": {
+    "duck": {
+      "id": "duck",
+      "name": "Duck",
+      "zhName": "小鸭",
+      "place": "Duck’s House",
+      "art": "assets/art/duck.webp",
+      "mapPos": [47, 56],
+      "vocabWord": "duck",
+      "inStarters": true
+    },
+    "bear": {
+      "id": "bear",
+      "name": "Bear",
+      "zhName": "小熊",
+      "place": "Bear’s Tower",
+      "art": "assets/art/bear.webp",
+      "mapPos": [78, 59],
+      "vocabWord": "bear",
+      "inStarters": true
+    }
+  },
+  "colors": {
+    "blue": { "id": "blue", "name": "Blue", "zhName": "蓝", "pigment": "#56b8e7", "vocabWord": "blue", "inStarters": true },
+    "red":  { "id": "red",  "name": "Red",  "zhName": "红", "pigment": "#ec7861", "vocabWord": "red",  "inStarters": true }
+  },
+  "items": {
+    "lamp": {
+      "id": "lamp",
+      "name": "lamp",
+      "zhName": "灯",
+      "art": "assets/art/lamp.webp",
+      "reply": "I can see your boat from my window!",
+      "vocabWord": "lamp",
+      "inStarters": true
+    },
+    "hat": {
+      "id": "hat",
+      "name": "hat",
+      "zhName": "帽子",
+      "art": "assets/art/hat.webp",
+      "reply": "My new hat is so warm. See you soon!",
+      "vocabWord": "hat",
+      "inStarters": true
+    }
+  },
+  "quests": [
+    {
+      "id": "voyage-1-lamps",
+      "name": "First Post: River Lamps",
+      "theme": "At home & At the clothes shop",
+      "item": "lamp",
+      "residents": ["duck", "bear"],
+      "colors": ["blue", "red"],
+      "mode": "all_residents",
+      "lightsHouses": true
+    },
+    {
+      "id": "voyage-2-hats",
+      "name": "Next Day: Warm Hats",
+      "theme": "At the clothes shop",
+      "item": "hat",
+      "residents": ["duck", "bear"],
+      "colors": ["blue", "red"],
+      "mode": "review_single",
+      "lightsHouses": false
+    }
+  ]
+}
