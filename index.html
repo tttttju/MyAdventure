@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163e37"><title>月光邮局 · 糖糖的月光森林</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><span class="crest" data-icon="mail"></span><div><h1>Moonlight Post</h1><small lang="zh-CN">月光邮局</small></div></div>
+<nav aria-label="Game tools"><button id="journal" aria-label="Journal"><i data-icon="book"></i><span class="tool-label">Journal</span></button><button id="fullscreen" hidden aria-label="Full screen" title="全屏"><i data-icon="fullscreen"></i></button><button id="pause" aria-label="Pause game"><i data-icon="pause"></i></button></nav></header>
+<main>
+<section class="world" id="world" aria-label="Forest river map">
+<div class="scene-art" aria-hidden="true"></div><div class="map-title"><span><i data-icon="compass"></i> Forest route</span><h2>Moonlight Forest</h2></div>
+<div class="tally"><i data-icon="lamp"></i><span id="count"></span></div>
+<span class="shine duck-light" aria-hidden="true"></span><span class="shine bear-light" aria-hidden="true"></span>
+
+<button class="place home" data-place="home"><i data-icon="anchor"></i>Post Office</button>
+<button class="place duck" data-place="duck"><img class="map-face" src="assets/art/duck.webp" alt=""><b class="beacon"></b>Duck’s House</button>
+<button class="place bear" data-place="bear"><img class="map-face" src="assets/art/bear.webp" alt=""><b class="beacon"></b>Bear’s Tower</button>
+<div id="dockGoods" hidden aria-label="Dock cargo"><button></button><button></button></div>
+<button class="bridge" id="bridge" aria-label="Open the bridge"><img src="assets/art/footbridge.webp" alt=""></button>
+<button id="vessel" class="vessel" aria-label="Boat and Tangtang"><img class="hull" src="assets/art/boat.webp" alt=""><img class="onboard-cat" src="assets/art/tangtang.webp" alt=""><img id="postie" src="assets/art/postie.webp" alt=""><img id="cargoDot" alt="" hidden></button>
+<section id="crossing" aria-label="Moon Bridge crossing" hidden>
+ <div class="crossing-title">Moon Bridge</div>
+ <div class="bridge-playfield"><canvas id="riverScene" width="640" height="256" aria-hidden="true"></canvas>
+ <button data-object="wheel" aria-label="Shore winch"></button>
+ <button data-object="rope" aria-label="Boat rope"></button>
+ <button data-object="stamp" aria-label="Moon stamp"></button>
+ <button data-object="dock" aria-label="Far dock"></button>
+ <button data-object="walk" aria-label="Walk along the bank"></button></div>
+</section>
+
+<div class="mapfoot"><span id="location"></span><span class="north">✥ N</span></div>
+</section>
+<section class="desk" aria-label="Post boat actions">
+<div class="introduction"><button class="portrait" id="partner" aria-label="Ask Tangtang for spoken help"><img src="assets/art/tangtang.webp" alt=""></button><div><span class="kicker" id="speaker">Tangtang</span><h2 id="heading"></h2><p id="prompt" aria-live="polite"></p></div></div>
+<div class="choices" id="choices"></div>
+<div class="desk-foot"><button id="narrate" aria-label="Hear the instructions"><i data-icon="speaker"></i></button><button id="help"><i data-icon="paw"></i>Help · 中文提示</button><button id="answerHint" hidden aria-label="Hear an answer clue"><i data-icon="lamp"></i></button><span id="status" role="status"></span><button id="adult" lang="zh-CN"><i data-icon="key"></i>家长</button></div></section>
+</main><dialog id="dialog"><article><button class="close" aria-label="Close">×</button><h2 id="dialogTitle"></h2><div id="dialogBody"></div></article></dialog>
+<script src="art.js"></script><script src="crossing.js"></script><script src="game.js"></script></body></html>

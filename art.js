@@ -1,0 +1,18 @@
+const icons = {
+ boat:'<path d="M12 2v14H4l8-12m2 2 5 9h-5M2 17l4 4h12l4-4z"/>',
+ parcel:'<path d="m3 7 9-5 9 5v11l-9 5-9-5zM3 7l9 5 9-5m-9 5v11M7 5l10 5v4"/>',
+ back:'<path d="m9 4-6 6 6 6M4 10h10a6 6 0 0 1 0 12"/>',
+ fullscreen:'<path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>',
+ shrink:'<path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
+ book:'<path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zm0 0v14"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="m15 8-2 6-5 2 2-6z"/>',
+ pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>',
+ lamp:'<path d="M9 7V5a3 3 0 0 1 6 0v2M6 8h12l-2 11H8zM6 21h12M10 15l2-4 2 4"/>',
+ anchor:'<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 10h8M3 14q1 6 9 7 8-1 9-7"/>',
+ paw:'<circle cx="5" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="7" r="2"/><circle cx="20" cy="12" r="2"/><path d="M7 17q4-10 9 0 1 5-4 3-6 2-5-3z"/>',
+ key:'<circle cx="8" cy="9" r="4"/><path d="m11 12 8 8 2-2m-6-2 2-2"/>',
+ speaker:'<path d="m3 10 4 0 5-5v14l-5-5H3zM16 8q5 4 0 8"/>'
+};
+function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>'}
+document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
