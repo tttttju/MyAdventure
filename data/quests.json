@@ -21,6 +21,18 @@
       "mapPos": [78, 59],
       "vocabWord": "bear",
       "inStarters": true
+    },
+    "frog": {
+      "id": "frog",
+      "name": "Frog",
+      "zhName": "青蛙",
+      "place": "Reed Cove",
+      "mapPos": [
+        63,
+        68
+      ],
+      "vocabWord": "frog",
+      "inStarters": true
     }
   },
   "colors": {
@@ -45,6 +57,14 @@
       "reply": "My new hat is so warm. See you soon!",
       "vocabWord": "hat",
       "inStarters": true
+    },
+    "bag": {
+      "id": "bag",
+      "name": "bag",
+      "zhName": "包",
+      "reply": "A birthday letter for Bird!",
+      "vocabWord": "bag",
+      "inStarters": true
     }
   },
   "quests": [
@@ -67,6 +87,93 @@
       "colors": ["blue", "red"],
       "mode": "review_single",
       "lightsHouses": false
+    },
+    {
+      "id": "voyage-3-frog-bag",
+      "challengeId": "frog-bag-1",
+      "episodeId": "ep2-1-bags-and-jackets",
+      "name": "The Secret in the Reeds",
+      "theme": "At the clothes shop",
+      "mode": "reed_cove",
+      "item": "bag",
+      "residents": [
+        "frog"
+      ],
+      "colors": [
+        "red",
+        "blue"
+      ],
+      "lightsHouses": false,
+      "candidates": [
+        {
+          "id": "red-bag",
+          "color": "red",
+          "item": "bag",
+          "art": "assets/art/red-bag.webp"
+        },
+        {
+          "id": "blue-bag",
+          "color": "blue",
+          "item": "bag",
+          "art": "assets/art/blue-bag.webp"
+        },
+        {
+          "id": "red-hat",
+          "color": "red",
+          "item": "hat",
+          "art": "assets/art/red-hat.webp"
+        },
+        {
+          "id": "blue-hat",
+          "color": "blue",
+          "item": "hat",
+          "art": "assets/art/blue-hat.webp"
+        }
+      ],
+      "voices": {
+        "messages": {
+          "red": "frog-red-bag",
+          "blue": "frog-blue-bag"
+        },
+        "intro": {
+          "duck": "duck-intro-frog",
+          "bear": "bear-intro-frog"
+        },
+        "guide": {
+          "approach": "cove-approach",
+          "pickup": "cove-pickup",
+          "return": "cove-return"
+        },
+        "zh": {
+          "approach": "zh-cove-approach",
+          "pickup": "zh-cove-pickup",
+          "return": "zh-cove-return"
+        },
+        "answers": {
+          "red": "zh-red-bag",
+          "blue": "zh-blue-bag"
+        },
+        "night": "river-night",
+        "peek": "reed-peek",
+        "reveal": "bird-letter"
+      },
+      "art": {
+        "lit": "assets/art/river-light.webp",
+        "strap": "assets/art/reed-strap.webp",
+        "intro": {
+          "duck": {
+            "red": "assets/art/duck-red-hat.webp",
+            "blue": "assets/art/duck-blue-hat.webp"
+          },
+          "bear": {
+            "red": "assets/art/bear-red-hat.webp",
+            "blue": "assets/art/bear-blue-hat.webp"
+          }
+        },
+        "cove": "assets/art/reed-cove.webp",
+        "frog": "assets/art/frog.webp",
+        "invitation": "assets/art/bird-invitation.webp"
+      }
     }
   ]
 }
