@@ -27,7 +27,7 @@
 
  function renderPanel(ctx){
   const {state, questData, startersVocab, assessment} = ctx;
-  ctx.show('家长试玩记录', '听力只记录每封信首次离港的选择。指图与唯一航线只记作游戏操作。');
+  ctx.show('家长试玩记录', '游戏行为记录操作经过，学习观察只在有完整选择证据时解释。');
   const body = ctx.dialogBody;
 
   if(state.legacyObservations?.length){
@@ -94,10 +94,32 @@
   const list = document.createElement('ul');
   for(const r of state.observations.slice(-8)){
    const li = document.createElement('li');
-   li.textContent = ctx.residentZh(r.person) + ' · ' + r.word + ' · ' + (r.skill === 'listen' ? '听辨' : '口语') + ' · ' + assessment.LEVEL_LABELS[r.level];
+   if(r.challengeId && r.target && r.selected){
+    const selectedLabel = r.selected.color + ' ' + r.selected.item;
+    li.textContent = '学习观察 · 青蛙留言 “My ' + r.target.color + ' ' + r.target.item + '!” · 首次交还 ' + selectedLabel + ' · ' + assessment.LEVEL_LABELS[r.level] + (r.repeat ? ' · 重听' : '') + (r.answerShown ? ' · 看过答案提示' : '');
+   } else {
+    li.textContent = ctx.residentZh(r.person) + ' · ' + r.word + ' · ' + (r.skill === 'listen' ? '听辨' : '口语') + ' · ' + assessment.LEVEL_LABELS[r.level];
+   }
    list.append(li);
   }
   body.append(list);
+
+  const events = (state.memories || []).filter(event => ['cove_pickup','cove_return','wrong_delivery','depart'].includes(event.type)).slice(-12);
+  if(events.length){
+   const heading = document.createElement('p');
+   heading.textContent = '游戏行为';
+   body.append(heading);
+   const eventList = document.createElement('ul');
+   for(const event of events){
+    const li = document.createElement('li');
+    if(event.type === 'cove_pickup') li.textContent = '拿起 ' + (event.id || event.itemId || '物件');
+    else if(event.type === 'cove_return') li.textContent = '向青蛙交还 ' + (event.id || event.itemId || '物件');
+    else if(event.type === 'wrong_delivery') li.textContent = '交付未匹配，之后可以重试';
+    else li.textContent = event.method === 'gesture' ? '指图选择目的地 ' + ctx.residentZh(event.destination) : event.method === 'only_route' ? '仅剩一个目的地，自动前往' : '选择目的地 ' + ctx.residentZh(event.destination);
+    eventList.append(li);
+   }
+   body.append(eventList);
+  }
 
   const accentRow = document.createElement('p');
   accentRow.textContent = '英语口音：';

@@ -73,12 +73,19 @@ assert.equal(coveObservation.word, 'red bag');
 assert.equal(coveObservation.selected.id, 'red-bag');
 assert.equal(Assessment.evaluateCoveTrial({...coveTrial, selected:{id:'blue-bag',color:'blue',item:'bag'}}, coveObservation), null);
 assert.equal(Assessment.evaluateCoveTrial({...coveTrial, candidates:[coveTrial.candidates[0]], selected:coveTrial.target}, null), null);
+assert.equal(Assessment.evaluateCoveTrial({...coveTrial, candidates:[...coveTrial.candidates, {...coveTrial.candidates[0]}]}, null), null, 'Duplicate candidate ids cannot count as genuine choice');
+const sameColorWrongItem = Assessment.evaluateCoveTrial({...coveTrial, selected:{id:'red-hat',color:'red',item:'hat'}}, null);
+assert.equal(sameColorWrongItem.level, 'incorrect', 'A same-color hat is still the wrong combination');
+assert.equal(sameColorWrongItem.word, 'red bag', 'Combination observations retain target context');
 assert.equal(Assessment.evaluateCoveTrial({...coveTrial, heard:false}, null), null);
 const firstWrong = Assessment.evaluateCoveTrial({...coveTrial, selected:{id:'blue-bag',color:'blue',item:'bag'}}, null);
 assert.equal(firstWrong.level, 'incorrect');
 assert.equal(Assessment.evaluateCoveTrial(coveTrial, firstWrong), null);
 assert.equal(Assessment.evaluateCoveTrial({...coveTrial, repeat:true}, null).level, 'after_repeat');
 assert.equal(Assessment.evaluateCoveTrial({...coveTrial, answerShown:true}, null).level, 'after_hint');
+
+const savedChallenge = {'voyage-3-frog-bag:frog-bag-1': coveTrial};
+assert.equal(Assessment.evaluateCoveTrial(coveTrial, savedChallenge['voyage-3-frog-bag:frog-bag-1']), null, 'Saved first commitment deduplicates after refresh');
 
 // 4. Starters progress summary requires >= 2 distinct contexts for masteredListen and filters out non-Starters words.
 const obs = [

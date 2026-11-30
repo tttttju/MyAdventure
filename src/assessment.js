@@ -32,12 +32,13 @@
   const target = trial.target || {};
   const selected = trial.selected || {};
   const candidates = trial.candidates || [];
-  const enoughChoices = candidates.length > 1;
+  const distinctCandidates = new Set(candidates.map(candidate => candidate.id));
+  const enoughChoices = candidates.length > 1 && distinctCandidates.size === candidates.length;
   const selectedIsCandidate = candidates.some(candidate => candidate.id === selected.id);
   const targetIsCandidate = candidates.some(candidate => candidate.id === target.id);
   if(!trial.heard || !enoughChoices || !selectedIsCandidate || !targetIsCandidate) return null;
   let level = null;
-  if(selected.color !== target.color) level = 'incorrect';
+  if(selected.color !== target.color || selected.item !== target.item) level = 'incorrect';
   else if(trial.answerShown) level = 'after_hint';
   else if(trial.repeat) level = 'after_repeat';
   else level = 'independent';
