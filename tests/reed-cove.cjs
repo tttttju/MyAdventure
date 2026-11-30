@@ -34,9 +34,38 @@ const url = pathToFileURL(path.resolve(__dirname, 'fixtures/reed-cove.html')).hr
           await target.tap();
         } else await target.click();
       }
+      const snapshot = () => page.evaluate(() => saved);
+      async function roundTrip() {
+        const before = await snapshot();
+        const slots = () => page.locator('[data-action^="find-"]').evaluateAll(buttons =>
+          buttons.map(b => [b.dataset.action, b.style.left, b.hidden]));
+        const layout = await slots();
+        for (let i = 0; i < 3; i++) {
+          const toggle = page.locator('header button');
+          if (mobile) await toggle.tap();
+          else if (input === 'keyboard') {
+            await page.keyboard.press('Shift+Tab');
+            // Use native tab traversal even if focus was on a prop that just disappeared.
+            for (let n = 0; n < 16 && !await toggle.evaluate(el => el === document.activeElement); n++)
+              await page.keyboard.press('Tab');
+            await page.keyboard.press('Enter');
+          } else await toggle.click();
+          assert.equal(await page.locator('.reed-cove').count(), 0);
+          if (mobile) await toggle.tap();
+          else if (input === 'keyboard') await page.keyboard.press('Enter');
+          else await toggle.click();
+        }
+        assert.deepEqual(await snapshot(), before);
+        assert.deepEqual(await slots(), layout);
+        const actor = await page.locator('.rc-player').evaluate(el => parseFloat(el.style.left));
+        assert.equal(actor, before.x);
+        assert.equal(await page.locator('.rc-carry .rc-item-art').getAttribute('data-color'), 'blue');
+      }
       const at = x => page.waitForFunction(n => saved.x === n, x);
       for (const route of ['shore', 'boat']) {
         await page.goto(url);
+        if (mobile) await page.addStyleTag({content: 'header h1 { visibility: hidden }'});
+        await use('frog');
         await use(route);
         await at(23);
         assert.equal(await page.evaluate(() => saved.route), route);
@@ -60,7 +89,58 @@ const url = pathToFileURL(path.resolve(__dirname, 'fixtures/reed-cove.html')).hr
           await use('find-' + id); await at(x);
           assert(await page.evaluate(key => saved.discovered.includes(key), id));
         }
-        console.log('PASS', input, route, 'stop, reverse, discover all three');
+        // At the far reeds: picking or swapping never calls confirm, even at the target.
+        await use('find-red-bag');
+        assert.equal((await snapshot()).heldId, 'red-bag');
+        await use('find-blue-bag'); await at(36);
+        await use('find-blue-bag');
+        assert.equal((await snapshot()).heldId, 'blue-bag');
+        await roundTrip();
+        assert.deepEqual(await page.evaluate(() => events), [['listen']]);
+        const retry = route === 'boat';
+        if (retry) {
+          await use('frog'); await at(11);
+          await use('give');
+          assert.equal((await snapshot()).heldId, null);
+          assert.equal(await page.locator('.reed-cove').getAttribute('data-reaction'), 'retry');
+          assert.equal(await button('open-bag').isVisible(), false);
+        }
+        await use('find-red-hat'); await at(60.5);
+        await use('find-red-hat');
+        assert.equal((await snapshot()).heldId, 'red-hat');
+        await use('find-red-bag'); await at(85);
+        await use('find-red-bag');
+        assert.equal((await snapshot()).heldId, 'red-bag');
+        await use('frog'); await at(11);
+        const expected = [['listen']];
+        if (retry) expected.push(['confirm','blue-bag']);
+        assert.deepEqual(await page.evaluate(() => events), expected);
+        await use('give');
+        expected.push(['confirm','red-bag']);
+        assert.deepEqual(await page.evaluate(() => events), expected);
+        assert(await button('open-bag').isVisible());
+        assert.equal(await page.locator('.rc-card').isVisible(), false);
+        // Restore after handoff, before unsealing: A's invitation flag is authoritative.
+        if (input === 'click') {
+          await page.locator('header button').dblclick();
+          assert(await button('open-bag').isVisible());
+        }
+        await use('open-bag');
+        assert(await page.getByRole('img', {name: /birthday invitation/}).isVisible());
+        expected.push(['invitation']);
+        assert.deepEqual(await page.evaluate(() => events), expected);
+        assert(await page.evaluate(() => sound.state === 'running'));
+        console.log('PASS', input, route, 'stop, reverse, all picks, 3 restores,',
+          retry ? 'wrong then correct,' : 'swap then one confirm,', 'open invitation');
+      }
+      if (input === 'click') {
+        // Blue target, blue hat, red bag; the host supplied another slot order.
+        await page.goto(url + '?target=blue');
+        await use('boat'); await at(23);
+        await use('find-blue-bag'); await at(60.5); await use('find-blue-bag');
+        await use('frog'); await at(11); await use('give'); await use('open-bag');
+        assert.deepEqual(await page.evaluate(() => events), [['confirm','blue-bag'],['invitation']]);
+        console.log('PASS blue target in another layout');
       }
       await page.close();
     }

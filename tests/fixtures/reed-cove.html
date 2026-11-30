@@ -18,18 +18,41 @@
 </main>
 <script src="../../src/reed-cove.js"></script>
 <script>
-  const candidates = ['blue-bag', 'red-hat', 'red-bag'].map(id => {
+  const blue = new URLSearchParams(location.search).get('target') === 'blue';
+  const ids = blue ? ['blue-hat', 'blue-bag', 'red-bag'] : ['blue-bag', 'red-hat', 'red-bag'];
+  const candidates = ids.map(id => {
     const [color, item] = id.split('-');
     return {id, color, item};
   });
-  const config = {quest: {id: 'voyage-3-frog-bag'}, candidates, target: candidates[2], invitation: false};
+  const config = {quest: {id: 'voyage-3-frog-bag'}, candidates, target: candidates[blue ? 1 : 2], invitation: false};
   let saved = ReedCove.initial();
   const events = [];
   let opened = false;
+  // Stand-in for host audio. Three short notes distinguish walking, finding and giving.
+  // The integrated host plays D's recordings and owns all listening evidence.
+  let sound;
+  function cue(hz) {
+    sound ||= new AudioContext();
+    sound.resume().catch(() => {});
+    const note = sound.createOscillator();
+    const gain = sound.createGain();
+    const start = sound.currentTime;
+    note.frequency.value = hz;
+    gain.gain.setValueAtTime(.0001, start);
+    gain.gain.exponentialRampToValueAtTime(.07, start + .015);
+    gain.gain.exponentialRampToValueAtTime(.0001, start + .20);
+    note.connect(gain).connect(sound.destination);
+    note.start(); note.stop(start + .21);
+  }
   function show() {
     opened = true;
     ReedCove.open(document.querySelector('#cove'), saved, config, {
-      onChange(next) { saved = next; },
+      onChange(next) {
+        if (next.heldId && saved.heldId !== next.heldId) cue(620);
+        else if (next.route !== saved.route) cue(next.route === 'boat' ? 260 : 330);
+        else if (next.discovered.length > saved.discovered.length) cue(460);
+        saved = next;
+      },
       onListen() {
         events.push(['listen']);
         if (window.speechSynthesis) {
@@ -42,9 +65,10 @@
       onConfirm(id) {
         events.push(['confirm', id]);
         config.invitation = id === config.target.id;
+        cue(config.invitation ? 780 : 220);
         return config.invitation;
       },
-      onOpenInvitation() { events.push(['invitation']); }
+      onOpenInvitation() { events.push(['invitation']); cue(880); }
     });
   }
   document.querySelector('header button').onclick = event => {

@@ -145,3 +145,38 @@
 @media (prefers-reduced-motion: reduce) {
   .reed-cove *, .reed-cove *::before, .reed-cove *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important }
 }
+[data-action="give"] {
+  background: #fff2d1; border: 2px solid #ae8656;
+  box-shadow: 0 3px 0 #886946; border-radius: 46% 54% 48% 35%;
+  animation: rc-beckon 1.8s ease-in-out infinite;
+}
+[data-action="give"]::before {
+  content: ''; position: absolute; bottom: -8%; left: 9%; width: 22%; height: 22%;
+  background: #fff2d1; border: solid #ae8656; border-width: 0 0 2px 2px; transform: skew(-28deg,-20deg);
+}
+.rc-offer { position: absolute; inset: 6% 22% 33% }
+.rc-palm { position: absolute; bottom: 6%; font: clamp(23px,3cqw,34px)/1 sans-serif }
+[data-reaction="retry"] [data-action="frog"] > .rc-picture { animation: rc-shake .55s ease-in-out }
+[data-reaction="retry"] [data-action^="find-"] .rc-reeds { animation: rc-rustle .65s ease-in-out }
+.rc-flight { position: absolute; pointer-events: none; width: clamp(30px,5cqw,54px); height: clamp(30px,5cqw,54px); transform: translate(-50%,-50%); z-index: 6 }
+[data-action="open-bag"] {
+  width: clamp(94px,17cqw,160px); height: clamp(94px,17cqw,160px);
+  border-radius: 50%; background: radial-gradient(#fff5bf,#ffedb8c2 49%,transparent 71%);
+  animation: rc-beckon 1.6s ease-in-out infinite;
+}
+.rc-tab {
+  position: absolute; right: 9%; bottom: 1%; background: #fff3cb; color: #845029;
+  border: 2px solid #bd9567; border-radius: 50%; font-size: 28px; width: 1.5em;
+}
+[data-phase="returned"] [data-action="frog"] > .rc-picture { animation: rc-step .6s ease-in-out 2 }
+.reed-cove:not([data-phase="search"]) [data-action="frog"] .rc-badge { display:none }
+.rc-card {
+  position: absolute; z-index: 5; left: 50%; top: 44%; transform: translate(-50%,-50%) rotate(-4deg);
+  width: clamp(125px, 29cqw, 245px); aspect-ratio: 1.5; padding: 9px;
+  border: 4px double #b98c4f; border-radius: 9px; background: #fff4cd;
+  box-shadow: 0 6px 12px #41352266; animation: rc-unfold .38s ease-out;
+}
+.rc-card .rc-picture { font-size: clamp(30px,5.5cqw,56px) }
+@keyframes rc-shake { 20%,65% { rotate: -12deg } 42%,85% { rotate: 10deg } }
+@keyframes rc-rustle { 30%,70% { rotate: 7deg } 50% { rotate: -6deg } }
+@keyframes rc-unfold { from { scale: .6; opacity: .3 } }
