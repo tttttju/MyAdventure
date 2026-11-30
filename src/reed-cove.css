@@ -1,0 +1,147 @@
+/* A side-on stage. Actor feet, boardwalk and waterline share the same percentages. */
+.reed-cove {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  container-type: inline-size;
+  color: #31472e;
+  user-select: none;
+}
+.reed-cove [hidden] { display: none !important }
+.rc-field {
+  position: relative;
+  width: 100%;
+  height: clamp(260px, 46svh, 510px);
+  overflow: hidden;
+  touch-action: manipulation;
+  background: #759880 url('../assets/art/moon-river.webp') center 45% / cover;
+}
+.rc-field::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 -18px 32px -24px #173c31;
+}
+.rc-field::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--cove-art) center / cover;
+}
+.rc-bank {
+  position: absolute;
+  top: 51%;
+  left: -5%;
+  width: 110%;
+  height: 19%;
+  border-radius: 38% 53% 18% 15% / 40% 40% 25% 30%;
+  background: linear-gradient(#9fbc69 0%, #8ba35b 27%, #d6c18b 36%, #ecd399 53%, #ab9764 69%, #657d45 76%, #55633e 91%, #635738 93%);
+  box-shadow: 0 3px 0 #c9dfb284, 0 7px 10px #3b594c66;
+  pointer-events: none;
+}
+.rc-pier {
+  position: absolute;
+  width: 22%;
+  height: 6%;
+  top: 66%;
+  left: -2%;
+  transform: skewY(3deg);
+  border-radius: 12%;
+  background: repeating-linear-gradient(95deg,#cc9c66 0 11px,#8c6549 12px 14px);
+  border-bottom: 5px solid #78553d;
+  box-shadow: 0 3px 0 #c1b27e;
+}
+.rc-spot {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 3;
+  width: clamp(54px, 8cqw, 96px);
+  height: clamp(56px, 8cqw, 96px);
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.rc-spot:focus-visible, .reed-cove:focus-visible {
+  outline: 3px solid #ffed9f;
+  outline-offset: 2px;
+}
+.rc-picture, .rc-item-art { position: relative; width: 100%; height: 100%; display: grid; place-items: center; line-height: 1 }
+.rc-picture { font-size: clamp(36px, 5.5cqw, 74px) }
+.rc-picture img { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0 }
+.rc-picture.rc-loaded { font-size: 0 }
+.rc-item-art:has(.rc-loaded) .rc-felt { display: none }
+.rc-item-art { --felt: #d95845; --seam: #803f35; filter: drop-shadow(0 3px 2px #354b3766) }
+.rc-item-art[data-color="blue"] { --felt: #418db2; --seam: #295773 }
+.rc-item-art > .rc-picture { position: absolute; inset: 0 }
+.rc-felt {
+  width: 74%; height: 51%; border-radius: 20% 20% 26% 26%;
+  border: 2px solid var(--seam); background: var(--felt);
+  position: relative; margin-top: 14%; box-shadow: inset 0 -4px 0 #0002;
+}
+.rc-felt::before, .rc-felt::after { content: ''; position: absolute }
+.rc-felt::before {
+  left: 22%; width: 43%; height: 47%; top: -52%;
+  border: 3px solid var(--seam); border-bottom: 0; border-radius: 50% 50% 0 0;
+}
+.rc-felt::after {
+  inset: 0 4% 43%; border-radius: 0 0 45% 45%;
+  background: linear-gradient(90deg,transparent 40%,#f6cb76 41% 58%,transparent 59%);
+  border-bottom: 2px dashed var(--seam);
+}
+[data-item="hat"] .rc-felt { border-radius: 90% 90% 25% 25%; background: repeating-linear-gradient(95deg,var(--felt) 0 5px,var(--seam) 6px) }
+[data-item="hat"] .rc-felt::before { left: 35%; top: -48%; width: 29%; aspect-ratio: 1; height: auto; border: 2px solid var(--seam); border-radius: 50%; background: var(--felt) }
+[data-item="hat"] .rc-felt::after { inset: 64% -8% -8%; border: 2px solid var(--seam); border-radius: 7px; background: var(--felt) }
+.rc-reeds {
+  pointer-events: none;
+  position: absolute; bottom: -2%; left: 0; right: 0;
+  height: 60%; display: flex; align-items: end; justify-content: space-evenly;
+  transform-origin: bottom; transition: transform .35s;
+}
+.rc-reeds i {
+  display: block; width: 4%; background: #587448; border-radius: 50% 50% 0 0;
+  transform-origin: bottom; transform: rotate(var(--tilt));
+  border-left: 1px solid #e2c181;
+}
+.rc-reeds i:nth-child(odd)::before { content: ''; display: block; width: 180%; height: 30%; background: #8e5f3e; border-radius: 5px }
+[data-seen="true"] .rc-reeds { transform: scale(1.35,.37) }
+.rc-badge {
+  position: absolute;
+  right: -4%; top: -10%; min-width: 1.55em; height: 1.55em; display: grid; place-items: center;
+  background: #fff6d9; border: 2px solid #a6844b; border-radius: 50%;
+  font: 700 clamp(13px, 2.4cqw, 21px)/1 sans-serif; box-shadow: 0 2px 3px #3435204a;
+}
+[data-action^="find-"]:not([data-near="true"]) .rc-badge { display: none }
+[data-near="true"] .rc-badge, [data-action="shore"] .rc-picture { animation: rc-beckon 1.8s ease-in-out infinite }
+[data-action="shore"] { height: 48px; background: #f8de9cd4; border: 2px dashed #856948; transform: translate(-50%,-50%) rotate(-7deg) }
+[data-action="shore"] .rc-picture { font-size: 27px; transform: rotate(60deg) }
+[data-action="boat"] { width: clamp(70px, 13cqw, 124px) }
+[data-action="boat"] .rc-picture { animation: rc-rock 2s ease-in-out infinite }
+.rc-player {
+  position: absolute; pointer-events: none; z-index: 4; top: 67%; width: clamp(45px, 6cqw, 76px);
+  height: clamp(57px, 9cqw, 108px); transform: translate(-50%,-100%);
+  transition: left 65ms linear, top .27s ease-out;
+}
+.rc-body { position: absolute; inset: 0; transform: scaleX(var(--face)); filter: drop-shadow(0 3px 2px #414a3b77) }
+.rc-hull { display: none }
+[data-route="boat"] .rc-player { top: 84% }
+[data-route="boat"] .rc-hull { display: block; position: absolute; inset: 32% -48% -22%; filter: drop-shadow(0 3px 1px #2c4a4666) }
+[data-route="boat"] .rc-body { inset: 4% 14% 16% }
+.rc-carry { position: absolute; left: 48%; bottom: 8%; width: 70%; height: 44% }
+.rc-player[style*="--face: -1"] .rc-carry { left: -18% }
+[data-moving="true"][data-route="shore"] .rc-body { animation: rc-step .32s ease-in-out infinite }
+[data-moving="true"][data-route="boat"] .rc-player .rc-picture { animation: rc-rock .9s ease-in-out infinite }
+.rc-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+@keyframes rc-step { 50% { translate: 0 -4px; rotate: 2deg } }
+@keyframes rc-rock { 50% { rotate: -2deg; translate: 0 -2px } }
+@keyframes rc-beckon { 50% { translate: 2px -3px } }
+@media (prefers-reduced-motion: reduce) {
+  .reed-cove *, .reed-cove *::before, .reed-cove *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important }
+}

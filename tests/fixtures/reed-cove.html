@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>芦苇湾 · 场景试玩</title>
+<link rel="stylesheet" href="../../src/reed-cove.css">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #254d43; color: #fff2d4; font-family: system-ui,sans-serif }
+  main { max-width: 1040px; margin: auto }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px }
+  h1 { margin: 0; font: bold 1.4rem serif }
+  header button { color: inherit; background: transparent; border: 1px solid #bba97b; border-radius: 14px; min-width: 48px; height: 48px; font-size: 22px; cursor: pointer }
+</style>
+<main>
+  <header><h1>芦苇湾</h1><button type="button" aria-label="Leave cove">↩</button></header>
+  <div id="cove"></div>
+</main>
+<script src="../../src/reed-cove.js"></script>
+<script>
+  const candidates = ['blue-bag', 'red-hat', 'red-bag'].map(id => {
+    const [color, item] = id.split('-');
+    return {id, color, item};
+  });
+  const config = {quest: {id: 'voyage-3-frog-bag'}, candidates, target: candidates[2], invitation: false};
+  let saved = ReedCove.initial();
+  const events = [];
+  let opened = false;
+  function show() {
+    opened = true;
+    ReedCove.open(document.querySelector('#cove'), saved, config, {
+      onChange(next) { saved = next; },
+      onListen() {
+        events.push(['listen']);
+        if (window.speechSynthesis) {
+          speechSynthesis.cancel();
+          const request = new SpeechSynthesisUtterance('My ' + config.target.color + ' bag!');
+          request.lang = 'en-GB';
+          speechSynthesis.speak(request);
+        }
+      },
+      onConfirm(id) {
+        events.push(['confirm', id]);
+        config.invitation = id === config.target.id;
+        return config.invitation;
+      },
+      onOpenInvitation() { events.push(['invitation']); }
+    });
+  }
+  document.querySelector('header button').onclick = event => {
+    if (opened) {
+      ReedCove.close();
+      window.speechSynthesis?.cancel();
+      saved = JSON.parse(JSON.stringify(saved));
+      opened = false;
+    } else show();
+    event.currentTarget.textContent = opened ? '↩' : '▶';
+    event.currentTarget.setAttribute('aria-label', opened ? 'Leave cove' : 'Enter cove');
+  };
+  show();
+</script>
+</html>
