@@ -1,0 +1,136 @@
+'use strict';
+(function(global){
+ let parentOpen = false;
+
+ function close(){ parentOpen = false; }
+
+ function openGate(ctx){
+  if(parentOpen){ renderPanel(ctx); return; }
+  ctx.show('家长入口', '请输入 7 × 6 的结果。');
+  const field = document.createElement('input');
+  field.type = 'number';
+  field.setAttribute('aria-label', '验证答案');
+  const enter = () => {
+   if(field.value === '42'){
+    parentOpen = true;
+    renderPanel(ctx);
+   } else {
+    field.setCustomValidity('请再试一次');
+    field.reportValidity();
+   }
+  };
+  field.oninput = () => field.setCustomValidity('');
+  field.onkeydown = e => { if(e.key === 'Enter') enter(); };
+  ctx.dialogBody.append(field, ctx.action('进入', enter));
+  field.focus();
+ }
+
+ function renderPanel(ctx){
+  const {state, questData, startersVocab, assessment} = ctx;
+  ctx.show('家长试玩记录', '听力只记录每封信首次离港的选择。指图与唯一航线只记作游戏操作。');
+  const body = ctx.dialogBody;
+
+  if(state.legacyObservations?.length){
+   const archive = document.createElement('p');
+   archive.textContent = '保留了 ' + state.legacyObservations.length + ' 条旧版记录，仅供回顾，已排除在复习选词之外。';
+   body.append(archive);
+  }
+
+  const pending = ctx.availablePeople();
+  if(state.phase === 'bridge' && pending.length === 1){
+   const person = state.dest;
+   const recorded = state.memories.some(e => e.type === 'spontaneous_word' && e.person === person && e.item === state.item);
+   if(!recorded){
+    body.append(ctx.action('我听到孩子自发说了 ' + person, () => {
+     ctx.recordEvent('spontaneous_word', {person, item: state.item});
+     ctx.store();
+     renderPanel(ctx);
+    }));
+   }
+  }
+
+  if(state.phase === 'route' && pending.length > 1){
+   const line = document.createElement('p');
+   line.textContent = '船长确认：孩子说了哪个目的地？';
+   body.append(line);
+   const select = document.createElement('select');
+   select.setAttribute('aria-label', '表达情况');
+   for(const level of assessment.SPEECH_LEVELS){
+    select.add(new Option(assessment.LEVEL_LABELS[level], level));
+   }
+   select.value = 'unconfirmed';
+   for(const opt of select.options){
+    const idx = assessment.SPEECH_HELP_ORDER.indexOf(opt.value);
+    if(idx >= 0 && idx < state.speechHelp) opt.disabled = true;
+   }
+   body.append(select);
+   for(const p of pending){
+    body.append(ctx.action('船长确认' + ctx.residentZh(p), () => {
+     ctx.closeDialog();
+     ctx.depart(p, select.value);
+    }));
+   }
+  }
+
+  const progress = assessment.summarizeStartersProgress(state.observations, questData, startersVocab);
+  const progEl = document.createElement('p');
+  const parts = [
+   'Starters 词表进度：本轮涉及 ' + progress.seenCount + ' / ' + progress.plannedCount + ' 词（总词表 ' + progress.totalStarters + ' 词）'
+  ];
+  if(progress.masteredListen.length) parts.push('独立听懂（≥2情境）：' + progress.masteredListen.join('、'));
+  if(progress.singleListen.length) parts.push('单情境独立听懂：' + progress.singleListen.join('、'));
+  if(progress.speakIndependent.length) parts.push('独立说出：' + progress.speakIndependent.join('、'));
+  if(progress.practiceWords.length) parts.push('待巩固：' + progress.practiceWords.join('、'));
+  progEl.textContent = parts.join(' ｜ ');
+  body.append(progEl);
+
+  const words = state.memories.filter(e => e.type === 'spontaneous_word');
+  if(words.length){
+   const line = document.createElement('p');
+   line.textContent = '家长听到的自发表达：' + words.map(e => e.person).join('、');
+   body.append(line);
+  }
+
+  const list = document.createElement('ul');
+  for(const r of state.observations.slice(-8)){
+   const li = document.createElement('li');
+   li.textContent = ctx.residentZh(r.person) + ' · ' + r.word + ' · ' + (r.skill === 'listen' ? '听辨' : '口语') + ' · ' + assessment.LEVEL_LABELS[r.level];
+   list.append(li);
+  }
+  body.append(list);
+
+  const accentRow = document.createElement('p');
+  accentRow.textContent = '英语口音：';
+  const accentSel = document.createElement('select');
+  accentSel.setAttribute('aria-label', '英语口音');
+  for(const [code, label] of Object.entries(ctx.accentNames)){
+   const ready = ctx.availableAccents().includes(code);
+   const opt = new Option(ready ? label : label + '（未生成）', code);
+   opt.disabled = !ready;
+   accentSel.add(opt);
+  }
+  accentSel.value = ctx.currentAccent();
+  accentSel.onchange = () => ctx.setAccent(accentSel.value);
+  accentRow.append(accentSel);
+  body.append(accentRow);
+
+  body.append(ctx.action('导出本轮 JSON', () => {
+   const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], {type:'application/json'}));
+   const a = document.createElement('a');
+   a.href = url;
+   a.download = '月光邮局-' + ctx.dateKey() + '.json';
+   a.click();
+   setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }));
+
+  if(state.phase === 'complete' && ctx.activeQuest().lightsHouses){
+   body.append(ctx.action('试玩次日委托', () => {
+    ctx.closeDialog();
+    ctx.review();
+   }));
+  }
+  body.append(ctx.action('重新开局', ctx.restartDialog));
+ }
+
+ global.ParentPanel = {openGate, renderPanel, close};
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -1,48 +1,25 @@
 'use strict';
 const $ = id => document.getElementById(id);
 
-const DEFAULT_QUESTS = {
- version: 1,
- title: 'Moonlight Post',
- residents: {
-  duck: {id:'duck', name:'Duck', zhName:'小鸭', place:'Duck’s House', art:'assets/art/duck.webp', mapPos:[47,56], vocabWord:'duck', inStarters:true},
-  bear: {id:'bear', name:'Bear', zhName:'小熊', place:'Bear’s Tower', art:'assets/art/bear.webp', mapPos:[78,59], vocabWord:'bear', inStarters:true}
- },
- colors: {
-  blue: {id:'blue', name:'Blue', zhName:'蓝', pigment:'#56b8e7', vocabWord:'blue', inStarters:true},
-  red:  {id:'red',  name:'Red',  zhName:'红', pigment:'#ec7861', vocabWord:'red',  inStarters:true}
- },
- items: {
-  lamp: {id:'lamp', name:'lamp', zhName:'灯', art:'assets/art/lamp.webp', reply:'I can see your boat from my window!', vocabWord:'lamp', inStarters:true},
-  hat:  {id:'hat',  name:'hat',  zhName:'帽子', art:'assets/art/hat.webp', reply:'My new hat is so warm. See you soon!', vocabWord:'hat', inStarters:true}
- },
- quests: [
-  {id:'voyage-1-lamps', name:'First Post: River Lamps', theme:'At home & At the clothes shop', item:'lamp', residents:['duck','bear'], colors:['blue','red'], mode:'all_residents', lightsHouses:true},
-  {id:'voyage-2-hats', name:'Next Day: Warm Hats', theme:'At the clothes shop', item:'hat', residents:['duck','bear'], colors:['blue','red'], mode:'review_single', lightsHouses:false}
- ]
-};
-
-let questData = DEFAULT_QUESTS;
-let startersVocab = {totalWords: 482, words: {duck:1, bear:1, lamp:1, hat:1, blue:1, red:1}};
+let questData = GameState.DEFAULT_QUESTS;
+let startersVocab = GameState.DEFAULT_VOCAB;
 
 const residentsMap = () => questData.residents;
 const itemsMap = () => questData.items;
 const colorsMap = () => questData.colors;
-const activeQuest = () => questData.quests.find(q => q.item === state.item) || questData.quests[0];
+const activeQuest = () => GameState.activeQuest(state, questData);
 const peopleList = () => activeQuest().residents;
 const colorList = () => activeQuest().colors;
 const residentName = id => residentsMap()[id]?.name || id;
 const residentZh = id => residentsMap()[id]?.zhName || id;
-const residentPlace = id => residentsMap()[id]?.place || id;
 const itemZh = id => itemsMap()[id]?.zhName || id;
 const itemReply = id => itemsMap()[id]?.reply || 'Thank you!';
 const colorZh = id => colorsMap()[id]?.zhName || id;
 const colorPigment = id => colorsMap()[id]?.pigment || '#56b8e7';
 const other = person => peopleList().find(p => p !== person) || peopleList()[0];
-const drawColor = () => { const list = colorList(); return list[Math.floor(Math.random() * list.length)]; };
-const dateKey = () => new Date().toLocaleDateString('sv-SE');
+const drawColor = () => GameState.drawFrom(colorList());
+const fresh = () => GameState.fresh(questData);
 
-const saveKey = 'moonlight-post-v1';
 const accentKey = 'moonlight-post-accent';
 const accentNames = {'en-GB':'英式英语（默认）', 'en-US':'美式英语'};
 let voiceIndex = {defaultAccent:'en-GB', availableAccents:['en-GB']};
@@ -54,87 +31,16 @@ try {
 const voiceAccent = () => voiceIndex.availableAccents.includes(selectedAccent) ? selectedAccent : voiceIndex.defaultAccent;
 const voiceUrl = key => key.startsWith('zh-') ? 'assets/voice/'+key+'.mp3' : 'assets/voice/'+voiceAccent()+'/'+key+'.mp3';
 
-function shuffle(arr){
- const out = [...arr];
- for(let i = out.length - 1; i > 0; i--){
-  const j = Math.floor(Math.random() * (i + 1));
-  [out[i], out[j]] = [out[j], out[i]];
- }
- return out;
-}
+let {state, storageOK} = GameState.loadSave(questData);
+let audio = null, note = '';
 
-function emptyHelp(){
- return Object.fromEntries(Object.keys(residentsMap()).map(p => [p, 0]));
-}
-
-function fresh() {
- const firstQuest = questData.quests[0];
- const requests = Object.fromEntries(firstQuest.residents.map(p => [p, drawColor()]));
- const order = Math.random() < .5 ? [firstQuest.colors[1], firstQuest.colors[0]] : [firstQuest.colors[0], firstQuest.colors[1]];
- return {
-  version: 3, questId: firstQuest.id, phase: 'mail', requests, order,
-  sender: null, dest: null, cargo: null, help: emptyHelp(), heard: {}, exposed: {}, corrected: {}, speechHelp: 0,
-  item: firstQuest.item, lit: [], stamp: false, memories: [], observations: [], commitments: {},
-  legacyLamp: false, legacyReview: false, reviewPerson: null, reviewDone: false, crossing: null
- };
-}
-
-function migrateResident(id){ return id === 'rabbit' ? 'duck' : id; }
-function migrateItem(id){ return id === 'scarf' ? 'hat' : id; }
-
-function migrateSaved(saved){
- if(!saved?.requests || !Array.isArray(saved.observations)) return null;
- if(saved.version === 3) return saved;
- const base = fresh();
- const mappedRequests = {};
- for(const [k, v] of Object.entries(saved.requests)) mappedRequests[migrateResident(k)] = v;
- for(const p of base.questId ? questData.quests[0].residents : ['duck','bear']){
-  if(!mappedRequests[p]) mappedRequests[p] = drawColor();
- }
- const mappedLit = (saved.lit || []).map(migrateResident).filter((v, i, a) => a.indexOf(v) === i);
- const mappedItem = migrateItem(saved.item || 'lamp');
- const migrated = {
-  ...base,
-  ...saved,
-  version: 3,
-  item: mappedItem,
-  questId: (questData.quests.find(q => q.item === mappedItem) || questData.quests[0]).id,
-  requests: mappedRequests,
-  lit: mappedLit,
-  sender: saved.sender ? migrateResident(saved.sender) : null,
-  dest: saved.dest ? migrateResident(saved.dest) : null,
-  reviewPerson: (saved.reviewPerson || saved.scarfPerson) ? migrateResident(saved.reviewPerson || saved.scarfPerson) : null,
-  reviewDone: Boolean(saved.reviewDone || saved.scarfDone),
-  help: emptyHelp(),
-  legacyLamp: saved.version === 1 || Boolean(saved.legacyLamp),
-  legacyReview: (saved.version === 1 && saved.item === 'scarf') || Boolean(saved.legacyScarf || saved.legacyReview),
-  legacyObservations: saved.version === 1 ? saved.observations : (saved.legacyObservations || []),
-  observations: saved.version === 1 ? [] : saved.observations.map(o => ({...o, person: migrateResident(o.person), item: migrateItem(o.item)})),
-  commitments: saved.version === 1 ? {} : (saved.commitments || {})
- };
- if(migrated.phase === 'under') migrated.phase = 'bridge';
- return migrated;
-}
-
-let state = fresh(), storageOK = true;
-try {
- const saved = JSON.parse(localStorage.getItem(saveKey));
- const migrated = migrateSaved(saved);
- if(migrated) state = migrated;
-} catch { storageOK = false; }
-
-let audio = null, note = '', parentOpen = false;
-function store(){
- try { localStorage.setItem(saveKey, JSON.stringify(state)); storageOK = true; } catch { storageOK = false; }
-}
+function store(){ storageOK = GameState.saveState(state); }
 function event(type, details = {}){ state.memories.push({type, ...details, time: new Date().toISOString()}); }
 function observe(skill, word, level, person){
- const normalized = String(word || '').toLowerCase();
- state.observations.push({
-  skill, word: normalized, level, person, item: state.item, questId: state.questId || activeQuest().id,
-  inStarters: Boolean(startersVocab.words?.[normalized]),
-  time: new Date().toISOString()
- });
+ state.observations.push(Assessment.createObservation({
+  skill, word, level, person, item: state.item,
+  questId: state.questId || activeQuest().id, startersVocab
+ }));
 }
 const objectName = () => itemZh(state.item);
 function stopSound(){ if(audio){ audio.pause(); audio = null; } }
@@ -180,9 +86,8 @@ function commitCargo(person){
  };
  state.commitments[key] = trial;
  const isLegacy = activeQuest().lightsHouses ? state.legacyLamp : state.legacyReview;
- if(!trial.heard || isLegacy) return;
- const level = trial.color !== trial.requested ? 'incorrect' : trial.answerShown ? 'after_hint' : trial.repeat ? 'after_repeat' : 'independent';
- observe('listen', trial.requested, level, person);
+ const level = Assessment.evaluateListeningTrial(trial, isLegacy);
+ if(level) observe('listen', trial.requested, level, person);
 }
 function loadCargo(color){
  if(state.phase !== 'load' || !Object.hasOwn(colorsMap(), color)) return;
@@ -218,7 +123,7 @@ function deliver(){
  const q = activeQuest();
  if(q.lightsHouses){
   if(!state.lit.includes(p)) state.lit.push(p);
-  if(state.lit.length === q.residents.length) state.postDay = dateKey();
+  if(state.lit.length === q.residents.length) state.postDay = GameState.dateKey();
  } else {
   state.reviewDone = true;
  }
@@ -234,16 +139,17 @@ function review(){
  const firstItem = questData.quests[0].item;
  const priorTrials = state.observations.filter(r => r.skill === 'listen' && r.item === firstItem);
  const trial = priorTrials.find(r => r.level !== 'independent') || priorTrials[0];
- const p = trial ? other(trial.person) : reviewQuest.residents[Math.floor(Math.random() * reviewQuest.residents.length)];
+ const p = trial ? other(trial.person) : GameState.drawFrom(reviewQuest.residents);
  state.legacyReview = false;
  state.questId = reviewQuest.id;
  state.item = reviewQuest.item;
  state.reviewPerson = p;
  state.reviewDone = false;
  state.requests[p] = trial?.word || drawColor();
- state.order = shuffle(reviewQuest.colors);
+ state.order = GameState.shuffle(reviewQuest.colors);
  state.phase = 'mail';
- state.help = emptyHelp(); state.heard = {}; state.played = {}; state.exposed = {}; state.corrected = {};
+ state.help = GameState.emptyHelp(questData);
+ state.heard = {}; state.played = {}; state.exposed = {}; state.corrected = {};
  state.sender = null; state.dest = null; state.cargo = null; note = ''; update(); say('guide-mail');
 }
 function update(){ store(); render(); }
@@ -396,7 +302,7 @@ function render(){
  } else if(state.phase === 'thanks'){
   choose('Read your letter', journal); choose('Sail home', home, 'primary');
  } else {
-  if(activeQuest().lightsHouses && state.postDay < dateKey()) choose('Open new mail', review, 'primary');
+  if(activeQuest().lightsHouses && state.postDay < GameState.dateKey()) choose('Open new mail', review, 'primary');
   choose('Journal', journal); choose('Play again', restartDialog);
  }
 }
@@ -424,123 +330,20 @@ function restartDialog(){
   action('Start again', () => { stopSound(); state = fresh(); note = ''; $('dialog').close(); update(); say('guide-mail'); })
  ]);
 }
-function adult(){
- if(parentOpen){ parentPanel(); return; }
- show('家长入口', '请输入 7 × 6 的结果。');
- const field = document.createElement('input'); field.type = 'number'; field.setAttribute('aria-label', '验证答案');
- const enter = () => { if(field.value === '42'){ parentOpen = true; parentPanel(); } else { field.setCustomValidity('请再试一次'); field.reportValidity(); } };
- field.oninput = () => field.setCustomValidity(''); field.onkeydown = e => { if(e.key === 'Enter') enter(); };
- $('dialogBody').append(field, action('进入', enter)); field.focus();
-}
-
-function summarizeStartersProgress(){
- const inStarters = w => Boolean(startersVocab.words?.[String(w || '').toLowerCase()]);
- const listenContexts = {};
- const speakIndependent = new Set();
- const seenWords = new Set();
- for(const obs of state.observations){
-  const w = String(obs.word || '').toLowerCase();
-  if(!inStarters(w)) continue;
-  seenWords.add(w);
-  if(obs.skill === 'listen' && obs.level === 'independent'){
-   listenContexts[w] ??= new Set();
-   listenContexts[w].add((obs.item || '') + ':' + (obs.person || ''));
-  }
-  if(obs.skill === 'speak' && obs.level === 'independent'){
-   speakIndependent.add(w);
-  }
- }
- const masteredListen = Object.entries(listenContexts).filter(([, ctx]) => ctx.size >= 2).map(([w]) => w);
- const singleListen = Object.entries(listenContexts).filter(([, ctx]) => ctx.size === 1).map(([w]) => w);
- const practiceWords = [...seenWords].filter(w => !masteredListen.includes(w) && !singleListen.includes(w) && !speakIndependent.has(w));
- const planned = new Set([
-  ...Object.values(residentsMap()).filter(r => r.inStarters).map(r => r.vocabWord),
-  ...Object.values(colorsMap()).filter(c => c.inStarters).map(c => c.vocabWord),
-  ...Object.values(itemsMap()).filter(i => i.inStarters).map(i => i.vocabWord)
- ]);
- return {
-  totalStarters: startersVocab.totalWords || Object.keys(startersVocab.words || {}).length,
-  plannedCount: planned.size,
-  seenCount: seenWords.size,
-  masteredListen,
-  singleListen,
-  speakIndependent: [...speakIndependent],
-  practiceWords
- };
-}
-
-const levels = {independent:'首次无帮助', after_repeat:'重听后', after_hint:'提示后', after_model:'示范后', imitation:'跟读', gesture:'指图', unconfirmed:'未确认', incorrect:'选错'};
-function parentPanel(){
- show('家长试玩记录', '听力只记录每封信首次离港的选择。指图与唯一航线只记作游戏操作。');
- const body = $('dialogBody');
- if(state.legacyObservations?.length){
-  const archive = document.createElement('p');
-  archive.textContent = '保留了 ' + state.legacyObservations.length + ' 条旧版记录，仅供回顾，已排除在复习选词之外。';
-  body.append(archive);
- }
- if(state.phase === 'bridge' && peopleList().filter(available).length === 1){
-  const person = state.dest;
-  const recorded = state.memories.some(e => e.type === 'spontaneous_word' && e.person === person && e.item === state.item);
-  if(!recorded) body.append(action('我听到孩子自发说了 ' + person, () => {
-   event('spontaneous_word', {person, item: state.item}); store(); parentPanel();
-  }));
- }
- if(state.phase === 'route' && peopleList().filter(available).length > 1){
-  const line = document.createElement('p'); line.textContent = '船长确认：孩子说了哪个目的地？'; body.append(line);
-  const select = document.createElement('select'); select.setAttribute('aria-label', '表达情况');
-  for(const level of ['independent','after_repeat','after_hint','after_model','imitation','unconfirmed']) select.add(new Option(levels[level], level));
-  select.value = 'unconfirmed';
-  const order = ['independent','after_repeat','after_hint','after_model'];
-  for(const opt of select.options){
-   const idx = order.indexOf(opt.value);
-   if(idx >= 0 && idx < state.speechHelp) opt.disabled = true;
-  }
-  body.append(select);
-  for(const p of peopleList().filter(available)){
-   body.append(action('船长确认' + residentZh(p), () => { $('dialog').close(); depart(p, select.value); }));
-  }
- }
- const progress = summarizeStartersProgress();
- const progEl = document.createElement('p');
- const parts = ['Starters 词表进度：本轮涉及 ' + progress.seenCount + ' / ' + progress.plannedCount + ' 词（总词表 ' + progress.totalStarters + ' 词）'];
- if(progress.masteredListen.length) parts.push('独立听懂（≥2情境）：' + progress.masteredListen.join('、'));
- if(progress.singleListen.length) parts.push('单情境独立听懂：' + progress.singleListen.join('、'));
- if(progress.speakIndependent.length) parts.push('独立说出：' + progress.speakIndependent.join('、'));
- if(progress.practiceWords.length) parts.push('待巩固：' + progress.practiceWords.join('、'));
- progEl.textContent = parts.join(' ｜ ');
- body.append(progEl);
-
- const words = state.memories.filter(e => e.type === 'spontaneous_word');
- if(words.length){
-  const line = document.createElement('p'); line.textContent = '家长听到的自发表达：' + words.map(e => e.person).join('、'); body.append(line);
- }
- const list = document.createElement('ul');
- for(const r of state.observations.slice(-8)){
-  const li = document.createElement('li');
-  li.textContent = residentZh(r.person) + ' · ' + r.word + ' · ' + (r.skill === 'listen' ? '听辨' : '口语') + ' · ' + levels[r.level];
-  list.append(li);
- }
- body.append(list);
-
- const accentRow = document.createElement('p'); accentRow.textContent = '英语口音：';
- const accentSel = document.createElement('select'); accentSel.setAttribute('aria-label', '英语口音');
- for(const [code, label] of Object.entries(accentNames)){
-  const ready = voiceIndex.availableAccents.includes(code);
-  const opt = new Option(ready ? label : label + '（未生成）', code); opt.disabled = !ready; accentSel.add(opt);
- }
- accentSel.value = voiceAccent();
- accentSel.onchange = () => { selectedAccent = accentSel.value; try { localStorage.setItem(accentKey, selectedAccent); } catch {} };
- accentRow.append(accentSel); body.append(accentRow);
-
- body.append(action('导出本轮 JSON', () => {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], {type:'application/json'}));
-  const a = document.createElement('a'); a.href = url; a.download = '月光邮局-' + dateKey() + '.json'; a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
- }));
- if(state.phase === 'complete' && activeQuest().lightsHouses){
-  body.append(action('试玩次日委托', () => { $('dialog').close(); review(); }));
- }
- body.append(action('重新开局', restartDialog));
+function openAdultPanel(){
+ ParentPanel.openGate({
+  state, questData, startersVocab, assessment: Assessment,
+  dialogBody: $('dialogBody'),
+  show, action, store, depart, review, restartDialog, activeQuest, residentZh,
+  recordEvent: event,
+  closeDialog: () => $('dialog').close(),
+  availablePeople: () => peopleList().filter(available),
+  accentNames,
+  availableAccents: () => voiceIndex.availableAccents,
+  currentAccent: voiceAccent,
+  setAccent: code => { selectedAccent = code; try { localStorage.setItem(accentKey, selectedAccent); } catch {} },
+  dateKey: GameState.dateKey
+ });
 }
 
 $('vessel').ondragover = e => e.preventDefault();
@@ -570,7 +373,7 @@ fullscreen.onclick = async () => {
  }
 };
 document.addEventListener('fullscreenchange', syncFullscreen);
-$('journal').onclick = journal; $('partner').onclick = hint; $('help').onclick = hint; $('adult').onclick = adult;
+$('journal').onclick = journal; $('partner').onclick = hint; $('help').onclick = hint; $('adult').onclick = openAdultPanel;
 $('pause').onclick = () => {
  stopSound();
  show('Game paused', storageOK ? 'Your trip is saved on this device.' : '当前浏览器无法存档，请保留此页。', [
@@ -578,7 +381,7 @@ $('pause').onclick = () => {
  ]);
 };
 $('dialog').querySelector('.close').onclick = () => $('dialog').close();
-$('dialog').onclose = () => { parentOpen = false; };
+$('dialog').onclose = () => ParentPanel.close();
 document.querySelectorAll('[data-place]').forEach(el => el.onclick = () => {
  const p = el.dataset.place;
  if(p !== 'home' && state.phase === 'route' && available(p)){ depart(p, 'gesture'); return; }
@@ -593,7 +396,6 @@ if(state.phase === 'route' && peopleList().filter(available).length === 1){
  state.phase = 'load';
 }
 
-// Hydrate external data manifests asynchronously without blocking first paint.
 Promise.all([
  fetch('assets/voice/index.json').then(r => r.ok ? r.json() : null).catch(() => null),
  fetch('data/quests.json').then(r => r.ok ? r.json() : null).catch(() => null),
