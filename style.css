@@ -98,3 +98,5 @@ dialog::backdrop{background:#16362763;backdrop-filter:blur(3px)}
 .story-closeup>.place,.story-closeup>.bridge,.story-closeup>.vessel,.story-closeup>.map-title,.story-closeup>.mapfoot,
 .in-cove>:not(#reedCove){visibility:hidden}
 #reedCove{inset:0;z-index:3}
+#reedCove .reed-cove,#reedCove .rc-field{height:100%}
+.world.in-cove{min-height:max(270px,42svh)}
