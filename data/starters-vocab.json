@@ -1,0 +1,3167 @@
+{
+  "source": "Cambridge Pre A1 Starters Wordlist Picture Book (2025)",
+  "totalWords": 482,
+  "themes": [
+    "My body",
+    "At the zoo",
+    "At the clothes shop",
+    "My friend's birthday",
+    "My favourite food",
+    "At home",
+    "At school",
+    "At the beach",
+    "My street"
+  ],
+  "words": {
+    "a": {
+      "word": "a",
+      "pos": "det",
+      "themes": [
+        "At the zoo",
+        "My friend's birthday",
+        "At home",
+        "At school",
+        "At the beach",
+        "My street"
+      ]
+    },
+    "a lot": {
+      "word": "a lot",
+      "pos": "adv + pron",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "a lot of": {
+      "word": "a lot of",
+      "pos": "det",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "about": {
+      "word": "about",
+      "pos": "prep",
+      "themes": []
+    },
+    "add": {
+      "word": "add",
+      "pos": "v",
+      "themes": []
+    },
+    "afternoon": {
+      "word": "afternoon",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ]
+    },
+    "again": {
+      "word": "again",
+      "pos": "adv",
+      "themes": []
+    },
+    "alex": {
+      "word": "Alex",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "alice": {
+      "word": "Alice",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "alien": {
+      "word": "alien",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "alphabet": {
+      "word": "alphabet",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "alphabet)": {
+      "word": "alphabet)",
+      "pos": "n",
+      "themes": []
+    },
+    "an": {
+      "word": "an",
+      "pos": "det",
+      "themes": []
+    },
+    "and": {
+      "word": "and",
+      "pos": "conj",
+      "themes": [
+        "My body",
+        "At school",
+        "At the beach"
+      ]
+    },
+    "angry": {
+      "word": "angry",
+      "pos": "adj",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "animal": {
+      "word": "animal",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "ann/anna": {
+      "word": "Ann/Anna",
+      "pos": "n",
+      "themes": []
+    },
+    "answer": {
+      "word": "answer",
+      "pos": "n + v",
+      "themes": []
+    },
+    "apartment)": {
+      "word": "apartment)",
+      "pos": "n",
+      "themes": []
+    },
+    "apple": {
+      "word": "apple",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "arm": {
+      "word": "arm",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "armchair": {
+      "word": "armchair",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "ask": {
+      "word": "ask",
+      "pos": "v",
+      "themes": []
+    },
+    "baby": {
+      "word": "baby",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "badminton": {
+      "word": "badminton",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "bag": {
+      "word": "bag",
+      "pos": "n",
+      "themes": [
+        "At the clothes shop",
+        "My street"
+      ]
+    },
+    "ball": {
+      "word": "ball",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "balloon": {
+      "word": "balloon",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "banana": {
+      "word": "banana",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "baseball": {
+      "word": "baseball",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "baseball cap": {
+      "word": "baseball cap",
+      "pos": "n",
+      "themes": []
+    },
+    "basketball": {
+      "word": "basketball",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "bath": {
+      "word": "bath",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "bathroom": {
+      "word": "bathroom",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "be": {
+      "word": "be",
+      "pos": "v",
+      "themes": []
+    },
+    "beach": {
+      "word": "beach",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "bean": {
+      "word": "bean",
+      "pos": "n",
+      "themes": []
+    },
+    "bear": {
+      "word": "bear",
+      "pos": "n",
+      "themes": []
+    },
+    "beautiful": {
+      "word": "beautiful",
+      "pos": "adj",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "bed": {
+      "word": "bed",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "bedroom": {
+      "word": "bedroom",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "bee": {
+      "word": "bee",
+      "pos": "n",
+      "themes": []
+    },
+    "behind": {
+      "word": "behind",
+      "pos": "prep",
+      "themes": []
+    },
+    "ben": {
+      "word": "Ben",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "between": {
+      "word": "between",
+      "pos": "prep",
+      "themes": []
+    },
+    "big": {
+      "word": "big",
+      "pos": "adj",
+      "themes": []
+    },
+    "bike": {
+      "word": "bike",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ]
+    },
+    "bill": {
+      "word": "Bill",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "bird": {
+      "word": "bird",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "birthday": {
+      "word": "birthday",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "black": {
+      "word": "black",
+      "pos": "adj",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "blue": {
+      "word": "blue",
+      "pos": "adj",
+      "themes": [
+        "At the clothes shop",
+        "At school",
+        "At the beach"
+      ]
+    },
+    "board": {
+      "word": "board",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "board game": {
+      "word": "board game",
+      "pos": "n",
+      "themes": []
+    },
+    "boat": {
+      "word": "boat",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ]
+    },
+    "body": {
+      "word": "body",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "book": {
+      "word": "book",
+      "pos": "n",
+      "themes": [
+        "My body",
+        "At school"
+      ]
+    },
+    "bookcase": {
+      "word": "bookcase",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "bookshop": {
+      "word": "bookshop",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ]
+    },
+    "boots": {
+      "word": "boots",
+      "pos": "n",
+      "themes": []
+    },
+    "bounce": {
+      "word": "bounce",
+      "pos": "v",
+      "themes": []
+    },
+    "box": {
+      "word": "box",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "boy": {
+      "word": "boy",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday",
+        "At the beach",
+        "My street"
+      ]
+    },
+    "bread": {
+      "word": "bread",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "breakfast": {
+      "word": "breakfast",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "brother": {
+      "word": "brother",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "brown": {
+      "word": "brown",
+      "pos": "adj",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "burger": {
+      "word": "burger",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "bus": {
+      "word": "bus",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ]
+    },
+    "but": {
+      "word": "but",
+      "pos": "conj",
+      "themes": []
+    },
+    "bye": {
+      "word": "bye",
+      "pos": "excl",
+      "themes": []
+    },
+    "cake": {
+      "word": "cake",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "camera": {
+      "word": "camera",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "can": {
+      "word": "can",
+      "pos": "v",
+      "themes": [
+        "At home",
+        "My street"
+      ]
+    },
+    "car": {
+      "word": "car",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ]
+    },
+    "carrot": {
+      "word": "carrot",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "cat": {
+      "word": "cat",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "catch (e.g. a ball)": {
+      "word": "catch (e.g. a ball)",
+      "pos": "v",
+      "themes": []
+    },
+    "chair": {
+      "word": "chair",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "chicken": {
+      "word": "chicken",
+      "pos": "n",
+      "themes": [
+        "At the zoo",
+        "My favourite food"
+      ]
+    },
+    "child/children": {
+      "word": "child/children",
+      "pos": "n",
+      "themes": []
+    },
+    "chips": {
+      "word": "chips",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ],
+      "us": "fries"
+    },
+    "chips)": {
+      "word": "chips)",
+      "pos": "n",
+      "themes": []
+    },
+    "chocolate": {
+      "word": "chocolate",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "choose": {
+      "word": "choose",
+      "pos": "v",
+      "themes": []
+    },
+    "clap": {
+      "word": "clap",
+      "pos": "v",
+      "themes": []
+    },
+    "class": {
+      "word": "class",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "classmate": {
+      "word": "classmate",
+      "pos": "n",
+      "themes": []
+    },
+    "classroom": {
+      "word": "classroom",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "clean": {
+      "word": "clean",
+      "pos": "adj + v",
+      "themes": []
+    },
+    "clock": {
+      "word": "clock",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "close": {
+      "word": "close",
+      "pos": "v",
+      "themes": [
+        "At school"
+      ]
+    },
+    "closed": {
+      "word": "closed",
+      "pos": "adj",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "clothes": {
+      "word": "clothes",
+      "pos": "n",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "coconut": {
+      "word": "coconut",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "colour": {
+      "word": "colour",
+      "pos": "n + v",
+      "themes": [
+        "At the zoo",
+        "At the clothes shop",
+        "At the beach",
+        "My street"
+      ],
+      "us": "color"
+    },
+    "come": {
+      "word": "come",
+      "pos": "v",
+      "themes": []
+    },
+    "complete": {
+      "word": "complete",
+      "pos": "v",
+      "themes": []
+    },
+    "computer": {
+      "word": "computer",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "cool": {
+      "word": "cool",
+      "pos": "adj + excl",
+      "themes": []
+    },
+    "correct": {
+      "word": "correct",
+      "pos": "adj",
+      "themes": []
+    },
+    "count": {
+      "word": "count",
+      "pos": "v",
+      "themes": []
+    },
+    "cousin": {
+      "word": "cousin",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "cow": {
+      "word": "cow",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "crayon": {
+      "word": "crayon",
+      "pos": "n",
+      "themes": []
+    },
+    "crocodile": {
+      "word": "crocodile",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "cross": {
+      "word": "cross",
+      "pos": "n + v",
+      "themes": [
+        "At school"
+      ]
+    },
+    "cupboard": {
+      "word": "cupboard",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "dad": {
+      "word": "dad",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "dan": {
+      "word": "Dan",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "day": {
+      "word": "day",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ]
+    },
+    "desk": {
+      "word": "desk",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "dining room": {
+      "word": "dining room",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "dinner": {
+      "word": "dinner",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "dirty": {
+      "word": "dirty",
+      "pos": "adj",
+      "themes": []
+    },
+    "do": {
+      "word": "do",
+      "pos": "v",
+      "themes": [
+        "At the clothes shop",
+        "My friend's birthday",
+        "My favourite food",
+        "At home",
+        "At school",
+        "At the beach"
+      ]
+    },
+    "dog": {
+      "word": "dog",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "doll": {
+      "word": "doll",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "donkey": {
+      "word": "donkey",
+      "pos": "n",
+      "themes": []
+    },
+    "don’t worry": {
+      "word": "don’t worry",
+      "pos": "excl",
+      "themes": []
+    },
+    "door": {
+      "word": "door",
+      "pos": "n",
+      "themes": [
+        "My favourite food",
+        "At home"
+      ]
+    },
+    "double": {
+      "word": "double",
+      "pos": "adj",
+      "themes": []
+    },
+    "draw": {
+      "word": "draw",
+      "pos": "v",
+      "themes": [
+        "At school"
+      ]
+    },
+    "drawing": {
+      "word": "drawing",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "dress": {
+      "word": "dress",
+      "pos": "n",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "drink": {
+      "word": "drink",
+      "pos": "n + v",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "drive": {
+      "word": "drive",
+      "pos": "v",
+      "themes": [
+        "My street"
+      ]
+    },
+    "duck": {
+      "word": "duck",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "ear": {
+      "word": "ear",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "eat": {
+      "word": "eat",
+      "pos": "v",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "egg": {
+      "word": "egg",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "elephant": {
+      "word": "elephant",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "end": {
+      "word": "end",
+      "pos": "n",
+      "themes": []
+    },
+    "english": {
+      "word": "English",
+      "pos": "adj + n",
+      "themes": []
+    },
+    "enjoy": {
+      "word": "enjoy",
+      "pos": "v",
+      "themes": [
+        "At school"
+      ]
+    },
+    "equipment)": {
+      "word": "equipment)",
+      "pos": "n",
+      "themes": []
+    },
+    "eraser": {
+      "word": "eraser",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ],
+      "uk": "rubber"
+    },
+    "eva": {
+      "word": "Eva",
+      "pos": "n",
+      "themes": []
+    },
+    "evening": {
+      "word": "evening",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ]
+    },
+    "example": {
+      "word": "example",
+      "pos": "n",
+      "themes": []
+    },
+    "eye": {
+      "word": "eye",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "face": {
+      "word": "face",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "family": {
+      "word": "family",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "father": {
+      "word": "father",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "favorite)": {
+      "word": "favorite)",
+      "pos": "adj",
+      "themes": []
+    },
+    "find": {
+      "word": "find",
+      "pos": "v",
+      "themes": [
+        "My body"
+      ]
+    },
+    "fish (s + pl)": {
+      "word": "fish (s + pl)",
+      "pos": "n",
+      "themes": []
+    },
+    "fishing": {
+      "word": "fishing",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "floor": {
+      "word": "floor",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "flower": {
+      "word": "flower",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "fly": {
+      "word": "fly",
+      "pos": "v",
+      "themes": [
+        "My street"
+      ]
+    },
+    "food": {
+      "word": "food",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "foot/feet": {
+      "word": "foot/feet",
+      "pos": "n",
+      "themes": []
+    },
+    "for": {
+      "word": "for",
+      "pos": "prep",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "friend": {
+      "word": "friend",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "frog": {
+      "word": "frog",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "from": {
+      "word": "from",
+      "pos": "prep",
+      "themes": [
+        "My body"
+      ]
+    },
+    "fruit": {
+      "word": "fruit",
+      "pos": "n",
+      "themes": [
+        "My favourite food",
+        "My street"
+      ]
+    },
+    "fun": {
+      "word": "fun",
+      "pos": "adj + n",
+      "themes": []
+    },
+    "funny": {
+      "word": "funny",
+      "pos": "adj",
+      "themes": []
+    },
+    "game": {
+      "word": "game",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "garden": {
+      "word": "garden",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "get": {
+      "word": "get",
+      "pos": "v",
+      "themes": []
+    },
+    "giraffe": {
+      "word": "giraffe",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "girl": {
+      "word": "girl",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "give": {
+      "word": "give",
+      "pos": "v",
+      "themes": [
+        "My friend's birthday",
+        "At the beach"
+      ]
+    },
+    "glasses": {
+      "word": "glasses",
+      "pos": "n",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "go": {
+      "word": "go",
+      "pos": "v",
+      "themes": [
+        "My street"
+      ]
+    },
+    "go to bed": {
+      "word": "go to bed",
+      "pos": "v",
+      "themes": []
+    },
+    "go to sleep": {
+      "word": "go to sleep",
+      "pos": "v",
+      "themes": []
+    },
+    "goat": {
+      "word": "goat",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "good": {
+      "word": "good",
+      "pos": "adj",
+      "themes": []
+    },
+    "goodbye": {
+      "word": "goodbye",
+      "pos": "excl",
+      "themes": []
+    },
+    "grace": {
+      "word": "Grace",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "grandfather": {
+      "word": "grandfather",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "grandma": {
+      "word": "grandma",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "grandmother": {
+      "word": "grandmother",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "grandpa": {
+      "word": "grandpa",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "grape": {
+      "word": "grape",
+      "pos": "n",
+      "themes": []
+    },
+    "gray": {
+      "word": "gray",
+      "pos": "adj",
+      "themes": [
+        "At the clothes shop"
+      ],
+      "uk": "grey"
+    },
+    "great": {
+      "word": "great",
+      "pos": "adj + excl",
+      "themes": []
+    },
+    "green": {
+      "word": "green",
+      "pos": "adj",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "grey": {
+      "word": "grey",
+      "pos": "adj",
+      "themes": [
+        "At the clothes shop"
+      ],
+      "us": "gray"
+    },
+    "guitar": {
+      "word": "guitar",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "hair": {
+      "word": "hair",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "hall": {
+      "word": "hall",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "hand": {
+      "word": "hand",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "handbag": {
+      "word": "handbag",
+      "pos": "n",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "happy": {
+      "word": "happy",
+      "pos": "adj",
+      "themes": [
+        "My body"
+      ]
+    },
+    "hat": {
+      "word": "hat",
+      "pos": "n",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "have": {
+      "word": "have",
+      "pos": "v",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "have got": {
+      "word": "have got",
+      "pos": "v",
+      "themes": []
+    },
+    "he": {
+      "word": "he",
+      "pos": "pron",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "head": {
+      "word": "head",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "helicopter": {
+      "word": "helicopter",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ]
+    },
+    "hello": {
+      "word": "hello",
+      "pos": "excl",
+      "themes": [
+        "My body"
+      ]
+    },
+    "her poss": {
+      "word": "her poss",
+      "pos": "adj + pron",
+      "themes": []
+    },
+    "here": {
+      "word": "here",
+      "pos": "adv",
+      "themes": [
+        "My body",
+        "At the beach"
+      ]
+    },
+    "hers": {
+      "word": "hers",
+      "pos": "pron",
+      "themes": []
+    },
+    "hi": {
+      "word": "hi",
+      "pos": "excl",
+      "themes": []
+    },
+    "him": {
+      "word": "him",
+      "pos": "pron",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "hippo": {
+      "word": "hippo",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "his poss": {
+      "word": "his poss",
+      "pos": "adj + pron",
+      "themes": []
+    },
+    "hit": {
+      "word": "hit",
+      "pos": "v",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "hobby": {
+      "word": "hobby",
+      "pos": "n",
+      "themes": []
+    },
+    "hockey": {
+      "word": "hockey",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "hold": {
+      "word": "hold",
+      "pos": "v",
+      "themes": []
+    },
+    "home": {
+      "word": "home",
+      "pos": "n + adv",
+      "themes": [
+        "My body",
+        "At home"
+      ]
+    },
+    "hooray": {
+      "word": "hooray",
+      "pos": "excl",
+      "themes": []
+    },
+    "horse": {
+      "word": "horse",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "house": {
+      "word": "house",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "how": {
+      "word": "how",
+      "pos": "int",
+      "themes": [
+        "At the clothes shop",
+        "My friend's birthday"
+      ]
+    },
+    "how many": {
+      "word": "how many",
+      "pos": "int",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "how old": {
+      "word": "how old",
+      "pos": "int",
+      "themes": []
+    },
+    "hugo": {
+      "word": "Hugo",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "i": {
+      "word": "I",
+      "pos": "pron",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "ice cream": {
+      "word": "ice cream",
+      "pos": "n",
+      "themes": []
+    },
+    "in front of": {
+      "word": "in front of",
+      "pos": "prep",
+      "themes": [
+        "My street"
+      ]
+    },
+    "it": {
+      "word": "it",
+      "pos": "pron",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "its poss": {
+      "word": "its poss",
+      "pos": "adj + pron",
+      "themes": []
+    },
+    "jacket": {
+      "word": "jacket",
+      "pos": "n",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "jeans": {
+      "word": "jeans",
+      "pos": "n",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "jellyfish": {
+      "word": "jellyfish",
+      "pos": "n",
+      "themes": []
+    },
+    "jill": {
+      "word": "Jill",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "juice": {
+      "word": "juice",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "jump": {
+      "word": "jump",
+      "pos": "v",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "keyboard (computer)": {
+      "word": "keyboard (computer)",
+      "pos": "n",
+      "themes": []
+    },
+    "kick": {
+      "word": "kick",
+      "pos": "v",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "kid": {
+      "word": "kid",
+      "pos": "n",
+      "themes": []
+    },
+    "kim": {
+      "word": "Kim",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "kitchen": {
+      "word": "kitchen",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "kite": {
+      "word": "kite",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "kiwi": {
+      "word": "kiwi",
+      "pos": "n",
+      "themes": []
+    },
+    "know": {
+      "word": "know",
+      "pos": "v",
+      "themes": []
+    },
+    "lamp": {
+      "word": "lamp",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "learn": {
+      "word": "learn",
+      "pos": "v",
+      "themes": []
+    },
+    "leg": {
+      "word": "leg",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "lemon": {
+      "word": "lemon",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "lemonade": {
+      "word": "lemonade",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "lesson": {
+      "word": "lesson",
+      "pos": "n",
+      "themes": []
+    },
+    "let’s": {
+      "word": "let’s",
+      "pos": "v",
+      "themes": [
+        "My body",
+        "At the zoo",
+        "At the clothes shop",
+        "My friend's birthday",
+        "My favourite food",
+        "At home",
+        "At school",
+        "At the beach",
+        "My street"
+      ]
+    },
+    "like": {
+      "word": "like",
+      "pos": "prep + v",
+      "themes": [
+        "At the zoo",
+        "At the clothes shop",
+        "My favourite food",
+        "At school",
+        "At the beach"
+      ]
+    },
+    "lime": {
+      "word": "lime",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "line": {
+      "word": "line",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "listen": {
+      "word": "listen",
+      "pos": "v",
+      "themes": []
+    },
+    "live": {
+      "word": "live",
+      "pos": "v",
+      "themes": [
+        "At home"
+      ]
+    },
+    "living room": {
+      "word": "living room",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "lizard": {
+      "word": "lizard",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "long": {
+      "word": "long",
+      "pos": "adj",
+      "themes": []
+    },
+    "look": {
+      "word": "look",
+      "pos": "v",
+      "themes": [
+        "At the zoo",
+        "At school"
+      ]
+    },
+    "look at": {
+      "word": "look at",
+      "pos": "v",
+      "themes": [
+        "At the zoo",
+        "At school"
+      ]
+    },
+    "lorry": {
+      "word": "lorry",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ],
+      "us": "truck"
+    },
+    "lots": {
+      "word": "lots",
+      "pos": "adv + pron",
+      "themes": [
+        "My body"
+      ]
+    },
+    "lots of": {
+      "word": "lots of",
+      "pos": "det",
+      "themes": [
+        "My body"
+      ]
+    },
+    "love": {
+      "word": "love",
+      "pos": "v",
+      "themes": []
+    },
+    "lucy": {
+      "word": "Lucy",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "lunch": {
+      "word": "lunch",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "make": {
+      "word": "make",
+      "pos": "v",
+      "themes": []
+    },
+    "man/men": {
+      "word": "man/men",
+      "pos": "n",
+      "themes": []
+    },
+    "mango": {
+      "word": "mango",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "many": {
+      "word": "many",
+      "pos": "det",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "mark": {
+      "word": "Mark",
+      "pos": "n",
+      "themes": []
+    },
+    "mat": {
+      "word": "mat",
+      "pos": "n",
+      "themes": []
+    },
+    "matt": {
+      "word": "Matt",
+      "pos": "n",
+      "themes": []
+    },
+    "me": {
+      "word": "me",
+      "pos": "pron",
+      "themes": [
+        "At home"
+      ]
+    },
+    "me too": {
+      "word": "me too",
+      "pos": "dis",
+      "themes": []
+    },
+    "meat": {
+      "word": "meat",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "meatballs": {
+      "word": "meatballs",
+      "pos": "n",
+      "themes": []
+    },
+    "milk": {
+      "word": "milk",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "mine": {
+      "word": "mine",
+      "pos": "pron",
+      "themes": []
+    },
+    "mirror": {
+      "word": "mirror",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "monkey": {
+      "word": "monkey",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "monster": {
+      "word": "monster",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "morning": {
+      "word": "morning",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ]
+    },
+    "mother": {
+      "word": "mother",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "motorbike": {
+      "word": "motorbike",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ]
+    },
+    "mouse (computer)": {
+      "word": "mouse (computer)",
+      "pos": "n",
+      "themes": []
+    },
+    "mouse/mice": {
+      "word": "mouse/mice",
+      "pos": "n",
+      "themes": []
+    },
+    "mouth": {
+      "word": "mouth",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "mum": {
+      "word": "mum",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday",
+        "At the beach"
+      ]
+    },
+    "music": {
+      "word": "music",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "my poss": {
+      "word": "my poss",
+      "pos": "adj",
+      "themes": []
+    },
+    "name": {
+      "word": "name",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "name)": {
+      "word": "name)",
+      "pos": "n",
+      "themes": []
+    },
+    "new": {
+      "word": "new",
+      "pos": "adj",
+      "themes": []
+    },
+    "next to": {
+      "word": "next to",
+      "pos": "prep",
+      "themes": []
+    },
+    "nice": {
+      "word": "nice",
+      "pos": "adj",
+      "themes": []
+    },
+    "nick": {
+      "word": "Nick",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "night": {
+      "word": "night",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "no": {
+      "word": "no",
+      "pos": "adv + det",
+      "themes": []
+    },
+    "nose": {
+      "word": "nose",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "not": {
+      "word": "not",
+      "pos": "adv",
+      "themes": []
+    },
+    "now": {
+      "word": "now",
+      "pos": "adv",
+      "themes": []
+    },
+    "number": {
+      "word": "number",
+      "pos": "n",
+      "themes": []
+    },
+    "of": {
+      "word": "of",
+      "pos": "prep",
+      "themes": [
+        "My body",
+        "At the beach",
+        "My street"
+      ]
+    },
+    "oh": {
+      "word": "oh",
+      "pos": "dis",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "oh dear": {
+      "word": "oh dear",
+      "pos": "excl",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "ok": {
+      "word": "OK",
+      "pos": "adj + dis",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "old": {
+      "word": "old",
+      "pos": "adj",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "one": {
+      "word": "one",
+      "pos": "det + pron",
+      "themes": []
+    },
+    "onion": {
+      "word": "onion",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "open": {
+      "word": "open",
+      "pos": "adj + v",
+      "themes": [
+        "My favourite food",
+        "At school"
+      ]
+    },
+    "or": {
+      "word": "or",
+      "pos": "conj",
+      "themes": [
+        "My body",
+        "My friend's birthday",
+        "My favourite food",
+        "At home"
+      ]
+    },
+    "orange": {
+      "word": "orange",
+      "pos": "adj + n",
+      "themes": [
+        "At the clothes shop",
+        "My favourite food"
+      ]
+    },
+    "our poss": {
+      "word": "our poss",
+      "pos": "adj",
+      "themes": []
+    },
+    "ours": {
+      "word": "ours",
+      "pos": "pron",
+      "themes": []
+    },
+    "page": {
+      "word": "page",
+      "pos": "n",
+      "themes": [
+        "My body",
+        "At school"
+      ]
+    },
+    "paint": {
+      "word": "paint",
+      "pos": "n + v",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "painting": {
+      "word": "painting",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "paper": {
+      "word": "paper",
+      "pos": "adj + n",
+      "themes": []
+    },
+    "pardon": {
+      "word": "pardon",
+      "pos": "int",
+      "themes": []
+    },
+    "park": {
+      "word": "park",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday",
+        "My street"
+      ]
+    },
+    "part": {
+      "word": "part",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "pat": {
+      "word": "Pat",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "pea": {
+      "word": "pea",
+      "pos": "n",
+      "themes": []
+    },
+    "pear": {
+      "word": "pear",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "pen": {
+      "word": "pen",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "pencil": {
+      "word": "pencil",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "person/people": {
+      "word": "person/people",
+      "pos": "n",
+      "themes": []
+    },
+    "pet": {
+      "word": "pet",
+      "pos": "n",
+      "themes": []
+    },
+    "phone": {
+      "word": "phone",
+      "pos": "n + v",
+      "themes": [
+        "At home"
+      ]
+    },
+    "photo": {
+      "word": "photo",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "piano": {
+      "word": "piano",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "pick up": {
+      "word": "pick up",
+      "pos": "v",
+      "themes": []
+    },
+    "picture": {
+      "word": "picture",
+      "pos": "n",
+      "themes": [
+        "My body",
+        "At home"
+      ]
+    },
+    "pie": {
+      "word": "pie",
+      "pos": "n",
+      "themes": []
+    },
+    "pineapple": {
+      "word": "pineapple",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "pink": {
+      "word": "pink",
+      "pos": "adj",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "plane": {
+      "word": "plane",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ]
+    },
+    "play": {
+      "word": "play",
+      "pos": "v",
+      "themes": []
+    },
+    "playground": {
+      "word": "playground",
+      "pos": "n",
+      "themes": []
+    },
+    "please": {
+      "word": "please",
+      "pos": "dis",
+      "themes": []
+    },
+    "point": {
+      "word": "point",
+      "pos": "v",
+      "themes": [
+        "My street"
+      ]
+    },
+    "polar bear": {
+      "word": "polar bear",
+      "pos": "n",
+      "themes": []
+    },
+    "poster": {
+      "word": "poster",
+      "pos": "n",
+      "themes": []
+    },
+    "potato": {
+      "word": "potato",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "purple": {
+      "word": "purple",
+      "pos": "adj",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "put": {
+      "word": "put",
+      "pos": "v",
+      "themes": []
+    },
+    "question": {
+      "word": "question",
+      "pos": "n",
+      "themes": []
+    },
+    "radio": {
+      "word": "radio",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "read": {
+      "word": "read",
+      "pos": "v",
+      "themes": []
+    },
+    "really": {
+      "word": "really",
+      "pos": "adv",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "red": {
+      "word": "red",
+      "pos": "adj",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "rice": {
+      "word": "rice",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "ride": {
+      "word": "ride",
+      "pos": "v",
+      "themes": [
+        "My street"
+      ]
+    },
+    "right": {
+      "word": "right",
+      "pos": "dis",
+      "themes": []
+    },
+    "robot": {
+      "word": "robot",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "room": {
+      "word": "room",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "rubber": {
+      "word": "rubber",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ],
+      "us": "eraser"
+    },
+    "rug": {
+      "word": "rug",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "ruler": {
+      "word": "ruler",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "sad": {
+      "word": "sad",
+      "pos": "adj",
+      "themes": [
+        "My body"
+      ]
+    },
+    "sam": {
+      "word": "Sam",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "sand": {
+      "word": "sand",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "sausage": {
+      "word": "sausage",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "say": {
+      "word": "say",
+      "pos": "v",
+      "themes": []
+    },
+    "scary": {
+      "word": "scary",
+      "pos": "adj",
+      "themes": []
+    },
+    "school": {
+      "word": "school",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "sea": {
+      "word": "sea",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "see": {
+      "word": "see",
+      "pos": "v",
+      "themes": [
+        "At the clothes shop",
+        "At the beach",
+        "My street"
+      ]
+    },
+    "see you": {
+      "word": "see you",
+      "pos": "excl",
+      "themes": []
+    },
+    "sentence": {
+      "word": "sentence",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "she": {
+      "word": "she",
+      "pos": "pron",
+      "themes": [
+        "At school"
+      ]
+    },
+    "sheep (s + pl)": {
+      "word": "sheep (s + pl)",
+      "pos": "n",
+      "themes": []
+    },
+    "shell": {
+      "word": "shell",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "ship": {
+      "word": "ship",
+      "pos": "n",
+      "themes": []
+    },
+    "shirt": {
+      "word": "shirt",
+      "pos": "n",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "shoe": {
+      "word": "shoe",
+      "pos": "n",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "shop": {
+      "word": "shop",
+      "pos": "n",
+      "themes": [
+        "At the clothes shop",
+        "My street"
+      ],
+      "us": "store"
+    },
+    "short": {
+      "word": "short",
+      "pos": "adj",
+      "themes": []
+    },
+    "shorts": {
+      "word": "shorts",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "show": {
+      "word": "show",
+      "pos": "v",
+      "themes": [
+        "At home"
+      ]
+    },
+    "silly": {
+      "word": "silly",
+      "pos": "adj",
+      "themes": []
+    },
+    "sing": {
+      "word": "sing",
+      "pos": "v",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "sister": {
+      "word": "sister",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "sit": {
+      "word": "sit",
+      "pos": "v",
+      "themes": []
+    },
+    "skateboard": {
+      "word": "skateboard",
+      "pos": "n",
+      "themes": []
+    },
+    "skateboarding": {
+      "word": "skateboarding",
+      "pos": "n",
+      "themes": []
+    },
+    "skirt": {
+      "word": "skirt",
+      "pos": "n",
+      "themes": [
+        "At the clothes shop",
+        "At school"
+      ]
+    },
+    "sleep": {
+      "word": "sleep",
+      "pos": "v",
+      "themes": [
+        "At home"
+      ]
+    },
+    "small": {
+      "word": "small",
+      "pos": "adj",
+      "themes": []
+    },
+    "smile": {
+      "word": "smile",
+      "pos": "n + v",
+      "themes": [
+        "My body"
+      ]
+    },
+    "snake": {
+      "word": "snake",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "so": {
+      "word": "so",
+      "pos": "dis",
+      "themes": []
+    },
+    "soccer)": {
+      "word": "soccer)",
+      "pos": "n",
+      "themes": []
+    },
+    "sock": {
+      "word": "sock",
+      "pos": "n",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "sofa": {
+      "word": "sofa",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "some": {
+      "word": "some",
+      "pos": "det",
+      "themes": []
+    },
+    "song": {
+      "word": "song",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "sorry": {
+      "word": "sorry",
+      "pos": "adj + int",
+      "themes": []
+    },
+    "spell": {
+      "word": "spell",
+      "pos": "v",
+      "themes": [
+        "At school"
+      ]
+    },
+    "spider": {
+      "word": "spider",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "sport": {
+      "word": "sport",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "stand": {
+      "word": "stand",
+      "pos": "v",
+      "themes": []
+    },
+    "start": {
+      "word": "start",
+      "pos": "v",
+      "themes": []
+    },
+    "stop": {
+      "word": "stop",
+      "pos": "v",
+      "themes": [
+        "My street"
+      ]
+    },
+    "store": {
+      "word": "store",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ],
+      "uk": "shop"
+    },
+    "story": {
+      "word": "story",
+      "pos": "n",
+      "themes": []
+    },
+    "street": {
+      "word": "street",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ]
+    },
+    "sue": {
+      "word": "Sue",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "sun": {
+      "word": "sun",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "sweet(s))": {
+      "word": "sweet(s))",
+      "pos": "n",
+      "themes": []
+    },
+    "swim": {
+      "word": "swim",
+      "pos": "v",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "t-shirt": {
+      "word": "T-shirt",
+      "pos": "n",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "table": {
+      "word": "table",
+      "pos": "n",
+      "themes": [
+        "At home",
+        "At the beach"
+      ]
+    },
+    "table tennis": {
+      "word": "table tennis",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "tablet": {
+      "word": "tablet",
+      "pos": "n",
+      "themes": []
+    },
+    "tail": {
+      "word": "tail",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "talk": {
+      "word": "talk",
+      "pos": "v",
+      "themes": [
+        "My body",
+        "At the zoo",
+        "At the clothes shop",
+        "My friend's birthday",
+        "My favourite food",
+        "At home",
+        "At school",
+        "At the beach",
+        "My street"
+      ]
+    },
+    "teacher": {
+      "word": "teacher",
+      "pos": "n",
+      "themes": [
+        "At school"
+      ]
+    },
+    "teddy (bear)": {
+      "word": "teddy (bear)",
+      "pos": "n",
+      "themes": []
+    },
+    "television/tv": {
+      "word": "television/TV",
+      "pos": "n",
+      "themes": []
+    },
+    "tell": {
+      "word": "tell",
+      "pos": "v",
+      "themes": []
+    },
+    "tennis": {
+      "word": "tennis",
+      "pos": "n",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "tennis racket": {
+      "word": "tennis racket",
+      "pos": "n",
+      "themes": []
+    },
+    "thank you": {
+      "word": "thank you",
+      "pos": "dis",
+      "themes": []
+    },
+    "thanks": {
+      "word": "thanks",
+      "pos": "dis",
+      "themes": []
+    },
+    "that": {
+      "word": "that",
+      "pos": "det + pron",
+      "themes": []
+    },
+    "the": {
+      "word": "the",
+      "pos": "det",
+      "themes": [
+        "My body",
+        "At the zoo",
+        "At the clothes shop",
+        "My friend's birthday",
+        "My favourite food",
+        "At home",
+        "At school",
+        "At the beach",
+        "My street"
+      ]
+    },
+    "their poss": {
+      "word": "their poss",
+      "pos": "adj",
+      "themes": []
+    },
+    "theirs": {
+      "word": "theirs",
+      "pos": "pron",
+      "themes": []
+    },
+    "them": {
+      "word": "them",
+      "pos": "pron",
+      "themes": [
+        "My body"
+      ]
+    },
+    "then": {
+      "word": "then",
+      "pos": "dis",
+      "themes": []
+    },
+    "there": {
+      "word": "there",
+      "pos": "adv",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "these": {
+      "word": "these",
+      "pos": "det + pron",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "they": {
+      "word": "they",
+      "pos": "pron",
+      "themes": [
+        "My body"
+      ]
+    },
+    "thing": {
+      "word": "thing",
+      "pos": "n",
+      "themes": []
+    },
+    "this": {
+      "word": "this",
+      "pos": "det + pron",
+      "themes": []
+    },
+    "those": {
+      "word": "those",
+      "pos": "det + pron",
+      "themes": []
+    },
+    "throw": {
+      "word": "throw",
+      "pos": "v",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "tick": {
+      "word": "tick",
+      "pos": "n + v",
+      "themes": [
+        "My body",
+        "At school"
+      ]
+    },
+    "tiger": {
+      "word": "tiger",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "to": {
+      "word": "to",
+      "pos": "prep",
+      "themes": [
+        "At the clothes shop",
+        "At school",
+        "At the beach",
+        "My street"
+      ]
+    },
+    "today": {
+      "word": "today",
+      "pos": "adv + n",
+      "themes": []
+    },
+    "tom": {
+      "word": "Tom",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
+    "tomato": {
+      "word": "tomato",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "too": {
+      "word": "too",
+      "pos": "adv",
+      "themes": []
+    },
+    "toy": {
+      "word": "toy",
+      "pos": "n",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "train": {
+      "word": "train",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ]
+    },
+    "tree": {
+      "word": "tree",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ]
+    },
+    "trousers": {
+      "word": "trousers",
+      "pos": "n",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "truck": {
+      "word": "truck",
+      "pos": "n",
+      "themes": [
+        "My street"
+      ],
+      "uk": "lorry"
+    },
+    "try": {
+      "word": "try",
+      "pos": "n + v",
+      "themes": []
+    },
+    "tv/television": {
+      "word": "TV/television",
+      "pos": "n",
+      "themes": []
+    },
+    "ugly": {
+      "word": "ugly",
+      "pos": "adj",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "under": {
+      "word": "under",
+      "pos": "prep",
+      "themes": []
+    },
+    "understand": {
+      "word": "understand",
+      "pos": "v",
+      "themes": []
+    },
+    "us": {
+      "word": "us",
+      "pos": "pron",
+      "themes": []
+    },
+    "very": {
+      "word": "very",
+      "pos": "adv",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "walk": {
+      "word": "walk",
+      "pos": "v",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "wall": {
+      "word": "wall",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "want": {
+      "word": "want",
+      "pos": "v",
+      "themes": []
+    },
+    "watch": {
+      "word": "watch",
+      "pos": "n + v",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "water": {
+      "word": "water",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "watermelon": {
+      "word": "watermelon",
+      "pos": "n",
+      "themes": [
+        "My favourite food"
+      ]
+    },
+    "wave": {
+      "word": "wave",
+      "pos": "v",
+      "themes": []
+    },
+    "we": {
+      "word": "we",
+      "pos": "pron",
+      "themes": []
+    },
+    "wear": {
+      "word": "wear",
+      "pos": "v",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "well": {
+      "word": "well",
+      "pos": "dis",
+      "themes": []
+    },
+    "well done": {
+      "word": "well done",
+      "pos": "dis",
+      "themes": []
+    },
+    "what": {
+      "word": "what",
+      "pos": "int",
+      "themes": [
+        "My body",
+        "At the zoo",
+        "At the clothes shop",
+        "My friend's birthday",
+        "My favourite food",
+        "At the beach",
+        "My street"
+      ]
+    },
+    "where": {
+      "word": "where",
+      "pos": "int",
+      "themes": [
+        "My body",
+        "At the zoo",
+        "At home"
+      ]
+    },
+    "which": {
+      "word": "which",
+      "pos": "int",
+      "themes": [
+        "My body",
+        "At the zoo",
+        "At the beach"
+      ]
+    },
+    "white": {
+      "word": "white",
+      "pos": "adj",
+      "themes": [
+        "At the clothes shop",
+        "At home"
+      ]
+    },
+    "who": {
+      "word": "who",
+      "pos": "int",
+      "themes": [
+        "My body"
+      ]
+    },
+    "whose": {
+      "word": "whose",
+      "pos": "int",
+      "themes": [
+        "My friend's birthday"
+      ]
+    },
+    "window": {
+      "word": "window",
+      "pos": "n",
+      "themes": [
+        "At home"
+      ]
+    },
+    "with": {
+      "word": "with",
+      "pos": "prep",
+      "themes": [
+        "At the beach"
+      ]
+    },
+    "woman/women": {
+      "word": "woman/women",
+      "pos": "n",
+      "themes": []
+    },
+    "word": {
+      "word": "word",
+      "pos": "n",
+      "themes": []
+    },
+    "would like": {
+      "word": "would like",
+      "pos": "v",
+      "themes": []
+    },
+    "wow": {
+      "word": "wow",
+      "pos": "excl",
+      "themes": [
+        "At the clothes shop"
+      ]
+    },
+    "write": {
+      "word": "write",
+      "pos": "v",
+      "themes": [
+        "My body"
+      ]
+    },
+    "year": {
+      "word": "year",
+      "pos": "n",
+      "themes": []
+    },
+    "yellow": {
+      "word": "yellow",
+      "pos": "adj",
+      "themes": [
+        "At the zoo",
+        "At the clothes shop",
+        "At the beach"
+      ]
+    },
+    "yes": {
+      "word": "yes",
+      "pos": "adv",
+      "themes": []
+    },
+    "you": {
+      "word": "you",
+      "pos": "pron",
+      "themes": [
+        "My body",
+        "At the zoo",
+        "At the clothes shop",
+        "My friend's birthday",
+        "My favourite food",
+        "At home",
+        "At school",
+        "At the beach",
+        "My street"
+      ]
+    },
+    "young": {
+      "word": "young",
+      "pos": "adj",
+      "themes": [
+        "My body"
+      ]
+    },
+    "your poss": {
+      "word": "your poss",
+      "pos": "adj",
+      "themes": []
+    },
+    "yours": {
+      "word": "yours",
+      "pos": "pron",
+      "themes": [
+        "At the zoo"
+      ]
+    },
+    "zebra": {
+      "word": "zebra",
+      "pos": "n",
+      "themes": []
+    },
+    "zoo": {
+      "word": "zoo",
+      "pos": "n",
+      "themes": [
+        "At the zoo"
+      ]
+    }
+  }
+}

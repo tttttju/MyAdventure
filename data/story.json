@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "title": "Moonlight Post: Lighting Up the River",
+  "zhTitle": "月光邮局：把月光河重新连起来",
+  "curriculum": "Cambridge Pre A1 Starters Wordlist Picture Book (2025)",
+  "storyArc": {
+    "incitingIncident": "An evening breeze blew out the river lights and scattered festival items across Moonlight Forest.",
+    "goal": "Deliver letters and parcels chapter by chapter to reconnect the river docks and celebrate the Moonlight Birthday Festival.",
+    "protagonists": [
+      { "id": "postie", "name": "Little Postman", "zhName": "小小邮差（孩子）", "role": "player" },
+      { "id": "tangtang", "name": "Tangtang", "zhName": "糖糖", "role": "companion_helper" },
+      { "id": "captain", "name": "Captain", "zhName": "船长", "role": "helm_speech_prompt" }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "ch1-river-lights",
+      "order": 1,
+      "title": "Lights on the River",
+      "zhTitle": "点亮月光河",
+      "startersThemes": ["At home", "At the clothes shop", "At the zoo"],
+      "previousHook": "Dusk falls and both river docks are dark after the wind.",
+      "worldChange": "Duck's House and Bear's Tower stay lit; Duck and Bear wear their warm hats and write back.",
+      "unlocks": ["moon-bridge", "journal", "ch2-windy-wardrobe"],
+      "episodes": [
+        {
+          "id": "ep1-1-lamps",
+          "order": 1,
+          "title": "First Post: River Lamps",
+          "zhTitle": "第一趟邮路：河岸的灯",
+          "status": "playable",
+          "questId": "voyage-1-lamps",
+          "mechanic": "listen_color_2choice_and_route",
+          "newVocab": ["duck", "bear", "lamp", "blue", "red"],
+          "reviewVocab": [],
+          "letterExample": "A blue lamp, please.",
+          "replyPreview": "I can see your boat from my window!"
+        },
+        {
+          "id": "ep1-2-hats",
+          "order": 2,
+          "title": "Next Day: Warm Hats",
+          "zhTitle": "次日委托：保暖帽子",
+          "status": "playable",
+          "questId": "voyage-2-hats",
+          "mechanic": "cross_object_review",
+          "newVocab": ["hat"],
+          "reviewVocab": ["blue", "red", "duck", "bear"],
+          "letterExample": "A red hat, please.",
+          "replyPreview": "My new hat is so warm. See you soon!"
+        }
+      ]
+    },
+    {
+      "id": "ch2-windy-wardrobe",
+      "order": 2,
+      "title": "The Windy Wardrobe",
+      "zhTitle": "风里的衣箱",
+      "startersThemes": ["At the clothes shop", "At the zoo"],
+      "previousHook": "Duck writes that Frog and Bird lost their festival clothes in the wind.",
+      "worldChange": "Mid-river reeds open into Frog's Dock and Bird's Nest; residents wear delivered clothes.",
+      "unlocks": ["dock-frog", "dock-bird", "ch3-animal-docks"],
+      "episodes": [
+        {
+          "id": "ep2-1-bags-and-jackets",
+          "order": 1,
+          "title": "Bags and Jackets",
+          "zhTitle": "书包与外套",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "listen_color_plus_item",
+          "newVocab": ["frog", "bird", "bag", "jacket", "yellow", "green"],
+          "reviewVocab": ["blue", "red", "hat"],
+          "letterExample": "A yellow bag, please.",
+          "replyPreview": "My green jacket fits just right!"
+        },
+        {
+          "id": "ep2-2-festival-outfits",
+          "order": 2,
+          "title": "Shoes, Socks and Dresses",
+          "zhTitle": "鞋子、袜子与礼服",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "listen_color_plus_item",
+          "newVocab": ["shirt", "shoe", "sock", "dress", "skirt", "glasses", "pink", "purple", "orange", "brown", "black", "white"],
+          "reviewVocab": ["yellow", "green", "frog", "bird"],
+          "letterExample": "A pink dress, please.",
+          "replyPreview": "Now we are ready for the festival!"
+        }
+      ]
+    },
+    {
+      "id": "ch3-animal-docks",
+      "order": 3,
+      "title": "Busy Animal Docks",
+      "zhTitle": "热闹的新码头",
+      "startersThemes": ["At the zoo"],
+      "previousHook": "Word of the post boat spreads upriver; zoo-bank animals open new wooden docks.",
+      "worldChange": "Upriver bends open 3-4 active docks at once, making spoken destination choice essential.",
+      "unlocks": ["upriver-map", "ch4-picnic-baskets"],
+      "episodes": [
+        {
+          "id": "ep3-1-tall-and-small",
+          "order": 1,
+          "title": "New Neighbours Upriver",
+          "zhTitle": "上游的新邻居",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "multi_dock_route_and_size",
+          "newVocab": ["monkey", "elephant", "giraffe", "dog", "big", "small", "long", "short", "tail"],
+          "reviewVocab": ["duck", "bear", "frog", "bird"],
+          "letterExample": "A big bag for Elephant, please.",
+          "replyPreview": "Come visit our dock anytime!"
+        },
+        {
+          "id": "ep3-2-meadow-bank",
+          "order": 2,
+          "title": "Meadow Bank Post",
+          "zhTitle": "草地河岸的来信",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "multi_dock_route",
+          "newVocab": ["cow", "horse", "sheep", "goat", "tiger", "hippo", "mouse", "snake", "crocodile", "chicken"],
+          "reviewVocab": ["monkey", "elephant", "giraffe", "big", "small"],
+          "letterExample": "A brown hat for Horse, please.",
+          "replyPreview": "All our neighbours got their mail!"
+        }
+      ]
+    },
+    {
+      "id": "ch4-picnic-baskets",
+      "order": 4,
+      "title": "River Picnic Baskets",
+      "zhTitle": "河岸野餐篮",
+      "startersThemes": ["My favourite food"],
+      "previousHook": "Everyone is hungry after building the new docks; Bear opens the river kitchen.",
+      "worldChange": "Picnic tables appear on each dock with the exact fruits and drinks delivered.",
+      "unlocks": ["kitchen-dock", "ch5-forest-school"],
+      "episodes": [
+        {
+          "id": "ep4-1-fruit-baskets",
+          "order": 1,
+          "title": "Counting Fruit",
+          "zhTitle": "数一数水果篮",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "listen_quantity_plus_food",
+          "newVocab": ["apple", "banana", "orange", "pear", "mango", "lemon", "watermelon", "one", "two", "three", "four", "five"],
+          "reviewVocab": ["red", "yellow", "green", "monkey", "elephant"],
+          "letterExample": "Two apples and one banana, please.",
+          "replyPreview": "Yum! Sweet fruit by the river!"
+        },
+        {
+          "id": "ep4-2-lunch-boxes",
+          "order": 2,
+          "title": "Warm Lunch Express",
+          "zhTitle": "河岸午餐快递",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "listen_combo_order",
+          "newVocab": ["cake", "bread", "milk", "juice", "water", "egg", "fish", "rice", "burger"],
+          "reviewVocab": ["apple", "banana", "pear", "bear", "duck"],
+          "letterExample": "Bread and milk, please.",
+          "replyPreview": "Thank you for our lunch!"
+        }
+      ]
+    },
+    {
+      "id": "ch5-forest-school",
+      "order": 5,
+      "title": "Post for Forest School",
+      "zhTitle": "森林学校急件",
+      "startersThemes": ["At school", "At home"],
+      "previousHook": "Forest School needs stationery to draw festival posters, and misplaced home items need finding.",
+      "worldChange": "Hand-drawn festival posters hang at the school dock and bridges.",
+      "unlocks": ["school-dock", "ch6-sunny-beach"],
+      "episodes": [
+        {
+          "id": "ep5-1-school-supplies",
+          "order": 1,
+          "title": "Posters and Pencils",
+          "zhTitle": "海报与文具包",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "listen_color_plus_stationery",
+          "newVocab": ["book", "pen", "pencil", "ruler", "rubber", "crayon", "paper", "desk", "board", "computer", "teacher"],
+          "reviewVocab": ["blue", "red", "yellow", "green", "one", "two", "three"],
+          "letterExample": "A green ruler and a rubber, please.",
+          "replyPreview": "Our festival posters look wonderful!"
+        },
+        {
+          "id": "ep5-2-find-at-home",
+          "order": 2,
+          "title": "Where Is the Clock?",
+          "zhTitle": "找找屋里的小物件",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "listen_preposition_search",
+          "newVocab": ["clock", "box", "mirror", "phone", "radio", "flower", "chair", "table", "in", "on", "under", "next to"],
+          "reviewVocab": ["lamp", "book", "bag"],
+          "letterExample": "The clock is under the table!",
+          "replyPreview": "You found my clock just in time!"
+        }
+      ]
+    },
+    {
+      "id": "ch6-sunny-beach",
+      "order": 6,
+      "title": "Down to Sunny Beach",
+      "zhTitle": "阳光下游海滩",
+      "startersThemes": ["At the beach"],
+      "previousHook": "The river meets the sea! Friends on Sunny Beach need their instruments and kites brought to the festival.",
+      "worldChange": "The beach cove unlocks; music instruments arrive at the festival stage.",
+      "unlocks": ["beach-cove", "ch7-town-street"],
+      "episodes": [
+        {
+          "id": "ep6-1-beach-parcels",
+          "order": 1,
+          "title": "Kites and Guitars",
+          "zhTitle": "风筝与吉他",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "listen_item_beach",
+          "newVocab": ["ball", "kite", "camera", "guitar", "piano", "shell", "sand", "sea", "sun"],
+          "reviewVocab": ["blue", "yellow", "orange", "boat"],
+          "letterExample": "A blue kite and a camera, please.",
+          "replyPreview": "See you on the music stage!"
+        },
+        {
+          "id": "ep6-2-action-delivery",
+          "order": 2,
+          "title": "Who Is Jumping?",
+          "zhTitle": "海滩上的小伙伴们",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "listen_action_recipient",
+          "newVocab": ["swim", "jump", "run", "walk", "throw", "catch", "kick", "sing", "paint"],
+          "reviewVocab": ["ball", "kite", "monkey", "duck", "frog"],
+          "letterExample": "Give the ball to the dog who is running!",
+          "replyPreview": "What a fun game on the sand!"
+        }
+      ]
+    },
+    {
+      "id": "ch7-town-street",
+      "order": 7,
+      "title": "Connecting the Street",
+      "zhTitle": "接通森林小镇",
+      "startersThemes": ["My street"],
+      "previousHook": "Guests are arriving by road at the riverside town pier; parcels must reach the right vehicles and shops.",
+      "worldChange": "Town Pier connects buses and trains to Moonlight River; festival lanterns line the street.",
+      "unlocks": ["town-pier", "ch8-birthday-festival"],
+      "episodes": [
+        {
+          "id": "ep7-1-vehicles-pier",
+          "order": 1,
+          "title": "Parcels at Town Pier",
+          "zhTitle": "镇口码头的接驳",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "listen_vehicle_and_color",
+          "newVocab": ["bus", "car", "bike", "train", "plane", "lorry", "motorbike", "helicopter"],
+          "reviewVocab": ["red", "blue", "yellow", "green", "big", "small"],
+          "letterExample": "Take the box to the red bus, please.",
+          "replyPreview": "All aboard for the forest festival!"
+        },
+        {
+          "id": "ep7-2-street-errands",
+          "order": 2,
+          "title": "Morning to Evening",
+          "zhTitle": "从清晨到傍晚的街巷",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "listen_place_and_time",
+          "newVocab": ["shop", "park", "house", "tree", "street", "morning", "afternoon", "evening"],
+          "reviewVocab": ["book", "cake", "flower", "bus", "bike"],
+          "letterExample": "Bring the cake from the shop in the afternoon.",
+          "replyPreview": "The street is glowing for tonight!"
+        }
+      ]
+    },
+    {
+      "id": "ch8-birthday-festival",
+      "order": 8,
+      "title": "Moonlight Birthday Festival",
+      "zhTitle": "星光生日庆典",
+      "startersThemes": ["My friend's birthday", "My body"],
+      "previousHook": "The full moon rises! Every dock is lit and friends gather on Moonlight Island for the big birthday party.",
+      "worldChange": "All river lights shimmer together, balloons float over the island, and the full story journal is complete.",
+      "unlocks": ["festival-ending"],
+      "episodes": [
+        {
+          "id": "ep8-1-family-gifts",
+          "order": 1,
+          "title": "Birthday Gifts for Family",
+          "zhTitle": "给家人的生日礼物",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "listen_family_and_toy",
+          "newVocab": ["balloon", "robot", "teddy", "doll", "toy", "mum", "dad", "grandma", "grandpa", "sister", "brother", "baby", "friend", "happy"],
+          "reviewVocab": ["cake", "ball", "book", "red", "blue", "pink", "yellow"],
+          "letterExample": "A blue balloon for Grandma, please.",
+          "replyPreview": "Happy birthday! Thank you, little postman!"
+        },
+        {
+          "id": "ep8-2-funny-guests",
+          "order": 2,
+          "title": "Guess the Funny Guest",
+          "zhTitle": "按外貌找奇幻来宾",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "listen_body_description_and_comprehensive_review",
+          "newVocab": ["monster", "alien", "eye", "ear", "nose", "mouth", "hair", "hand", "arm", "leg", "foot", "head"],
+          "reviewVocab": ["one", "two", "three", "big", "small", "long", "short", "green", "purple"],
+          "letterExample": "Give the robot to the monster with three eyes!",
+          "replyPreview": "Best Moonlight Festival ever!"
+        }
+      ]
+    }
+  ]
+}
