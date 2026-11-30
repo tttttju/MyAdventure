@@ -1,8 +1,8 @@
 'use strict';
 const $ = id => document.getElementById(id);
 
-let questData = GameState.DEFAULT_QUESTS;
-let startersVocab = GameState.DEFAULT_VOCAB;
+const questData = GameState.DEFAULT_QUESTS;
+const startersVocab = GameState.DEFAULT_VOCAB;
 
 const residentsMap = () => questData.residents;
 const itemsMap = () => questData.items;
@@ -22,7 +22,7 @@ const fresh = () => GameState.fresh(questData);
 
 const accentKey = 'moonlight-post-accent';
 const accentNames = {'en-GB':'英式英语（默认）', 'en-US':'美式英语'};
-let voiceIndex = {defaultAccent:'en-GB', availableAccents:['en-GB']};
+const voiceIndex = MoonlightData.voiceIndex;
 let selectedAccent = 'en-GB';
 try {
  const savedAccent = localStorage.getItem(accentKey);
@@ -395,19 +395,6 @@ document.querySelectorAll('[data-place]').forEach(el => el.onclick = () => {
 if(state.phase === 'route' && peopleList().filter(available).length === 1){
  state.phase = 'load';
 }
-
-Promise.all([
- fetch('assets/voice/index.json').then(r => r.ok ? r.json() : null).catch(() => null),
- fetch('data/quests.json').then(r => r.ok ? r.json() : null).catch(() => null),
- fetch('data/starters-vocab.json').then(r => r.ok ? r.json() : null).catch(() => null)
-]).then(([vIdx, qData, vData]) => {
- if(vIdx && Array.isArray(vIdx.availableAccents) && vIdx.availableAccents.length){
-  voiceIndex = {defaultAccent: vIdx.defaultAccent || 'en-GB', availableAccents: vIdx.availableAccents};
- }
- if(qData && qData.residents && qData.quests?.length){ questData = qData; }
- if(vData && vData.words){ startersVocab = vData; }
- render();
-});
 
 store(); render();
 show('Moonlight Post', '', [action('Play', () => {
