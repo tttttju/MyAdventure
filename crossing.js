@@ -98,12 +98,13 @@ const Crossing = (() => {
   const b=buttons[name];b.hidden=!visible;if(!visible)return;
   b.style.left=(x/W*100)+'%';b.style.top=(y/H*100)+'%';b.classList.toggle('near',near);
  }
+ const withinReach = name => Math.abs(run.x - stops[name]) <= 18;
  function controls(){
-  const {stage,x}=run;
-  buttonAt('wheel',80,137,stage==='ready',Math.abs(x-80)<19);
-  buttonAt('rope',222,143,stage==='ready',Math.abs(x-222)<19);
+  const {stage}=run;
+  buttonAt('wheel',80,137,stage==='ready',withinReach('wheel'));
+  buttonAt('rope',222,143,stage==='ready',withinReach('rope'));
   buttonAt('stamp',403,118,stage==='under'&&!callbacks.hasStamp(),true);
-  buttonAt('dock',574,148,['under','walk'].includes(stage),stage==='under'||x>=552);
+  buttonAt('dock',574,148,['under','walk'].includes(stage),stage==='under'||withinReach('dock'));
   buttonAt('walk',325,117,stage==='walk');
  }
  function approach(x){left=x<run.x;target=x}
@@ -112,7 +113,7 @@ const Crossing = (() => {
   if(name==='stamp'){callbacks.stamp();controls();return}
   if(name==='dock'&&run.stage==='under'){run.stage='sailIn';callbacks.save();controls();return}
   if(name==='walk'){approach(352);return}
-  if(Math.abs(run.x-stops[name])>18){approach(stops[name]);callbacks.guide('near');return}
+  if(!withinReach(name)){approach(stops[name]);callbacks.guide('near');return}
   if(name==='dock'){callbacks.arrive();return}
   run.stage=name==='wheel'?'sailAlone':'sailWith';target=run.x;callbacks.path(name);controls();
  }
