@@ -1,0 +1,26 @@
+# Temporary audition / scratch outputs
+tmp/
+
+# Local secrets & environment variables
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / Playwright
+node_modules/
+test-results/
+playwright-report/
+
+# Exported local playtest logs
+月光邮局-*.json
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
