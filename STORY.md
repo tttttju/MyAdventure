@@ -39,8 +39,8 @@
 
 | 章节 | 标题 | 剧情衔接（承上 → 启下） | 对应 Starters 主题 | 核心新增词汇（全表内） | 玩法/信息差演进 |
 |---|---|---|---|---|---|
-| **第 1 章** | **点亮月光河**<br/>*Lights on the River* | 夜风吹灭河岸灯光，先帮小鸭和小熊点亮灯塔，次日再送保暖帽子。灯亮后，远处芦苇丛里传来了新邻居的呼唤。 | *At home* + *At the clothes shop* + *At the zoo*（入门） | `duck`, `bear`, `lamp`, `hat`, `blue`, `red`, `boat`, `cat` | 听颜色二选一装货 + 选目的地 + 月亮桥双路线（**已实现 2 节**） |
-| **第 2 章** | **风里的衣箱**<br/>*The Windy Wardrobe* | 小鸭戴上了新帽子，写信说青蛙和小鸟的过节衣服也被风吹乱了！邮船向中游开出新码头，帮大家把衣物配齐。 | *At the clothes shop* | `frog`, `bird`, `bag`, `jacket`, `shirt`, `shoe`, `sock`, `dress`, `skirt`, `glasses`, `yellow`, `green`, `pink`, `purple`, `orange`, `brown`, `black`, `white` | 升级为 **颜色 × 物品** 双信息（如 `"A yellow bag, please."`），干扰项同色不同物或同物不同色 |
+| **第 1 章** | **点亮月光河**<br/>*Lights on the River* | 夜风吹灭河岸灯光，先帮小鸭和小熊点亮灯塔，次日再送保暖帽子。返航时新灯照出了芦苇中的包带。 | *At home* + *At the clothes shop* + *At the zoo*（入门） | `duck`, `bear`, `lamp`, `hat`, `blue`, `red`, `boat`, `cat` | 听颜色二选一装货 + 选目的地 + 月亮桥双路线（**已实现 2 节**） |
+| **第 2 章** | **风里的衣箱**<br/>*The Windy Wardrobe* | 收到帽子的小鸭或小熊把青蛙介绍给邮差。找回的包里有张给小鸟的生日邀请函。邮船向中游开出新码头，帮大家把衣物配齐。 | *At the clothes shop* | `frog`, `bird`, `bag`, `jacket`, `shirt`, `shoe`, `sock`, `dress`, `skirt`, `glasses`, `yellow`, `green`, `pink`, `purple`, `orange`, `brown`, `black`, `white` | 升级为 **颜色 × 物品** 双信息（如 `"A yellow bag, please."`），干扰项同色不同物或同物不同色 |
 | **第 3 章** | **热闹的新码头**<br/>*Busy Animal Docks* | 河岸变亮、衣服齐了，森林动物园沿岸的动物们都想加入庆典！小猴、大象、长颈鹿等新码头陆续开放。 | *At the zoo* | `monkey`, `elephant`, `giraffe`, `dog`, `cow`, `horse`, `sheep`, `goat`, `tiger`, `hippo`, `mouse`, `snake`, `crocodile`, `chicken`, `tail`, `big`, `small`, `long`, `short` | 码头扩至 3～4 个，`"Where to?"` 口语真正有区分度；加入大小/长短描述（`"The big box for Elephant!"`） |
 | **第 4 章** | **河岸野餐篮**<br/>*River Picnic Baskets* | 大家修码头干了一上午活，肚子饿了！小熊开了森林厨房，请你把水果和点心按数量装进野餐篮送往各码头。 | *My favourite food* + 数字 | `apple`, `banana`, `orange`, `pear`, `mango`, `lemon`, `cake`, `bread`, `milk`, `juice`, `water`, `egg`, `fish`, `rice`, `burger`, `watermelon`, `one`–`five` | 从选颜色扩展到 **数量 + 食物复数**（`"Two apples and milk, please."`） |
 | **第 5 章** | **森林学校急件**<br/>*Post for Forest School* | 吃饱后，森林学校要画庆典海报和写节目单，却缺文具！同时还要帮居民在屋子里找到被风吹落的小物件。 | *At school* + *At home* + 方位 | `book`, `pen`, `pencil`, `ruler`, `rubber`（US `eraser`）, `crayon`, `desk`, `board`, `paper`, `computer`, `teacher`, `clock`, `box`, `mirror`, `phone`, `radio`, `flower`, `chair`, `table`, `in`, `on`, `under`, `next to` | 引入 **方位介词找物**（`"Look under the table!"`）与英/美双口音词汇对照 |
@@ -49,6 +49,20 @@
 | **第 8 章** | **星光生日庆典**<br/>*Moonlight Birthday Festival* | 满月升起！所有点亮的灯塔连成一条光河。你需要按外貌线索把最后几份生日礼物送到家人与奇幻来宾手里，点亮庆典蛋糕！ | *My friend’s birthday* + *My body* + 综合复习 | `balloon`, `robot`, `teddy`, `monster`, `alien`, `doll`, `toy`, `mum`, `dad`, `grandma`, `grandpa`, `sister`, `brother`, `baby`, `friend`, `happy`, `eye`, `ear`, `nose`, `mouth`, `hair`, `hand`, `arm`, `leg`, `foot`, `head` | 用 **外貌与五官线索** 认出收礼人（`"Give the robot to the monster with three eyes!"`），完成全词表综合复习 |
 
 ---
+
+## 两天分镜 · 河灯下的秘密
+
+| 时刻 | 画面与选择 | 资源和台词 |
+|---|---|---|
+| 第一晚，两岸亮灯 | 最后一扇窗亮了，刚才隐在暗处的船帆也亮起来，邮船沿光带驶回。 | `river-light` · `river-night` “Look! The light is on our sail!” |
+| 芦苇擦过船边 | 光扫过两根芦苇，一小圈麻布带从水里弹起。停船靠近能看到带上的月牙线迹，包身仍在芦苇深处。回家的小屋始终可选。 | `reed-strap` · `reed-peek` “What's that in the reeds? Shall we look, or go home?” |
+| 次日送帽后 | 收帽人戴上同一色的帽子迎船。鸭从水里探头，熊从岸边走来。两人都说清青蛙丢了什么，接任务无需昨夜的发现。 | `{duck,bear}-{red,blue}-hat` · `duck-intro-frog` “I swam past Frog. He lost his bag!” / `bear-intro-frog` “Frog came to my door. He can't find his bag!” |
+| 芦苇湾 | 青蛙摊开空手，声音从青蛙处发出。两条路都能到同一片芦苇。走近、拿起、换掉都不判题。错交时青蛙轻轻摇头，把物件递回来。 | `reed-cove`、`frog`、`{red,blue}-{bag,hat}` · `frog-red-bag` “My red bag!” / `frog-blue-bag` “My blue bag!” |
+| 亲手拆信 | 青蛙解开包扣。孩子打开露出的一角折纸，上面有圆翅膀、短鸟喙的小鸟和一块插着蜡烛的蛋糕。小鸟还在对岸等第一封生日信。 | `bird-invitation` · `bird-letter` “A birthday letter for Bird! Can we take it to her?” |
+
+找包动作音按步骤成对提供。英文 `cove-approach` “Tap the bank or the boat. Go to the reeds.”、`cove-pickup` “Come close. Tap one to pick it up.”、`cove-return` “Go back to Frog. Tap to give it to him.”；中文 `zh-cove-approach` “点岸边或小船，靠近芦苇。”、`zh-cove-pickup` “走近，点一下拿起来。也可以换一件。”、`zh-cove-return` “回到青蛙身边，点交还，把手里的东西给他。”。答案音 `zh-red-bag` / `zh-blue-bag` 单独播放“青蛙要找红色的包。”或“青蛙要找蓝色的包。”。
+
+本轮剧情止于看见邀请函。给小鸟送信、找外套和其它节庆服装仍待开发。图片键对应 `assets/art/<键>.webp`，英文语音对应 `assets/voice/<开放口音>/<键>.mp3`，中文对应 `assets/voice/<键>.mp3`。
 
 ## 四、剧情与课程的文件化管理体系
 
