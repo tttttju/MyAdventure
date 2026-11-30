@@ -20,7 +20,7 @@
       "zhTitle": "点亮月光河",
       "startersThemes": ["At home", "At the clothes shop", "At the zoo"],
       "previousHook": "Dusk falls and both river docks are dark after the wind.",
-      "worldChange": "Duck's House and Bear's Tower stay lit; Duck and Bear wear their warm hats and write back.",
+      "worldChange": "Duck's House and Bear's Tower stay lit; a little boat sails through their light. A strap shows between the reeds on the way home.",
       "unlocks": ["moon-bridge", "journal", "ch2-windy-wardrobe"],
       "episodes": [
         {
@@ -57,8 +57,8 @@
       "title": "The Windy Wardrobe",
       "zhTitle": "风里的衣箱",
       "startersThemes": ["At the clothes shop", "At the zoo"],
-      "previousHook": "Duck writes that Frog and Bird lost their festival clothes in the wind.",
-      "worldChange": "Mid-river reeds open into Frog's Dock and Bird's Nest; residents wear delivered clothes.",
+      "previousHook": "The friend who received the hat meets the post boat wearing it and introduces Frog, who has lost his bag.",
+      "worldChange": "Frog opens his recovered bag. Inside is a birthday invitation for Bird. The trip to Bird's Nest is planned.",
       "unlocks": ["dock-frog", "dock-bird", "ch3-animal-docks"],
       "episodes": [
         {
@@ -66,13 +66,18 @@
           "order": 1,
           "title": "Bags and Jackets",
           "zhTitle": "书包与外套",
-          "status": "planned",
-          "questId": null,
+          "status": "in_progress",
+          "questId": "voyage-3-frog-bag",
+          "segments": [
+            { "id": "frog-bag", "status": "in_progress", "questId": "voyage-3-frog-bag", "endsAt": "bird-invitation" },
+            { "id": "bird-delivery", "status": "planned", "questId": null },
+            { "id": "jackets", "status": "planned", "questId": null, "newVocab": ["jacket", "yellow", "green"] }
+          ],
           "mechanic": "listen_color_plus_item",
-          "newVocab": ["frog", "bird", "bag", "jacket", "yellow", "green"],
+          "newVocab": ["frog", "bird", "bag"],
           "reviewVocab": ["blue", "red", "hat"],
-          "letterExample": "A yellow bag, please.",
-          "replyPreview": "My green jacket fits just right!"
+          "letterExample": "My red bag!",
+          "replyPreview": "A birthday letter for Bird!"
         },
         {
           "id": "ep2-2-festival-outfits",
