@@ -34,9 +34,11 @@
   const candidates = trial.candidates || [];
   const distinctCandidates = new Set(candidates.map(candidate => candidate.id));
   const enoughChoices = candidates.length > 1 && distinctCandidates.size === candidates.length;
+  const hasColorContrast = new Set(candidates.map(candidate => candidate.color)).size > 1;
+  const hasItemContrast = new Set(candidates.map(candidate => candidate.item)).size > 1;
   const selectedIsCandidate = candidates.some(candidate => candidate.id === selected.id);
   const targetIsCandidate = candidates.some(candidate => candidate.id === target.id);
-  if(!trial.heard || !enoughChoices || !selectedIsCandidate || !targetIsCandidate) return null;
+  if(!trial.heard || trial.playbackFailed || !enoughChoices || !hasColorContrast || !hasItemContrast || !selectedIsCandidate || !targetIsCandidate) return null;
   let level = null;
   if(selected.color !== target.color || selected.item !== target.item) level = 'incorrect';
   else if(trial.answerShown) level = 'after_hint';
@@ -48,7 +50,8 @@
    item:target.item, person:'frog', target:{...target}, selected:{...selected},
    candidates:candidates.map(candidate => ({...candidate})),
    heard:trial.heard === true, repeat:trial.repeat === true,
-   answerShown:trial.answerShown === true, time:trial.time || new Date().toISOString()
+   answerShown:trial.answerShown === true, operationHelp:trial.operationHelp === true,
+   playbackFailed:trial.playbackFailed === true, time:trial.time || new Date().toISOString()
   };
  }
 

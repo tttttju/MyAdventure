@@ -78,11 +78,15 @@ const sameColorWrongItem = Assessment.evaluateCoveTrial({...coveTrial, selected:
 assert.equal(sameColorWrongItem.level, 'incorrect', 'A same-color hat is still the wrong combination');
 assert.equal(sameColorWrongItem.word, 'red bag', 'Combination observations retain target context');
 assert.equal(Assessment.evaluateCoveTrial({...coveTrial, heard:false}, null), null);
+assert.equal(Assessment.evaluateCoveTrial({...coveTrial, playbackFailed:true}, null), null);
+assert.equal(Assessment.evaluateCoveTrial({...coveTrial, candidates:[coveTrial.candidates[0], coveTrial.candidates[1]]}, null), null, 'Two bag colors alone do not form combination evidence');
+assert.equal(Assessment.evaluateCoveTrial({...coveTrial, candidates:[coveTrial.candidates[0], coveTrial.candidates[2]]}, null), null, 'Two same-color items alone do not form combination evidence');
 const firstWrong = Assessment.evaluateCoveTrial({...coveTrial, selected:{id:'blue-bag',color:'blue',item:'bag'}}, null);
 assert.equal(firstWrong.level, 'incorrect');
 assert.equal(Assessment.evaluateCoveTrial(coveTrial, firstWrong), null);
 assert.equal(Assessment.evaluateCoveTrial({...coveTrial, repeat:true}, null).level, 'after_repeat');
 assert.equal(Assessment.evaluateCoveTrial({...coveTrial, answerShown:true}, null).level, 'after_hint');
+assert.equal(Assessment.evaluateCoveTrial({...coveTrial, operationHelp:true}, null).level, 'independent', 'Operation help does not expose the answer');
 
 const savedChallenge = {'voyage-3-frog-bag:frog-bag-1': coveTrial};
 assert.equal(Assessment.evaluateCoveTrial(coveTrial, savedChallenge['voyage-3-frog-bag:frog-bag-1']), null, 'Saved first commitment deduplicates after refresh');
