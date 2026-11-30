@@ -66,7 +66,7 @@ window.ReedCove = (() => {
       return;
     }
     close();
-    let state = {...initial(), ...snapshot, discovered: [...(snapshot?.discovered || [])]};
+    const state = {...initial(), ...snapshot, discovered: [...(snapshot?.discovered || [])]};
     let lastPublished = snapshot;
     const items = config.candidates;
     const scene = make('section', 'reed-cove', container);
@@ -82,7 +82,6 @@ window.ReedCove = (() => {
     }
     make('div', 'rc-bank', field);
     make('div', 'rc-pier', field);
-    const buttons = new Map();
 
     function spot(action, label, x, y) {
       const button = make('button', 'rc-spot', field);
@@ -91,7 +90,6 @@ window.ReedCove = (() => {
       button.setAttribute('aria-label', label);
       button.style.left = x + '%';
       button.style.top = y + '%';
-      buttons.set(action, button);
       return button;
     }
 
@@ -99,6 +97,10 @@ window.ReedCove = (() => {
     picture(frog, art.frog, '🐸');
     const frogBadge = make('span', 'rc-badge', frog);
     frogBadge.textContent = '🔊';
+    const give = spot('give', 'Give the held item to Frog', 20, 19);
+    const offer = make('span', 'rc-offer', give);
+    make('span', 'rc-palm', give).textContent = '🫴';
+    give.hidden = true;
     const shore = spot('shore', 'Walk the bank', 28, 66);
     picture(shore, null, '👣');
     const boat = spot('boat', 'Board the boat', 15, 84);
@@ -117,6 +119,18 @@ window.ReedCove = (() => {
     picture(make('span', 'rc-hull', player), 'boat');
     picture(make('span', 'rc-body', player), 'postie');
     const hand = make('span', 'rc-carry', player);
+    const bag = spot('open-bag', 'Open Frog’s bag', 53, 50);
+    itemPicture(bag, config.target);
+    const flap = make('span', 'rc-tab', bag);
+    flap.textContent = '☝';
+    const card = make('div', 'rc-card', field);
+    card.setAttribute('role', 'img');
+    card.setAttribute('aria-label', 'Bird’s birthday invitation with a birthday cake');
+    picture(card, art.invitation, '🐦 🎂');
+    let accepted = Boolean(config.invitation);
+    let opened = false;
+    let returning = false;
+
     const status = make('span', 'rc-sr', scene);
     status.setAttribute('role', 'status');
 
@@ -128,21 +142,33 @@ window.ReedCove = (() => {
     const enabled = () => !document.hidden && !document.querySelector('dialog[open]');
 
     function paint() {
+      scene.dataset.phase = opened ? 'invitation' : accepted ? 'returned' : 'search';
+      bag.hidden = !accepted || opened;
+      card.hidden = !opened;
+      give.hidden = accepted || !state.heldId || !near(dock);
+      frog.setAttribute('aria-label', near(dock) ? 'Hear Frog’s message' : 'Approach Frog');
+      frogBadge.textContent = state.heldId && !near(dock) ? '🫴' : '🔊';
       scene.dataset.route = state.route || 'dock';
       scene.dataset.moving = String(Boolean(timer));
       player.style.left = state.x + '%';
       player.style.setProperty('--face', state.facing);
-      shore.hidden = state.route === 'shore' || !near(dock);
-      boat.hidden = state.route === 'boat' || !near(dock);
+      shore.hidden = accepted || state.route === 'shore' || !near(dock);
+      boat.hidden = accepted || state.route === 'boat' || !near(dock);
       for (const {item, x, b} of finds) {
         b.dataset.near = String(Boolean(state.route) && near(x));
         b.dataset.seen = String(state.discovered.includes(item.id));
-        b.hidden = state.heldId === item.id;
+        b.hidden = accepted || state.heldId === item.id;
+        const verb = near(x) ? (state.heldId ? 'Swap for ' : 'Pick up ') : 'Approach ';
+        b.setAttribute('aria-label', verb + item.color + ' ' + item.item);
       }
       if (renderedHeld !== state.heldId) {
         hand.replaceChildren();
         const held = items.find(item => item.id === state.heldId);
-        if (held) itemPicture(hand, held);
+        offer.replaceChildren();
+        if (held) {
+          itemPicture(hand, held);
+          itemPicture(offer, held);
+        }
         renderedHeld = state.heldId;
       }
     }
@@ -174,7 +200,7 @@ window.ReedCove = (() => {
     }
 
     function travel(x, route = 'shore') {
-      if (!enabled()) return;
+      if (accepted || !enabled()) return;
       state.route ||= route;
       goal = Math.min(lastStop, Math.max(dock, x));
       if (Math.abs(goal - state.x) < .5) { stop(); publish(); return; }
@@ -182,8 +208,52 @@ window.ReedCove = (() => {
       step();
     }
 
+    function confirm() {
+      if (give.hidden || returning) return;
+      stop();
+      const id = state.heldId;
+      returning = true;
+      try {
+        accepted = callbacks.onConfirm(id);
+      } finally {
+        returning = false;
+      }
+      if (controller.signal.aborted) return;
+      state.heldId = null;
+      if (accepted) {
+        status.textContent = 'Frog hugs the bag. Open it!';
+      } else {
+        // Frog gently shakes its head; the item sails back to its original reeds.
+        scene.dataset.reaction = 'retry';
+        const find = finds.find(({item}) => item.id === id);
+        const flight = itemPicture(field, find.item);
+        flight.classList.add('rc-flight');
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const hop = flight.animate([
+          {left: dock + '%', top: '42%', opacity: 1},
+          {left: (dock + find.x) / 2 + '%', top: '23%', opacity: .95},
+          {left: find.x + '%', top: '47%', opacity: 0}
+        ], {duration: reduced ? 1 : 620, easing: 'ease-out'});
+        hop.onfinish = () => flight.remove();
+        status.textContent = 'Frog shakes its head. Try another find.';
+      }
+      publish();
+      (accepted ? bag : frog).focus({preventScroll: true});
+    }
+
     function act(action) {
       if (!enabled()) return;
+      if (accepted) {
+        if (action === 'open-bag' && !opened) {
+          opened = true;
+          paint();
+          status.textContent = 'Bird has invited Frog to a birthday party!';
+          callbacks.onOpenInvitation();
+        }
+        return;
+      }
+      if (action === 'give') { confirm(); return; }
+      delete scene.dataset.reaction;
       if (action === 'shore' || action === 'boat') {
         state.route = action;
         travel(dock + 12);
@@ -194,7 +264,13 @@ window.ReedCove = (() => {
       } else {
         const find = finds.find(({b}) => b.dataset.action === action);
         if (!find) return;
-        travel(find.x);
+        if (!near(find.x)) { travel(find.x); return; }
+        stop();
+        state.heldId = find.item.id;
+        status.textContent = 'Holding ' + find.item.color + ' ' + find.item.item;
+        publish();
+        // The just-picked prop leaves the bank. Keep keyboard movement in the scene.
+        scene.focus({preventScroll: true});
       }
     }
 
@@ -208,6 +284,11 @@ window.ReedCove = (() => {
     });
     listen(scene, 'keydown', event => {
       if (!enabled()) return;
+      if (event.repeat && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        return;
+      }
+      if (accepted) return;
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         if (event.repeat) return;
@@ -227,7 +308,12 @@ window.ReedCove = (() => {
           && options.target.id === config.target.id
           && options.candidates.map(i => i.id).join('|') === items.map(i => i.id).join('|');
       },
-      update(options, handlers) { config = options; callbacks = handlers; paint(); },
+      update(options, handlers) {
+        config = options;
+        callbacks = handlers;
+        accepted ||= Boolean(options.invitation);
+        paint();
+      },
       dispose() { stop(); controller.abort(); scene.remove(); }
     };
     paint();
