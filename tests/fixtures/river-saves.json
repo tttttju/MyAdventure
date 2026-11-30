@@ -1,0 +1,7 @@
+{
+  "newGame": null,
+  "v1": {"version":1,"phase":"under","item":"scarf","requests":{"rabbit":"blue","bear":"red"},"scarfPerson":"rabbit","lit":["rabbit","bear"],"observations":[{"person":"rabbit","word":"red","item":"lamp","skill":"listen","level":"independent"}]},
+  "v2": {"version":2,"phase":"load","item":"scarf","sender":"rabbit","scarfPerson":"rabbit","requests":{"rabbit":"blue","bear":"red"},"lit":["rabbit","bear"],"observations":[],"memories":[{"type":"delivery","item":"lamp","person":"rabbit"}],"commitments":{"lamp-rabbit":{"person":"rabbit","item":"lamp","color":"red"}}},
+  "v3": {"version":3,"phase":"complete","item":"lamp","questId":"voyage-1-lamps","requests":{"duck":"red","bear":"blue"},"lit":["duck","bear"],"postDay":"2020-01-01","observations":[]},
+  "hatMidway": {"version":3,"phase":"load","questId":"voyage-2-hats","item":"hat","sender":"bear","reviewPerson":"bear","cargo":"blue","requests":{"duck":"red","bear":"blue"},"lit":["bear","duck"],"order":["blue","red"],"observations":[],"memories":[{"type":"delivery","person":"duck","item":"lamp"}],"commitments":{"lamp-duck":{"item":"lamp","person":"duck","color":"red"}}}
+}
