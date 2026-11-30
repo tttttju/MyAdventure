@@ -92,14 +92,29 @@
   }
 
   const list = document.createElement('ul');
-  for(const r of state.observations.slice(-8)){
+  const coveObservations = (state.observations || []).filter(r => r.challengeId && r.target && r.selected);
+  const coveTrials = Object.entries(state.commitments || {}).filter(([, trial]) => trial?.target && trial?.selected);
+  for(const [key, trial] of coveTrials){
+   const observed = coveObservations.find(r => r.questId === trial.questId && r.challengeId === trial.challengeId);
    const li = document.createElement('li');
-   if(r.challengeId && r.target && r.selected){
-    const selectedLabel = r.selected.color + ' ' + r.selected.item;
-    li.textContent = '学习观察 · 青蛙留言 “My ' + r.target.color + ' ' + r.target.item + '!” · 首次交还 ' + selectedLabel + ' · ' + assessment.LEVEL_LABELS[r.level] + (r.repeat ? ' · 重听' : '') + (r.answerShown ? ' · 看过答案提示' : '');
-   } else {
-    li.textContent = ctx.residentZh(r.person) + ' · ' + r.word + ' · ' + (r.skill === 'listen' ? '听辨' : '口语') + ' · ' + assessment.LEVEL_LABELS[r.level];
-   }
+   const choices = (trial.candidates || []).map(candidate => candidate.color + ' ' + candidate.item).join('、') || '候选信息未保存';
+   const selected = trial.selected.color + ' ' + trial.selected.item;
+   const mismatch = trial.selected.color !== trial.target.color && trial.selected.item !== trial.target.item
+    ? '颜色和物品都不匹配'
+    : trial.selected.color !== trial.target.color ? '颜色不匹配' : trial.selected.item !== trial.target.item ? '物品不匹配' : '颜色与物品匹配';
+   const help = [trial.operationHelp && '操作帮助', trial.answerShown && '答案帮助', trial.repeat && '主动重听'].filter(Boolean);
+   li.textContent = '找包首次交还 · 留言目标 ' + trial.target.color + ' ' + trial.target.item + ' · 候选 ' + choices +
+    ' · ' + (trial.heard ? '留言已听完' : '留言未听完') + (trial.playbackFailed ? '，播放失败' : '') +
+    ' · 首次选择 ' + selected + '，' + mismatch +
+    ' · ' + (help.length ? help.join('、') : '无已记录帮助') +
+    (observed ? ' · 学习观察 ' + assessment.LEVEL_LABELS[observed.level] : ' · 仅游戏行为，未形成学习观察');
+   li.dataset.commitment = key;
+   list.append(li);
+  }
+  for(const r of state.observations.slice(-8)){
+   if(r.challengeId && r.target && r.selected) continue;
+   const li = document.createElement('li');
+   li.textContent = ctx.residentZh(r.person) + ' · ' + r.word + ' · ' + (r.skill === 'listen' ? '听辨' : '口语') + ' · ' + assessment.LEVEL_LABELS[r.level];
    list.append(li);
   }
   body.append(list);
@@ -113,7 +128,7 @@
    for(const event of events){
     const li = document.createElement('li');
     if(event.type === 'cove_pickup') li.textContent = '拿起 ' + (event.id || event.itemId || '物件');
-    else if(event.type === 'cove_return') li.textContent = '向青蛙交还 ' + (event.id || event.itemId || '物件');
+    else if(event.type === 'cove_return') li.textContent = '向青蛙交还 ' + (event.id || event.itemId || '物件') + (event.correct ? '，交还成功' : '，交还未匹配');
     else if(event.type === 'wrong_delivery') li.textContent = '交付未匹配，之后可以重试';
     else li.textContent = event.method === 'gesture' ? '指图选择目的地 ' + ctx.residentZh(event.destination) : event.method === 'only_route' ? '仅剩一个目的地，自动前往' : '选择目的地 ' + ctx.residentZh(event.destination);
     eventList.append(li);
