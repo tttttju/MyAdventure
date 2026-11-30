@@ -4,30 +4,66 @@ const {chromium} = require('playwright');
 const {pathToFileURL} = require('node:url');
 const path = require('node:path');
 const fixtures = require('./fixtures/river-saves.json');
+const {SAVE_KEY, newCove} = require('../src/state.js');
+const quest = require('../data/quests.json').quests.find(q=>q.mode === 'reed_cove');
 const file = pathToFileURL(path.resolve(__dirname, '../index.html')).href;
+const cove = newCove(quest, {x:54, facing:-1, route:'boat', heldId:'blue-bag', discovered:['blue-bag']}, 'red');
+const coveSave = {...fixtures.hatMidway, phase:'cove', questId:quest.id, item:'bag', cove, reviewDone:true, hatColor:'blue'};
+
+async function checkStartup(browser, url, seed){
+ const page = await browser.newPage();
+ try {
+  const errors = [];
+  page.on('pageerror', err => errors.push(err.message));
+  await page.addInitScript(({key, seed}) => {
+   localStorage.setItem(key, JSON.stringify(seed));
+   const write = Storage.prototype.setItem;
+   window.writes = [];
+   Storage.prototype.setItem = function(k, v){
+    if(this === localStorage && k === key) writes.push(JSON.parse(v));
+    return write.call(this, k, v);
+   };
+  }, {key:SAVE_KEY,seed});
+  await page.goto(url);
+  const play = page.getByRole('button', {name:'Play',exact:true});
+  await play.waitFor();
+  const writes = await page.evaluate(() => window.writes);
+  assert.equal(writes.length,1);
+  assert.equal(writes[0].questId,seed.questId);
+  assert.equal(writes[0].phase,seed.phase);
+  assert.equal(writes[0].cargo,seed.cargo);
+  if(seed.cove){
+   assert.deepEqual(writes[0].cove,seed.cove);
+   if(url.startsWith('http')){
+    await play.click();
+    const route = '**/frog-red-bag.mp3';
+    await page.route(route, r=>r.abort());
+    await page.locator('[data-action="frog"]').click(); // return from the reeds
+    await page.waitForFunction(()=>state.cove.scene.x === 11);
+    await page.locator('[data-action="frog"]').click();
+    await page.waitForFunction(()=>state.cove.playbackFailed);
+    assert.equal(await page.evaluate(()=>state.cove.heard),false);
+    await page.unroute(route); await page.locator('[data-action="frog"]').click();
+    await page.waitForFunction(()=>state.cove.heard);
+    assert.equal(await page.evaluate(()=>state.cove.plays),2);
+   }
+  }
+  await page.goto(url+'?preview=reed-cove'); await play.click();
+  await page.getByRole('button',{name:'Go to Reed Cove'}).click();
+  const preview = await page.evaluate(key=>({family:JSON.parse(localStorage.getItem(key)), trial:JSON.parse(sessionStorage.getItem(key))}), SAVE_KEY);
+  assert.deepEqual(preview.family,seed);
+  assert.equal(preview.trial.phase,'cove');
+  assert.equal(preview.trial.cove.target.id,'red-bag');
+  assert.deepEqual(errors, []);
+ } finally { await page.close(); }
+}
+
 (async () => {
  const browser = await chromium.launch({channel:'chrome'});
  try {
   for(const url of [file, process.env.GAME_URL || 'http://127.0.0.1:8793/']){
-   const page = await browser.newPage();
-   const errors = [];
-   page.on('pageerror', err => errors.push(err.message));
-   await page.addInitScript(seed => {
-    localStorage.setItem('moonlight-post-v1', JSON.stringify(seed));
-    const write = Storage.prototype.setItem;
-    window.writes = [];
-    Storage.prototype.setItem = function(key, value){
-     if(key === 'moonlight-post-v1') writes.push(JSON.parse(value));
-     return write.call(this, key, value);
-    };
-   }, fixtures.hatMidway);
-   await page.goto(url);
-   await page.getByRole('button', {name:'Play',exact:true}).waitFor();
-   const persisted = await page.evaluate(() => writes.map(s => [s.questId,s.phase,s.cargo]));
-   assert.deepEqual(persisted, [['voyage-2-hats','load','blue']]);
-   assert.deepEqual(errors, []);
-   await page.close();
+   for(const seed of [fixtures.hatMidway,coveSave]) await checkStartup(browser,url,seed);
   }
-  console.log('PASS: file and HTTP initial render retain the active task, phase and cargo');
+  console.log('PASS: first saves under file/HTTP, hat and cove restore, separate preview, failed message and completed replay');
  } finally { await browser.close(); }
 })().catch(err => {console.error(err); process.exitCode=1;});

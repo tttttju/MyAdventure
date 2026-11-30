@@ -50,8 +50,7 @@
   };
  }
 
- function newCove(quest, scene){
-  const color = drawFrom(quest.colors);
+ function newCove(quest, scene, color = drawFrom(quest.colors)){
   const target = quest.candidates.find(obj => obj.color === color && obj.item === quest.item);
   const candidates = shuffle(quest.candidates.filter(obj => obj.item === quest.item || obj.color === color));
   return {challengeId:quest.challengeId || 'frog-bag-1', target, candidates, scene,
@@ -116,20 +115,27 @@
   return migrated;
  }
 
- function loadSave(questData = DEFAULT_QUESTS){
+ function loadSave(questData = DEFAULT_QUESTS, preview = false){
+  const newTrip = () => {
+   const state = fresh(questData);
+   if(!preview) return state;
+   const quest = questData.quests.find(q => q.mode === 'reed_cove');
+   return {...state, questId:quest.id, item:quest.item, phase:'intro', lit:[...questData.quests[0].residents],
+    reviewPerson:'duck', reviewDone:true, hatColor:'red'};
+  };
   try {
-   const raw = localStorage.getItem(SAVE_KEY);
-   if(!raw) return {state: fresh(questData), storageOK: true};
+   const raw = (preview ? sessionStorage : localStorage).getItem(SAVE_KEY);
+   if(!raw) return {state: newTrip(), storageOK: true};
    const migrated = migrateSaved(JSON.parse(raw), questData);
-   return {state: migrated || fresh(questData), storageOK: true};
+   return {state: migrated || newTrip(), storageOK: true};
   } catch {
-   return {state: fresh(questData), storageOK: false};
+   return {state: newTrip(), storageOK: false};
   }
  }
 
- function saveState(state){
+ function saveState(state, preview = false){
   try {
-   localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+   (preview ? sessionStorage : localStorage).setItem(SAVE_KEY, JSON.stringify(state));
    return true;
   } catch {
    return false;
