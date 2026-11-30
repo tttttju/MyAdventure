@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "default_provider": "openai",
+  "style": {
+    "sprite": "Warm wool-felt and soft 3D children's picture-book illustration, cozy storybook lighting, gentle handcrafted texture, clean pure white background, centered, no text, no watermark.",
+    "scene": "Warm cozy children's picture-book illustration, lush moonlight forest river atmosphere, golden twilight accents, handcrafted painterly texture, no text, no UI, no watermark."
+  },
+  "output": {
+    "format": "webp",
+    "quality": 90,
+    "white_bg_threshold": 242,
+    "white_bg_soft": 225
+  },
+  "assets": [
+    {
+      "key": "tangtang",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "Cute golden shaded British Shorthair kitten wearing a tiny warm scarf, friendly smiling companion portrait, full body or bust facing slightly right."
+    },
+    {
+      "key": "postie",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "Friendly 6-year-old little forest postman character wearing a cozy dark-green cap and small leather mail satchel, full body standing pose facing right."
+    },
+    {
+      "key": "duck",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "Friendly cute little duck bust portrait (head and shoulders), soft cream and golden feathers, wearing a cozy neutral beige knitted scarf, gentle smiling eyes."
+    },
+    {
+      "key": "bear",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "Kind gentle brown bear bust portrait (head and shoulders), wearing a cozy neutral beige knitted scarf, warm smiling eyes."
+    },
+    {
+      "key": "lamp",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "Cozy vintage warm-red metal lantern with soft glowing glass center and brass handle, rich red body (no blue accents so CSS color filter can tint it cleanly)."
+    },
+    {
+      "key": "hat",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "Cozy knitted wool winter beanie hat with a pom-pom in rich warm red (no blue accents so CSS color filter can tint it cleanly)."
+    },
+    {
+      "key": "boat",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "Charming wooden forest river post boat in side view, warm timber hull, small cream sail and pennant, cozy storybook prop."
+    },
+    {
+      "key": "jetty",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "Small rustic wooden river pier jetty in side view with weathered planks and timber posts."
+    },
+    {
+      "key": "winch",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "Charming wooden and iron hand-crank bridge winch wheel mounted on a timber post in side view."
+    },
+    {
+      "key": "drawbridge",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "Single horizontal wooden drawbridge leaf made of sturdy timber planks in side view."
+    },
+    {
+      "key": "footbridge",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "Small arched wooden footbridge over a forest stream, top-angled map miniature icon."
+    },
+    {
+      "key": "piling",
+      "kind": "sprite",
+      "max_size": 256,
+      "remove_bg": true,
+      "prompt": "Single sturdy weathered wooden river bridge piling post in side view."
+    },
+    {
+      "key": "forest-route",
+      "kind": "scene",
+      "aspect": "3:2",
+      "max_size": 1536,
+      "remove_bg": false,
+      "prompt": "Landscape storybook map of a serene pine forest river at dusk: a small wooden post office dock at bottom-left, a cozy neutral-colored round cottage on a central river island, a neutral stone tower on the right bank, winding blue-green river connecting them."
+    },
+    {
+      "key": "forest-route-portrait",
+      "kind": "scene",
+      "aspect": "2:3",
+      "max_size": 1536,
+      "remove_bg": false,
+      "prompt": "Portrait-orientation storybook map of a serene pine forest river at dusk: post office dock at lower-left, neutral-colored cottage on a middle island, neutral stone tower at upper-right, calm river winding through pine trees."
+    },
+    {
+      "key": "moon-river",
+      "kind": "scene",
+      "aspect": "16:9",
+      "max_size": 1536,
+      "remove_bg": false,
+      "prompt": "Side-view backdrop of a calm forest river at warm twilight, distant pine silhouettes, soft golden moonlit sky and gentle water reflections, open middle water area for boat and drawbridge sprites."
+    }
+  ]
+}

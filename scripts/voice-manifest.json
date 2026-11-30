@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "default_provider": "openai",
+  "default_accent": "en-GB",
+  "supported_accents": ["en-GB", "en-US"],
+  "audio": {
+    "sample_rate": 24000,
+    "channels": 1,
+    "bitrate": "96k",
+    "loudnorm_i": -16,
+    "loudnorm_tp": -1.5,
+    "loudnorm_lra": 11,
+    "trim_silence": true
+  },
+  "roles": {
+    "narrator_en": {
+      "description": "Warm storybook narrator guiding a 6-7 year old child.",
+      "lang": "en",
+      "rate": 0.92,
+      "style": "Warm, clear, gentle children's picture-book storyteller, speaking slightly slowly for a 6-year-old English learner.",
+      "providers": {
+        "openai": { "model": "gpt-4o-mini-tts", "voice": "sage" },
+        "azure": {
+          "en-GB": { "voice": "en-GB-MaisieNeural", "rate": "-10%" },
+          "en-US": { "voice": "en-US-AnaNeural", "rate": "-10%" }
+        },
+        "elevenlabs": {
+          "model": "eleven_multilingual_v2",
+          "en-GB": { "voice_id": "Xb7hH8MSUJpSbSDYk0k2" },
+          "en-US": { "voice_id": "EXAVITQu4vr4xnSDxMaL" }
+        },
+        "google": {
+          "en-GB": { "voice": "en-GB-Neural2-A", "language_code": "en-GB" },
+          "en-US": { "voice": "en-US-Neural2-F", "language_code": "en-US" }
+        }
+      }
+    },
+    "duck_en": {
+      "description": "Cheerful, bright, polite little duck resident.",
+      "lang": "en",
+      "rate": 0.90,
+      "style": "Cheerful, bright, polite little duck in a cozy storybook, clear pronunciation for a 6-year-old child.",
+      "providers": {
+        "openai": { "model": "gpt-4o-mini-tts", "voice": "coral" },
+        "azure": {
+          "en-GB": { "voice": "en-GB-LibbyNeural", "rate": "-12%", "pitch": "+4%" },
+          "en-US": { "voice": "en-US-JennyNeural", "rate": "-12%", "pitch": "+4%" }
+        },
+        "elevenlabs": {
+          "model": "eleven_multilingual_v2",
+          "en-GB": { "voice_id": "pFZP5JQG7iQjIQuC4Bku" },
+          "en-US": { "voice_id": "jBpfuIE2acCO8z3wKNLl" }
+        },
+        "google": {
+          "en-GB": { "voice": "en-GB-Neural2-C", "language_code": "en-GB" },
+          "en-US": { "voice": "en-US-Neural2-C", "language_code": "en-US" }
+        }
+      }
+    },
+    "bear_en": {
+      "description": "Gentle, friendly, warm low-voiced bear resident.",
+      "lang": "en",
+      "rate": 0.88,
+      "style": "Gentle, kind, warm deep-voiced storybook bear, calm and unhurried, clear pronunciation for a 6-year-old child.",
+      "providers": {
+        "openai": { "model": "gpt-4o-mini-tts", "voice": "onyx" },
+        "azure": {
+          "en-GB": { "voice": "en-GB-ThomasNeural", "rate": "-12%", "pitch": "-4%" },
+          "en-US": { "voice": "en-US-DavisNeural", "rate": "-12%", "pitch": "-4%" }
+        },
+        "elevenlabs": {
+          "model": "eleven_multilingual_v2",
+          "en-GB": { "voice_id": "onwK4e9ZLuTAKqWW03F9" },
+          "en-US": { "voice_id": "pNInz6obpgDQGcFmaJgB" }
+        },
+        "google": {
+          "en-GB": { "voice": "en-GB-Neural2-B", "language_code": "en-GB" },
+          "en-US": { "voice": "en-US-Neural2-D", "language_code": "en-US" }
+        }
+      }
+    },
+    "captain_en": {
+      "description": "Friendly, steady riverboat captain.",
+      "lang": "en",
+      "rate": 0.90,
+      "style": "Friendly, steady, encouraging riverboat captain speaking to a young helper.",
+      "providers": {
+        "openai": { "model": "gpt-4o-mini-tts", "voice": "ash" },
+        "azure": {
+          "en-GB": { "voice": "en-GB-RyanNeural", "rate": "-10%" },
+          "en-US": { "voice": "en-US-GuyNeural", "rate": "-10%" }
+        },
+        "elevenlabs": {
+          "model": "eleven_multilingual_v2",
+          "en-GB": { "voice_id": "JBFqnCBsd6RMkjVDRZzb" },
+          "en-US": { "voice_id": "TxGEqnHWrfWFTfGW9XjX" }
+        },
+        "google": {
+          "en-GB": { "voice": "en-GB-Neural2-D", "language_code": "en-GB" },
+          "en-US": { "voice": "en-US-Neural2-A", "language_code": "en-US" }
+        }
+      }
+    },
+    "tangtang_en": {
+      "description": "Tangtang the kitten modelling single English words clearly.",
+      "lang": "en",
+      "rate": 0.85,
+      "style": "Friendly, clear kitten companion modelling a single English word gently for a 6-year-old child.",
+      "providers": {
+        "openai": { "model": "gpt-4o-mini-tts", "voice": "shimmer" },
+        "azure": {
+          "en-GB": { "voice": "en-GB-MaisieNeural", "rate": "-15%" },
+          "en-US": { "voice": "en-US-AnaNeural", "rate": "-15%" }
+        },
+        "elevenlabs": {
+          "model": "eleven_multilingual_v2",
+          "en-GB": { "voice_id": "Xb7hH8MSUJpSbSDYk0k2" },
+          "en-US": { "voice_id": "EXAVITQu4vr4xnSDxMaL" }
+        },
+        "google": {
+          "en-GB": { "voice": "en-GB-Neural2-F", "language_code": "en-GB" },
+          "en-US": { "voice": "en-US-Neural2-H", "language_code": "en-US" }
+        }
+      }
+    },
+    "tangtang_zh": {
+      "description": "Tangtang the kitten giving warm Mandarin Chinese guidance.",
+      "lang": "zh",
+      "rate": 0.95,
+      "style": "温柔活泼的小猫伙伴，用亲切自然的普通话对6岁小朋友轻声提示，语速稍慢。",
+      "providers": {
+        "openai": { "model": "gpt-4o-mini-tts", "voice": "shimmer" },
+        "azure": {
+          "zh": { "voice": "zh-CN-XiaoyiNeural", "rate": "-5%" }
+        },
+        "elevenlabs": {
+          "model": "eleven_multilingual_v2",
+          "zh": { "voice_id": "EXAVITQu4vr4xnSDxMaL" }
+        },
+        "google": {
+          "zh": { "voice": "cmn-CN-Wavenet-A", "language_code": "cmn-CN" }
+        }
+      }
+    }
+  },
+  "lines": [
+    { "key": "duck-blue-lamp",    "role": "duck_en",     "text": "A blue lamp, please." },
+    { "key": "duck-red-lamp",     "role": "duck_en",     "text": "A red lamp, please." },
+    { "key": "duck-blue-hat",     "role": "duck_en",     "text": "A blue hat, please." },
+    { "key": "duck-red-hat",      "role": "duck_en",     "text": "A red hat, please." },
+    { "key": "duck-blue",         "role": "duck_en",     "text": "Blue, please.", "rate": 0.85 },
+    { "key": "duck-red",          "role": "duck_en",     "text": "Red, please.", "rate": 0.85 },
+    { "key": "duck-thanks",       "role": "duck_en",     "text": "Thank you, little postman!" },
+
+    { "key": "bear-blue-lamp",    "role": "bear_en",     "text": "A blue lamp, please." },
+    { "key": "bear-red-lamp",     "role": "bear_en",     "text": "A red lamp, please." },
+    { "key": "bear-blue-hat",     "role": "bear_en",     "text": "A blue hat, please." },
+    { "key": "bear-red-hat",      "role": "bear_en",     "text": "A red hat, please." },
+    { "key": "bear-blue",         "role": "bear_en",     "text": "Blue, please.", "rate": 0.85 },
+    { "key": "bear-red",          "role": "bear_en",     "text": "Red, please.", "rate": 0.85 },
+    { "key": "bear-thanks",       "role": "bear_en",     "text": "Thank you, little postman!" },
+
+    { "key": "where",             "role": "captain_en",  "text": "Where to?" },
+    { "key": "duck",              "role": "tangtang_en", "text": "Duck." },
+    { "key": "bear",              "role": "tangtang_en", "text": "Bear." },
+
+    { "key": "guide-mail",        "role": "narrator_en", "text": "Open a letter and listen." },
+    { "key": "guide-load",        "role": "narrator_en", "text": "Tap one to put it on the boat." },
+    { "key": "guide-route",       "role": "narrator_en", "text": "Say where you want to go, or tap a friend." },
+    { "key": "guide-bridge",      "role": "narrator_en", "text": "Tap a place to walk there." },
+    { "key": "guide-shore",       "role": "narrator_en", "text": "Walk along the bank to meet Tangtang." },
+    { "key": "guide-under",       "role": "narrator_en", "text": "Look around. Tap the far dock to sail on." },
+    { "key": "guide-near",        "role": "narrator_en", "text": "Tap it again." },
+    { "key": "guide-deliver",     "role": "narrator_en", "text": "Give it to your friend." },
+    { "key": "guide-mismatch",    "role": "narrator_en", "text": "Go back, or try another dock." },
+    { "key": "guide-thanks",      "role": "narrator_en", "text": "There's a letter for you." },
+    { "key": "guide-complete",    "role": "narrator_en", "text": "Both lights are on. Come back tomorrow!" },
+
+    { "key": "zh-mail",           "role": "tangtang_zh", "text": "选一封信，听听居民需要什么。" },
+    { "key": "zh-load",           "role": "tangtang_zh", "text": "点货物装船，再点另一件可以换货。" },
+    { "key": "zh-route",          "role": "tangtang_zh", "text": "说出目的地，由家长确认，也可以直接点头像指路。" },
+    { "key": "zh-bridge",         "role": "tangtang_zh", "text": "点岸边或甲板让邮差走过去，靠近机关再点一下。" },
+    { "key": "zh-shore",          "role": "tangtang_zh", "text": "沿着河岸，去右边的码头和糖糖会合。" },
+    { "key": "zh-under",          "role": "tangtang_zh", "text": "看看桥下有什么。点右边码头继续航行。" },
+    { "key": "zh-deliver",        "role": "tangtang_zh", "text": "点交付，看看居民的反应。" },
+    { "key": "zh-mismatch",       "role": "tangtang_zh", "text": "可以返回换货，也可以把货送去另一家。" },
+    { "key": "zh-thanks",         "role": "tangtang_zh", "text": "居民给你寄了一封回信。" },
+    { "key": "zh-complete",       "role": "tangtang_zh", "text": "本趟邮路已完成，可以查看手帐。" },
+    { "key": "zh-blue-lamp",      "role": "tangtang_zh", "text": "糖糖说，信里要蓝色的灯。" },
+    { "key": "zh-red-lamp",       "role": "tangtang_zh", "text": "糖糖说，信里要红色的灯。" },
+    { "key": "zh-blue-hat",       "role": "tangtang_zh", "text": "糖糖说，信里要蓝色的帽子。" },
+    { "key": "zh-red-hat",        "role": "tangtang_zh", "text": "糖糖说，信里要红色的帽子。" }
+  ]
+}
