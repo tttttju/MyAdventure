@@ -7,9 +7,9 @@
 | 完成 | 编号 | 任务 | 验收方式 |
 | --- | --- | --- | --- |
 | ☑ | M0-0 | 统一计划管理（归档上轮计划至 `tasks/archive/river-secret/`，新计划与清单落盘至 `tasks/`，规范写入 `AGENTS.md`）并清理历史旧分支/工作树 | `tasks/plan.md` 与 `tasks/todo.md` 成为唯一权威计划源；历史分支与无效工作树已清理干净。 |
-| ☐ | M0-1 | 清洗 `data/starters-vocab.json` 14 个畸形键并补齐 8 个缺失规划词条，重建 `data/local-data.js` | `tests/assessment.test.cjs` 通过；`totalWords` 与实际键数一致；`story.json` 规划词汇 100% 命中。 |
-| ☐ | M0-2 | 新增 `scripts/check-consistency.cjs` 五文件交叉一致性校验脚本 | `node scripts/check-consistency.cjs` 零错误通过，覆盖 `story.json`、`quests.json`、`starters-vocab.json`、`art-manifest.json`、`voice-manifest.json`。 |
-| ☐ | M0-3 | 整理 P1 家长隔日试玩观察速记表 `tasks/playtest-guide.md` | 涵盖独立起步、英语改变选择、主动探索与导出 JSON 指引，方便直接打印或手机对照记录。 |
+| ☑ | M0-1 | 清洗 `data/starters-vocab.json` 14 个畸形键并补齐 8 个缺失规划词条，重建 `data/local-data.js` | `tests/assessment.test.cjs` 通过；`totalWords` 与实际键数一致；`story.json` 规划词汇 100% 命中。 |
+| ☑ | M0-2 | 新增 `scripts/check-consistency.cjs` 五文件交叉一致性校验脚本 | `node scripts/check-consistency.cjs` 零错误通过，覆盖 `story.json`、`quests.json`、`starters-vocab.json`、`art-manifest.json`、`voice-manifest.json`。 |
+| ☑ | M0-3 | 整理 P1 家长隔日试玩观察速记表 `tasks/playtest-guide.md` | 涵盖独立起步、英语改变选择、主动探索与导出 JSON 指引，方便直接打印或手机对照记录。 |
 | ☐ | P1 | **家庭隔日试玩并记录卡点**（承接上轮） | 收集真实儿童试玩观察与导出的 JSON，优先修复实测暴露的操作或理解卡点。 |
 
 ## 二、阶段 1（地图、装货与任务引擎数据驱动重构）

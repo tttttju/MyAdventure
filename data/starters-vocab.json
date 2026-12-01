@@ -89,11 +89,6 @@
         "At school"
       ]
     },
-    "alphabet)": {
-      "word": "alphabet)",
-      "pos": "n",
-      "themes": []
-    },
     "an": {
       "word": "an",
       "pos": "det",
@@ -130,11 +125,6 @@
     "answer": {
       "word": "answer",
       "pos": "n + v",
-      "themes": []
-    },
-    "apartment)": {
-      "word": "apartment)",
-      "pos": "n",
       "themes": []
     },
     "apple": {
@@ -522,8 +512,8 @@
         "At home"
       ]
     },
-    "catch (e.g. a ball)": {
-      "word": "catch (e.g. a ball)",
+    "catch": {
+      "word": "catch",
       "pos": "v",
       "themes": []
     },
@@ -554,11 +544,6 @@
         "My favourite food"
       ],
       "us": "fries"
-    },
-    "chips)": {
-      "word": "chips)",
-      "pos": "n",
-      "themes": []
     },
     "chocolate": {
       "word": "chocolate",
@@ -902,11 +887,6 @@
         "At school"
       ]
     },
-    "equipment)": {
-      "word": "equipment)",
-      "pos": "n",
-      "themes": []
-    },
     "eraser": {
       "word": "eraser",
       "pos": "n",
@@ -960,11 +940,6 @@
         "My friend's birthday"
       ]
     },
-    "favorite)": {
-      "word": "favorite)",
-      "pos": "adj",
-      "themes": []
-    },
     "find": {
       "word": "find",
       "pos": "v",
@@ -972,8 +947,8 @@
         "My body"
       ]
     },
-    "fish (s + pl)": {
-      "word": "fish (s + pl)",
+    "fish": {
+      "word": "fish",
       "pos": "n",
       "themes": []
     },
@@ -983,6 +958,11 @@
       "themes": [
         "At the beach"
       ]
+    },
+    "five": {
+      "word": "five",
+      "pos": "num",
+      "themes": []
     },
     "floor": {
       "word": "floor",
@@ -1012,6 +992,13 @@
         "My favourite food"
       ]
     },
+    "foot": {
+      "word": "foot",
+      "pos": "n",
+      "themes": [
+        "My body"
+      ]
+    },
     "foot/feet": {
       "word": "foot/feet",
       "pos": "n",
@@ -1023,6 +1010,11 @@
       "themes": [
         "My favourite food"
       ]
+    },
+    "four": {
+      "word": "four",
+      "pos": "num",
+      "themes": []
     },
     "friend": {
       "word": "friend",
@@ -1434,6 +1426,11 @@
       "pos": "n",
       "themes": []
     },
+    "in": {
+      "word": "in",
+      "pos": "prep",
+      "themes": []
+    },
     "in front of": {
       "word": "in front of",
       "pos": "prep",
@@ -1493,8 +1490,8 @@
         "At the beach"
       ]
     },
-    "keyboard (computer)": {
-      "word": "keyboard (computer)",
+    "keyboard": {
+      "word": "keyboard",
       "pos": "n",
       "themes": []
     },
@@ -1824,8 +1821,8 @@
         "My street"
       ]
     },
-    "mouse (computer)": {
-      "word": "mouse (computer)",
+    "mouse": {
+      "word": "mouse",
       "pos": "n",
       "themes": []
     },
@@ -1867,11 +1864,6 @@
       "themes": [
         "My body"
       ]
-    },
-    "name)": {
-      "word": "name)",
-      "pos": "n",
-      "themes": []
     },
     "new": {
       "word": "new",
@@ -1965,6 +1957,11 @@
       "themes": [
         "My friend's birthday"
       ]
+    },
+    "on": {
+      "word": "on",
+      "pos": "prep",
+      "themes": []
     },
     "one": {
       "word": "one",
@@ -2301,6 +2298,11 @@
         "At school"
       ]
     },
+    "run": {
+      "word": "run",
+      "pos": "v",
+      "themes": []
+    },
     "sad": {
       "word": "sad",
       "pos": "adj",
@@ -2381,8 +2383,8 @@
         "At school"
       ]
     },
-    "sheep (s + pl)": {
-      "word": "sheep (s + pl)",
+    "sheep": {
+      "word": "sheep",
       "pos": "n",
       "themes": []
     },
@@ -2513,11 +2515,6 @@
       "pos": "dis",
       "themes": []
     },
-    "soccer)": {
-      "word": "soccer)",
-      "pos": "n",
-      "themes": []
-    },
     "sock": {
       "word": "sock",
       "pos": "n",
@@ -2621,11 +2618,6 @@
         "At the beach"
       ]
     },
-    "sweet(s))": {
-      "word": "sweet(s))",
-      "pos": "n",
-      "themes": []
-    },
     "swim": {
       "word": "swim",
       "pos": "v",
@@ -2689,8 +2681,8 @@
         "At school"
       ]
     },
-    "teddy (bear)": {
-      "word": "teddy (bear)",
+    "teddy": {
+      "word": "teddy",
       "pos": "n",
       "themes": []
     },
@@ -2804,6 +2796,11 @@
       "pos": "det + pron",
       "themes": []
     },
+    "three": {
+      "word": "three",
+      "pos": "num",
+      "themes": []
+    },
     "throw": {
       "word": "throw",
       "pos": "v",
@@ -2904,6 +2901,11 @@
     "tv/television": {
       "word": "TV/television",
       "pos": "n",
+      "themes": []
+    },
+    "two": {
+      "word": "two",
+      "pos": "num",
       "themes": []
     },
     "ugly": {

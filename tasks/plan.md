@@ -1,6 +1,6 @@
 # 项目开发计划 · 底座整备、数据驱动重构与第 2 章 `ep2-1` 收官
 
-> 状态：待开工（计划已统一落盘，尚未改代码） · 更新日期：2026-12-01  
+> 状态：进行中（底座整备已完成） · 更新日期：2026-12-01
 > 实时执行清单：[todo.md](todo.md) · 上轮归档：[《河灯下的秘密》计划](archive/river-secret/plan.md) / [清单](archive/river-secret/todo.md)  
 > 关联设计：[DESIGN.md](../DESIGN.md) · [STORY.md](../STORY.md) · [data/story.json](../data/story.json)
 
