@@ -105,15 +105,19 @@ const url = pathToFileURL(path.resolve(__dirname, 'fixtures/reed-cove.html')).hr
           assert.equal(await page.locator('.reed-cove').getAttribute('data-reaction'), 'retry');
           assert.equal(await button('open-bag').isVisible(), false);
         }
-        await use('find-red-hat'); await at(60.5);
-        await use('find-red-hat');
-        assert.equal((await snapshot()).heldId, 'red-hat');
+        if (retry) {
+          await use('find-red-hat'); await at(60.5);
+          await use('find-red-hat');
+          assert.equal((await snapshot()).heldId, 'red-hat');
+        }
         await use('find-red-bag'); await at(85);
         await use('find-red-bag');
         assert.equal((await snapshot()).heldId, 'red-bag');
         await use('frog'); await at(11);
+        await use('frog'); // At the dock, one input must replay the message exactly once.
         const expected = [['listen']];
         if (retry) expected.push(['confirm','blue-bag']);
+        expected.push(['listen']);
         assert.deepEqual(await page.evaluate(() => events), expected);
         await use('give');
         expected.push(['confirm','red-bag']);

@@ -36,7 +36,9 @@
   width: 110%;
   height: 19%;
   border-radius: 38% 53% 18% 15% / 40% 40% 25% 30%;
-  background: linear-gradient(#9fbc69 0%, #8ba35b 27%, #d6c18b 36%, #ecd399 53%, #ab9764 69%, #657d45 76%, #55633e 91%, #635738 93%);
+  background: radial-gradient(ellipse at 15% 21%,#a8aa7855 0 2px,transparent 3px) 0 0 / 31px 17px,
+    radial-gradient(ellipse at 71% 80%,#564f2b30 0 2px,transparent 3px) 0 0 / 43px 13px,
+    linear-gradient(#9fbc69 0%, #8ba35b 27%, #d6c18b 36%, #ecd399 53%, #ab9764 69%, #657d45 76%, #55633e 91%, #635738 93%);
   box-shadow: 0 3px 0 #c9dfb284, 0 7px 10px #3b594c66;
   pointer-events: none;
 }
@@ -135,7 +137,7 @@
 [data-route="boat"] .rc-hull { display: block; position: absolute; inset: 32% -48% -22%; filter: drop-shadow(0 3px 1px #2c4a4666) }
 [data-route="boat"] .rc-body { inset: 4% 14% 16% }
 .rc-carry { position: absolute; left: 48%; bottom: 8%; width: 70%; height: 44% }
-.rc-player[style*="--face: -1"] .rc-carry { left: -18% }
+.rc-player[data-facing="left"] .rc-carry { left: -18% }
 [data-moving="true"][data-route="shore"] .rc-body { animation: rc-step .32s ease-in-out infinite }
 [data-moving="true"][data-route="boat"] .rc-player .rc-picture { animation: rc-rock .9s ease-in-out infinite }
 .rc-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
@@ -180,3 +182,23 @@
 @keyframes rc-shake { 20%,65% { rotate: -12deg } 42%,85% { rotate: 10deg } }
 @keyframes rc-rustle { 30%,70% { rotate: 7deg } 50% { rotate: -6deg } }
 @keyframes rc-unfold { from { scale: .6; opacity: .3 } }
+
+.rc-reeds i:nth-child(even)::after {
+  content: ''; display: block; position: absolute; top: 45%; left: -1px;
+  width: 4px; height: 47%; background: #759055; border-radius: 70% 5% 60% 5%;
+  transform-origin: bottom left; transform: rotate(-23deg);
+}
+[data-moving="true"] .rc-player::before {
+  content: ''; position: absolute; left: 50%; bottom: -5%;
+  pointer-events: none; transform: translateX(-50%);
+}
+[data-moving="true"][data-route="boat"] .rc-player::before {
+  width: 140%; height: 13%; border: 2px solid #e4efd1ad; border-top-color: transparent;
+  border-radius: 50%; animation: rc-wake .85s ease-out infinite;
+}
+[data-moving="true"][data-route="shore"] .rc-player::before {
+  width: 3px; height: 6px; border-radius: 50%; background: #897553;
+  box-shadow: calc(var(--face) * -9px) -2px 0 #897553a6, calc(var(--face) * -17px) 1px 0 #89755366;
+  animation: rc-wake .48s ease-out infinite;
+}
+@keyframes rc-wake { from { opacity: .95; scale: .8 } to { opacity: .2; scale: 1.16 } }
