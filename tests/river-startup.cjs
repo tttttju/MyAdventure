@@ -74,12 +74,36 @@ async function checkStartup(browser, url, seed){
  } finally { await page.close(); }
 }
 
+async function checkIntroductions(browser){
+ const page = await browser.newPage();
+ try {
+  await page.goto(file);
+  for(const person of ['duck','bear']){
+   for(const strapSeen of [true,false]){
+    const color = strapSeen ? 'red' : 'blue';
+    const delivery = {type:'delivery', person, color, item:'hat'};
+    const seed = {...fixtures.hatMidway, phase:'complete', reviewDone:true, reviewPerson:person,
+     strapSeen, memories:[delivery], sender:null, cargo:null};
+    await page.evaluate(({key,seed})=>localStorage.setItem(key,JSON.stringify(seed)),{key:SAVE_KEY,seed});
+    await page.reload(); await page.getByRole('button',{name:'Play',exact:true}).click();
+    await page.getByRole('button',{name:'Meet Frog'}).click();
+    assert.equal(await page.locator('#storyPicture').getAttribute('src'),quest.art.intro[person][color]);
+    const stored = await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),SAVE_KEY);
+    assert.equal(stored.hatColor,color); assert.equal(stored.strapSeen,strapSeen);
+    await page.getByRole('button',{name:'Go to Reed Cove'}).click();
+    await page.locator('[data-action="frog"]').waitFor();
+   }
+  }
+ } finally { await page.close(); }
+}
+
 (async () => {
  const browser = await chromium.launch({channel:'chrome'});
  try {
   for(const url of [file, process.env.GAME_URL || 'http://127.0.0.1:8793/']){
    for(const seed of [fixtures.hatMidway,coveSave]) await checkStartup(browser,url,seed);
   }
-  console.log('PASS: first saves under file/HTTP, hat and cove restore, separate preview, failed message and completed replay');
+  await checkIntroductions(browser);
+  console.log('PASS: duck/bear introductions with/without the strap; first saves under file/HTTP, hat and cove restore, separate preview, failed message and completed replay');
  } finally { await browser.close(); }
 })().catch(err => {console.error(err); process.exitCode=1;});
