@@ -2,6 +2,7 @@
 window.MoonlightData = {
  "quests": {
   "version": 1,
+  "startQuest": "voyage-1-lamps",
   "title": "Moonlight Post",
   "residents": {
    "duck": {
@@ -14,6 +15,26 @@ window.MoonlightData = {
      47,
      56
     ],
+    "pin": {
+     "landscape": [
+      50,
+      44
+     ],
+     "portrait": [
+      42,
+      40
+     ]
+    },
+    "light": {
+     "landscape": [
+      47.8,
+      28
+     ],
+     "portrait": [
+      38,
+      26
+     ]
+    },
     "vocabWord": "duck",
     "inStarters": true
    },
@@ -27,6 +48,26 @@ window.MoonlightData = {
      78,
      59
     ],
+    "pin": {
+     "landscape": [
+      85,
+      45
+     ],
+     "portrait": [
+      83,
+      44
+     ]
+    },
+    "light": {
+     "landscape": [
+      82,
+      14
+     ],
+     "portrait": [
+      84,
+      13
+     ]
+    },
     "vocabWord": "bear",
     "inStarters": true
    },
@@ -40,6 +81,16 @@ window.MoonlightData = {
      63,
      68
     ],
+    "pin": {
+     "landscape": [
+      57,
+      69
+     ],
+     "portrait": [
+      74,
+      72
+     ]
+    },
     "vocabWord": "frog",
     "inStarters": true
    }
@@ -106,6 +157,7 @@ window.MoonlightData = {
      "red"
     ],
     "mode": "all_residents",
+    "legacyCommitment": true,
     "lightsHouses": true
    },
    {
@@ -122,6 +174,7 @@ window.MoonlightData = {
      "red"
     ],
     "mode": "review_single",
+    "legacyCommitment": true,
     "lightsHouses": false
    },
    {

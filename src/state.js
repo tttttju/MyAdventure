@@ -26,16 +26,25 @@
   return Object.fromEntries(Object.keys(questData.residents).map(p => [p, 0]));
  }
 
+ function startQuest(data){ return data.quests.find(q => q.id === data.startQuest) || data.quests.find(q => q.mode === 'all_residents'); }
+
+ function buildComboChoices(quest, target){
+  const sameColor = quest.candidates.filter(c => c.color === target.color && c.item !== target.item);
+  const sameItem = quest.candidates.filter(c => c.item === target.item && c.color !== target.color);
+  if(!sameColor.length || !sameItem.length) throw Error('Incomplete contrasts for ' + target.id);
+  return shuffle([target, drawFrom(sameColor), drawFrom(sameItem)]);
+ }
+
  function activeQuest(state, questData){
   const quests = questData.quests;
   const item = migrateItem(state.item);
   const legacyId = {lamp:'voyage-1-lamps', hat:'voyage-2-hats'}[item];
   return quests.find(q => q.id === state.questId) || quests.find(q => q.id === legacyId)
-   || quests.find(q => q.item === item) || quests[0];
+   || quests.find(q => q.item === item) || startQuest(questData);
  }
 
  function fresh(questData = DEFAULT_QUESTS){
-  const firstQuest = questData.quests[0];
+  const firstQuest = startQuest(questData);
   const requests = Object.fromEntries(firstQuest.residents.map(p => [p, drawFrom(firstQuest.colors)]));
   const order = Math.random() < .5
    ? [firstQuest.colors[1], firstQuest.colors[0]]
@@ -46,6 +55,7 @@
    heard: {}, exposed: {}, corrected: {}, speechHelp: 0,
    item: firstQuest.item, lit: [], stamp: false, memories: [], observations: [], commitments: {},
    legacyLamp: false, legacyReview: false, reviewPerson: null, reviewDone: false, crossing: null,
+   completedQuests: [], unlockedResidents:[...firstQuest.residents], comboChoices:{}, birdInvited:false,
    strapSeen: false, cove: null, invitationOpened: false
   };
  }
@@ -64,8 +74,17 @@
   if(!saved?.requests || !Array.isArray(saved.observations)) return null;
   const base = fresh(questData);
   const quest = activeQuest(saved, questData);
+  const first = startQuest(questData);
+  if(first.residents.every(id => (saved.lit || []).map(migrateResident).includes(id))) base.completedQuests.push(first.id);
+  const review = questData.quests.find(q => q.mode === 'review_single');
+  if(review && (saved.reviewDone || saved.scarfDone)) base.completedQuests.push(review.id);
+  if(saved.invitationOpened){
+   const cove = questData.quests.find(q => q.mode === 'reed_cove');
+   if(cove) base.completedQuests.push(cove.id);
+  }
+  base.unlockedResidents = [...new Set([...base.unlockedResidents, ...quest.residents])];
   if(saved.version === 3) return {...base, ...saved, questId:quest.id, item:quest.item};
-  const firstQuest = questData.quests[0];
+  const firstQuest = startQuest(questData);
   const mappedRequests = {};
   for(const [k, v] of Object.entries(saved.requests)) mappedRequests[migrateResident(k)] = v;
   for(const p of firstQuest.residents){
@@ -120,7 +139,7 @@
    const state = fresh(questData);
    if(!preview) return state;
    const quest = questData.quests.find(q => q.mode === 'reed_cove');
-   return {...state, questId:quest.id, item:quest.item, phase:'intro', lit:[...questData.quests[0].residents],
+   return {...state, questId:quest.id, item:quest.item, phase:'intro', lit:[...startQuest(questData).residents],
     reviewPerson:'duck', reviewDone:true, hatColor:'red'};
   };
   try {
@@ -144,7 +163,7 @@
 
  const api = {
   SAVE_KEY, DEFAULT_QUESTS, DEFAULT_VOCAB,
-  dateKey, shuffle, drawFrom, emptyHelp, activeQuest,
+  dateKey, shuffle, drawFrom, startQuest, buildComboChoices, emptyHelp, activeQuest,
   fresh, newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState
  };
 

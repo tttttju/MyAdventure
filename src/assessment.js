@@ -27,15 +27,15 @@
   return 'independent';
  }
 
- function evaluateCoveTrial(trial, priorCommitment){
+ function evaluateComboTrial(trial, priorCommitment){
   if(!trial?.questId || !trial?.challengeId || priorCommitment) return null;
   const target = trial.target || {};
   const selected = trial.selected || {};
   const candidates = trial.candidates || [];
   const distinctCandidates = new Set(candidates.map(candidate => candidate.id));
   const enoughChoices = candidates.length > 1 && distinctCandidates.size === candidates.length;
-  const hasColorContrast = new Set(candidates.map(candidate => candidate.color)).size > 1;
-  const hasItemContrast = new Set(candidates.map(candidate => candidate.item)).size > 1;
+  const hasColorContrast = candidates.some(c => c.item === target.item && c.color !== target.color);
+  const hasItemContrast = candidates.some(c => c.color === target.color && c.item !== target.item);
   const selectedIsCandidate = candidates.some(candidate => candidate.id === selected.id);
   const targetIsCandidate = candidates.some(candidate => candidate.id === target.id);
   if(!trial.heard || trial.playbackFailed || !enoughChoices || !hasColorContrast || !hasItemContrast || !selectedIsCandidate || !targetIsCandidate) return null;
@@ -47,7 +47,7 @@
   return {
    skill:'listen', level, word: target.color + ' ' + target.item,
    questId:trial.questId, challengeId:trial.challengeId,
-   item:target.item, person:'frog', target:{...target}, selected:{...selected},
+   item:target.item, person:trial.person || 'frog', target:{...target}, selected:{...selected},
    candidates:candidates.map(candidate => ({...candidate})),
    heard:trial.heard === true, repeat:trial.repeat === true,
    answerShown:trial.answerShown === true, operationHelp:trial.operationHelp === true,
@@ -116,7 +116,7 @@
   SPEECH_HELP_ORDER,
   isInStarters,
   evaluateListeningTrial,
-  evaluateCoveTrial,
+  evaluateComboTrial, evaluateCoveTrial:evaluateComboTrial,
   createObservation,
   summarizeStartersProgress
  };

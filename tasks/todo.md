@@ -16,10 +16,10 @@
 
 | 完成 | 编号 | 任务 | 验收方式 |
 | --- | --- | --- | --- |
-| ☐ | M1-1 | 抽离 `src/audio.js` 音频调度与口音管理模块 | 保留 `window.audio` 只读兼容；中断/报错/切换不误触发 `ended`。 |
-| ☐ | M1-2 | 新增 `src/world-view.js` 并将 `index.html`、`style.css` 改造为动态地图点位与可变数量装货槽 | 既有送灯/送帽界面视觉与热区一致，同时支持 3+ 码头及无滤镜独立实物贴图。 |
-| ☐ | M1-3 | 改造 `src/state.js` 与 `game.js` 按 `quest.mode` 数据驱动分派，消除 `quests[0]` 与 `voyage-3-frog-bag` 硬编码 | `tests/river-state.test.cjs` 与既有 `v1/v2/v3` 存档迁移全部通过；新增 `buildComboChoices` 单测通过。 |
-| ☐ | M1-4 | 泛化 `src/assessment.js` 组合评估函数并扩展 `src/parent-panel.js` 组合试次明细视图 | `evaluateCoveTrial` 向后兼容；支持码头组合装货与芦苇湾双场景证据展示。 |
+| ☑ | M1-1 | 抽离 `src/audio.js` 音频调度与口音管理模块 | 保留 `window.audio` 只读兼容；中断/报错/切换不误触发 `ended`。 |
+| ☑ | M1-2 | 新增 `src/world-view.js` 并将 `index.html`、`style.css` 改造为动态地图点位与可变数量装货槽 | 既有送灯/送帽界面视觉与热区一致，同时支持 3+ 码头及无滤镜独立实物贴图。 |
+| ☑ | M1-3 | 改造 `src/state.js` 与 `game.js` 按 `quest.mode` 数据驱动分派，消除 `quests[0]` 与 `voyage-3-frog-bag` 硬编码 | `tests/river-state.test.cjs` 与既有 `v1/v2/v3` 存档迁移全部通过；新增 `buildComboChoices` 单测通过。 |
+| ☑ | M1-4 | 泛化 `src/assessment.js` 组合评估函数并扩展 `src/parent-panel.js` 组合试次明细视图 | `evaluateCoveTrial` 向后兼容；支持码头组合装货与芦苇湾双场景证据展示。 |
 
 ## 三、阶段 2A（完结第 2 章 `ep2-1-bags-and-jackets`）
 

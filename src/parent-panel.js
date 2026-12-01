@@ -92,10 +92,10 @@
   }
 
   const list = document.createElement('ul');
-  const coveObservations = (state.observations || []).filter(r => r.challengeId && r.target && r.selected);
-  const coveTrials = Object.entries(state.commitments || {}).filter(([, trial]) => trial?.target && trial?.selected);
-  for(const [key, trial] of coveTrials){
-   const observed = coveObservations.find(r => r.questId === trial.questId && r.challengeId === trial.challengeId);
+  const comboObservations = (state.observations || []).filter(r => r.challengeId && r.target && r.selected);
+  const comboTrials = Object.entries(state.commitments || {}).filter(([, trial]) => trial?.target && trial?.selected);
+  for(const [key, trial] of comboTrials){
+   const observed = comboObservations.find(r => r.questId === trial.questId && r.challengeId === trial.challengeId);
    const li = document.createElement('li');
    const choices = (trial.candidates || []).map(candidate => candidate.color + ' ' + candidate.item).join('、') || '候选信息未保存';
    const selected = trial.selected.color + ' ' + trial.selected.item;
@@ -103,7 +103,7 @@
     ? '颜色和物品都不匹配'
     : trial.selected.color !== trial.target.color ? '颜色不匹配' : trial.selected.item !== trial.target.item ? '物品不匹配' : '颜色与物品匹配';
    const help = [trial.operationHelp && '操作帮助', trial.answerShown && '答案帮助', trial.repeat && '主动重听'].filter(Boolean);
-   li.textContent = '找包首次交还 · 留言目标 ' + trial.target.color + ' ' + trial.target.item + ' · 候选 ' + choices +
+   li.textContent = (trial.person ? ctx.residentZh(trial.person) + '首次装货' : '找包首次交还') + ' · 留言目标 ' + trial.target.color + ' ' + trial.target.item + ' · 候选 ' + choices +
     ' · ' + (trial.heard ? '留言已听完' : '留言未听完') + (trial.playbackFailed ? '，播放失败' : '') +
     ' · 首次选择 ' + selected + '，' + mismatch +
     ' · ' + (help.length ? help.join('、') : '无已记录帮助') +

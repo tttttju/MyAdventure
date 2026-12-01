@@ -9,7 +9,10 @@ const itemsMap = () => questData.items;
 const colorsMap = () => questData.colors;
 const activeQuest = () => GameState.activeQuest(state, questData);
 const peopleList = () => activeQuest().residents;
-const coveQuest = () => questData.quests.find(q => q.id === 'voyage-3-frog-bag');
+const questByMode = mode => questData.quests.find(q => q.mode === mode);
+const coveQuest = () => questByMode('reed_cove');
+const firstQuest = GameState.startQuest(questData);
+const syncPlaces = WorldView.mount($('world'), residentsMap());
 const colorList = () => activeQuest().colors;
 const residentName = id => residentsMap()[id]?.name || id;
 const residentZh = id => residentsMap()[id]?.zhName || id;
@@ -21,20 +24,13 @@ const other = person => peopleList().find(p => p !== person) || peopleList()[0];
 const drawColor = () => GameState.drawFrom(colorList());
 const fresh = () => GameState.fresh(questData);
 
-const accentKey = 'moonlight-post-accent';
-const accentNames = {'en-GB':'英式英语（默认）', 'en-US':'美式英语'};
-const voiceIndex = MoonlightData.voiceIndex;
-let selectedAccent = 'en-GB';
-try {
- const savedAccent = localStorage.getItem(accentKey);
- if(savedAccent && Object.hasOwn(accentNames, savedAccent)) selectedAccent = savedAccent;
-} catch {}
-const voiceAccent = () => voiceIndex.availableAccents.includes(selectedAccent) ? selectedAccent : voiceIndex.defaultAccent;
-const voiceUrl = key => key.startsWith('zh-') ? 'assets/voice/'+key+'.mp3' : 'assets/voice/'+voiceAccent()+'/'+key+'.mp3';
-
 const preview = new URLSearchParams(location.search).get('preview') === 'reed-cove';
 let {state, storageOK} = GameState.loadSave(questData, preview);
-let audio = null, note = '';
+let note = '';
+Object.defineProperties(window, {
+ audio:{get:() => GameAudio.current}, state:{get:() => state},
+ fresh:{value:fresh}, activeQuest:{value:activeQuest}
+});
 
 function store(){ storageOK = GameState.saveState(state, preview); }
 function event(type, details = {}){ state.memories.push({type, ...details, time: new Date().toISOString()}); }
@@ -45,18 +41,11 @@ function observe(skill, word, level, person){
  }));
 }
 const objectName = () => itemZh(state.item);
-function stopSound(){ if(audio){ audio.onended = audio.onerror = null; audio.pause(); audio = null; } }
+const stopSound = GameAudio.stop;
 function say(key, failed, finished){
- stopSound();
- const clip = new Audio(voiceUrl(key));
- audio = clip;
- clip.onended = () => { if(audio === clip){ audio = null; finished?.(); } };
- const onFailure = () => {
-  if(audio !== clip) return;
-  audio = null; failed?.(); note = '声音未能播放。请检查扬声器后重听。'; store(); render();
- };
- clip.onerror = onFailure;
- clip.play().catch(onFailure);
+ GameAudio.play(key, () => {
+  failed?.(); note = '声音未能播放。请检查扬声器后重听。'; store(); render();
+ }, finished);
 }
 function playLetter(person, repeat = false){
  state.sender = person;
@@ -77,10 +66,11 @@ function selectLetter(person){
 }
 function available(person){
  const q = activeQuest();
+ if(!q.residents.includes(person)) return false;
  return q.mode === 'review_single' ? person === state.reviewPerson : !state.lit.includes(person);
 }
 function commitCargo(person){
- const legacy = ['voyage-1-lamps','voyage-2-hats'].includes(state.questId);
+ const legacy = activeQuest().legacyCommitment === true;
  const key = legacy ? state.item + '-' + person : state.questId + ':' + person;
  if(state.commitments[key]) return;
  const trial = {
@@ -129,14 +119,20 @@ function deliver(){
  const q = activeQuest();
  if(q.lightsHouses){
   if(!state.lit.includes(p)) state.lit.push(p);
-  if(state.lit.length === q.residents.length) state.postDay = GameState.dateKey();
+  if(state.lit.length === q.residents.length){ state.postDay = GameState.dateKey(); finishQuest(); }
  } else if(q.mode === 'review_single'){
-  state.reviewDone = true;
+  state.reviewDone = true; finishQuest();
   state.reviewPerson = p;
   state.hatColor = state.requests[p];
  }
  const finalLamp = q.lightsHouses && state.lit.length === q.residents.length;
  say(p + '-thanks', null, () => say(finalLamp ? coveQuest().voices.night : 'guide-thanks')); update();
+}
+function finishQuest(){
+ if(!state.completedQuests.includes(state.questId)) state.completedQuests.push(state.questId);
+}
+function unlock(quest){
+ state.unlockedResidents = [...new Set([...state.unlockedResidents, ...quest.residents])];
 }
 function home(){
  const q = activeQuest();
@@ -145,8 +141,8 @@ function home(){
  state.dest = null; state.sender = null; state.cargo = null; state.speechHelp = 0; note = ''; update(); say('guide-' + state.phase);
 }
 function review(){
- const reviewQuest = questData.quests.find(q => q.mode === 'review_single') || questData.quests[1];
- const firstItem = questData.quests[0].item;
+ const reviewQuest = questByMode('review_single');
+ const firstItem = firstQuest.item;
  const priorTrials = state.observations.filter(r => r.skill === 'listen' && r.item === firstItem);
  const trial = priorTrials.find(r => r.level !== 'independent') || priorTrials[0];
  const p = trial ? other(trial.person) : GameState.drawFrom(reviewQuest.residents);
@@ -167,7 +163,7 @@ function introduceFrog(){
  const hat = state.memories.filter(row => row.type === 'delivery' && row.item === 'hat').at(-1);
  state.reviewPerson = hat?.person || state.reviewPerson;
  state.hatColor = hat?.color || state.hatColor || state.requests[state.reviewPerson];
- state.questId = quest.id; state.item = quest.item; state.phase = 'intro';
+ unlock(quest); state.questId = quest.id; state.item = quest.item; state.phase = 'intro';
  state.dest = state.sender = state.cargo = null;
  note = ''; update(); say(quest.voices.intro[state.reviewPerson]);
 }
@@ -222,7 +218,7 @@ function confirmReturn(id){
 function openInvitation(){
  if(state.phase !== 'cove' || !state.cove?.returned || state.invitationOpened) return;
  stopSound(); state.invitationOpened = true; state.phase = 'invitation';
- event('bird_invitation'); note = ''; update(); say(activeQuest().voices.reveal);
+ finishQuest(); event('bird_invitation'); note = ''; update(); say(activeQuest().voices.reveal);
 }
 
 let mountedCove = null;
@@ -356,7 +352,7 @@ function renderPhaseCopy(){
 function render(){
  renderPhaseCopy();
  $('status').textContent = storageOK ? note : '浏览器无法保存，当前进度仅在本页有效。';
- const totalHouses = questData.quests[0].residents.length;
+ const totalHouses = firstQuest.residents.length;
  $('count').textContent = state.lit.length + ' / ' + totalHouses + ' lit';
  $('choices').replaceChildren();
  $('answerHint').hidden = !['load','route'].includes(state.phase) && !(state.phase === 'cove' && !state.cove.returned);
@@ -398,26 +394,19 @@ function render(){
  const locNames = {home:'Post Office', bridge:'Moon Bridge', under:'Moon Bridge'};
  for(const [id, r] of Object.entries(residentsMap())) locNames[id] = r.place;
  $('location').textContent = '◇  ' + (locNames[pos] || pos);
- for(const p of questData.quests[0].residents){
-  $('world').classList.toggle(p + '-lit', state.lit.includes(p));
-  const el = document.querySelector('.place.' + p);
-  if(el){ el.classList.toggle('lit', state.lit.includes(p)); el.classList.toggle('active', p === state.dest); }
- }
+ syncPlaces(state, peopleList());
  if(state.phase === 'mail'){
   for(const p of peopleList().filter(available)){
    choose(residentName(p) + '’s letter', () => selectLetter(p), 'letter', face(p) + icon('mail') + '<span>' + residentName(p) + '’s letter</span>');
   }
  } else if(state.phase === 'load'){
-  for(const [index, c] of state.order.entries()){
-   const dockButton = $('dockGoods').children[index];
-   if(dockButton){
-    dockButton.setAttribute('aria-label', 'Load ' + c + ' ' + state.item + ' at the dock');
-    dockButton.className = state.exposed[state.sender] && state.requests[state.sender] === c ? 'revealed' : '';
-    dockButton.innerHTML = cargoArt(c);
-    dockButton.onclick = () => loadCargo(c);
-   }
-   const label = (colorsMap()[c]?.name || c) + ' ' + state.item;
-   const el = choose(label, () => loadCargo(c), state.cargo === c ? 'selected' : '', cargoArt(c) + label + (state.exposed[state.sender] && state.requests[state.sender] === c ? ' ☜' : ''));
+  const goods = state.order.map(c => ({
+   id:c, label:c + ' ' + state.item, art:cargoArt(c), revealed:state.exposed[state.sender] && state.requests[state.sender] === c
+  }));
+  WorldView.dock($('dockGoods'), goods, loadCargo);
+  for(const {id:c, label:name, art, revealed} of goods){
+   const label = name[0].toUpperCase() + name.slice(1);
+   const el = choose(label, () => loadCargo(c), state.cargo === c ? 'selected' : '', art + label + (revealed ? ' ☜' : ''));
    el.draggable = true; el.ondragstart = e => e.dataTransfer.setData('text/plain', c);
   }
   choose('Set sail', sail, 'primary').disabled = !state.cargo;
@@ -462,7 +451,7 @@ function renderStoryArt(){
  const q = coveQuest();
  const world = $('world');
  const strap = $('reedStrap');
- const finalLight = activeQuest().lightsHouses && state.lit.length === questData.quests[0].residents.length;
+ const finalLight = activeQuest().lightsHouses && state.lit.length === firstQuest.residents.length;
  strap.hidden = !(q && finalLight && ['thanks','strap'].includes(state.phase));
  if(!strap.hidden) strap.querySelector('img').src = q.art.strap;
  const glow = $('riverLight');
@@ -518,10 +507,8 @@ function openAdultPanel(){
   recordEvent: event,
   closeDialog: () => $('dialog').close(),
   availablePeople: () => peopleList().filter(available),
-  accentNames,
-  availableAccents: () => voiceIndex.availableAccents,
-  currentAccent: voiceAccent,
-  setAccent: code => { selectedAccent = code; try { localStorage.setItem(accentKey, selectedAccent); } catch {} },
+  accentNames:GameAudio.accentNames, availableAccents:GameAudio.availableAccents,
+  currentAccent:GameAudio.accent, setAccent:GameAudio.setAccent,
   dateKey: GameState.dateKey
  });
 }

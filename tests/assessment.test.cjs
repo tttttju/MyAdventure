@@ -118,3 +118,7 @@ assert.equal(baselineSummary.plannedCount, 6, 'Baseline quest fixture should ret
 assert.equal(summary.totalStarters, startersVocab.totalWords);
 
 console.log('PASS: state, legacy migration, listening evaluation, and Starters progress summary');
+
+const diagonal = {...coveTrial, candidates:[coveTrial.target, {id:'blue-hat',color:'blue',item:'hat'}]};
+assert.equal(Assessment.evaluateComboTrial(diagonal), null);
+assert.equal(Assessment.evaluateComboTrial({...coveTrial, person:'bird'}).person, 'bird');
