@@ -147,10 +147,13 @@ window.ReedCove = (() => {
       card.hidden = !opened;
       give.hidden = accepted || !state.heldId || !near(dock);
       frog.setAttribute('aria-label', near(dock) ? 'Hear Frog’s message' : 'Approach Frog');
-      frogBadge.textContent = state.heldId && !near(dock) ? '🫴' : '🔊';
+      if (scene.dataset.reaction === 'retry') frogBadge.textContent = '🙅';
+      else frogBadge.textContent = state.heldId && !near(dock) ? '🫴' : '🔊';
+      frog.disabled = accepted;
       scene.dataset.route = state.route || 'dock';
       scene.dataset.moving = String(Boolean(timer));
       player.style.left = state.x + '%';
+      player.dataset.facing = state.facing === -1 ? 'left' : 'right';
       player.style.setProperty('--face', state.facing);
       shore.hidden = accepted || state.route === 'shore' || !near(dock);
       boat.hidden = accepted || state.route === 'boat' || !near(dock);
@@ -201,6 +204,7 @@ window.ReedCove = (() => {
 
     function travel(x, route = 'shore') {
       if (accepted || !enabled()) return;
+      delete scene.dataset.reaction;
       state.route ||= route;
       goal = Math.min(lastStop, Math.max(dock, x));
       if (Math.abs(goal - state.x) < .5) { stop(); publish(); return; }
