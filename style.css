@@ -102,3 +102,8 @@ dialog::backdrop{background:#16362763;backdrop-filter:blur(3px)}
 #reedCove{inset:0;z-index:3}
 #reedCove .reed-cove,#reedCove .rc-field{height:100%}
 .world.in-cove{min-height:max(270px,42svh)}
+/* Keep the touch targets still while the hand and bag clasp invite a tap. */
+#reedCove [data-action="give"],#reedCove [data-action="open-bag"]{animation:none}
+@media(prefers-reduced-motion:no-preference){
+ #reedCove .rc-palm,#reedCove .rc-tab{animation:rc-beckon 1.8s ease-in-out infinite}
+}

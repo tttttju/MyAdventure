@@ -46,6 +46,22 @@ async function checkStartup(browser, url, seed){
     await page.unroute(route); await page.locator('[data-action="frog"]').click();
     await page.waitForFunction(()=>state.cove.heard);
     assert.equal(await page.evaluate(()=>state.cove.plays),2);
+    // Replay recovered the message. Confirm the held blue bag before trying red.
+    const give = page.locator('[data-action="give"]');
+    await give.click();
+    const find = page.locator('[data-action="find-red-bag"]');
+    await find.click();
+    await page.waitForFunction(()=>document.querySelector('[data-action="find-red-bag"]').dataset.near === 'true');
+    await find.click(); await page.locator('[data-action="frog"]').click();
+    await give.click(); await page.locator('[data-action="open-bag"]').click();
+    const end = await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),SAVE_KEY);
+    const first = end.commitments[quest.id + ':' + quest.challengeId];
+    assert.equal(first.target.id,'red-bag');
+    assert.equal(first.selected.id,'blue-bag');
+    assert.equal(first.repeat,true);
+    assert.deepEqual(end.observations.map(r=>r.level),['incorrect']);
+    assert.deepEqual(end.memories.filter(e=>e.type==='cove_return').map(e=>e.correct),[false,true]);
+    assert.equal(end.invitationOpened,true);
    }
   }
   await page.goto(url+'?preview=reed-cove'); await play.click();
