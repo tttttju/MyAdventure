@@ -58,7 +58,7 @@
       "zhTitle": "风里的衣箱",
       "startersThemes": ["At the clothes shop", "At the zoo"],
       "previousHook": "The friend who received the hat meets the post boat wearing it and introduces Frog, who has lost his bag.",
-      "worldChange": "Frog opens his recovered bag. Inside is a birthday invitation for Bird. The trip to Bird's Nest is planned.",
+      "worldChange": "Bird receives the birthday invitation at her nest. Bird and Frog receive their yellow or green parcels, ready for the festival.",
       "unlocks": ["dock-frog", "dock-bird", "ch3-animal-docks"],
       "episodes": [
         {
@@ -66,15 +66,15 @@
           "order": 1,
           "title": "Bags and Jackets",
           "zhTitle": "书包与外套",
-          "status": "in_progress",
+          "status": "playable",
           "questId": "voyage-3-frog-bag",
           "segments": [
             { "id": "frog-bag", "status": "playable", "questId": "voyage-3-frog-bag", "endsAt": "bird-invitation" },
-            { "id": "bird-delivery", "status": "planned", "questId": null },
-            { "id": "jackets", "status": "planned", "questId": null, "newVocab": ["jacket", "yellow", "green"] }
+            { "id": "bird-delivery", "status": "playable", "questId": "voyage-4-bird-invitation" },
+            { "id": "jackets", "status": "playable", "questId": "voyage-5-jackets", "newVocab": ["jacket", "yellow", "green"], "reviewVocab": ["bag", "bird", "frog"] }
           ],
           "mechanic": "listen_color_plus_item",
-          "newVocab": ["frog", "bird", "bag"],
+          "newVocab": ["frog", "bird", "bag", "jacket", "yellow", "green"],
           "reviewVocab": ["blue", "red", "hat"],
           "letterExample": "My red bag!",
           "replyPreview": "A birthday letter for Bird!"

@@ -41,3 +41,29 @@ assert.deepEqual(fresh(quests).completedQuests, []);
 assert.deepEqual(fresh(quests).comboChoices, {});
 assert.equal(resume(fixtures.v3).birdInvited, false);
 assert.deepEqual(fresh({...quests, quests:[...quests.quests].reverse()}).unlockedResidents, ['duck','bear']);
+
+const parcel = quests.quests.find(q => q.mode === 'fixed_parcel');
+const jackets = quests.quests.find(q => q.mode === 'combo_delivery');
+const {startDelivery} = require('../src/state.js');
+const sent = startDelivery(fresh(quests),parcel);
+assert.equal(sent.phase,'bridge');
+assert.equal(sent.cargo,parcel.item);
+assert(sent.unlockedResidents.includes('bird'));
+assert.deepEqual(sent.observations,[]);
+const pairs = new Set();
+const random = Math.random;
+try {
+ for(let bird=0; bird<4; bird++) for(let frog=0; frog<4; frog++){
+  // Each target is followed by distractor sampling and the layout shuffle.
+  const sequence = [(bird+.5)/4,.3,.3,.3,.3,(frog+.5)/4,.7,.7,.7,.7];
+  Math.random = () => sequence.shift() ?? .5;
+  const run = startDelivery(sent,jackets);
+  pairs.add(run.requests.bird + '/' + run.requests.frog);
+  assert.deepEqual(resume(JSON.parse(JSON.stringify(run))).comboChoices,run.comboChoices);
+  for(const person of jackets.residents){
+   assert.equal(run.comboChoices[person].length,3);
+   assert(run.comboChoices[person].some(c=>c.id === run.requests[person]));
+  }
+ }
+} finally { Math.random = random; }
+assert.equal(pairs.size,16);

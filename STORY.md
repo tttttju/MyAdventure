@@ -1,6 +1,6 @@
 # 糖糖的月光森林 · 连续剧情设计（Story Bible）
 
-> 状态：V1.0 · 日期：2026-11-30  
+> 状态：V1.1 · 日期：2026-12-01
 > 结构化数据文件：[data/story.json](data/story.json)（与 [data/quests.json](data/quests.json)、[data/starters-vocab.json](data/starters-vocab.json) 联动）  
 > 核心原则：沿用 [DESIGN.md](DESIGN.md) 的 **“英语即信息”** 与 **“世界持久化”**——每一章的送信都会真实改变月光森林的样子，旧角色和旧词汇在后续章节自然回归。
 
@@ -59,10 +59,12 @@
 | 次日送帽后 | 收帽人戴上同一色的帽子迎船。鸭从水里探头，熊从岸边走来。两人都说清青蛙丢了什么，接任务无需昨夜的发现。 | `{duck,bear}-{red,blue}-hat` · `duck-intro-frog` “I swam past Frog. He lost his bag! There's a surprise inside.” / `bear-intro-frog` “Frog came to my door. He can't find his bag! What's inside?” |
 | 芦苇湾 | 青蛙摊开空手，声音从青蛙处发出。两条路都能到同一片芦苇。走近、拿起、换掉都不判题。错交时青蛙轻轻摇头，把物件递回来。 | `reed-cove`、`frog`、`{red,blue}-{bag,hat}` · `frog-red-bag` “My red bag!” / `frog-blue-bag` “My blue bag!” |
 | 亲手拆信 | 青蛙解开包扣。孩子打开露出的一角折纸，上面有圆翅膀、短鸟喙的小鸟和一块插着蜡烛的蛋糕。小鸟还在对岸等第一封生日信。 | `bird-invitation` · `bird-letter` “A birthday letter for Bird! Can we take it to her?” |
+| 送信到小鸟巢 | 孩子把请柬挂在船头，过桥到 Bird’s Nest。小鸟收到邀请，也带来了新难题：风把衣物吹散了。 | `bird`、`bird-invitation` · `bird-invited` |
+| 风里的包裹 | 小鸟和青蛙分别来信，孩子在码头听颜色和物品，选货后过桥。两份包裹都送达后，手帐留下各自的回信。 | `{yellow,green}-{jacket,bag}` · “A green bag, please.” |
 
 找包动作音按步骤成对提供。英文 `cove-approach` “Tap the bank or the boat. Go to the reeds.”、`cove-pickup` “Come close. Tap one to pick it up.”、`cove-return` “Go back to Frog. Tap to give it to him.”；中文 `zh-cove-approach` “点岸边或小船，靠近芦苇。”、`zh-cove-pickup` “走近，点一下拿起来。也可以换一件。”、`zh-cove-return` “回到青蛙身边，点交还，把手里的东西给他。”。答案音 `zh-red-bag` / `zh-blue-bag` 单独播放“青蛙要找红色的包。”或“青蛙要找蓝色的包。”。
 
-本轮剧情止于看见邀请函。给小鸟送信、找外套和其它节庆服装仍待开发。图片键对应 `assets/art/<键>.webp`，英文语音对应 `assets/voice/<开放口音>/<键>.mp3`，中文对应 `assets/voice/<键>.mp3`。
+第 2 章第一节《书包与外套》的三段航程均可游玩。第二节的鞋袜、礼服和更多颜色留待家庭试玩后排期。图片键对应 `assets/art/<键>.webp`，英文语音对应 `assets/voice/<开放口音>/<键>.mp3`，中文对应 `assets/voice/<键>.mp3`。
 
 ## 四、剧情与课程的文件化管理体系
 
