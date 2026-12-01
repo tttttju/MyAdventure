@@ -13,6 +13,56 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def festival_sprite(draw, item, fabric, ink):
+    if item == "dress":
+        draw.polygon([(91, 27), (110, 24), (116, 43), (140, 43), (146, 24), (165, 27),
+                      (161, 70), (148, 103), (203, 208), (177, 215), (156, 209),
+                      (133, 217), (108, 210), (83, 214), (54, 207), (108, 103),
+                      (95, 70)], fill=fabric, outline=ink, width=6)
+        draw.line((106, 102, 150, 102), fill=ink, width=5)
+        draw.line((120, 115, 99, 192), fill=ink, width=3)
+    elif item == "shirt":
+        draw.polygon([(94, 43), (111, 38), (143, 38), (162, 43), (208, 75),
+                      (184, 110), (162, 97), (166, 199), (88, 199), (91, 97),
+                      (69, 110), (46, 75)], fill=fabric, outline=ink, width=6)
+        draw.line([(108, 41), (119, 66), (128, 52), (139, 66), (148, 41)], fill=ink, width=4)
+        draw.line((128, 53, 128, 195), fill=ink, width=3)
+        for y in (83, 111, 139, 167):
+            draw.ellipse((133, y, 138, y+5), fill=ink)
+    elif item == "skirt":
+        draw.polygon([(86, 65), (167, 65), (204, 181), (188, 190), (168, 185),
+                      (149, 192), (126, 185), (105, 193), (84, 185), (65, 190),
+                      (49, 182)], fill=fabric, outline=ink, width=6)
+        draw.line((83, 82, 170, 82), fill=ink, width=5)
+        for x, dx in [(101, -15), (128, 0), (153, 15)]:
+            draw.line((x, 89, x+dx, 175), fill=ink, width=4)
+    elif item == "glasses":
+        draw.line([(30, 121), (17, 81), (34, 80)], fill=ink, width=9)
+        draw.line([(222, 121), (237, 81), (220, 80)], fill=ink, width=9)
+        draw.arc((101, 108, 153, 152), 198, 342, fill=ink, width=12)
+        for x in (23, 134):
+            box = (x, 91, x+97, 170)
+            draw.rounded_rectangle(box, radius=32, outline=ink, width=18)
+            draw.rounded_rectangle((x+3,94,x+94,167), radius=30, outline=fabric, width=12)
+    elif item == "sock":
+        for x, y in ((90, 37), (43, 68)):
+            points = [(x+38,y), (x+91,y), (x+89,y+92), (x+77,y+105),
+                      (x+26,y+137), (x+6,y+133), (x,y+119), (x+5,y+104), (x+39,y+78)]
+            draw.polygon(points, fill=fabric, outline=ink, width=5)
+            draw.line((x+38,y+15,x+90,y+15), fill=ink, width=4)
+    elif item == "shoe":
+        for x, y in ((64, 54), (28, 114)):
+            points = [(x,y+56),(x+4,y+15),(x+29,y+24),(x+43,y+22),(x+57,y+4),
+                      (x+74,y+3),(x+99,y+34),(x+138,y+40),(x+150,y+52),
+                      (x+149,y+65),(x+136,y+73),(x+10,y+73)]
+            draw.polygon(points, fill=fabric, outline=ink, width=5)
+            draw.line((x+4,y+58,x+146,y+58), fill=ink, width=4)
+            for offset in (0, 12, 24):
+                draw.line((x+57+offset,y+19+offset//2,x+71+offset,y+13+offset//2), fill=ink, width=4)
+    else:
+        raise ValueError("Unknown festival item " + item)
+
+
 def sprite(key, output):
     image = Image.new("RGBA", (256, 256))
     draw = ImageDraw.Draw(image)
@@ -29,8 +79,9 @@ def sprite(key, output):
         draw.ellipse((181, 68, 186, 73), fill="white")
     else:
         color, item = key.split("-")
-        fabric = {"yellow": "#f4bf35", "green": "#42a66a"}[color]
-        trim = {"yellow": "#ffe398", "green": "#97d4a0"}[color]
+        fabric = {"yellow": "#f4bf35", "green": "#42a66a", "pink": "#ef86ab", "purple": "#9865c4",
+                  "orange": "#f49436", "brown": "#935c3e", "black": "#383846", "white": "#fcfaf1"}[color]
+        trim = {"yellow": "#ffe398", "green": "#97d4a0"}.get(color)
         if item == "jacket":
             draw.polygon([(83, 45), (104, 38), (151, 38), (176, 45), (231, 136),
                           (196, 159), (170, 121), (175, 213), (81, 213),
@@ -39,12 +90,14 @@ def sprite(key, output):
             draw.line((128, 70, 128, 208), fill=ink, width=5)
             for x in (88, 139):
                 draw.rounded_rectangle((x, 154, x + 28, 183), radius=5, fill=trim, outline=ink, width=3)
-        else:
+        elif item == "bag":
             draw.rounded_rectangle((99, 33, 157, 85), radius=19, outline=ink, width=11)
             draw.rounded_rectangle((52, 62, 204, 215), radius=31, fill=fabric, outline=ink, width=7)
             draw.rounded_rectangle((58, 68, 198, 129), radius=21, fill=trim, outline=ink, width=4)
             draw.rounded_rectangle((80, 145, 176, 198), radius=12, fill=fabric, outline=ink, width=5)
             draw.line((88, 159, 168, 159), fill=ink, width=4)
+        else:
+            festival_sprite(draw, item, fabric, "#272434")
     image.crop(image.getbbox()).save(output, "WEBP", lossless=True)
 
 

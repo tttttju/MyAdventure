@@ -150,6 +150,54 @@ window.MoonlightData = {
     "vocabWord": "green",
     "inStarters": true,
     "pigment": "#459768"
+   },
+   "pink": {
+    "id": "pink",
+    "name": "Pink",
+    "zhName": "粉",
+    "vocabWord": "pink",
+    "inStarters": true,
+    "pigment": "#ef86ab"
+   },
+   "purple": {
+    "id": "purple",
+    "name": "Purple",
+    "zhName": "紫",
+    "vocabWord": "purple",
+    "inStarters": true,
+    "pigment": "#9865c4"
+   },
+   "orange": {
+    "id": "orange",
+    "name": "Orange",
+    "zhName": "橙",
+    "vocabWord": "orange",
+    "inStarters": true,
+    "pigment": "#f49436"
+   },
+   "brown": {
+    "id": "brown",
+    "name": "Brown",
+    "zhName": "棕",
+    "vocabWord": "brown",
+    "inStarters": true,
+    "pigment": "#935c3e"
+   },
+   "black": {
+    "id": "black",
+    "name": "Black",
+    "zhName": "黑",
+    "vocabWord": "black",
+    "inStarters": true,
+    "pigment": "#383846"
+   },
+   "white": {
+    "id": "white",
+    "name": "White",
+    "zhName": "白",
+    "vocabWord": "white",
+    "inStarters": true,
+    "pigment": "#fcfaf1"
    }
   },
   "items": {
@@ -196,6 +244,54 @@ window.MoonlightData = {
     "art": "assets/art/bird-invitation.webp",
     "inStarters": false,
     "reply": "I’ll come to the birthday festival!"
+   },
+   "dress": {
+    "id": "dress",
+    "name": "dress",
+    "zhName": "连衣裙",
+    "vocabWord": "dress",
+    "inStarters": true,
+    "art": "assets/art/pink-dress.webp"
+   },
+   "shirt": {
+    "id": "shirt",
+    "name": "shirt",
+    "zhName": "衬衫",
+    "vocabWord": "shirt",
+    "inStarters": true,
+    "art": "assets/art/pink-shirt.webp"
+   },
+   "shoe": {
+    "id": "shoe",
+    "name": "shoes",
+    "zhName": "鞋",
+    "vocabWord": "shoe",
+    "inStarters": true,
+    "art": "assets/art/orange-shoe.webp"
+   },
+   "sock": {
+    "id": "sock",
+    "name": "socks",
+    "zhName": "袜子",
+    "vocabWord": "sock",
+    "inStarters": true,
+    "art": "assets/art/orange-sock.webp"
+   },
+   "skirt": {
+    "id": "skirt",
+    "name": "skirt",
+    "zhName": "半身裙",
+    "vocabWord": "skirt",
+    "inStarters": true,
+    "art": "assets/art/black-skirt.webp"
+   },
+   "glasses": {
+    "id": "glasses",
+    "name": "glasses",
+    "zhName": "眼镜",
+    "vocabWord": "glasses",
+    "inStarters": true,
+    "art": "assets/art/black-glasses.webp"
    }
   },
   "quests": [
@@ -411,6 +507,320 @@ window.MoonlightData = {
      "complete": "jackets-complete",
      "zhComplete": "zh-jackets-complete"
     }
+   },
+   {
+    "id": "voyage-6-costumes",
+    "episodeId": "ep2-2-festival-outfits",
+    "name": "Costume letters",
+    "entryLabel": "Open costume letters",
+    "mode": "combo_delivery",
+    "item": "dress",
+    "residents": [
+     "bird",
+     "frog"
+    ],
+    "colors": [
+     "pink",
+     "purple"
+    ],
+    "targetItems": [
+     "dress",
+     "shirt"
+    ],
+    "candidates": [
+     {
+      "id": "pink-dress",
+      "color": "pink",
+      "item": "dress",
+      "art": "assets/art/pink-dress.webp"
+     },
+     {
+      "id": "pink-shirt",
+      "color": "pink",
+      "item": "shirt",
+      "art": "assets/art/pink-shirt.webp"
+     },
+     {
+      "id": "purple-dress",
+      "color": "purple",
+      "item": "dress",
+      "art": "assets/art/purple-dress.webp"
+     },
+     {
+      "id": "purple-shirt",
+      "color": "purple",
+      "item": "shirt",
+      "art": "assets/art/purple-shirt.webp"
+     },
+     {
+      "id": "yellow-dress",
+      "color": "yellow",
+      "item": "dress",
+      "art": "assets/art/yellow-dress.webp"
+     },
+     {
+      "id": "yellow-shirt",
+      "color": "yellow",
+      "item": "shirt",
+      "art": "assets/art/yellow-shirt.webp"
+     }
+    ],
+    "voices": {
+     "messages": {
+      "bird": {
+       "pink-dress": "bird-pink-dress",
+       "pink-shirt": "bird-pink-shirt",
+       "purple-dress": "bird-purple-dress",
+       "purple-shirt": "bird-purple-shirt"
+      },
+      "frog": {
+       "pink-dress": "frog-pink-dress",
+       "pink-shirt": "frog-pink-shirt",
+       "purple-dress": "frog-purple-dress",
+       "purple-shirt": "frog-purple-shirt"
+      }
+     },
+     "answers": {
+      "pink-dress": "zh-pink-dress",
+      "pink-shirt": "zh-pink-shirt",
+      "purple-dress": "zh-purple-dress",
+      "purple-shirt": "zh-purple-shirt"
+     },
+     "destinations": {
+      "bird": "bird",
+      "frog": "frog"
+     },
+     "thanks": {
+      "bird": "bird-thanks",
+      "frog": "frog-thanks"
+     },
+     "load": "combo-load",
+     "zhLoad": "zh-combo-load",
+     "mail": "costumes-mail",
+     "zhMail": "zh-costumes-mail",
+     "complete": "costumes-complete",
+     "zhComplete": "zh-costumes-complete"
+    },
+    "mailCopy": [
+     "Costume letters",
+     "Bird and Frog need clothes for the festival show.",
+     "小鸟和青蛙要为庆典表演准备衣服。"
+    ],
+    "completeCopy": [
+     "Costumes delivered!",
+     "The costumes are packed! Next we need shoes and socks.",
+     "演出服装好了，再给朋友们送鞋袜吧。"
+    ],
+    "nextQuest": "voyage-7-dance-shoes"
+   },
+   {
+    "id": "voyage-7-dance-shoes",
+    "episodeId": "ep2-2-festival-outfits",
+    "name": "Shoes for the dance",
+    "entryLabel": "Open dance letters",
+    "mode": "combo_delivery",
+    "item": "shoe",
+    "residents": [
+     "bird",
+     "frog"
+    ],
+    "colors": [
+     "orange",
+     "brown"
+    ],
+    "targetItems": [
+     "shoe",
+     "sock"
+    ],
+    "candidates": [
+     {
+      "id": "orange-shoe",
+      "color": "orange",
+      "item": "shoe",
+      "art": "assets/art/orange-shoe.webp"
+     },
+     {
+      "id": "orange-sock",
+      "color": "orange",
+      "item": "sock",
+      "art": "assets/art/orange-sock.webp"
+     },
+     {
+      "id": "brown-shoe",
+      "color": "brown",
+      "item": "shoe",
+      "art": "assets/art/brown-shoe.webp"
+     },
+     {
+      "id": "brown-sock",
+      "color": "brown",
+      "item": "sock",
+      "art": "assets/art/brown-sock.webp"
+     },
+     {
+      "id": "green-shoe",
+      "color": "green",
+      "item": "shoe",
+      "art": "assets/art/green-shoe.webp"
+     },
+     {
+      "id": "green-sock",
+      "color": "green",
+      "item": "sock",
+      "art": "assets/art/green-sock.webp"
+     }
+    ],
+    "voices": {
+     "messages": {
+      "bird": {
+       "orange-shoe": "bird-orange-shoe",
+       "orange-sock": "bird-orange-sock",
+       "brown-shoe": "bird-brown-shoe",
+       "brown-sock": "bird-brown-sock"
+      },
+      "frog": {
+       "orange-shoe": "frog-orange-shoe",
+       "orange-sock": "frog-orange-sock",
+       "brown-shoe": "frog-brown-shoe",
+       "brown-sock": "frog-brown-sock"
+      }
+     },
+     "answers": {
+      "orange-shoe": "zh-orange-shoe",
+      "orange-sock": "zh-orange-sock",
+      "brown-shoe": "zh-brown-shoe",
+      "brown-sock": "zh-brown-sock"
+     },
+     "destinations": {
+      "bird": "bird",
+      "frog": "frog"
+     },
+     "thanks": {
+      "bird": "bird-thanks",
+      "frog": "frog-thanks"
+     },
+     "load": "combo-load",
+     "zhLoad": "zh-combo-load",
+     "mail": "dance-shoes-mail",
+     "zhMail": "zh-dance-shoes-mail",
+     "complete": "dance-shoes-complete",
+     "zhComplete": "zh-dance-shoes-complete"
+    },
+    "mailCopy": [
+     "Shoes for the dance",
+     "Our dancers need their shoes and socks.",
+     "舞会要开始了，听听两位朋友各缺什么。"
+    ],
+    "completeCopy": [
+     "Ready to dance!",
+     "Our feet are ready to dance! One last mailbag.",
+     "鞋袜齐了，还有最后一袋信。"
+    ],
+    "nextQuest": "voyage-8-festival-finale"
+   },
+   {
+    "id": "voyage-8-festival-finale",
+    "episodeId": "ep2-2-festival-outfits",
+    "name": "The last festival mailbag",
+    "entryLabel": "Open the last mailbag",
+    "mode": "combo_delivery",
+    "item": "skirt",
+    "residents": [
+     "bird",
+     "frog"
+    ],
+    "colors": [
+     "black",
+     "white"
+    ],
+    "targetItems": [
+     "skirt",
+     "glasses"
+    ],
+    "candidates": [
+     {
+      "id": "black-skirt",
+      "color": "black",
+      "item": "skirt",
+      "art": "assets/art/black-skirt.webp"
+     },
+     {
+      "id": "black-glasses",
+      "color": "black",
+      "item": "glasses",
+      "art": "assets/art/black-glasses.webp"
+     },
+     {
+      "id": "white-skirt",
+      "color": "white",
+      "item": "skirt",
+      "art": "assets/art/white-skirt.webp"
+     },
+     {
+      "id": "white-glasses",
+      "color": "white",
+      "item": "glasses",
+      "art": "assets/art/white-glasses.webp"
+     },
+     {
+      "id": "yellow-skirt",
+      "color": "yellow",
+      "item": "skirt",
+      "art": "assets/art/yellow-skirt.webp"
+     },
+     {
+      "id": "yellow-glasses",
+      "color": "yellow",
+      "item": "glasses",
+      "art": "assets/art/yellow-glasses.webp"
+     }
+    ],
+    "voices": {
+     "messages": {
+      "bird": {
+       "black-skirt": "bird-black-skirt",
+       "black-glasses": "bird-black-glasses",
+       "white-skirt": "bird-white-skirt",
+       "white-glasses": "bird-white-glasses"
+      },
+      "frog": {
+       "black-skirt": "frog-black-skirt",
+       "black-glasses": "frog-black-glasses",
+       "white-skirt": "frog-white-skirt",
+       "white-glasses": "frog-white-glasses"
+      }
+     },
+     "answers": {
+      "black-skirt": "zh-black-skirt",
+      "black-glasses": "zh-black-glasses",
+      "white-skirt": "zh-white-skirt",
+      "white-glasses": "zh-white-glasses"
+     },
+     "destinations": {
+      "bird": "bird",
+      "frog": "frog"
+     },
+     "thanks": {
+      "bird": "bird-thanks",
+      "frog": "frog-thanks"
+     },
+     "load": "combo-load",
+     "zhLoad": "zh-combo-load",
+     "mail": "festival-finale-mail",
+     "zhMail": "zh-festival-finale-mail",
+     "complete": "festival-finale-complete",
+     "zhComplete": "zh-festival-finale-complete"
+    },
+    "mailCopy": [
+     "The last festival mailbag",
+     "Two letters left before the festival.",
+     "庆典前还有两封信，听一听要送什么。"
+    ],
+    "completeCopy": [
+     "The festival wardrobe is ready!",
+     "Now we are ready for the festival! Friends are waving upriver.",
+     "庆典服饰送齐了！看，上游的朋友在招手。"
+    ]
    }
   ]
  },

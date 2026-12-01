@@ -253,6 +253,150 @@
       "max_size": 512,
       "prompt": "One green bag school backpack with top loop, rounded flap and a front pocket. Center the whole object, saturated unmistakable fabric color, no wearer, no letters, clear silhouette at icon size.",
       "placeholder": true
+    },
+    {
+      "key": "pink-dress",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate a sleeveless party dress with a fitted bodice, waist ribbon and flared full skirt. Use unmistakably pink material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "pink-shirt",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate one collared short-sleeve button-front shirt with a straight hem. Use unmistakably pink material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "purple-dress",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate a sleeveless party dress with a fitted bodice, waist ribbon and flared full skirt. Use unmistakably purple material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "purple-shirt",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate one collared short-sleeve button-front shirt with a straight hem. Use unmistakably purple material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "yellow-dress",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate a sleeveless party dress with a fitted bodice, waist ribbon and flared full skirt. Use unmistakably yellow material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "yellow-shirt",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate one collared short-sleeve button-front shirt with a straight hem. Use unmistakably yellow material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "orange-shoe",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate a pair of low lace-up dancing shoes seen from the side, distinct toe caps, both shoes visible. Use unmistakably orange material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "orange-sock",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate two matching soft socks with ribbed cuffs and rounded heels and toes, the pair clearly visible. Use unmistakably orange material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "brown-shoe",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate a pair of low lace-up dancing shoes seen from the side, distinct toe caps, both shoes visible. Use unmistakably brown material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "brown-sock",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate two matching soft socks with ribbed cuffs and rounded heels and toes, the pair clearly visible. Use unmistakably brown material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "green-shoe",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate a pair of low lace-up dancing shoes seen from the side, distinct toe caps, both shoes visible. Use unmistakably green material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "green-sock",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate two matching soft socks with ribbed cuffs and rounded heels and toes, the pair clearly visible. Use unmistakably green material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "black-skirt",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate one pleated skirt with a waistband and no bodice. Use unmistakably black material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "black-glasses",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate a pair of thick-rimmed round spectacles, two transparent lens openings and a curved bridge. Use unmistakably black material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "white-skirt",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate one pleated skirt with a waistband and no bodice. Use unmistakably white material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "white-glasses",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate a pair of thick-rimmed round spectacles, two transparent lens openings and a curved bridge. Use unmistakably white material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "yellow-skirt",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate one pleated skirt with a waistband and no bodice. Use unmistakably yellow material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
+    },
+    {
+      "key": "yellow-glasses",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "Illustrate a pair of thick-rimmed round spectacles, two transparent lens openings and a curved bridge. Use unmistakably yellow material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
+      "placeholder": true
     }
   ]
 }
