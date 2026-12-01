@@ -39,10 +39,11 @@
   const pending = ctx.availablePeople();
   if((state.phase === 'bridge' && pending.length === 1) || (state.phase === 'thanks' && ctx.activeQuest().mode === 'fixed_parcel')){
    const person = state.dest;
-   const recorded = state.memories.some(e => e.type === 'spontaneous_word' && e.person === person && e.item === state.item);
+   const item = ctx.activeQuest().candidates?.find(c => c.id === state.cargo)?.item || state.item;
+   const recorded = state.memories.some(e => e.type === 'spontaneous_word' && e.person === person && e.item === item && (!e.questId || e.questId === state.questId));
    if(!recorded){
     body.append(ctx.action('我听到孩子自发说了 ' + person, () => {
-     ctx.recordEvent('spontaneous_word', {person, item: state.item});
+     ctx.recordEvent('spontaneous_word', {person, item, questId:state.questId});
      ctx.store();
      renderPanel(ctx);
     }));

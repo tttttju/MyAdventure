@@ -45,12 +45,31 @@ function checkArt(file) { checkAsset(file, artPaths, file); }
 for (const group of [data.residents, data.items]) {
  for (const entry of Object.values(group)) checkArt(entry.art);
 }
+function checkCombo(quest) {
+ const items = quest.targetItems || [...new Set(quest.candidates.map(c => c.item))];
+ if (quest.targetItems && (new Set(items).size !== quest.residents.length ||
+     new Set(quest.colors).size !== quest.residents.length || items.length !== quest.residents.length ||
+     quest.colors.length !== quest.residents.length)) errors.push('Unbalanced mailbag: ' + quest.id);
+ for (const item of items) for (const color of quest.colors) {
+  const matches = quest.candidates.filter(c => c.item === item && c.color === color);
+  if (matches.length !== 1) { errors.push('Expected one ' + color + ' ' + item + ' in ' + quest.id); continue; }
+  const id = matches[0].id;
+  if (!quest.voices.answers[id]) errors.push('Missing answer clue: ' + quest.id + '/' + id);
+  for (const person of quest.residents) {
+   if (!quest.voices.messages[person]?.[id]) errors.push('Missing request: ' + quest.id + '/' + person + '/' + id);
+  }
+ }
+ for (const c of quest.candidates) {
+  if (!data.items[c.item] || !data.colors[c.color]) errors.push('Unknown cargo: ' + quest.id + '/' + c.id);
+ }
+}
 if (!questIds.has(data.startQuest)) errors.push('Unknown starting quest: ' + data.startQuest);
 for (const quest of data.quests) {
  if (quest.nextQuest && !questIds.has(quest.nextQuest)) errors.push('Unknown next quest: ' + quest.nextQuest);
  walk(quest.art || {}, checkArt);
  for (const candidate of quest.candidates || []) checkArt(candidate.art);
  walk(quest.voices || {}, checkVoice);
+ if (quest.mode === 'combo_delivery') checkCombo(quest);
  if (['all_residents','review_single'].includes(quest.mode)) {
   for (const person of quest.residents) for (const color of quest.colors) {
    for (const key of [person, person + '-thanks', person + '-' + color, person + '-' + color + '-' + quest.item, 'zh-' + color + '-' + quest.item]) checkVoice(key);

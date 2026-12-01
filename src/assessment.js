@@ -2,6 +2,7 @@
 (function(global){
  const LEVEL_LABELS = {
   independent: '首次无帮助',
+  paired_practice: '同袋配套练习',
   after_repeat: '重听后',
   after_hint: '提示后',
   after_model: '示范后',
@@ -43,7 +44,7 @@
   if(selected.color !== target.color || selected.item !== target.item) level = 'incorrect';
   else if(trial.answerShown) level = 'after_hint';
   else if(trial.repeat) level = 'after_repeat';
-  else level = 'independent';
+  else level = trial.pairedContext ? 'paired_practice' : 'independent';
   return {
    skill:'listen', level, word: target.color + ' ' + target.item,
    questId:trial.questId, challengeId:trial.challengeId,

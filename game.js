@@ -16,6 +16,7 @@ const syncPlaces = WorldView.mount($('world'), residentsMap());
 const colorList = () => activeQuest().colors;
 const residentName = id => residentsMap()[id]?.name || id;
 const residentZh = id => residentsMap()[id]?.zhName || id;
+const itemName = id => itemsMap()[id]?.name.toLowerCase() || id;
 const itemZh = id => itemsMap()[id]?.zhName || id;
 const itemReply = id => itemsMap()[id]?.reply || 'Thank you!';
 const colorZh = id => colorsMap()[id]?.zhName || id;
@@ -40,7 +41,7 @@ function store(){ storageOK = GameState.saveState(state, preview); }
 function event(type, details = {}){ state.memories.push({type, ...details, time: new Date().toISOString()}); }
 function observe(skill, word, level, person){
  state.observations.push(Assessment.createObservation({
-  skill, word, level, person, item: state.item,
+  skill, word, level, person, item: (combo() && candidate(state.cargo)?.item) || state.item,
   questId: state.questId || activeQuest().id, startersVocab
  }));
 }
@@ -57,6 +58,7 @@ function requestVoice(person, mismatch = false){
 }
 function phaseVoice(language){
  const q = activeQuest();
+ if(state.phase === 'mail' && q.voices?.mail && q.residents.every(available)) return language === 'zh' ? q.voices.zhMail : q.voices.mail;
  if(combo() && state.phase === 'load') return language === 'zh' ? q.voices.zhLoad : q.voices.load;
  if(combo() && state.phase === 'complete') return language === 'zh' ? q.voices.zhComplete : q.voices.complete;
  if(q.mode === 'fixed_parcel' && state.phase === 'thanks' && language === 'guide') return q.voices.thanks;
@@ -99,6 +101,10 @@ function commitComboCargo(){
   repeat:!!state.help[person], operationHelp:!!state.operationHelp[person], playbackFailed:!!state.playbackFailed[person],
   answerShown:!!(state.exposed[person] || state.corrected[person]), time:new Date().toISOString()
  };
+ if(activeQuest().targetItems){
+  trial.pairedContext = peopleList().some(p => p !== person &&
+   (state.heard[p] || state.exposed[p] || state.corrected[p] || !available(p)));
+ }
  const observation = Assessment.evaluateComboTrial(trial);
  state.commitments[key] = trial;
  if(observation) state.observations.push(observation);
@@ -333,7 +339,7 @@ function choose(label, fn, classes = '', content = null){
 const face = p => '<img class="resident" src="' + (residentsMap()[p]?.art || 'assets/art/' + p + '.webp') + '" alt="">';
 function cargoLabel(id){
  const c = combo() && candidate(id);
- return c ? c.color + ' ' + c.item : id + ' ' + state.item;
+ return c ? c.color + ' ' + itemName(c.item) : id + ' ' + state.item;
 }
 function cargoArt(color){
  if(combo()) return '<img class="cargo-art direct" src="' + candidate(color).art + '" alt="">';
@@ -377,14 +383,14 @@ function answerClue(){
  if(state.phase === 'load'){
   const target = combo() ? candidate(state.requests[p]) : {color:state.requests[p], item:state.item};
   state.exposed[p] = true; note = '糖糖说：信里要' + colorZh(target.color) + '色的' + itemZh(target.item) + '。';
-  event('answer_clue', {person: p, item: state.item}); say(combo() ? activeQuest().voices.answers[target.id] : 'zh-' + state.requests[p] + '-' + state.item);
+  event('answer_clue', {person:p, item:target.item, questId:state.questId}); say(combo() ? activeQuest().voices.answers[target.id] : 'zh-' + state.requests[p] + '-' + state.item);
  } else if(state.phase === 'route'){
   state.speechHelp = 3; note = '糖糖示范了一个目的地。'; say(combo() ? activeQuest().voices.destinations[p] : p);
  }
  update();
 }
 function phaseCopy(){
- const who = residentName(state.dest), item = (combo() && candidate(state.cargo)?.item) || state.item;
+ const who = residentName(state.dest), item = itemName((combo() && candidate(state.cargo)?.item) || state.item);
  switch(state.phase){
  case 'strap': return ['River lights', 'Something in the reeds…', 'A strap is caught in the reeds.', '灯光照出了一截包带。可以回家了。'];
  case 'intro': return [residentName(state.reviewPerson), 'Come and meet Frog!', 'Follow your friend to Reed Cove.', '跟着戴帽子的朋友去芦苇湾找青蛙。'];
@@ -393,7 +399,9 @@ function phaseCopy(){
   if(state.cove.scene.heldId) return ['Reed Cove', 'Back to Frog', 'Tap Frog to go back. Tap Frog again when you arrive.', '点青蛙回到它身边。站定后再点青蛙，把手里的东西递给它。'];
   return ['Reed Cove', 'Frog lost something.', 'Listen to Frog. Bring your find back to the dock.', '听青蛙的留言，靠近物件拿起，可以换，最后回码头交还。'];
  case 'invitation': return ['Frog', 'A birthday invitation!', 'A bird and a cake! Our next letter is for Bird.', '邀请函上画着小鸟和蛋糕。下一趟要给小鸟送信。'];
- case 'mail': return ['Tangtang', activeQuest().lightsHouses ? 'You have mail!' : 'A new letter!', 'Open a letter and listen.', '选一封信，听听居民需要什么。'];
+ case 'mail':
+  if(activeQuest().mailCopy && peopleList().every(available)) return ['Tangtang', ...activeQuest().mailCopy];
+  return ['Tangtang', activeQuest().lightsHouses ? 'You have mail!' : 'A new letter!', 'Open a letter and listen.', '选一封信，听听居民需要什么。'];
  case 'load': if(combo()) return [residentName(state.sender) + '’s letter', 'Which parcel?', 'Listen for the colour and the thing.', '听听颜色和物品，点一件装船，也可以换货。'];
   return [residentName(state.sender) + '’s letter', 'Which ' + item + '?', 'Tap one to put it on the boat.', '点货物装船，再点另一件可以换货。'];
  case 'route': return ['Captain', 'Where to?', 'Say where you want to go, or tap a friend.', '说出目的地，由家长确认，也可以直接点头像指路。'];
@@ -407,6 +415,7 @@ function phaseCopy(){
  case 'thanks': if(activeQuest().mode === 'fixed_parcel') return [who, 'A birthday invitation!', 'Thank you! The wind blew our jackets and bags away!', '小鸟收到了邀请函。拆开来信，帮朋友们找回包和外套。'];
   return [who, 'Thank you, little postman!', 'There’s a letter for you.', '居民给你寄了一封回信。'];
  default:
+  if(activeQuest().completeCopy) return ['Moonlight Post', ...activeQuest().completeCopy];
   if(combo()) return ['Moonlight Post', 'All parcels delivered!', 'Bird and Frog are ready for the festival.', '两位朋友都收到了包裹，打开手帐看看吧。'];
   return ['Moonlight Post', 'Home again!', state.reviewDone ? 'Your letters are in your journal.' : 'Both lights are on. Come back tomorrow!', '本趟邮路已完成，可以查看手帐。'];
  }
@@ -512,6 +521,7 @@ function render(){
   if(nextQuest()) choose('Sail to Bird', advanceDelivery, 'primary');
   choose('Journal', journal); choose('Play again', restartDialog);
  } else {
+  if(nextQuest()?.entryLabel && state.completedQuests.includes(activeQuest().id)) choose(nextQuest().entryLabel, advanceDelivery, 'primary');
   if(state.reviewDone && activeQuest().mode === 'review_single' && coveQuest()) choose('Meet Frog', introduceFrog, 'primary');
   if(activeQuest().lightsHouses && (!state.postDay || state.postDay < GameState.dateKey())) choose('Open new mail', review, 'primary');
   choose('Journal', journal); choose('Play again', restartDialog);
@@ -550,7 +560,7 @@ function journal(){
  show('Journal', replies.length ? 'Letters from your friends' : 'Your first letter will go here.');
  for(const r of replies){
   const p = document.createElement('p');
-  p.textContent = '✉ ' + residentName(r.person) + '　' + (questData.quests.find(q => q.id === r.questId)?.mode === 'combo_delivery' ? 'Thank you for my ' + r.color + ' ' + r.item + '!' : itemReply(r.item));
+  p.textContent = '✉ ' + residentName(r.person) + '　' + (questData.quests.find(q => q.id === r.questId)?.mode === 'combo_delivery' ? 'Thank you for my ' + r.color + ' ' + itemName(r.item) + '!' : itemReply(r.item));
   $('dialogBody').append(p);
  }
  if(state.strapSeen || state.invitationOpened){

@@ -63,10 +63,14 @@
  function startDelivery(state, quest){
   const parcel = quest.mode === 'fixed_parcel';
   const requests = {}, comboChoices = {};
-  for(const person of quest.residents){
+  const items = quest.targetItems && shuffle(quest.targetItems);
+  const colors = items && shuffle(quest.colors);
+  for(const [index, person] of quest.residents.entries()){
    if(parcel) requests[person] = quest.item;
    else {
-    const target = drawFrom(quest.candidates);
+    const target = items
+     ? quest.candidates.find(c => c.item === items[index] && c.color === colors[index])
+     : drawFrom(quest.candidates);
     requests[person] = target.id;
     comboChoices[person] = buildComboChoices(quest, target);
    }
@@ -163,8 +167,10 @@
   const earlier = [startQuest(questData), questData.quests.find(q => q.mode === 'review_single')];
   const delivery = questData.quests.find(q => q.id === preview && q.previewLabel);
   if(delivery){
-   earlier.push(cove);
-   if(delivery.mode === 'combo_delivery') earlier.push(questData.quests.find(q => q.nextQuest === delivery.id));
+   for(let q = cove; q && q.id !== delivery.id && !earlier.includes(q);){
+    earlier.push(q);
+    q = questData.quests.find(next => next.id === q.nextQuest);
+   }
   }
   const trip = {...state, lit:[...state.unlockedResidents], reviewDone:true, reviewPerson:'duck', hatColor:'red',
    completedQuests:earlier.map(q => q.id), unlockedResidents:[...new Set([...earlier, cove].flatMap(q => q.residents))]};

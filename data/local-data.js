@@ -434,6 +434,7 @@ window.MoonlightData = {
    },
    {
     "id": "voyage-5-jackets",
+    "nextQuest": "voyage-6-costumes",
     "name": "Parcels in the Wind",
     "episodeId": "ep2-1-bags-and-jackets",
     "mode": "combo_delivery",
@@ -510,6 +511,7 @@ window.MoonlightData = {
    },
    {
     "id": "voyage-6-costumes",
+    "previewLabel": "试玩节庆服饰",
     "episodeId": "ep2-2-festival-outfits",
     "name": "Costume letters",
     "entryLabel": "Open costume letters",
