@@ -54,9 +54,9 @@
 
 | 时刻 | 画面与选择 | 资源和台词 |
 |---|---|---|
-| 第一晚，两岸亮灯 | 最后一扇窗亮了，刚才隐在暗处的船帆也亮起来，邮船沿光带驶回。 | `river-light` · `river-night` “Look! The light is on our sail!” |
-| 芦苇擦过船边 | 光扫过两根芦苇，一小圈麻布带从水里弹起。停船靠近能看到带上的月牙线迹，包身仍在芦苇深处。回家的小屋始终可选。 | `reed-strap` · `reed-peek` “What's that in the reeds? Shall we look, or go home?” |
-| 次日送帽后 | 收帽人戴上同一色的帽子迎船。鸭从水里探头，熊从岸边走来。两人都说清青蛙丢了什么，接任务无需昨夜的发现。 | `{duck,bear}-{red,blue}-hat` · `duck-intro-frog` “I swam past Frog. He lost his bag!” / `bear-intro-frog` “Frog came to my door. He can't find his bag!” |
+| 第一晚，两岸亮灯 | 最后一扇窗亮了，刚才隐在暗处的船帆也亮起来，邮船沿光带驶回。 | `river-light` · `river-night` “Look! The light is on our sail! Shall we stop by the reeds, or go home?” |
+| 芦苇擦过船边 | 光扫过两根芦苇，一小圈麻布带从水里弹起。停船靠近能看到带上的月牙线迹，包身仍在芦苇深处。回家的小屋始终可选。 | `reed-strap` · `reed-peek` “A little moon on a strap! What's down there?” |
+| 次日送帽后 | 收帽人戴上同一色的帽子迎船。鸭从水里探头，熊从岸边走来。两人都说清青蛙丢了什么，接任务无需昨夜的发现。 | `{duck,bear}-{red,blue}-hat` · `duck-intro-frog` “I swam past Frog. He lost his bag! There's a surprise inside.” / `bear-intro-frog` “Frog came to my door. He can't find his bag! What's inside?” |
 | 芦苇湾 | 青蛙摊开空手，声音从青蛙处发出。两条路都能到同一片芦苇。走近、拿起、换掉都不判题。错交时青蛙轻轻摇头，把物件递回来。 | `reed-cove`、`frog`、`{red,blue}-{bag,hat}` · `frog-red-bag` “My red bag!” / `frog-blue-bag` “My blue bag!” |
 | 亲手拆信 | 青蛙解开包扣。孩子打开露出的一角折纸，上面有圆翅膀、短鸟喙的小鸟和一块插着蜡烛的蛋糕。小鸟还在对岸等第一封生日信。 | `bird-invitation` · `bird-letter` “A birthday letter for Bird! Can we take it to her?” |
 

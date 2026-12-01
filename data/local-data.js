@@ -35,6 +35,7 @@ window.MoonlightData = {
     "name": "Frog",
     "zhName": "青蛙",
     "place": "Reed Cove",
+    "art": "assets/art/frog.webp",
     "mapPos": [
      63,
      68
@@ -84,6 +85,7 @@ window.MoonlightData = {
     "id": "bag",
     "name": "bag",
     "zhName": "包",
+    "art": "assets/art/red-bag.webp",
     "reply": "A birthday letter for Bird!",
     "vocabWord": "bag",
     "inStarters": true
