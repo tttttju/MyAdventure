@@ -96,11 +96,13 @@ const url = pathToFileURL(path.resolve(__dirname, 'fixtures/reed-cove.html')).hr
         await use('find-blue-bag');
         assert.equal((await snapshot()).heldId, 'blue-bag');
         await roundTrip();
+        assert.equal(await button('frog').getAttribute('aria-label'), 'Bring the held item to Frog');
+        assert.equal(await button('frog').locator('.rc-offer .rc-item-art').getAttribute('data-color'), 'blue');
         assert.deepEqual(await page.evaluate(() => events), [['listen']]);
         const retry = route === 'boat';
         if (retry) {
           await use('frog'); await at(11);
-          await use('give');
+          await use('frog');
           assert.equal((await snapshot()).heldId, null);
           assert.equal(await page.locator('.reed-cove').getAttribute('data-reaction'), 'retry');
           assert.equal(await button('open-bag').isVisible(), false);
@@ -114,12 +116,13 @@ const url = pathToFileURL(path.resolve(__dirname, 'fixtures/reed-cove.html')).hr
         await use('find-red-bag');
         assert.equal((await snapshot()).heldId, 'red-bag');
         await use('frog'); await at(11);
-        await use('frog'); // At the dock, one input must replay the message exactly once.
+        assert.equal(await button('frog').getAttribute('aria-label'), 'Give the held item to Frog');
+        await use('listen'); // Rehearing at the dock must leave the held bag in hand.
         const expected = [['listen']];
         if (retry) expected.push(['confirm','blue-bag']);
         expected.push(['listen']);
         assert.deepEqual(await page.evaluate(() => events), expected);
-        await use('give');
+        await use('frog');
         expected.push(['confirm','red-bag']);
         assert.deepEqual(await page.evaluate(() => events), expected);
         assert(await button('open-bag').isVisible());
@@ -142,7 +145,7 @@ const url = pathToFileURL(path.resolve(__dirname, 'fixtures/reed-cove.html')).hr
         await page.goto(url + '?target=blue');
         await use('boat'); await at(23);
         await use('find-blue-bag'); await at(60.5); await use('find-blue-bag');
-        await use('frog'); await at(11); await use('give'); await use('open-bag');
+        await use('frog'); await at(11); await use('frog'); await use('open-bag');
         assert.deepEqual(await page.evaluate(() => events), [['confirm','blue-bag'],['invitation']]);
         console.log('PASS blue target in another layout');
       }

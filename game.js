@@ -212,9 +212,9 @@ function confirmReturn(id){
  if(correct){
   c.returned = true; event('bag_returned', {questId:state.questId, id});
   $('answerHint').hidden = true;
-  $('heading').textContent = phaseCopy()[1]; $('prompt').textContent = phaseCopy()[2];
   say('guide-thanks');
  }
+ renderPhaseCopy();
  store();
  return correct;
 }
@@ -239,8 +239,18 @@ function syncCove(){
  ReedCove.open(container, c.scene, {quest:activeQuest(), candidates:c.candidates, target:c.target, invitation:c.returned}, {
   onChange: scene => {
    if(mountedCove !== c) return;
-   if(scene.heldId && scene.heldId !== c.scene.heldId) event('cove_pickup', {questId:state.questId, id:scene.heldId});
-   c.scene = scene; store();
+   const pickedUp = scene.heldId && scene.heldId !== c.scene.heldId;
+   c.scene = scene;
+   if(pickedUp){
+    renderPhaseCopy();
+    const firstPickup = !state.memories.some(row => row.type === 'cove_pickup' && row.questId === state.questId);
+    event('cove_pickup', {questId:state.questId, id:scene.heldId});
+    if(firstPickup && !audio){
+     c.operationHelp = true;
+     say(activeQuest().voices.guide.return);
+    }
+   }
+   store();
   },
   onListen: playFrog, onConfirm: confirmReturn, onOpenInvitation: openInvitation
  });
@@ -322,6 +332,7 @@ function phaseCopy(){
  case 'intro': return [residentName(state.reviewPerson), 'Come and meet Frog!', 'Follow your friend to Reed Cove.', '跟着戴帽子的朋友去芦苇湾找青蛙。'];
  case 'cove':
   if(state.cove.returned) return ['Frog', 'Thank you!', 'Open the bag. Who is the letter for?', '点包口，看看信是寄给谁的。'];
+  if(state.cove.scene.heldId) return ['Reed Cove', 'Back to Frog', 'Tap Frog to go back. Tap Frog again when you arrive.', '点青蛙回到它身边。站定后再点青蛙，把手里的东西递给它。'];
   return ['Reed Cove', 'Frog lost something.', 'Listen to Frog. Bring your find back to the dock.', '听青蛙的留言，靠近物件拿起，可以换，最后回码头交还。'];
  case 'invitation': return ['Frog', 'A birthday invitation!', 'A bird and a cake! Our next letter is for Bird.', '邀请函上画着小鸟和蛋糕。下一趟要给小鸟送信。'];
  case 'mail': return ['Tangtang', activeQuest().lightsHouses ? 'You have mail!' : 'A new letter!', 'Open a letter and listen.', '选一封信，听听居民需要什么。'];
@@ -338,9 +349,12 @@ function phaseCopy(){
  default: return ['Moonlight Post', 'Home again!', state.reviewDone ? 'Your letters are in your journal.' : 'Both lights are on. Come back tomorrow!', '本趟邮路已完成，可以查看手帐。'];
  }
 }
-function render(){
+function renderPhaseCopy(){
  const [speaker, title, prompt] = phaseCopy();
  $('speaker').textContent = speaker; $('heading').textContent = title; $('prompt').textContent = prompt;
+}
+function render(){
+ renderPhaseCopy();
  $('status').textContent = storageOK ? note : '浏览器无法保存，当前进度仅在本页有效。';
  const totalHouses = questData.quests[0].residents.length;
  $('count').textContent = state.lit.length + ' / ' + totalHouses + ' lit';

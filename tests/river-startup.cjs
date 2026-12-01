@@ -40,14 +40,15 @@ async function checkStartup(browser, url, seed){
     await page.route(route, r=>r.abort());
     await page.locator('[data-action="frog"]').click(); // return from the reeds
     await page.waitForFunction(()=>state.cove.scene.x === 11);
-    await page.locator('[data-action="frog"]').click();
+    const listen = page.getByRole('button',{name:'Hear Frog’s message again',exact:true});
+    await listen.click();
     await page.waitForFunction(()=>state.cove.playbackFailed);
     assert.equal(await page.evaluate(()=>state.cove.heard),false);
-    await page.unroute(route); await page.locator('[data-action="frog"]').click();
+    await page.unroute(route); await listen.click();
     await page.waitForFunction(()=>state.cove.heard);
     assert.equal(await page.evaluate(()=>state.cove.plays),2);
     // Replay recovered the message. Confirm the held blue bag before trying red.
-    const give = page.locator('[data-action="give"]');
+    const give = page.getByRole('button',{name:'Give the held item to Frog',exact:true});
     await give.click();
     const find = page.locator('[data-action="find-red-bag"]');
     await find.click();

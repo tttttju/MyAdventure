@@ -97,10 +97,12 @@ window.ReedCove = (() => {
     picture(frog, art.frog, '🐸');
     const frogBadge = make('span', 'rc-badge', frog);
     frogBadge.textContent = '🔊';
-    const give = spot('give', 'Give the held item to Frog', 20, 19);
-    const offer = make('span', 'rc-offer', give);
-    make('span', 'rc-palm', give).textContent = '🫴';
-    give.hidden = true;
+    const offerBadge = make('span', 'rc-handoff', frog);
+    offerBadge.setAttribute('aria-hidden', 'true');
+    const offer = make('span', 'rc-offer', offerBadge);
+    make('span', 'rc-palm', offerBadge).textContent = '🫴';
+    const replay = spot('listen', 'Hear Frog’s message again', dock, 43);
+    replay.textContent = '🔊';
     const shore = spot('shore', 'Walk the bank', 28, 66);
     picture(shore, null, '👣');
     const boat = spot('boat', 'Board the boat', 15, 84);
@@ -145,10 +147,16 @@ window.ReedCove = (() => {
       scene.dataset.phase = opened ? 'invitation' : accepted ? 'returned' : 'search';
       bag.hidden = !accepted || opened;
       card.hidden = !opened;
-      give.hidden = accepted || !state.heldId || !near(dock);
-      frog.setAttribute('aria-label', near(dock) ? 'Hear Frog’s message' : 'Approach Frog');
-      if (scene.dataset.reaction === 'retry') frogBadge.textContent = '🙅';
-      else frogBadge.textContent = state.heldId && !near(dock) ? '🫴' : '🔊';
+      const carrying = Boolean(state.heldId) && !accepted;
+      const ready = carrying && near(dock) && !timer;
+      frog.dataset.handoff = carrying ? (ready ? 'ready' : 'approach') : '';
+      frog.setAttribute('aria-label', carrying
+        ? (ready ? 'Give the held item to Frog' : 'Bring the held item to Frog')
+        : (near(dock) ? 'Hear Frog’s message' : 'Approach Frog'));
+      offerBadge.hidden = !carrying;
+      frogBadge.hidden = carrying;
+      frogBadge.textContent = scene.dataset.reaction === 'retry' ? '🙅' : '🔊';
+      replay.hidden = !carrying || !near(dock) || Boolean(timer);
       frog.disabled = accepted;
       scene.dataset.route = state.route || 'dock';
       scene.dataset.moving = String(Boolean(timer));
@@ -187,7 +195,7 @@ window.ReedCove = (() => {
       timer = 0;
       goal = state.x;
       heldArrow = '';
-      scene.dataset.moving = 'false';
+      paint();
     }
 
     function step() {
@@ -213,7 +221,7 @@ window.ReedCove = (() => {
     }
 
     function confirm() {
-      if (give.hidden || returning) return;
+      if (!state.heldId || !near(dock) || timer || returning) return;
       stop();
       const id = state.heldId;
       returning = true;
@@ -256,13 +264,16 @@ window.ReedCove = (() => {
         }
         return;
       }
-      if (action === 'give') { confirm(); return; }
       delete scene.dataset.reaction;
       if (action === 'shore' || action === 'boat') {
         state.route = action;
         travel(dock + 12);
-      } else if (action === 'frog') {
-        if (!near(dock)) { travel(dock); return; }
+      } else if (action === 'listen' || action === 'frog') {
+        if (!near(dock) || timer) {
+          if (goal !== dock || !timer) travel(dock);
+          return;
+        }
+        if (action === 'frog' && state.heldId) { confirm(); return; }
         stop();
         callbacks.onListen();
       } else {

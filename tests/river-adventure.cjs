@@ -96,6 +96,9 @@ async function play(browser, mobile){
   }
   await spot('frog'); await page.waitForFunction(()=>state.cove.heard);
   await spot(route); await find(otherBag);
+  assert.equal(await page.locator('#heading').innerText(),'Back to Frog');
+  assert.equal((await read()).cove.operationHelp,true);
+  assert.equal((await read()).cove.answerShown,false);
   assert.equal((await read()).commitments[challengeKey],undefined);
   const before = (await read()).cove;
   await reload();
@@ -103,11 +106,13 @@ async function play(browser, mobile){
   await click('Back to the bank'); await click('Go to Reed Cove');
   assert.deepEqual((await read()).cove,before);
   if(mobile){
-   await goToFrog(); await spot('give');
+   await goToFrog(); await click('Give the held item to Frog');
    assert.equal((await read()).commitments[challengeKey].selected.id,otherBag);
   }
   await find(target);
-  await goToFrog(); await spot('give');
+  await goToFrog();
+  assert.equal((await read()).cove.returned,false);
+  await click('Give the held item to Frog');
   await page.waitForFunction(()=>state.cove.returned);
   const rewards = saved => saved.memories.filter(row=>row.type==='bag_returned').length;
   assert.equal(rewards(await read()),1);
