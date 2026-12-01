@@ -110,3 +110,8 @@ dialog::backdrop{background:#16362763;backdrop-filter:blur(3px)}
 .resident-place,.shine{left:var(--x);top:var(--y)}
 @media (orientation:portrait){.resident-place,.shine{left:var(--px);top:var(--py)}}
 .cargo-art.direct,#cargoDot.direct{filter:none}
+@media(max-width:510px){
+ .world[data-phase="load"]:has(#dockGoods button:nth-child(3)) .map-title{visibility:hidden}
+ #dockGoods:has(button:nth-child(3)){left:3%;top:4%}
+ #dockGoods:has(button:nth-child(3)) button{min-width:44px;min-height:44px}
+}

@@ -60,6 +60,24 @@
   };
  }
 
+ function startDelivery(state, quest){
+  const parcel = quest.mode === 'fixed_parcel';
+  const requests = {}, comboChoices = {};
+  for(const person of quest.residents){
+   if(parcel) requests[person] = quest.item;
+   else {
+    const target = drawFrom(quest.candidates);
+    requests[person] = target.id;
+    comboChoices[person] = buildComboChoices(quest, target);
+   }
+  }
+  return {...state, questId:quest.id, item:quest.item, requests, comboChoices,
+   unlockedResidents:[...new Set([...state.unlockedResidents, ...quest.residents])],
+   sender:null, dest:parcel ? quest.residents[0] : null, cargo:parcel ? quest.item : null,
+   phase:parcel ? 'bridge' : 'mail', crossing:null,
+   heard:{}, played:{}, help:{}, exposed:{}, corrected:{}, playbackFailed:{}, operationHelp:{}, speechHelp:0};
+ }
+
  function newCove(quest, scene, color = drawFrom(quest.colors)){
   const target = quest.candidates.find(obj => obj.color === color && obj.item === quest.item);
   const candidates = shuffle(quest.candidates.filter(obj => obj.item === quest.item || obj.color === color));
@@ -134,27 +152,40 @@
   return migrated;
  }
 
+ function storageKey(preview){
+  return typeof preview === 'string' && preview !== 'reed-cove' ? SAVE_KEY + ':' + preview : SAVE_KEY;
+ }
+
+ function newTrip(questData, preview){
+  const state = fresh(questData);
+  if(!preview) return state;
+  const cove = questData.quests.find(q => q.mode === 'reed_cove');
+  const earlier = [startQuest(questData), questData.quests.find(q => q.mode === 'review_single')];
+  const delivery = questData.quests.find(q => q.id === preview && q.previewLabel);
+  if(delivery){
+   earlier.push(cove);
+   if(delivery.mode === 'combo_delivery') earlier.push(questData.quests.find(q => q.nextQuest === delivery.id));
+  }
+  const trip = {...state, lit:[...state.unlockedResidents], reviewDone:true, reviewPerson:'duck', hatColor:'red',
+   completedQuests:earlier.map(q => q.id), unlockedResidents:[...new Set([...earlier, cove].flatMap(q => q.residents))]};
+  if(!delivery) return {...trip, questId:cove.id, item:cove.item, phase:'intro'};
+  return startDelivery({...trip, invitationOpened:true, birdInvited:delivery.mode === 'combo_delivery'}, delivery);
+ }
+
  function loadSave(questData = DEFAULT_QUESTS, preview = false){
-  const newTrip = () => {
-   const state = fresh(questData);
-   if(!preview) return state;
-   const quest = questData.quests.find(q => q.mode === 'reed_cove');
-   return {...state, questId:quest.id, item:quest.item, phase:'intro', lit:[...startQuest(questData).residents],
-    reviewPerson:'duck', reviewDone:true, hatColor:'red'};
-  };
   try {
-   const raw = (preview ? sessionStorage : localStorage).getItem(SAVE_KEY);
-   if(!raw) return {state: newTrip(), storageOK: true};
+   const raw = (preview ? sessionStorage : localStorage).getItem(storageKey(preview));
+   if(!raw) return {state: newTrip(questData, preview), storageOK: true};
    const migrated = migrateSaved(JSON.parse(raw), questData);
-   return {state: migrated || newTrip(), storageOK: true};
+   return {state: migrated || newTrip(questData, preview), storageOK: true};
   } catch {
-   return {state: newTrip(), storageOK: false};
+   return {state: newTrip(questData, preview), storageOK: false};
   }
  }
 
  function saveState(state, preview = false){
   try {
-   (preview ? sessionStorage : localStorage).setItem(SAVE_KEY, JSON.stringify(state));
+   (preview ? sessionStorage : localStorage).setItem(storageKey(preview), JSON.stringify(state));
    return true;
   } catch {
    return false;
@@ -164,7 +195,7 @@
  const api = {
   SAVE_KEY, DEFAULT_QUESTS, DEFAULT_VOCAB,
   dateKey, shuffle, drawFrom, startQuest, buildComboChoices, emptyHelp, activeQuest,
-  fresh, newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState
+  fresh, newTrip, startDelivery, newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState
  };
 
  if(typeof module !== 'undefined' && module.exports) module.exports = api;

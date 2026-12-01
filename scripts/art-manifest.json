@@ -213,6 +213,46 @@
       "max_size": 512,
       "remove_bg": true,
       "prompt": "The existing bear resident wearing its neutral scarf and the delivered blue wool pompom hat. Same face, original craft materials and proportions, unclipped hat and visible face, soft daylight."
+    },
+    {
+      "key": "bird",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "A small friendly songbird with round coral wings, a short amber beak and curious eyes, shown perched facing left, readable profile.",
+      "placeholder": true
+    },
+    {
+      "key": "yellow-jacket",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "One yellow jacket with long sleeves, open collar, front zipper and two small pockets. Center the whole object, saturated unmistakable fabric color, no wearer, no letters, clear silhouette at icon size.",
+      "placeholder": true
+    },
+    {
+      "key": "green-jacket",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "One green jacket with long sleeves, open collar, front zipper and two small pockets. Center the whole object, saturated unmistakable fabric color, no wearer, no letters, clear silhouette at icon size.",
+      "placeholder": true
+    },
+    {
+      "key": "yellow-bag",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "One yellow bag school backpack with top loop, rounded flap and a front pocket. Center the whole object, saturated unmistakable fabric color, no wearer, no letters, clear silhouette at icon size.",
+      "placeholder": true
+    },
+    {
+      "key": "green-bag",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "prompt": "One green bag school backpack with top loop, rounded flap and a front pocket. Center the whole object, saturated unmistakable fabric color, no wearer, no letters, clear silhouette at icon size.",
+      "placeholder": true
     }
   ]
 }

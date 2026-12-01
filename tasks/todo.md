@@ -25,9 +25,9 @@
 
 | 完成 | 编号 | 任务 | 验收方式 |
 | --- | --- | --- | --- |
-| ☐ | M2-1 | 接入 `voyage-4-bird-invitation`（小鸟巢解锁 + `Sail to Bird` 送请柬 + 引出外套） | 从 `invitation` 可直达送达小鸟巢，不伪造听力观察，支持家长记录自发说出 `bird`；原有 `river-adventure.cjs` 断言不受破坏。 |
-| ☐ | M2-2 | 接入 `voyage-5-jackets`（`bird`/`frog` 双收信人 + `yellow`/`green` × `jacket`/`bag` 三选一双信息装货） | 装货台展示 1 目标 + 1 同色异物 + 1 同物异色；首次离港记组合观察；错色/错物可返港换货或改送另一家；支持双目的地口语确认。 |
-| ☐ | M2-3 | 登记第 2 章 `ep2-1` 美术（5 项）与语音（21 条）清单，新增 `scripts/generate-placeholders.py` 生成可无感替换的占位声画并更新 `data/local-data.js` | `generate-art.py --check`、`generate-voice.py --check`、`check-consistency.cjs`、`build-local-data.cjs --check` 全部通过；`--dry-run` 仅命中新增占位项。 |
+| ☑ | M2-1 | 接入 `voyage-4-bird-invitation`（小鸟巢解锁 + `Sail to Bird` 送请柬 + 引出外套） | 从 `invitation` 可直达送达小鸟巢，不伪造听力观察，支持家长记录自发说出 `bird`；原有 `river-adventure.cjs` 断言不受破坏。 |
+| ☑ | M2-2 | 接入 `voyage-5-jackets`（`bird`/`frog` 双收信人 + `yellow`/`green` × `jacket`/`bag` 三选一双信息装货） | 装货台展示 1 目标 + 1 同色异物 + 1 同物异色；首次离港记组合观察；错色/错物可返港换货或改送另一家；支持双目的地口语确认。 |
+| ☑ | M2-3 | 登记第 2 章 `ep2-1` 美术（5 项）与语音（21 条）清单，新增 `scripts/generate-placeholders.py` 生成可无感替换的占位声画并更新 `data/local-data.js` | `generate-art.py --check`、`generate-voice.py --check`、`check-consistency.cjs`、`build-local-data.cjs --check` 全部通过；`--dry-run` 仅命中新增占位项。 |
 | ☐ | M2-4 | 扩展单元与浏览器回归用例（`tests/ep2-1-jackets.cjs`），同步 `data/story.json`、`DESIGN.md`、`STORY.md` | `ep2-1-bags-and-jackets` 全段状态更新为 `playable`；桌面横屏与 320px 窄屏双击离线及 HTTP 均可通玩至结尾。 |
 
 ---

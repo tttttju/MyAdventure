@@ -13,6 +13,49 @@
     "trim_silence": true
   },
   "roles": {
+    "bird_en": {
+      "description": "A curious young songbird welcoming the post boat.",
+      "lang": "en",
+      "rate": 0.9,
+      "style": "Light and warm, gentle British storybook cadence. Clearly separate the colour and the object.",
+      "providers": {
+        "openai": {
+          "model": "gpt-4o-mini-tts",
+          "voice": "shimmer"
+        },
+        "azure": {
+          "en-GB": {
+            "voice": "en-GB-LibbyNeural",
+            "rate": "-12%",
+            "pitch": "+4%"
+          },
+          "en-US": {
+            "voice": "en-US-JennyNeural",
+            "rate": "-12%",
+            "pitch": "+4%"
+          }
+        },
+        "elevenlabs": {
+          "model": "eleven_multilingual_v2",
+          "en-GB": {
+            "voice_id": "pFZP5JQG7iQjIQuC4Bku"
+          },
+          "en-US": {
+            "voice_id": "jBpfuIE2acCO8z3wKNLl"
+          }
+        },
+        "google": {
+          "en-GB": {
+            "voice": "en-GB-Neural2-C",
+            "language_code": "en-GB"
+          },
+          "en-US": {
+            "voice": "en-US-Neural2-C",
+            "language_code": "en-US"
+          }
+        }
+      }
+    },
     "frog_en": {
       "description": "A small, earnest reed-bank frog speaking clearly to the post carrier.",
       "lang": "en",
@@ -245,6 +288,27 @@
     {"key": "zh-cove-return", "role": "tangtang_zh", "text": "回到青蛙身边，点交还，把手里的东西给他。"},
     {"key": "zh-red-bag", "role": "tangtang_zh", "text": "青蛙要找红色的包。"},
     {"key": "zh-blue-bag", "role": "tangtang_zh", "text": "青蛙要找蓝色的包。"},
-    {"key": "bird-letter", "role": "frog_en", "text": "A birthday letter for Bird! Can we take it to her?"}
+    {"key": "bird-letter", "role": "frog_en", "text": "A birthday letter for Bird! Can we take it to her?"},
+    {"key": "bird-yellow-jacket", "role": "bird_en", "text": "A yellow jacket, please.", "placeholder": true},
+    {"key": "bird-green-jacket", "role": "bird_en", "text": "A green jacket, please.", "placeholder": true},
+    {"key": "bird-yellow-bag", "role": "bird_en", "text": "A yellow bag, please.", "placeholder": true},
+    {"key": "bird-green-bag", "role": "bird_en", "text": "A green bag, please.", "placeholder": true},
+    {"key": "frog-yellow-jacket", "role": "frog_en", "text": "A yellow jacket, please.", "placeholder": true},
+    {"key": "frog-green-jacket", "role": "frog_en", "text": "A green jacket, please.", "placeholder": true},
+    {"key": "frog-yellow-bag", "role": "frog_en", "text": "A yellow bag, please.", "placeholder": true},
+    {"key": "frog-green-bag", "role": "frog_en", "text": "A green bag, please.", "placeholder": true},
+    {"key": "zh-yellow-jacket", "role": "tangtang_zh", "text": "信里要黄色的外套。", "placeholder": true},
+    {"key": "zh-green-jacket", "role": "tangtang_zh", "text": "信里要绿色的外套。", "placeholder": true},
+    {"key": "zh-yellow-bag", "role": "tangtang_zh", "text": "信里要黄色的书包。", "placeholder": true},
+    {"key": "zh-green-bag", "role": "tangtang_zh", "text": "信里要绿色的书包。", "placeholder": true},
+    {"key": "bird", "role": "tangtang_en", "text": "Bird.", "placeholder": true},
+    {"key": "frog", "role": "tangtang_en", "text": "Frog.", "placeholder": true},
+    {"key": "bird-invited", "role": "bird_en", "text": "A birthday invitation! Thank you! Oh, the wind blew our jackets and bags away!", "placeholder": true},
+    {"key": "bird-thanks", "role": "bird_en", "text": "Thank you! I am ready for the festival.", "placeholder": true},
+    {"key": "frog-thanks", "role": "frog_en", "text": "Just what I needed. Thank you!", "placeholder": true},
+    {"key": "combo-load", "role": "narrator_en", "text": "Listen for the colour and the thing. Which one goes on the boat?", "placeholder": true},
+    {"key": "zh-combo-load", "role": "tangtang_zh", "text": "听听颜色和物品。点一件装船，还可以换。", "placeholder": true},
+    {"key": "jackets-complete", "role": "tangtang_en", "text": "All the parcels are here. See you at the birthday festival!", "placeholder": true},
+    {"key": "zh-jackets-complete", "role": "tangtang_zh", "text": "两位朋友都收到包裹了。打开手帐看看吧。", "placeholder": true}
   ]
 }

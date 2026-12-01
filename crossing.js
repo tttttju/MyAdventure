@@ -55,6 +55,11 @@ const Crossing = (() => {
   ripple(boat-5,deckY+height*.23+4,width*.53,3,.3);
   sprite('boat',boat-width*.5,top,width,height);
   sprite('tangtang',boat+10,deckY-14*shape+bob,13,15*shape);
+  const parcel=callbacks.cargoImage;
+  if(parcel?.complete && parcel.naturalWidth){
+   const width=21, height=width*parcel.naturalHeight/parcel.naturalWidth*shape;
+   g.drawImage(parcel,boat+29,deckY-height+bob,width,height);
+  }
   return bob;
  }
  function paint(){

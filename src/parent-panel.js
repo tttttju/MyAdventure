@@ -37,7 +37,7 @@
   }
 
   const pending = ctx.availablePeople();
-  if(state.phase === 'bridge' && pending.length === 1){
+  if((state.phase === 'bridge' && pending.length === 1) || (state.phase === 'thanks' && ctx.activeQuest().mode === 'fixed_parcel')){
    const person = state.dest;
    const recorded = state.memories.some(e => e.type === 'spontaneous_word' && e.person === person && e.item === state.item);
    if(!recorded){
@@ -130,6 +130,7 @@
     if(event.type === 'cove_pickup') li.textContent = '拿起 ' + (event.id || event.itemId || '物件');
     else if(event.type === 'cove_return') li.textContent = '向青蛙交还 ' + (event.id || event.itemId || '物件') + (event.correct ? '，交还成功' : '，交还未匹配');
     else if(event.type === 'wrong_delivery') li.textContent = '交付未匹配，之后可以重试';
+    else if(event.method === 'reroute') li.textContent = '改送到' + ctx.residentZh(event.destination);
     else li.textContent = event.method === 'gesture' ? '指图选择目的地 ' + ctx.residentZh(event.destination) : event.method === 'only_route' ? '仅剩一个目的地，自动前往' : '选择目的地 ' + ctx.residentZh(event.destination);
     eventList.append(li);
    }
@@ -164,6 +165,13 @@
    body.append(ctx.action('试玩次日委托', () => {
     ctx.closeDialog();
     ctx.review();
+   }));
+  }
+  for(const quest of questData.quests.filter(q => q.previewLabel)){
+   body.append(ctx.action(quest.previewLabel, () => {
+    const url = new URL(location.href);
+    url.searchParams.set('preview', quest.id);
+    window.open(url.href, '_blank', 'noopener');
    }));
   }
   body.append(ctx.action('重新开局', ctx.restartDialog));

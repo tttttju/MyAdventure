@@ -551,10 +551,14 @@ def main(argv: list[str]) -> int:
             skipped_manual += 1
             continue
         h = compute_job_hash(provider_name, job, audio_cfg)
+        entry = lock_data.get(job.lock_key, {})
         if (
             not args.force
             and job.output_path.is_file()
-            and lock_data.get(job.lock_key, {}).get("hash") == h
+            and (entry.get("hash") == h or (
+                entry.get("accepted_input") == h
+                and hashlib.sha256(job.output_path.read_bytes()).hexdigest() == entry.get("sha256")
+            ))
         ):
             skipped_cached += 1
             continue

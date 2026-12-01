@@ -93,6 +93,29 @@ window.MoonlightData = {
     },
     "vocabWord": "frog",
     "inStarters": true
+   },
+   "bird": {
+    "id": "bird",
+    "name": "Bird",
+    "zhName": "小鸟",
+    "vocabWord": "bird",
+    "inStarters": true,
+    "place": "Bird’s Nest",
+    "art": "assets/art/bird.webp",
+    "mapPos": [
+     27,
+     48
+    ],
+    "pin": {
+     "landscape": [
+      26,
+      36
+     ],
+     "portrait": [
+      22,
+      54
+     ]
+    }
    }
   },
   "colors": {
@@ -111,6 +134,22 @@ window.MoonlightData = {
     "pigment": "#ec7861",
     "vocabWord": "red",
     "inStarters": true
+   },
+   "yellow": {
+    "id": "yellow",
+    "name": "Yellow",
+    "zhName": "黄",
+    "vocabWord": "yellow",
+    "inStarters": true,
+    "pigment": "#edbd35"
+   },
+   "green": {
+    "id": "green",
+    "name": "Green",
+    "zhName": "绿",
+    "vocabWord": "green",
+    "inStarters": true,
+    "pigment": "#459768"
    }
   },
   "items": {
@@ -140,6 +179,23 @@ window.MoonlightData = {
     "reply": "A birthday letter for Bird!",
     "vocabWord": "bag",
     "inStarters": true
+   },
+   "jacket": {
+    "id": "jacket",
+    "name": "Jacket",
+    "zhName": "外套",
+    "vocabWord": "jacket",
+    "inStarters": true,
+    "art": "assets/art/yellow-jacket.webp",
+    "reply": "My jacket is ready for the festival!"
+   },
+   "invitation": {
+    "id": "invitation",
+    "name": "invitation",
+    "zhName": "邀请函",
+    "art": "assets/art/bird-invitation.webp",
+    "inStarters": false,
+    "reply": "I’ll come to the birthday festival!"
    }
   },
   "quests": [
@@ -184,6 +240,7 @@ window.MoonlightData = {
     "name": "The Secret in the Reeds",
     "theme": "At the clothes shop",
     "mode": "reed_cove",
+    "nextQuest": "voyage-4-bird-invitation",
     "item": "bag",
     "residents": [
      "frog"
@@ -262,6 +319,97 @@ window.MoonlightData = {
      "cove": "assets/art/reed-cove.webp",
      "frog": "assets/art/frog.webp",
      "invitation": "assets/art/bird-invitation.webp"
+    }
+   },
+   {
+    "id": "voyage-4-bird-invitation",
+    "name": "A Letter for Bird",
+    "episodeId": "ep2-1-bags-and-jackets",
+    "mode": "fixed_parcel",
+    "item": "invitation",
+    "residents": [
+     "bird"
+    ],
+    "voices": {
+     "thanks": "bird-invited"
+    },
+    "previewLabel": "试玩小鸟送信",
+    "nextQuest": "voyage-5-jackets"
+   },
+   {
+    "id": "voyage-5-jackets",
+    "name": "Parcels in the Wind",
+    "episodeId": "ep2-1-bags-and-jackets",
+    "mode": "combo_delivery",
+    "item": "jacket",
+    "residents": [
+     "bird",
+     "frog"
+    ],
+    "colors": [
+     "yellow",
+     "green"
+    ],
+    "candidates": [
+     {
+      "id": "yellow-jacket",
+      "color": "yellow",
+      "item": "jacket",
+      "art": "assets/art/yellow-jacket.webp"
+     },
+     {
+      "id": "green-jacket",
+      "color": "green",
+      "item": "jacket",
+      "art": "assets/art/green-jacket.webp"
+     },
+     {
+      "id": "yellow-bag",
+      "color": "yellow",
+      "item": "bag",
+      "art": "assets/art/yellow-bag.webp"
+     },
+     {
+      "id": "green-bag",
+      "color": "green",
+      "item": "bag",
+      "art": "assets/art/green-bag.webp"
+     }
+    ],
+    "previewLabel": "试玩黄绿外套",
+    "voices": {
+     "messages": {
+      "bird": {
+       "yellow-jacket": "bird-yellow-jacket",
+       "green-jacket": "bird-green-jacket",
+       "yellow-bag": "bird-yellow-bag",
+       "green-bag": "bird-green-bag"
+      },
+      "frog": {
+       "yellow-jacket": "frog-yellow-jacket",
+       "green-jacket": "frog-green-jacket",
+       "yellow-bag": "frog-yellow-bag",
+       "green-bag": "frog-green-bag"
+      }
+     },
+     "answers": {
+      "yellow-jacket": "zh-yellow-jacket",
+      "green-jacket": "zh-green-jacket",
+      "yellow-bag": "zh-yellow-bag",
+      "green-bag": "zh-green-bag"
+     },
+     "destinations": {
+      "bird": "bird",
+      "frog": "frog"
+     },
+     "thanks": {
+      "bird": "bird-thanks",
+      "frog": "frog-thanks"
+     },
+     "load": "combo-load",
+     "zhLoad": "zh-combo-load",
+     "complete": "jackets-complete",
+     "zhComplete": "zh-jackets-complete"
     }
    }
   ]

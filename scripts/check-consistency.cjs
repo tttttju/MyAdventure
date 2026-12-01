@@ -41,10 +41,15 @@ for (const chapter of story.chapters) for (const ep of chapter.episodes) {
   if (part.status === 'playable' && !questIds.has(part.questId)) errors.push('Missing playable quest: ' + part.id);
  }
 }
-walk(data, value => {
- if (typeof value === 'string' && value.startsWith('assets/art/')) checkAsset(value, artPaths, value);
-});
+function checkArt(file) { checkAsset(file, artPaths, file); }
+for (const group of [data.residents, data.items]) {
+ for (const entry of Object.values(group)) checkArt(entry.art);
+}
+if (!questIds.has(data.startQuest)) errors.push('Unknown starting quest: ' + data.startQuest);
 for (const quest of data.quests) {
+ if (quest.nextQuest && !questIds.has(quest.nextQuest)) errors.push('Unknown next quest: ' + quest.nextQuest);
+ walk(quest.art || {}, checkArt);
+ for (const candidate of quest.candidates || []) checkArt(candidate.art);
  walk(quest.voices || {}, checkVoice);
  if (['all_residents','review_single'].includes(quest.mode)) {
   for (const person of quest.residents) for (const color of quest.colors) {
