@@ -1,37 +1,45 @@
-# 《河灯下的秘密》开发清单
+# 当前开发与验收清单
 
-分工、接口与排期见 [并行开发计划](plan.md)。按依赖领任务；每项括号内为验收方式。
+总设计与分阶段技术方案见 [项目开发计划](plan.md)；上一轮《河灯下的秘密》全部已完成开发项（A0–A4、B1–B2、C1–C2、D1–D2）已归档至 [上轮归档清单](archive/river-secret/todo.md)，其中未完成的 **P1 家庭隔日试玩**顺延至本清单持续跟踪。
 
-| 完成 | 任务 | 负责人 | 依赖 | 验收 |
-| --- | --- | --- | --- | --- |
-| ☑ | A0 固定基线和交接样例 | A，B/C/D 核对各自输入 | 无 | 保存新开局、v1/v2/v3、帽子中途样例；核对错交蓝包的事件顺序；在静态服务器运行原有河程回归。 |
-| ☑ | D1 定义三件候选物、资源键、两天分镜 | D | 无，可与 A0 同步 | 正确目标有同色异物、同物异色干扰；操作提示只教动作；两位潜在接帽人都有引荐台词。核对 Starters 词库与既有剧情节 ID。 |
-| ☑ | A1 统一按任务 ID 加载并迁移 | A | A0 | 保留旧灯/帽任务归属、手帐与首次选择；两个任务复用同物品时可分别续玩，v3 缺新字段可恢复。用 Node 迁移样例检查。 |
-| ☑ | A2 处理离线数据与场景接入 | A | A1、D1 | 从同一份任务 JSON 得到本地可加载数据；双击及 HTTP 下恢复到相同的任务和阶段，首次渲染不会覆写新任务存档。用空场景演示进入、退出、重进。 |
-| ☑ | B1 做可走、可停、可回头的芦苇湾 | B | A0、D1 的接口与候选表 | 占位版用点击/触控和键盘各走完岸路、水路；重复开关后每次输入只触发一次；刷新恢复人物与候选物布局。 |
-| ☑ | B2 拾取、替换、交还与揭信 | B | B1 | 交错有可见角色反应，可再找；拿起后可换；交对能见小鸟邀请函。用回调记录核对拾取与交还的区别。 |
-| ☑ | C1 组合线索判定与首次提交 | C | A0、D1 | Node 表驱动用例覆盖首次、未听完、重听、提示、颜色错、物品错、重复、旧档和单选；错后改对不会新增独立记录。 |
-| ☑ | C2 家长视图及导出 | C | C1 | 一局包含找包、错误重试、指图和单目的地；逐条核对页面与导出的记录，不把拾取、指路或组合成功提升为单词掌握。 |
-| ☑ | D2 首晚包带、戴帽引荐与场景正式声画 | D | D1 | 检查横竖屏图层和色彩辨识，试听所有对玩家开放的口音和中文操作音，核对目标与遮挡；运行两项素材检查。 |
-| ☑ | A3 接入两天完整流程 | A | A2、B2、C1、D1；可用占位资源 | 分别从首晚查包带/略过、鸭/熊收到帽子出发，均能抵达找包。正常跨日、家长试玩入口都可走通；中途刷新不丢任务，结局只领一次。 |
-| ☑ | A4 合入资源并完成发布前回归 | A，D 核对内容 | A3、C2、D2 | 通过下列检查；运行新场景端到端用例，验证断音重听、重载、两条路线、窄屏触控和桌面键盘；打开手帐对照旧观察。同步可玩状态及主设计文档。 |
-| ☐ | P1 家庭隔日试玩并选下一段 | 试玩观察者 | A4 | 记录首次成人介入位置、主动探索或重访、声音改变选择的实例；决定先修哪一个卡点或开发哪一段。 |
+## 一、计划治理与阶段 0（底座整备）
 
-**集成检查命令**
+| 完成 | 编号 | 任务 | 验收方式 |
+| --- | --- | --- | --- |
+| ☑ | M0-0 | 统一计划管理（归档上轮计划至 `tasks/archive/river-secret/`，新计划与清单落盘至 `tasks/`，规范写入 `AGENTS.md`）并清理历史旧分支/工作树 | `tasks/plan.md` 与 `tasks/todo.md` 成为唯一权威计划源；历史分支与无效工作树已清理干净。 |
+| ☐ | M0-1 | 清洗 `data/starters-vocab.json` 14 个畸形键并补齐 8 个缺失规划词条，重建 `data/local-data.js` | `tests/assessment.test.cjs` 通过；`totalWords` 与实际键数一致；`story.json` 规划词汇 100% 命中。 |
+| ☐ | M0-2 | 新增 `scripts/check-consistency.cjs` 五文件交叉一致性校验脚本 | `node scripts/check-consistency.cjs` 零错误通过，覆盖 `story.json`、`quests.json`、`starters-vocab.json`、`art-manifest.json`、`voice-manifest.json`。 |
+| ☐ | M0-3 | 整理 P1 家长隔日试玩观察速记表 `tasks/playtest-guide.md` | 涵盖独立起步、英语改变选择、主动探索与导出 JSON 指引，方便直接打印或手机对照记录。 |
+| ☐ | P1 | **家庭隔日试玩并记录卡点**（承接上轮） | 收集真实儿童试玩观察与导出的 JSON，优先修复实测暴露的操作或理解卡点。 |
+
+## 二、阶段 1（地图、装货与任务引擎数据驱动重构）
+
+| 完成 | 编号 | 任务 | 验收方式 |
+| --- | --- | --- | --- |
+| ☐ | M1-1 | 抽离 `src/audio.js` 音频调度与口音管理模块 | 保留 `window.audio` 只读兼容；中断/报错/切换不误触发 `ended`。 |
+| ☐ | M1-2 | 新增 `src/world-view.js` 并将 `index.html`、`style.css` 改造为动态地图点位与可变数量装货槽 | 既有送灯/送帽界面视觉与热区一致，同时支持 3+ 码头及无滤镜独立实物贴图。 |
+| ☐ | M1-3 | 改造 `src/state.js` 与 `game.js` 按 `quest.mode` 数据驱动分派，消除 `quests[0]` 与 `voyage-3-frog-bag` 硬编码 | `tests/river-state.test.cjs` 与既有 `v1/v2/v3` 存档迁移全部通过；新增 `buildComboChoices` 单测通过。 |
+| ☐ | M1-4 | 泛化 `src/assessment.js` 组合评估函数并扩展 `src/parent-panel.js` 组合试次明细视图 | `evaluateCoveTrial` 向后兼容；支持码头组合装货与芦苇湾双场景证据展示。 |
+
+## 三、阶段 2A（完结第 2 章 `ep2-1-bags-and-jackets`）
+
+| 完成 | 编号 | 任务 | 验收方式 |
+| --- | --- | --- | --- |
+| ☐ | M2-1 | 接入 `voyage-4-bird-invitation`（小鸟巢解锁 + `Sail to Bird` 送请柬 + 引出外套） | 从 `invitation` 可直达送达小鸟巢，不伪造听力观察，支持家长记录自发说出 `bird`；原有 `river-adventure.cjs` 断言不受破坏。 |
+| ☐ | M2-2 | 接入 `voyage-5-jackets`（`bird`/`frog` 双收信人 + `yellow`/`green` × `jacket`/`bag` 三选一双信息装货） | 装货台展示 1 目标 + 1 同色异物 + 1 同物异色；首次离港记组合观察；错色/错物可返港换货或改送另一家；支持双目的地口语确认。 |
+| ☐ | M2-3 | 登记第 2 章 `ep2-1` 美术（5 项）与语音（21 条）清单，新增 `scripts/generate-placeholders.py` 生成可无感替换的占位声画并更新 `data/local-data.js` | `generate-art.py --check`、`generate-voice.py --check`、`check-consistency.cjs`、`build-local-data.cjs --check` 全部通过；`--dry-run` 仅命中新增占位项。 |
+| ☐ | M2-4 | 扩展单元与浏览器回归用例（`tests/ep2-1-jackets.cjs`），同步 `data/story.json`、`DESIGN.md`、`STORY.md` | `ep2-1-bags-and-jackets` 全段状态更新为 `playable`；桌面横屏与 320px 窄屏双击离线及 HTTP 均可通玩至结尾。 |
+
+---
+
+## 集成校验命令
 
 ```sh
 node --check game.js
 node tests/assessment.test.cjs
 node tests/river-state.test.cjs
 node scripts/build-local-data.cjs --check
+node scripts/check-consistency.cjs   # 阶段 0 M0-2 落地后启用
 python3 scripts/generate-voice.py --check
 python3 scripts/generate-art.py --check
 ```
-
-浏览器回归需要项目可解析的 Playwright 和 Chrome。在项目根目录运行 `python3 -m http.server 8793 --bind 127.0.0.1`，另一个终端运行 `node tests/river-trip.cjs`。新增芦苇湾端到端脚本与原脚本分别运行。双击本地 `index.html` 的恢复路径单独验证。
-
-独立启动、场景与两日剧情的浏览器回归分别运行 `node tests/river-startup.cjs`、`node tests/reed-cove.cjs`、`node tests/river-adventure.cjs`。这三项复用本机 Chrome。场景用例使用 file 入口，另外两项同时检查 file 和 HTTP。任务 JSON、词表或语音口音索引有改动时，运行 `node scripts/build-local-data.cjs` 更新随页面分发的数据。
-
-占位试玩节点为 `b7cece3`。桌面样例从新开局经自然跨日、熊引荐和岸路完成。窄屏样例跳过包带，从家长入口开启次日，经鸭引荐和水路完成。先拿蓝包再换红包后确认产生一次首次观察；首次交错后改对仍只留第一次选择。每局成功返还与邀请函各记一次。
-
-正式版合入 B 的 `cb8e718`、C 的 `51b37e6`、D 的 `204c475`。D2 的资源目录与集成分支逐文件一致，离线数据已从正式任务 JSON 重建。最终在集成工作树运行上列 Node、Python 和四个 Chrome 回归脚本，均通过。美术清单 28 项，语音清单 57 条，当前开放英式英语。桌面与窄屏各跑完整两天，核对手帐、家长页、导出 JSON 和结尾重载；启动回归另覆盖目标红包时断音、重听、首次错交蓝包再改对，以及两位接帽人与包带看过或略过的四种组合。家庭隔日观察见 P1。
