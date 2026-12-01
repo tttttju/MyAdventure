@@ -58,7 +58,7 @@
       "zhTitle": "风里的衣箱",
       "startersThemes": ["At the clothes shop", "At the zoo"],
       "previousHook": "The friend who received the hat meets the post boat wearing it and introduces Frog, who has lost his bag.",
-      "worldChange": "Bird receives the birthday invitation at her nest. Bird and Frog receive their yellow or green parcels, ready for the festival.",
+      "worldChange": "Bird receives the invitation. Once the bags, jackets and six festival clothing parcels arrive, Bird and Frog are ready to dance. Friends wave from upriver.",
       "unlocks": ["dock-frog", "dock-bird", "ch3-animal-docks"],
       "episodes": [
         {
@@ -84,8 +84,13 @@
           "order": 2,
           "title": "Shoes, Socks and Dresses",
           "zhTitle": "鞋子、袜子与礼服",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-6-costumes",
+          "segments": [
+            { "id": "costume-letters", "status": "playable", "questId": "voyage-6-costumes", "newVocab": ["dress", "shirt", "pink", "purple"] },
+            { "id": "dance-letters", "status": "playable", "questId": "voyage-7-dance-shoes", "newVocab": ["shoe", "sock", "orange", "brown"] },
+            { "id": "last-mailbag", "status": "playable", "questId": "voyage-8-festival-finale", "newVocab": ["skirt", "glasses", "black", "white"] }
+          ],
           "mechanic": "listen_color_plus_item",
           "newVocab": ["shirt", "shoe", "sock", "dress", "skirt", "glasses", "pink", "purple", "orange", "brown", "black", "white"],
           "reviewVocab": ["yellow", "green", "frog", "bird"],
