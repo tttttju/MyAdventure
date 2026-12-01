@@ -119,6 +119,100 @@
       "max_size": 1536,
       "remove_bg": false,
       "prompt": "Side-view backdrop of a calm forest river at warm twilight, distant pine silhouettes, soft golden moonlit sky and gentle water reflections, open middle water area for boat and drawbridge sprites."
+    },
+    {
+      "key": "river-light",
+      "kind": "scene",
+      "max_size": 1200,
+      "remove_bg": false,
+      "prompt": "Wide twilight miniature. A lit cottage window casts a warm path onto the cream sail of the familiar small post boat. Keep sail and window visible near the centre.",
+      "aspect": "3:2"
+    },
+    {
+      "key": "reed-strap",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "A short tuft of olive reeds with a neutral flax bag strap loop and a cream crescent stitch. Hide both ends of the strap. Isolated on transparent background, no bag body."
+    },
+    {
+      "key": "frog",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "Small friendly green needlefelt frog with cream belly, two distinct raised eyes facing the player and empty hands. No hat, bag, or pointing."
+    },
+    {
+      "key": "red-bag",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "One red felt satchel, tall open loop handle, square body, rounded flap, cream topstitching and a small wooden toggle. Even soft light."
+    },
+    {
+      "key": "blue-bag",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "Same silhouette, cream stitches, flap, loop handle, wooden toggle and light as red-bag, in royal blue."
+    },
+    {
+      "key": "red-hat",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "Use the existing hat.webp red ribbed beanie with pompom, at its original scale and lighting.",
+      "source": "manual"
+    },
+    {
+      "key": "blue-hat",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "Same shape, pompom, ribbed brim, scale and lighting as hat.webp, in royal blue."
+    },
+    {
+      "key": "bird-invitation",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "Nearly square open cream birthday card on a neutral envelope, with a large felt appliqué bird in profile, clear beak, wing and tail, beside a cake with a lit candle. No letters."
+    },
+    {
+      "key": "reed-cove",
+      "kind": "scene",
+      "max_size": 1200,
+      "remove_bg": false,
+      "prompt": "16:9 side-on miniature river, quiet willows and soft morning light. Far shore in top third. Entire lower two thirds open green-blue water to accommodate the independent walkable bank and moving boat. No foreground ground, candidates or characters.",
+      "aspect": "16:9"
+    },
+    {
+      "key": "duck-red-hat",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "The existing duck resident wearing its neutral scarf and the delivered red wool pompom hat. Same face, original craft materials and proportions, unclipped hat and visible face, soft daylight."
+    },
+    {
+      "key": "duck-blue-hat",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "The existing duck resident wearing its neutral scarf and the delivered blue wool pompom hat. Same face, original craft materials and proportions, unclipped hat and visible face, soft daylight."
+    },
+    {
+      "key": "bear-red-hat",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "The existing bear resident wearing its neutral scarf and the delivered red wool pompom hat. Same face, original craft materials and proportions, unclipped hat and visible face, soft daylight."
+    },
+    {
+      "key": "bear-blue-hat",
+      "kind": "sprite",
+      "max_size": 512,
+      "remove_bg": true,
+      "prompt": "The existing bear resident wearing its neutral scarf and the delivered blue wool pompom hat. Same face, original craft materials and proportions, unclipped hat and visible face, soft daylight."
     }
   ]
 }

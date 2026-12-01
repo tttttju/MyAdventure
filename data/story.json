@@ -69,7 +69,7 @@
           "status": "in_progress",
           "questId": "voyage-3-frog-bag",
           "segments": [
-            { "id": "frog-bag", "status": "in_progress", "questId": "voyage-3-frog-bag", "endsAt": "bird-invitation" },
+            { "id": "frog-bag", "status": "playable", "questId": "voyage-3-frog-bag", "endsAt": "bird-invitation" },
             { "id": "bird-delivery", "status": "planned", "questId": null },
             { "id": "jackets", "status": "planned", "questId": null, "newVocab": ["jacket", "yellow", "green"] }
           ],

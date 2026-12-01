@@ -13,6 +13,47 @@
     "trim_silence": true
   },
   "roles": {
+    "frog_en": {
+      "description": "A small, earnest reed-bank frog speaking clearly to the post carrier.",
+      "lang": "en",
+      "rate": 0.89,
+      "style": "Kind and gently intent. Keep colour and bag distinctly audible.",
+      "providers": {
+        "openai": {
+          "model": "gpt-4o-mini-tts",
+          "voice": "ballad"
+        },
+        "azure": {
+          "en-GB": {
+            "voice": "en-GB-RyanNeural",
+            "rate": "-10%"
+          },
+          "en-US": {
+            "voice": "en-US-GuyNeural",
+            "rate": "-10%"
+          }
+        },
+        "elevenlabs": {
+          "model": "eleven_multilingual_v2",
+          "en-GB": {
+            "voice_id": "JBFqnCBsd6RMkjVDRZzb"
+          },
+          "en-US": {
+            "voice_id": "TxGEqnHWrfWFTfGW9XjX"
+          }
+        },
+        "google": {
+          "en-GB": {
+            "voice": "en-GB-Neural2-D",
+            "language_code": "en-GB"
+          },
+          "en-US": {
+            "voice": "en-US-Neural2-A",
+            "language_code": "en-US"
+          }
+        }
+      }
+    },
     "narrator_en": {
       "description": "Warm storybook narrator guiding a 6-7 year old child.",
       "lang": "en",
@@ -189,6 +230,21 @@
     { "key": "zh-blue-lamp",      "role": "tangtang_zh", "text": "糖糖说，信里要蓝色的灯。" },
     { "key": "zh-red-lamp",       "role": "tangtang_zh", "text": "糖糖说，信里要红色的灯。" },
     { "key": "zh-blue-hat",       "role": "tangtang_zh", "text": "糖糖说，信里要蓝色的帽子。" },
-    { "key": "zh-red-hat",        "role": "tangtang_zh", "text": "糖糖说，信里要红色的帽子。" }
+    { "key": "zh-red-hat",        "role": "tangtang_zh", "text": "糖糖说，信里要红色的帽子。" },
+    {"key": "river-night", "role": "tangtang_en", "text": "Look! The light is on our sail! Shall we stop by the reeds, or go home?"},
+    {"key": "reed-peek", "role": "tangtang_en", "text": "A little moon on a strap! What's down there?"},
+    {"key": "duck-intro-frog", "role": "duck_en", "text": "I swam past Frog. He lost his bag! There's a surprise inside."},
+    {"key": "bear-intro-frog", "role": "bear_en", "text": "Frog came to my door. He can't find his bag! What's inside?"},
+    {"key": "frog-red-bag", "role": "frog_en", "text": "My red bag!"},
+    {"key": "frog-blue-bag", "role": "frog_en", "text": "My blue bag!"},
+    {"key": "cove-approach", "role": "narrator_en", "text": "Tap the bank or the boat. Go to the reeds."},
+    {"key": "cove-pickup", "role": "narrator_en", "text": "Come close. Tap one to pick it up."},
+    {"key": "cove-return", "role": "narrator_en", "text": "Go back to Frog. Tap to give it to him."},
+    {"key": "zh-cove-approach", "role": "tangtang_zh", "text": "点岸边或小船，靠近芦苇。"},
+    {"key": "zh-cove-pickup", "role": "tangtang_zh", "text": "走近，点一下拿起来。也可以换一件。"},
+    {"key": "zh-cove-return", "role": "tangtang_zh", "text": "回到青蛙身边，点交还，把手里的东西给他。"},
+    {"key": "zh-red-bag", "role": "tangtang_zh", "text": "青蛙要找红色的包。"},
+    {"key": "zh-blue-bag", "role": "tangtang_zh", "text": "青蛙要找蓝色的包。"},
+    {"key": "bird-letter", "role": "frog_en", "text": "A birthday letter for Bird! Can we take it to her?"}
   ]
 }

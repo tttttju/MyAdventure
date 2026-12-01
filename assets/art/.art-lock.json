@@ -1,0 +1,80 @@
+{
+  "bear-blue-hat.webp": {
+    "hash": "c7a1780381871ee322c06a2dc0939884b0a03caa7e62871ec86bb82b60b8aeda",
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "074b05de736c6efbb03b9eaacd81c2b8eface70f39fbdd6316b164d25c08f35e"
+  },
+  "bear-red-hat.webp": {
+    "hash": "6027a9eec2052e33f7883f67c1970844ff6a0470dfeae1c7be50ae7be98dd14f",
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "98705be097d887859eb2e3998d8a02237ca8ecbd7780732217a6f43e97e72763"
+  },
+  "bird-invitation.webp": {
+    "hash": "b1840bc216f845789ac3a59ffb6a89853cf9dc48b76c542ac4320dd8e4a38779",
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "e97324c4b0398c40cc0610a427db315737c56e0a795f68290ae5f3c4d7ccb11f"
+  },
+  "blue-bag.webp": {
+    "hash": "1a320aeb85161e77763ce7c309182a5fc8e4ea965b5fa2c7f6ab73e260558db7",
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "75df21234ade5c530a240f454b936a5570168d9085a64959f5499de74187d582"
+  },
+  "blue-hat.webp": {
+    "hash": "79c75969f2101941b283d011374d7fa72471cacc673848aab1b6e4dee91dbde1",
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "c3c67c3bb8055ceac8a1f347c90a67addf9f9a71e74cb0dc56b0de37c4e4270f"
+  },
+  "duck-blue-hat.webp": {
+    "hash": "72785f64cff987cdfde9221dc2220e652acc53ff620b835f12545d379ade7ad4",
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "ca73c368582ce96e0fce97ad4ef0d6a2e586aacc2f5ecf8611289cf601a84c27"
+  },
+  "duck-red-hat.webp": {
+    "hash": "c4b3866c7cf1631ae8080cd1448b8bf4083b8aad6c8185722e4d766c6f7e67f3",
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "648efa5272fa4f78eb0f38d56eb7ad5cba0930c02c29d4a5419cdcdac879abc2"
+  },
+  "frog.webp": {
+    "hash": "13054a25776ef7de162d6afe05e7764a83e8771eb4678efc88691ba24360ca9e",
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "9b543b77e716a712d6a69c5d4c7676cc3dbf2161f26f06839993a3e3772000bb"
+  },
+  "red-bag.webp": {
+    "hash": "3d2b491be47c69547a5f3c8de2c597330891274f00385844eb238199793cc648",
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "bf27afa9c311374350a71cae16083de96de382fc96fcf64ba9e256ce25b84028"
+  },
+  "red-hat.webp": {
+    "hash": "7b1f38f77a3991a4e61aab11aab2085a47485514871b2c0c6e8e555e21a5069a",
+    "kind": "sprite",
+    "provider": "local-asset",
+    "sha256": "50a9d0d1a150f0cf46061920c648dae586031743fc827ba52b35ad53bc57c8c1"
+  },
+  "reed-cove.webp": {
+    "hash": "ca53611d583de26213884c4be363333e26f442f6468842fa21cb9740ebf60e3e",
+    "kind": "scene",
+    "provider": "imagegen",
+    "sha256": "62413ba3024f4635dfd5a9127877edcf4c14c5eea1a94344733ac39e639e7536"
+  },
+  "reed-strap.webp": {
+    "hash": "c293b298b2cb595deef1f10e4a8f53125aed7d82ab77edb9ac615533b2b16950",
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "3e8bb85a3801678b5e24ae1b28861285010d78071c883658efea1b45ddf1fc4b"
+  },
+  "river-light.webp": {
+    "hash": "b051cbedcfa5c55caf437bbd917dae4d314171616909af456d38ce3f2175d8d0",
+    "kind": "scene",
+    "provider": "imagegen",
+    "sha256": "cc63a066a39f58ded0d0c601dabb83abcaae4e7e091b019f26af8a5b5644df3e"
+  }
+}
