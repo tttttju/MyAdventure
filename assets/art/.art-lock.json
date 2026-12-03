@@ -24,6 +24,24 @@
     "sha256": "e97324c4b0398c40cc0610a427db315737c56e0a795f68290ae5f3c4d7ccb11f",
     "accepted_input": "c58fe20493f4604116031fa9a409004dd4e43232500b8aa6416f6c653e481ad0"
   },
+  "bird.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "0491f92667fe1db7154693b133bb9868bd6162513ef6b584dc48d685b3726ce0",
+    "accepted_input": "1067df16e9ef771a5ea82ddc0fb7340b5395b65eef8de6254603613a2548019b"
+  },
+  "black-glasses.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "3ec4526e8c2c98688494a47b36dc59836896998e6dc624fc6bb4744e58dbdcae",
+    "accepted_input": "3419ddbffa2743d345ca3157f8b3d11b99bee43af9f230b7cfe37a016fe1f273"
+  },
+  "black-skirt.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "751a351edf1d728d589fbbfb10b96193f47c321cdfb8c0020528073c965f290d",
+    "accepted_input": "869911477d64448baf6b7cc35b0745305fa755ae2bf30f5eb6f542e4ab5c602f"
+  },
   "blue-bag.webp": {
     "hash": "1a320aeb85161e77763ce7c309182a5fc8e4ea965b5fa2c7f6ab73e260558db7",
     "kind": "sprite",
@@ -41,6 +59,18 @@
   "boat.webp": {
     "accepted_input": "1b9266d2c33b7887a86b659fdd1edde536ab2970d34e6305e1e00ec4ae902be2",
     "sha256": "94050b6bfe4c5dcc124770e8b73a5102851a12a426e5e612fc9205842b8a2adb"
+  },
+  "brown-shoe.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "61ab2e6e69e16560eb5bf16a4fbde04df71c36ff71185a44ffdf2623269c55ae",
+    "accepted_input": "5e8f14acf9e3013904a59d404c403af15094149c1c461ad313ed30a378dc3d17"
+  },
+  "brown-sock.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "27eb86db66c5696dba840348fa98efe156d628178262854f16f8a4377a4d140b",
+    "accepted_input": "0ec6afb85d7e5062d511283e30e9c68a466e6521b7154cd21d2424819d201793"
   },
   "drawbridge.webp": {
     "accepted_input": "619624a22925af5b512fb27ef30924cd5dc1606d17cc8ddf9d28b7ca62f738bd",
@@ -83,6 +113,30 @@
     "sha256": "9b543b77e716a712d6a69c5d4c7676cc3dbf2161f26f06839993a3e3772000bb",
     "accepted_input": "37f1597f6fb3187621d219384cf5823eeaf9d71aa4202bb99d9dd056dfcebbf1"
   },
+  "green-bag.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "9b54ec7453c5b7358649d4ab41833062033b31bdf520ba78c5d4166a4de5c39e",
+    "accepted_input": "fa141dfc507b17af4144e4fcd114940e436eb54118e1720bf22d1935a3c4964b"
+  },
+  "green-jacket.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "797b69dd0ec9ed2cc1d2c1e12165cb3a3a6737ceb02d492b64014c91233e00b2",
+    "accepted_input": "b4dd4af7bcb59d1e7326ee3260f8203e3029a113e050536b295b210be3d0cbb6"
+  },
+  "green-shoe.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "fcb9fa3172f20bd04bd275f2b3b8f2f06574475ef8e13bc9b9e9b45f4396f115",
+    "accepted_input": "8e9dfe3336fddfc67cff6cb331c41a84c96ac7c23890d449f8c28db5939b1399"
+  },
+  "green-sock.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "720e4f2c7abf0f39a38f2407f8fffeb0da12cdfe37f302c657e7138df1f200f1",
+    "accepted_input": "6dee679c89f2e2fd5fca3a09deef9612a278b5f0a66c589942593ea0334ceddf"
+  },
   "hat.webp": {
     "accepted_input": "4101f299d8fe08f2fa703651abe39c3ac0a3d3842a3e862bc41a36e11753b517",
     "sha256": "50a9d0d1a150f0cf46061920c648dae586031743fc827ba52b35ad53bc57c8c1"
@@ -99,13 +153,49 @@
     "accepted_input": "251075052ea31cfe4033093f9c40d52a473e59c87ddb57b9aec16125731d3771",
     "sha256": "64192d4a16ef3cf9f4cc8968129f18aa6f8fe9b6c872468e005074085baad58c"
   },
+  "orange-shoe.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "ac3bfd6f88c7ed70a56d4c8666ef0bf152045222c36a6845aaf32b1e6a80fb39",
+    "accepted_input": "e8233b1f966a3179069309646d9d33f76556657c210727383cd06ca5b7bba2d5"
+  },
+  "orange-sock.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "58e6f18126344f9c3ae54f93adf9ef9d14a55561bfcde00a54e3060770eec2ff",
+    "accepted_input": "dda46779d2732ce6a0e41bad47847c760f549b7b62d7376cea753cdfb705f7c8"
+  },
   "piling.webp": {
     "accepted_input": "781493ff80d06be89be91efcf034ae70c689d39087d7bb3d102f0f9207ebcd12",
     "sha256": "60d762990341853fba83280fbd924913bd55e9be0dc52c9aa616165931319122"
   },
+  "pink-dress.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "e92f88ddec39062da0bfc1ed84291377c91a73fa5493d90e4f3a659e7bd30f35",
+    "accepted_input": "0b7687b640911a47bf28d09c5e1dca493dce471b5452fd8279015a95ce36bbc8"
+  },
+  "pink-shirt.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "7d73141ede0042fe6405decea809c0c5bc9e6401eba7ef5ef4cb7ab2ae39a9a0",
+    "accepted_input": "a5c1aca25d193442d65918b168f6d956b1925e2eb65cfb333bb65dd1ea9a490f"
+  },
   "postie.webp": {
     "accepted_input": "b19a569c6dcf642973668cac733ade147ca4233da6cdd50bb1f572adefc4af67",
     "sha256": "3a8b7a76fce6a4cdeb1d798ec7098b915a8e2458a9fddf8982eed157d55ac305"
+  },
+  "purple-dress.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "e05aff511786fbd6700d763114eda628294bc586378f0238edc7f22386874e35",
+    "accepted_input": "bde3a8d2b771fab7bda5e846c5e9ad9284a9028424992ebe4ee7244656e39a65"
+  },
+  "purple-shirt.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "34ee99745c2cd98b6de684e5d6d9cb9601bc2d1b051b168fe806f88d4ea2b8de",
+    "accepted_input": "186e3a92006c68e80f997208db7c6d0aa22506cfb472849e861f05ca506dcded"
   },
   "red-bag.webp": {
     "hash": "3d2b491be47c69547a5f3c8de2c597330891274f00385844eb238199793cc648",
@@ -145,8 +235,56 @@
     "accepted_input": "d20675d865e9a9b881b4627edf0af5e045236256cc71fdd8129509aef18cb6cf",
     "sha256": "e4cd9adc40efd7b736b08e62cde3f1a88e66fe4fadaded2db55d2013ac10bca6"
   },
+  "white-glasses.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "ca1de2398182936108b91b2b5c75bbb254ad228e35e8cf1ab81322b65c385e3c",
+    "accepted_input": "8bf8fea8f6e0b7dfc3da53a74a70b51c151239384abe87d8380da16e09aca49f"
+  },
+  "white-skirt.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "dd16c31235dbbdca5d24ddf28a867427581de3ff36fcca383c6e507b0c0efc8d",
+    "accepted_input": "188f623b9f9b02b122d065a840cf7cf1ad8ea9be05975c33a915dfb23f37e458"
+  },
   "winch.webp": {
     "accepted_input": "752c68ece7771bda2ec083ea11dc8c50f593c897de07876cab1bbc30b9e0c894",
     "sha256": "e0b58677affbba92167d5735d494a034f1f051686b8c37fcef68dfc2a72632d4"
+  },
+  "yellow-bag.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "60d3ced1e88d0fe94f20c6a3c5c5728ac7ee6620440a433b7ec06b706bef7bc2",
+    "accepted_input": "1bfe255b5cdad62c8ce731ade3698da4f805d72b912b032406c2811c906181aa"
+  },
+  "yellow-dress.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "1024b40706d7368a60465c2a93b6a1538191c4f623311b2559ef351e6db85bc5",
+    "accepted_input": "8d39996a2ec2c20c961e3454e3829ee17d4c1f6d986bda5883e4aba41e47e7c0"
+  },
+  "yellow-glasses.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "a82c4228d7c8cdf1591e7f0d65c64730d8704def5d5a0d94a4cc528ff0f68c43",
+    "accepted_input": "c8db1193ce307a21c36c6bed9686270a84a18966014502cf160ad317ecb4df1f"
+  },
+  "yellow-jacket.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "33251d77616fc42fb51a2fc2d2e03f46c20704a86595ab8be61db679c460af95",
+    "accepted_input": "ff49b2bf953eb25afdc2e8a44aa389e20c7896e40a7268e7f217b68b9b33950a"
+  },
+  "yellow-shirt.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "d144721f3f5348c66a9cb92f7faedfa2755112d2a70990010faae4b66eb3942a",
+    "accepted_input": "e8aed0f72f64b96a2a0161e2b2dd26794b037d3cd5d77f11a532f2af1c268764"
+  },
+  "yellow-skirt.webp": {
+    "kind": "sprite",
+    "provider": "imagegen",
+    "sha256": "e6840f90b9d9b96c940dc3eab0f6eae4bad5f1c4e79a488267332c3796c7630b",
+    "accepted_input": "7e4f4efa4c364c3950e376376849ab5a8a422378efea1773c89af6a809e41d99"
   }
 }

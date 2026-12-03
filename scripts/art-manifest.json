@@ -219,184 +219,161 @@
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "A small friendly songbird with round coral wings, a short amber beak and curious eyes, shown perched facing left, readable profile.",
-      "placeholder": true
+      "prompt": "A small friendly needle-felted songbird facing right with coral wings, a round cream breast, amber beak and little feet. Isolate the whole bird with soft wool texture and a clear profile at icon size."
     },
     {
       "key": "yellow-jacket",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "One yellow jacket with long sleeves, open collar, front zipper and two small pockets. Center the whole object, saturated unmistakable fabric color, no wearer, no letters, clear silhouette at icon size.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of a front-facing long-sleeved collared jacket with two patch pockets and three buttons. Use clearly yellow wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "green-jacket",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "One green jacket with long sleeves, open collar, front zipper and two small pockets. Center the whole object, saturated unmistakable fabric color, no wearer, no letters, clear silhouette at icon size.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of a front-facing long-sleeved collared jacket with two patch pockets and three buttons. Use clearly green wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "yellow-bag",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "One yellow bag school backpack with top loop, rounded flap and a front pocket. Center the whole object, saturated unmistakable fabric color, no wearer, no letters, clear silhouette at icon size.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of a rounded school backpack with a top loop and front pouch. Use clearly yellow wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "green-bag",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "One green bag school backpack with top loop, rounded flap and a front pocket. Center the whole object, saturated unmistakable fabric color, no wearer, no letters, clear silhouette at icon size.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of a rounded school backpack with a top loop and front pouch. Use clearly green wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "pink-dress",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate a sleeveless party dress with a fitted bodice, waist ribbon and flared full skirt. Use unmistakably pink material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of a sleeveless party dress with a fitted bodice and flared bell skirt. Use clearly pink wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "pink-shirt",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate one collared short-sleeve button-front shirt with a straight hem. Use unmistakably pink material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of a short-sleeve collared button-front shirt with a straight hem. Use clearly pink wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "purple-dress",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate a sleeveless party dress with a fitted bodice, waist ribbon and flared full skirt. Use unmistakably purple material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of a sleeveless party dress with a fitted bodice and flared bell skirt. Use clearly purple wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "purple-shirt",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate one collared short-sleeve button-front shirt with a straight hem. Use unmistakably purple material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of a short-sleeve collared button-front shirt with a straight hem. Use clearly purple wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "yellow-dress",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate a sleeveless party dress with a fitted bodice, waist ribbon and flared full skirt. Use unmistakably yellow material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of a sleeveless party dress with a fitted bodice and flared bell skirt. Use clearly yellow wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "yellow-shirt",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate one collared short-sleeve button-front shirt with a straight hem. Use unmistakably yellow material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of a short-sleeve collared button-front shirt with a straight hem. Use clearly yellow wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "orange-shoe",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate a pair of low lace-up dancing shoes seen from the side, distinct toe caps, both shoes visible. Use unmistakably orange material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of two low lace-up shoes in side view, with rounded toes, one behind the other. Use clearly orange wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "orange-sock",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate two matching soft socks with ribbed cuffs and rounded heels and toes, the pair clearly visible. Use unmistakably orange material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of two ankle socks in side view with ribbed cuffs, rounded heels and toes. Use clearly orange wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "brown-shoe",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate a pair of low lace-up dancing shoes seen from the side, distinct toe caps, both shoes visible. Use unmistakably brown material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of two low lace-up shoes in side view, with rounded toes, one behind the other. Use clearly brown wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "brown-sock",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate two matching soft socks with ribbed cuffs and rounded heels and toes, the pair clearly visible. Use unmistakably brown material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of two ankle socks in side view with ribbed cuffs, rounded heels and toes. Use clearly brown wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "green-shoe",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate a pair of low lace-up dancing shoes seen from the side, distinct toe caps, both shoes visible. Use unmistakably green material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of two low lace-up shoes in side view, with rounded toes, one behind the other. Use clearly green wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "green-sock",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate two matching soft socks with ribbed cuffs and rounded heels and toes, the pair clearly visible. Use unmistakably green material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of two ankle socks in side view with ribbed cuffs, rounded heels and toes. Use clearly green wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "black-skirt",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate one pleated skirt with a waistband and no bodice. Use unmistakably black material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of a pleated A-line skirt with a waistband and broad folds. Use clearly black wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "black-glasses",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate a pair of thick-rimmed round spectacles, two transparent lens openings and a curved bridge. Use unmistakably black material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of a pair of thick round spectacle frames with clear open lens holes and a curved bridge. Use clearly black wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "white-skirt",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate one pleated skirt with a waistband and no bodice. Use unmistakably white material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of a pleated A-line skirt with a waistband and broad folds. Use clearly white wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "white-glasses",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate a pair of thick-rimmed round spectacles, two transparent lens openings and a curved bridge. Use unmistakably white material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of a pair of thick round spectacle frames with clear open lens holes and a curved bridge. Use clearly white wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "yellow-skirt",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate one pleated skirt with a waistband and no bodice. Use unmistakably yellow material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of a pleated A-line skirt with a waistband and broad folds. Use clearly yellow wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     },
     {
       "key": "yellow-glasses",
       "kind": "sprite",
       "remove_bg": true,
       "max_size": 512,
-      "prompt": "Illustrate a pair of thick-rimmed round spectacles, two transparent lens openings and a curved bridge. Use unmistakably yellow material, a clean dark stitched outline and simple details that read at 32 pixels. Isolated centered whole object, no wearer, text, hanger or background.",
-      "placeholder": true
+      "prompt": "Handcrafted needle-felted wool miniature of a pair of thick round spectacle frames with clear open lens holes and a curved bridge. Use clearly yellow wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
     }
   ]
 }
