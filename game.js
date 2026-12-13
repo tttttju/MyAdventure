@@ -40,6 +40,18 @@ Object.defineProperties(window, {
 });
 
 function store(){ storageOK = GameState.saveState(state, preview); }
+// Walking in Reed Cove publishes a scene change every 65ms; batch those saves.
+let storeTimer = 0;
+function storeSoon(){
+ if(storeTimer) return;
+ storeTimer = setTimeout(() => { storeTimer = 0; store(); }, 900);
+}
+function storeNow(){
+ if(storeTimer){ clearTimeout(storeTimer); storeTimer = 0; }
+ store();
+}
+// Flush a pending batched save if the tab is closed or reloaded mid-walk.
+window.addEventListener('pagehide', () => { if(storeTimer) storeNow(); });
 function event(type, details = {}){ state.memories.push({type, ...details, time: new Date().toISOString()}); }
 function observe(skill, word, level, person){
  state.observations.push(Assessment.createObservation({
@@ -299,7 +311,7 @@ function confirmReturn(id){
   sfx('mismatch');
  }
  renderPhaseCopy();
- store();
+ storeNow();
  return correct;
 }
 
@@ -335,7 +347,7 @@ function syncCove(){
      say(activeQuest().voices.guide.return);
     }
    }
-   store();
+   (pickedUp || !walking) ? storeNow() : storeSoon();
   },
   onListen: playFrog, onConfirm: confirmReturn, onOpenInvitation: openInvitation
  });
