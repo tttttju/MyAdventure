@@ -1,6 +1,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const {spawnSync} = require('node:child_process');
 const data = require('../data/quests.json');
 const story = require('../data/story.json');
 const vocab = require('../data/starters-vocab.json');
@@ -76,5 +77,8 @@ for (const quest of data.quests) {
   }
  }
 }
-if (errors.length) { console.error([...new Set(errors)].join('\n')); process.exitCode = 1; }
-else console.log('PASS: story, quests, vocabulary and referenced voice/art files');
+// The double-click entry reads data/local-data.js, so it must match the JSON sources.
+const localData = spawnSync(process.execPath, [path.join(__dirname, 'build-local-data.cjs'), '--check'], {encoding: 'utf8'});
+if(localData.status !== 0) errors.push('data/local-data.js is out of sync: run `node scripts/build-local-data.cjs`');
+if(errors.length) { console.error([...new Set(errors)].join('\n')); process.exitCode = 1; }
+else console.log('PASS: story, quests, vocabulary, referenced voice/art files and local-data bundle');

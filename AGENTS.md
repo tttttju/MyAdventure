@@ -20,7 +20,6 @@
 ## 4. 提交前校验
 修改代码、配置或素材后，提交前按改动范围运行对应检查：
 - `node --check game.js`
-- `python3 scripts/generate-voice.py --check`
-- `python3 scripts/generate-art.py --check`
-- 若已落地 `scripts/check-consistency.cjs`，运行 `node scripts/check-consistency.cjs`
-- 若环境具备 Playwright，运行 `tests/river-trip.cjs`。
+- `npm run check`：运行 `scripts/check-consistency.cjs`（已包含 `data/local-data.js` 同步检查）及语音、美术清单校验
+- `npm run test:unit`
+- 若环境具备 Playwright 与 Chrome，运行 `npm run test:e2e`：自动启动本地静态服务并跑完全部浏览器回归用例。
