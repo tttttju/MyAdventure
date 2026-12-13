@@ -30,8 +30,8 @@ const preview = previewId === 'reed-cove' || questData.quests.some(q => q.previe
 const combo = () => activeQuest().mode === 'combo_delivery';
 const candidate = id => activeQuest().candidates?.find(c => c.id === id);
 const nextQuest = () => questData.quests.find(q => q.id === activeQuest().nextQuest);
-let {state, storageOK} = GameState.loadSave(questData, preview);
-let note = '';
+let {state, storageOK, corrupted} = GameState.loadSave(questData, preview);
+let note = corrupted ? '上一次存档无法读取，已在本机留了备份；这一轮从新旅程开始。' : '';
 let coplayMode = false;
 let micListening = false;
 Object.defineProperties(window, {
@@ -323,6 +323,7 @@ function syncCove(){
  ReedCove.open(container, c.scene, {quest:activeQuest(), candidates:c.candidates, target:c.target, invitation:c.returned}, {
   onChange: scene => {
    if(mountedCove !== c) return;
+   const walking = scene.heldId === c.scene.heldId && scene.x !== c.scene.x;
    const pickedUp = scene.heldId && scene.heldId !== c.scene.heldId;
    c.scene = scene;
    if(pickedUp){
@@ -685,6 +686,19 @@ function openAdultPanel(){
   dialogBody: $('dialogBody'),
   show, action, store, depart, review, restartDialog, activeQuest, residentZh,
   recordEvent: event,
+  importSave: text => {
+   try {
+    const migrated = GameState.migrateSaved(JSON.parse(text), questData);
+    if(!migrated) return false;
+    stopSound();
+    state = migrated;
+    note = '已导入存档，接着这次旅程继续。';
+    $('dialog').close();
+    update();
+    playCurrentPhase();
+    return true;
+   } catch { return false; }
+  },
   closeDialog: () => $('dialog').close(),
   availablePeople: () => peopleList().filter(available),
   accentNames:GameAudio.accentNames, availableAccents:GameAudio.availableAccents,

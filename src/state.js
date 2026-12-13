@@ -204,13 +204,20 @@
  }
 
  function loadSave(questData = DEFAULT_QUESTS, preview = false){
+  const storage = preview ? sessionStorage : localStorage;
+  let raw = null;
+  try { raw = storage.getItem(storageKey(preview)); }
+  catch { return {state: newTrip(questData, preview), storageOK: false}; }
+  if(!raw) return {state: newTrip(questData, preview), storageOK: true};
+  const keepBrokenSave = () => {
+   try { storage.setItem(storageKey(preview) + ':backup', raw); } catch {}
+   return {state: newTrip(questData, preview), storageOK: true, corrupted: true};
+  };
   try {
-   const raw = (preview ? sessionStorage : localStorage).getItem(storageKey(preview));
-   if(!raw) return {state: newTrip(questData, preview), storageOK: true};
    const migrated = migrateSaved(JSON.parse(raw), questData);
-   return {state: migrated || newTrip(questData, preview), storageOK: true};
+   return migrated ? {state: migrated, storageOK: true} : keepBrokenSave();
   } catch {
-   return {state: newTrip(questData, preview), storageOK: false};
+   return keepBrokenSave();
   }
  }
 
