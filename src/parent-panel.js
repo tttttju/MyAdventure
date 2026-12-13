@@ -77,16 +77,22 @@
   const diag = assessment.diagnoseErrors ? assessment.diagnoseErrors(state.observations) : null;
   const themeRows = assessment.summarizeByTheme ? assessment.summarizeByTheme(state.observations, startersVocab) : [];
 
-  const progEl = document.createElement('p');
-  const parts = [
-   'Starters 词表进度：本轮涉及 ' + progress.seenCount + ' / ' + progress.plannedCount + ' 词（总词表 ' + progress.totalStarters + ' 词）'
+  const progHeading = document.createElement('p');
+  progHeading.textContent = 'Starters 词表进度：本轮涉及 ' + progress.seenCount + ' / ' + progress.plannedCount + ' 词（总词表 ' + progress.totalStarters + ' 词）';
+  body.append(progHeading);
+  const progressRows = [
+   ['独立听懂（≥2 情境）', progress.masteredListen],
+   ['单情境独立听懂', progress.singleListen],
+   ['独立说出', progress.speakIndependent],
+   ['待巩固', progress.practiceWords]
   ];
-  if(progress.masteredListen.length) parts.push('独立听懂（≥2情境）：' + progress.masteredListen.join('、'));
-  if(progress.singleListen.length) parts.push('单情境独立听懂：' + progress.singleListen.join('、'));
-  if(progress.speakIndependent.length) parts.push('独立说出：' + progress.speakIndependent.join('、'));
-  if(progress.practiceWords.length) parts.push('待巩固：' + progress.practiceWords.join('、'));
-  progEl.textContent = parts.join(' ｜ ');
-  body.append(progEl);
+  const progList = document.createElement('ul');
+  for(const [label, words] of progressRows){
+   const li = document.createElement('li');
+   li.textContent = label + '：' + (words.length ? words.join('、') : '暂无');
+   progList.append(li);
+  }
+  body.append(progList);
 
   if(diag){
    const insight = document.createElement('div');

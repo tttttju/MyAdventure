@@ -255,6 +255,16 @@ function startDailyReview(){
  update();
  say(phaseVoice('guide'));
 }
+// Replay the finished mailbag with fresh requests; the journal and the first-choice
+// evidence for this quest are kept, so replay trials add no duplicate observation.
+function replayBag(){
+ stopSound();
+ const quest = activeQuest();
+ if(quest.mode !== 'combo_delivery' || !state.completedQuests.includes(quest.id)) return;
+ preloadFor(quest);
+ state = GameState.startDelivery(state, quest);
+ note = ''; update(); say(phaseVoice('guide'));
+}
 function finishQuest(){
  if(!state.completedQuests.includes(state.questId)) state.completedQuests.push(state.questId);
 }
@@ -402,7 +412,8 @@ function choose(label, fn, classes = '', content = null){
  const el = action(label, fn, classes, content);
  if(!content){
   const symbols = {'Set sail':'boat','Listen again':'speaker','Slow':'slow','Say it':'mic','Listening…':'mic','Open mailbag':'mail','Change cargo':'parcel',
-   'Back to port':'back','Read your letter':'mail','Sail home':'boat','Journal':'book','Play again':'back','Open new mail':'mail'};
+   'Back to port':'back','Read your letter':'mail','Sail home':'boat','Journal':'book','Play again':'back','Open new mail':'mail',
+   'Deliver this bag again':'parcel'};
   const glyph = symbols[label] || (label.startsWith('Give it') ? 'parcel' : label.startsWith('Visit') ? 'boat' : '');
   if(glyph) el.insertAdjacentHTML('afterbegin', icon(glyph));
  }
@@ -637,6 +648,7 @@ function render(){
  } else {
   if(nextQuest()?.entryLabel && state.completedQuests.includes(activeQuest().id)) choose(nextQuest().entryLabel, advanceDelivery, 'primary');
   else if(combo() && state.completedQuests.includes(activeQuest().id)) choose('Daily Post', startDailyReview, 'primary');
+  if(activeQuest().mode === 'combo_delivery' && state.completedQuests.includes(activeQuest().id)) choose('Deliver this bag again', replayBag);
   if(state.reviewDone && activeQuest().mode === 'review_single' && coveQuest()) choose('Meet Frog', introduceFrog, 'primary');
   if(activeQuest().lightsHouses && (!state.postDay || state.postDay < GameState.dateKey())) choose('Open new mail', review, 'primary');
   choose('Journal', journal); choose('Play again', restartDialog);
