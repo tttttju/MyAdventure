@@ -60,6 +60,36 @@ function observe(skill, word, level, person){
  }));
 }
 const stopSound = GameAudio.stop;
+// Phase and destination voices that every trip shares, verified against the manifest.
+const genericVoices = ['where','guide-mail','guide-load','guide-complete','guide-route','guide-deliver',
+ 'guide-mismatch','guide-thanks','guide-bridge','guide-shore','guide-under','guide-near',
+ 'zh-mail','zh-load','zh-complete','zh-route','zh-shore','zh-under','zh-bridge','zh-deliver','zh-thanks'];
+function preloadFor(quest){
+ if(!quest) return;
+ for(const key of genericVoices) GameAudio.preload(key);
+ (function walkVoices(value){
+  if(typeof value === 'string'){ if(!value.includes('/')) GameAudio.preload(value); }
+  else if(Array.isArray(value)) value.forEach(walkVoices);
+  else if(value && typeof value === 'object') Object.values(value).forEach(walkVoices);
+ })(quest.voices || {});
+ if(quest.mode === 'review_single' || quest.mode === 'all_residents' || quest.lightsHouses){
+  for(const person of quest.residents){
+   GameAudio.preload(person); GameAudio.preload(person + '-thanks');
+   for(const color of quest.colors){
+    GameAudio.preload(person + '-' + color + '-' + quest.item);
+    GameAudio.preload('zh-' + color + '-' + quest.item);
+   }
+  }
+ }
+ (function walkArt(value){
+  if(typeof value === 'string'){ if(value.endsWith('.webp')) new Image().src = value; }
+  else if(Array.isArray(value)) value.forEach(walkArt);
+  else if(value && typeof value === 'object') Object.values(value).forEach(walkArt);
+ })(quest);
+ const itemArt = itemsMap()[quest.item]?.art;
+ if(itemArt) new Image().src = itemArt;
+ for(const person of quest.residents) new Image().src = residentsMap()[person]?.art || 'assets/art/' + person + '.webp';
+}
 const sfx = name => window.GameSFX?.play(name);
 function say(key, failed, finished, rate = 1){
  GameAudio.play(key, () => {
@@ -207,6 +237,7 @@ function deliver(){
 function advanceDelivery(){
  const quest = nextQuest();
  if(!quest) return;
+ preloadFor(quest);
  state = GameState.startDelivery(state, quest);
  if(quest.mode === 'fixed_parcel'){
   state.crossing = Crossing.initial();
@@ -239,6 +270,7 @@ function home(){
 }
 function review(){
  const reviewQuest = questByMode('review_single');
+ preloadFor(reviewQuest);
  const firstItem = firstQuest.item;
  const priorTrials = state.observations.filter(r => r.skill === 'listen' && r.item === firstItem);
  const trial = priorTrials.find(r => r.level !== 'independent') || priorTrials[0];
@@ -257,6 +289,7 @@ function review(){
 }
 function introduceFrog(){
  const quest = coveQuest();
+ preloadFor(quest);
  const hat = state.memories.filter(row => row.type === 'delivery' && row.item === 'hat').at(-1);
  state.reviewPerson = hat?.person || state.reviewPerson;
  state.hatColor = hat?.color || state.hatColor || state.requests[state.reviewPerson];
@@ -809,6 +842,7 @@ function playCurrentPhase(){
 }
 
 window.addEventListener('focus', () => { if(state.phase === 'complete') render(); });
+preloadFor(activeQuest());
 store(); render();
 show('Moonlight Post', preview ? (preview === 'reed-cove' ? '芦苇湾试玩' : activeQuest().name) + ' · 进度保存在本标签页。' : '', [action('Play', () => {
  $('dialog').close();

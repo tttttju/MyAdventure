@@ -19,8 +19,19 @@ window.GameAudio = (() => {
  function setAccent(code){
   if(!index.availableAccents.includes(code)) return;
   stop();
+  preloaded.clear();
   selected = code;
   try { localStorage.setItem(accentKey, code); } catch {}
+ }
+ // Warm the cache without playing; invalid keys surface only in devtools.
+ const preloaded = new Set();
+ function preload(key){
+  if(preloaded.has(key)) return;
+  preloaded.add(key);
+  const folder = key.startsWith('zh-') ? '' : accent() + '/';
+  const clip = new Audio('assets/voice/' + folder + key + '.mp3');
+  clip.preload = 'auto';
+  clip.load();
  }
  function stop(){
   if(!current) return;
@@ -55,7 +66,7 @@ window.GameAudio = (() => {
  return {
   get current(){return current;},
   get lastKey(){return lastKey;},
-  play, stop, accent, setAccent, accentNames,
+  play, stop, preload, accent, setAccent, accentNames,
   availableAccents:() => index.availableAccents
  };
 })();
