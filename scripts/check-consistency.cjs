@@ -43,6 +43,33 @@ for (const chapter of story.chapters) for (const ep of chapter.episodes) {
  }
 }
 function checkArt(file) { checkAsset(file, artPaths, file); }
+
+// Flag image files that nothing references any more. Data paths and manifests are
+// scanned as text; art loaded by bare key (crossing.js sprites, resident/item ids)
+// is covered by the whitelist below.
+const textFiles = [];
+(function walkFiles(dir){
+ for(const entry of fs.readdirSync(dir, {withFileTypes:true})){
+  if(['.git','node_modules','tmp'].includes(entry.name)) continue;
+  const full = path.join(dir, entry.name);
+  if(entry.isDirectory()) walkFiles(full);
+  else if(/\.(js|cjs|json|css|html|md|py)$/.test(entry.name) && entry.name !== '.art-lock.json') textFiles.push(full);
+ }
+})(root);
+const referencedText = textFiles.map(f => { try { return fs.readFileSync(f, 'utf8'); } catch { return ''; } }).join('\n');
+const dynamicKeys = new Set([
+ ...Object.keys(data.residents), ...Object.keys(data.items), ...Object.keys(data.colors),
+ 'boat', 'postie', 'tangtang', 'jetty', 'winch', 'drawbridge', 'piling'
+]);
+for(const rel of ['assets', 'assets/art']) {
+ for(const name of fs.readdirSync(path.join(root, rel))) {
+  if(!name.endsWith('.webp')) continue;
+  if(referencedText.includes(name)) continue;
+  if(dynamicKeys.has(name.slice(0, -'.webp'.length))) continue;
+  errors.push('Unreferenced asset: ' + rel + '/' + name);
+ }
+}
+
 for (const group of [data.residents, data.items]) {
  for (const entry of Object.values(group)) checkArt(entry.art);
 }
