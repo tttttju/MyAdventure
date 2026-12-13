@@ -1,0 +1,15 @@
+{
+  "name": "moonlight-post",
+  "version": "1.0.0",
+  "private": true,
+  "description": "月光邮局 · 糖糖的月光森林 — 儿童英语邮路游戏（静态 HTML，双击即玩）",
+  "scripts": {
+    "check": "node scripts/check-consistency.cjs && python3 scripts/generate-voice.py --check && python3 scripts/generate-art.py --check",
+    "test:unit": "node tests/river-state.test.cjs && node tests/assessment.test.cjs && node tests/festival-outfits.test.cjs",
+    "test:e2e": "node tests/run-e2e.cjs",
+    "serve": "node tests/helpers.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}
