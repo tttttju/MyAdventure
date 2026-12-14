@@ -12,7 +12,7 @@ const peopleList = () => activeQuest().residents;
 const questByMode = mode => questData.quests.find(q => q.mode === mode);
 const coveQuest = () => questByMode('reed_cove');
 const firstQuest = GameState.startQuest(questData);
-const syncPlaces = WorldView.mount($('world'), residentsMap());
+const syncPlaces = WorldView.mount($('world'), residentsMap(), questData);
 const colorList = () => activeQuest().colors;
 const residentName = id => residentsMap()[id]?.name || id;
 const residentZh = id => residentsMap()[id]?.zhName || id;
@@ -167,6 +167,9 @@ function deliver(){
  state.phase = 'thanks'; state.cargo = null;
  const q = activeQuest();
  sfx(q.lightsHouses ? 'lamp' : 'deliver');
+ $('world').classList.remove('just-delivered');
+ void $('world').offsetWidth;
+ $('world').classList.add('just-delivered');
  if(q.mode === 'fixed_parcel'){
   state.birdInvited = true; finishQuest(); update(); say(q.voices.thanks); return;
  }
@@ -489,7 +492,7 @@ function render(){
  const locNames = {home:'Post Office', bridge:'Moon Bridge', under:'Moon Bridge'};
  for(const [id, r] of Object.entries(residentsMap())) locNames[id] = r.place;
  $('location').textContent = '◇  ' + (locNames[pos] || pos);
- syncPlaces(state, peopleList());
+ syncPlaces(state, peopleList(), available);
  if(state.phase === 'mail'){
   for(const p of peopleList().filter(available)){
    choose(residentName(p) + '’s letter', () => selectLetter(p), 'letter', face(p) + icon('mail') + '<span>' + residentName(p) + '’s letter</span>');
@@ -516,6 +519,9 @@ function render(){
   choose('Change cargo', () => { state.phase = 'load'; note = ''; update(); });
  } else if(state.phase === 'bridge'){
   // All bridge actions are attached to objects in the playable scene.
+  if(state.memories.some(e => e.type === 'bridge')){
+   choose('Quick sail', () => { sfx('sail'); arrive(); }, 'quick-sail');
+  }
  } else if(state.phase === 'deliver'){
   choose('Give it to ' + residentName(state.dest), deliver, 'primary');
  } else if(state.phase === 'mismatch'){
@@ -571,28 +577,24 @@ function renderStoryArt(){
 function collect(){ if(state.crossing?.stage !== 'under' || state.stamp) return; sfx('stamp'); state.stamp = true; event('stamp'); note = 'Stamp added to your journal.'; update(); }
 function show(title, body, actions = []){
  const d = $('dialog'); d.lang = /[\u3400-\u9fff]/.test(title) ? 'zh-CN' : 'en';
- $('dialogTitle').textContent = title; $('dialogBody').replaceChildren();
+ $('dialogTitle').textContent = title;
+ $('dialogBody').className = '';
+ $('dialogBody').replaceChildren();
  const p = document.createElement('p'); p.textContent = body; if(body) $('dialogBody').append(p);
  $('dialogBody').append(...actions);
  if(!d.open) d.showModal();
 }
 function journal(){
+ if(window.JournalView){
+  JournalView.render({
+   state, questData, show, say, sfx,
+   dialogBody: $('dialogBody'),
+   residentName, itemName, itemReply
+  });
+  return;
+ }
  const replies = state.memories.filter(e => e.type === 'delivery');
  show('Journal', replies.length ? 'Letters from your friends' : 'Your first letter will go here.');
- for(const r of replies){
-  const p = document.createElement('p');
-  p.textContent = '✉ ' + residentName(r.person) + '　' + (questData.quests.find(q => q.id === r.questId)?.mode === 'combo_delivery' ? 'Thank you for my ' + r.color + ' ' + itemName(r.item) + '!' : itemReply(r.item));
-  $('dialogBody').append(p);
- }
- if(state.strapSeen || state.invitationOpened){
-  const entries = [];
-  if(state.strapSeen) entries.push('A strap in the moonlit reeds.');
-  if(state.invitationOpened) entries.push('Bird’s birthday invitation.');
-  for(const line of entries){
-   const p = document.createElement('p'); p.textContent = line; $('dialogBody').append(p);
-  }
- }
- if(state.stamp) $('dialogBody').append(document.createTextNode('✦ Moon Bridge stamp'));
 }
 function restartDialog(){
  show('Start a new trip?', 'This will start a fresh journal. 家长可先导出本轮观察。', [

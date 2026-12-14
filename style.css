@@ -122,3 +122,50 @@ dialog::backdrop{background:#16362763;backdrop-filter:blur(3px)}
 body.is-speaking .portrait{box-shadow:inset 0 0 0 4px #ffebbe,0 0 0 4px #f5ca7399;animation:speakPulse 1.2s ease-in-out infinite}
 body.is-speaking #narrate{color:#a8671c}
 @keyframes speakPulse{50%{transform:scale(1.04);box-shadow:inset 0 0 0 4px #ffebbe,0 0 0 8px #f5ca7344}}
+
+/* Phase 1B: A2/A3 Visual focus, larger protagonist & cargo, readable >=16px type, world persistence & Stamp Album */
+header{padding:6px 2vw;border-bottom-width:3px}
+.crest{height:36px;width:36px}
+.crest svg{width:23px}
+h1{font-size:21px;letter-spacing:.3px}
+.brand small{font-size:12px;letter-spacing:.5px}
+.map-title span{font-size:12px;letter-spacing:.8px;text-transform:none}
+.kicker{font-size:13px;letter-spacing:.4px}
+.introduction p{font-size:16px;color:#4a5445}
+.action{min-height:48px;font-size:16px;transition:transform .14s ease,box-shadow .14s ease}
+.action:active:not(:disabled){transform:translateY(2px)}
+.action.selected{outline:3px solid #d49635;box-shadow:0 0 0 6px #f7d58855;transform:translateY(-2px)}
+.desk-foot button,.desk-foot span{font-size:14px}
+.vessel{width:clamp(84px,12%,235px);filter:drop-shadow(0 6px 5px #153b3c70)}
+.onboard-cat{width:19%;right:14%;bottom:28%}
+#postie{width:18%;right:35%;bottom:28%}
+#cargoDot{width:20%;right:-2%;bottom:27%;filter:drop-shadow(0 0 6px #ffe694aa)}
+.world:not(.in-crossing):not(.in-cove) .vessel{animation:boatFloat 3.4s ease-in-out infinite}
+@keyframes boatFloat{50%{transform:translate(-50%,-86%)}}
+.place.waiting{box-shadow:0 0 0 4px #ffe59988,0 4px 10px #1e3b3066;animation:pinGlow 2.1s ease-in-out infinite}
+@keyframes pinGlow{50%{box-shadow:0 0 0 8px #ffe59944,0 4px 12px #1e3b3066}}
+.dock-trophies{display:inline-flex;align-items:center;gap:2px;margin-left:3px}
+.trophy-art{width:18px;height:18px;object-fit:contain;filter:drop-shadow(0 1px 1px #1d312966)}
+.trophy-art.blue{filter:hue-rotate(202deg) saturate(1.25)}
+.trophy-art.direct{filter:drop-shadow(0 1px 1px #1d312966)}
+.world.just-delivered .place.active{animation:deliverCelebrate .75s ease-out}
+@keyframes deliverCelebrate{0%{transform:translate(-50%,-50%) scale(1)}35%{transform:translate(-50%,-62%) scale(1.16);box-shadow:0 0 22px 6px #ffe488cc}100%{transform:translate(-50%,-50%) scale(1)}}
+.world.festival-ready::after{content:"✦ Festival Ready ✦";position:absolute;left:50%;top:5%;transform:translateX(-50%);background:#1c473beb;color:#ffe69e;border:2px solid #f0ca78;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:800;box-shadow:0 4px 12px #13312866;pointer-events:none}
+
+/* Illustrated Audio Stamp Album & Postcards */
+.journal-summary{display:flex;justify-content:space-between;align-items:center;background:#f5e6c3;border:1px solid #d2bc8e;border-radius:12px;padding:8px 14px;font-weight:800;font-size:15px;margin-bottom:12px}
+.journal-empty{text-align:center;padding:18px 8px}
+.stamp-ghost{display:inline-grid;place-items:center;width:54px;height:54px;margin:0 6px 10px;border:2px dashed #c4ad7e;border-radius:14px;color:#b29a6d;font-size:24px;background:#fff8e7}
+.stamp-strip{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.stamp-badge{display:inline-flex;align-items:center;gap:6px;background:#fff6dc;border:2px dashed #b99352;border-radius:12px;padding:6px 12px;font-size:14px;font-weight:800;color:#473822}
+.stamp-badge:hover{background:#ffefc2}
+.postcard-list{display:flex;flex-direction:column;gap:9px;max-height:46vh;overflow-y:auto;padding-right:2px}
+.postcard{display:grid;grid-template-columns:46px 1fr 48px;align-items:center;gap:10px;text-align:left;background:linear-gradient(120deg,#fffcf2,#f8ebcb);border:2px solid #cdb484;border-radius:14px;padding:9px 11px;box-shadow:0 2px 5px #382f1b1a}
+.postcard:hover{border-color:#b38840}
+.postcard-face{width:44px;height:48px;object-fit:contain}
+.postcard-copy{display:flex;flex-direction:column;gap:2px}
+.postcard-copy strong{font-size:15px;color:#234438}
+.postcard-copy span{font-size:14px;color:#544c3c;line-height:1.35}
+.postcard-stamp{width:46px;height:46px;display:grid;place-items:center;background:#fff9ea;border:2px dashed #c9ab72;border-radius:10px}
+.postcard-stamp .cargo-art{width:34px;height:36px}
+@media(max-width:510px){.introduction p{font-size:14px}.action{font-size:15px}.desk-foot button,.desk-foot span{font-size:13px}.trophy-art{width:14px;height:14px}}

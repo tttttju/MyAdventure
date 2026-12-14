@@ -1,0 +1,88 @@
+'use strict';
+window.JournalView = (() => {
+ function itemArtPath(item, color, questData){
+  const directKey = color && item ? color + '-' + item : null;
+  for(const q of questData.quests || []){
+   const cand = (q.candidates || []).find(c => c.id === directKey);
+   if(cand?.art) return {src: cand.art, direct: true};
+  }
+  const base = questData.items?.[item]?.art || ('assets/art/' + item + '.webp');
+  return {src: base, direct: item === 'invitation'};
+ }
+
+ function voiceForDelivery(r, questData){
+  const q = questData.quests.find(item => item.id === r.questId);
+  if(q?.mode === 'fixed_parcel' && q.voices?.thanks) return q.voices.thanks;
+  if(q?.voices?.thanks?.[r.person]) return q.voices.thanks[r.person];
+  return r.person + '-thanks';
+ }
+
+ function render(ctx){
+  const {state, questData, show, say, sfx, residentName, itemName, itemReply} = ctx;
+  const replies = (state.memories || []).filter(e => e.type === 'delivery');
+  const stamps = [];
+  if(state.stamp) stamps.push({icon: '✦', label: 'Moon Bridge', voice: 'guide-under'});
+  if(state.strapSeen) stamps.push({icon: '🌙', label: 'Reed Strap', voice: 'reed-peek'});
+  if(state.invitationOpened) stamps.push({icon: '🎂', label: 'Birthday Card', voice: 'bird-letter'});
+
+  show('Stamp Album & Letters', '');
+  const body = ctx.dialogBody;
+  body.classList.add('journal-body');
+
+  const summary = document.createElement('div');
+  summary.className = 'journal-summary';
+  summary.innerHTML = '<span>✉ ' + replies.length + ' ' + (replies.length === 1 ? 'letter' : 'letters') + '</span>' +
+   '<span>✦ ' + (replies.length + stamps.length) + ' stamps</span>';
+  body.append(summary);
+
+  if(!replies.length && !stamps.length){
+   const empty = document.createElement('div');
+   empty.className = 'journal-empty';
+   empty.innerHTML = '<div class="stamp-ghost">✉</div><div class="stamp-ghost">✦</div><div class="stamp-ghost">🌙</div>' +
+    '<p>Your first postcard &amp; stamp will glow here!</p>';
+   body.append(empty);
+   return;
+  }
+
+  if(stamps.length){
+   const strip = document.createElement('div');
+   strip.className = 'stamp-strip';
+   for(const s of stamps){
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'stamp-badge';
+    btn.innerHTML = '<span class="stamp-glyph" aria-hidden="true">' + s.icon + '</span><span>' + s.label + '</span>';
+    btn.onclick = () => { sfx?.('stamp'); if(s.voice) say(s.voice); };
+    strip.append(btn);
+   }
+   body.append(strip);
+  }
+
+  const grid = document.createElement('div');
+  grid.className = 'postcard-list';
+  for(const r of [...replies].reverse()){
+   const q = questData.quests.find(item => item.id === r.questId);
+   const text = q?.mode === 'combo_delivery'
+    ? 'Thank you for my ' + r.color + ' ' + itemName(r.item) + '!'
+    : itemReply(r.item);
+   const art = itemArtPath(r.item, r.color, questData);
+   const residentArt = questData.residents?.[r.person]?.art || ('assets/art/' + r.person + '.webp');
+   const card = document.createElement('button');
+   card.type = 'button';
+   card.className = 'postcard';
+   card.setAttribute('aria-label', 'Hear ' + residentName(r.person) + '’s reply');
+   card.innerHTML =
+    '<img class="postcard-face" src="' + residentArt + '" alt="">' +
+    '<div class="postcard-copy"><strong>' + residentName(r.person) + '</strong><span>' + text + '</span></div>' +
+    '<span class="postcard-stamp"><img class="cargo-art ' + (art.direct ? 'direct' : (r.color || '')) + '" src="' + art.src + '" alt=""></span>';
+   card.onclick = () => {
+    sfx?.('tap');
+    say(voiceForDelivery(r, questData));
+   };
+   grid.append(card);
+  }
+  body.append(grid);
+ }
+
+ return {render};
+})();
