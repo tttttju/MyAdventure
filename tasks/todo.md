@@ -10,7 +10,7 @@
 | ☑ | U2 | Phase 1B：落地 A2/A3（焦点放大、字号 ≥16px、选中/送达动效、码头持久化服饰与彩旗、过桥快航双选）+ `src/journal.js` 有声插画集邮册。 |
 | ☑ | U3 | Phase 2A：新增 `src/speech.js` 船长魔法语音（零惩罚渐进增强）与陪伴模式 1-Tap 口语速记。 |
 | ☑ | U4 | Phase 2B：SRS 自适应每日邮袋复习引擎；可视化家长成长看板（9 主题进度 + 错误洞察 + PNG 成长卡）；离线 PWA（`manifest.json` + `sw.js`）。 |
-| ☐ | U5 | Phase 3 基础设施：剧集编译器 `scripts/compile-episode.cjs` + 第 3 章模板 + 全量单测与一致性校验通过。 |
+| ☑ | U5 | Phase 3 基础设施：剧集编译器 `scripts/compile-episode.cjs` + 第 3 章模板 + 全量单测与一致性校验通过。 |
 | ☐ | P1 | 待配置 TTS Key 替换 69 条第 2 章占位音，并收集真实家庭首日与隔日试玩记录。 |
 
 [家庭试玩记录表](playtest-guide.md) · [当前计划](plan.md)

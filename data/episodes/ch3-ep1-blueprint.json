@@ -1,0 +1,55 @@
+{
+  "questId": "voyage-9-upriver-docks",
+  "episodeId": "ep3-1-tall-and-small",
+  "name": "New Neighbours Upriver",
+  "entryLabel": "Sail upriver",
+  "residents": [
+    {
+      "id": "monkey",
+      "name": "Monkey",
+      "zhName": "小猴",
+      "place": "Monkey’s Tree",
+      "vocabWord": "monkey",
+      "thanksText": "Hooray! Come visit our dock anytime!"
+    },
+    {
+      "id": "elephant",
+      "name": "Elephant",
+      "zhName": "大象",
+      "place": "Elephant’s Pier",
+      "vocabWord": "elephant",
+      "thanksText": "Thank you, little postman! See you soon!"
+    },
+    {
+      "id": "giraffe",
+      "name": "Giraffe",
+      "zhName": "长颈鹿",
+      "place": "Giraffe’s Bend",
+      "vocabWord": "giraffe",
+      "thanksText": "Wonderful! What a kind post boat!"
+    }
+  ],
+  "colors": [
+    { "id": "yellow", "name": "Yellow", "zhName": "黄", "vocabWord": "yellow" },
+    { "id": "blue", "name": "Blue", "zhName": "蓝", "vocabWord": "blue" },
+    { "id": "red", "name": "Red", "zhName": "红", "vocabWord": "red" }
+  ],
+  "distractorColors": [
+    { "id": "green", "name": "Green", "zhName": "绿", "vocabWord": "green" }
+  ],
+  "targetItems": [
+    { "id": "bag", "name": "bag", "zhName": "书包", "vocabWord": "bag" },
+    { "id": "hat", "name": "hat", "zhName": "帽子", "vocabWord": "hat" },
+    { "id": "box", "name": "box", "zhName": "盒子", "vocabWord": "box" }
+  ],
+  "mailCopy": [
+    "New neighbours upriver!",
+    "Monkey, Elephant and Giraffe have opened three new docks.",
+    "上游开了三个新码头，听听小猴、大象和长颈鹿需要什么。"
+  ],
+  "completeCopy": [
+    "Three new docks connected!",
+    "All our upriver friends got their mail!",
+    "上游三位新朋友都收到包裹了！"
+  ]
+}
