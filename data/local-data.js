@@ -828,489 +828,1232 @@ window.MoonlightData = {
  },
  "vocab": {
   "totalWords": 482,
+  "themes": [
+   "My body",
+   "At the zoo",
+   "At the clothes shop",
+   "My friend's birthday",
+   "My favourite food",
+   "At home",
+   "At school",
+   "At the beach",
+   "My street"
+  ],
   "words": {
-   "a": 1,
-   "a lot": 1,
-   "a lot of": 1,
-   "about": 1,
-   "add": 1,
-   "afternoon": 1,
-   "again": 1,
-   "alex": 1,
-   "alice": 1,
-   "alien": 1,
-   "alphabet": 1,
-   "an": 1,
-   "and": 1,
-   "angry": 1,
-   "animal": 1,
-   "ann/anna": 1,
-   "answer": 1,
-   "apple": 1,
-   "arm": 1,
-   "armchair": 1,
-   "ask": 1,
-   "baby": 1,
-   "badminton": 1,
-   "bag": 1,
-   "ball": 1,
-   "balloon": 1,
-   "banana": 1,
-   "baseball": 1,
-   "baseball cap": 1,
-   "basketball": 1,
-   "bath": 1,
-   "bathroom": 1,
-   "be": 1,
-   "beach": 1,
-   "bean": 1,
-   "bear": 1,
-   "beautiful": 1,
-   "bed": 1,
-   "bedroom": 1,
-   "bee": 1,
-   "behind": 1,
-   "ben": 1,
-   "between": 1,
-   "big": 1,
-   "bike": 1,
-   "bill": 1,
-   "bird": 1,
-   "birthday": 1,
-   "black": 1,
-   "blue": 1,
-   "board": 1,
-   "board game": 1,
-   "boat": 1,
-   "body": 1,
-   "book": 1,
-   "bookcase": 1,
-   "bookshop": 1,
-   "boots": 1,
-   "bounce": 1,
-   "box": 1,
-   "boy": 1,
-   "bread": 1,
-   "breakfast": 1,
-   "brother": 1,
-   "brown": 1,
-   "burger": 1,
-   "bus": 1,
-   "but": 1,
-   "bye": 1,
-   "cake": 1,
-   "camera": 1,
-   "can": 1,
-   "car": 1,
-   "carrot": 1,
-   "cat": 1,
-   "catch": 1,
-   "chair": 1,
-   "chicken": 1,
-   "child/children": 1,
-   "chips": 1,
-   "chocolate": 1,
-   "choose": 1,
-   "clap": 1,
-   "class": 1,
-   "classmate": 1,
-   "classroom": 1,
-   "clean": 1,
-   "clock": 1,
-   "close": 1,
-   "closed": 1,
-   "clothes": 1,
-   "coconut": 1,
-   "colour": 1,
-   "come": 1,
-   "complete": 1,
-   "computer": 1,
-   "cool": 1,
-   "correct": 1,
-   "count": 1,
-   "cousin": 1,
-   "cow": 1,
-   "crayon": 1,
-   "crocodile": 1,
-   "cross": 1,
-   "cupboard": 1,
-   "dad": 1,
-   "dan": 1,
-   "day": 1,
-   "desk": 1,
-   "dining room": 1,
-   "dinner": 1,
-   "dirty": 1,
-   "do": 1,
-   "dog": 1,
-   "doll": 1,
-   "donkey": 1,
-   "don’t worry": 1,
-   "door": 1,
-   "double": 1,
-   "draw": 1,
-   "drawing": 1,
-   "dress": 1,
-   "drink": 1,
-   "drive": 1,
-   "duck": 1,
-   "ear": 1,
-   "eat": 1,
-   "egg": 1,
-   "elephant": 1,
-   "end": 1,
-   "english": 1,
-   "enjoy": 1,
-   "eraser": 1,
-   "eva": 1,
-   "evening": 1,
-   "example": 1,
-   "eye": 1,
-   "face": 1,
-   "family": 1,
-   "father": 1,
-   "find": 1,
-   "fish": 1,
-   "fishing": 1,
-   "five": 1,
-   "floor": 1,
-   "flower": 1,
-   "fly": 1,
-   "food": 1,
-   "foot": 1,
-   "foot/feet": 1,
-   "for": 1,
-   "four": 1,
-   "friend": 1,
-   "frog": 1,
-   "from": 1,
-   "fruit": 1,
-   "fun": 1,
-   "funny": 1,
-   "game": 1,
-   "garden": 1,
-   "get": 1,
-   "giraffe": 1,
-   "girl": 1,
-   "give": 1,
-   "glasses": 1,
-   "go": 1,
-   "go to bed": 1,
-   "go to sleep": 1,
-   "goat": 1,
-   "good": 1,
-   "goodbye": 1,
-   "grace": 1,
-   "grandfather": 1,
-   "grandma": 1,
-   "grandmother": 1,
-   "grandpa": 1,
-   "grape": 1,
-   "gray": 1,
-   "great": 1,
-   "green": 1,
-   "grey": 1,
-   "guitar": 1,
-   "hair": 1,
-   "hall": 1,
-   "hand": 1,
-   "handbag": 1,
-   "happy": 1,
-   "hat": 1,
-   "have": 1,
-   "have got": 1,
-   "he": 1,
-   "head": 1,
-   "helicopter": 1,
-   "hello": 1,
-   "her poss": 1,
-   "here": 1,
-   "hers": 1,
-   "hi": 1,
-   "him": 1,
-   "hippo": 1,
-   "his poss": 1,
-   "hit": 1,
-   "hobby": 1,
-   "hockey": 1,
-   "hold": 1,
-   "home": 1,
-   "hooray": 1,
-   "horse": 1,
-   "house": 1,
-   "how": 1,
-   "how many": 1,
-   "how old": 1,
-   "hugo": 1,
-   "i": 1,
-   "ice cream": 1,
-   "in": 1,
-   "in front of": 1,
-   "it": 1,
-   "its poss": 1,
-   "jacket": 1,
-   "jeans": 1,
-   "jellyfish": 1,
-   "jill": 1,
-   "juice": 1,
-   "jump": 1,
-   "keyboard": 1,
-   "kick": 1,
-   "kid": 1,
-   "kim": 1,
-   "kitchen": 1,
-   "kite": 1,
-   "kiwi": 1,
-   "know": 1,
-   "lamp": 1,
-   "learn": 1,
-   "leg": 1,
-   "lemon": 1,
-   "lemonade": 1,
-   "lesson": 1,
-   "let’s": 1,
-   "like": 1,
-   "lime": 1,
-   "line": 1,
-   "listen": 1,
-   "live": 1,
-   "living room": 1,
-   "lizard": 1,
-   "long": 1,
-   "look": 1,
-   "look at": 1,
-   "lorry": 1,
-   "lots": 1,
-   "lots of": 1,
-   "love": 1,
-   "lucy": 1,
-   "lunch": 1,
-   "make": 1,
-   "man/men": 1,
-   "mango": 1,
-   "many": 1,
-   "mark": 1,
-   "mat": 1,
-   "matt": 1,
-   "me": 1,
-   "me too": 1,
-   "meat": 1,
-   "meatballs": 1,
-   "milk": 1,
-   "mine": 1,
-   "mirror": 1,
-   "monkey": 1,
-   "monster": 1,
-   "morning": 1,
-   "mother": 1,
-   "motorbike": 1,
-   "mouse": 1,
-   "mouse/mice": 1,
-   "mouth": 1,
-   "mum": 1,
-   "music": 1,
-   "my poss": 1,
-   "name": 1,
-   "new": 1,
-   "next to": 1,
-   "nice": 1,
-   "nick": 1,
-   "night": 1,
-   "no": 1,
-   "nose": 1,
-   "not": 1,
-   "now": 1,
-   "number": 1,
-   "of": 1,
-   "oh": 1,
-   "oh dear": 1,
-   "ok": 1,
-   "old": 1,
-   "on": 1,
-   "one": 1,
-   "onion": 1,
-   "open": 1,
-   "or": 1,
-   "orange": 1,
-   "our poss": 1,
-   "ours": 1,
-   "page": 1,
-   "paint": 1,
-   "painting": 1,
-   "paper": 1,
-   "pardon": 1,
-   "park": 1,
-   "part": 1,
-   "pat": 1,
-   "pea": 1,
-   "pear": 1,
-   "pen": 1,
-   "pencil": 1,
-   "person/people": 1,
-   "pet": 1,
-   "phone": 1,
-   "photo": 1,
-   "piano": 1,
-   "pick up": 1,
-   "picture": 1,
-   "pie": 1,
-   "pineapple": 1,
-   "pink": 1,
-   "plane": 1,
-   "play": 1,
-   "playground": 1,
-   "please": 1,
-   "point": 1,
-   "polar bear": 1,
-   "poster": 1,
-   "potato": 1,
-   "purple": 1,
-   "put": 1,
-   "question": 1,
-   "radio": 1,
-   "read": 1,
-   "really": 1,
-   "red": 1,
-   "rice": 1,
-   "ride": 1,
-   "right": 1,
-   "robot": 1,
-   "room": 1,
-   "rubber": 1,
-   "rug": 1,
-   "ruler": 1,
-   "run": 1,
-   "sad": 1,
-   "sam": 1,
-   "sand": 1,
-   "sausage": 1,
-   "say": 1,
-   "scary": 1,
-   "school": 1,
-   "sea": 1,
-   "see": 1,
-   "see you": 1,
-   "sentence": 1,
-   "she": 1,
-   "sheep": 1,
-   "shell": 1,
-   "ship": 1,
-   "shirt": 1,
-   "shoe": 1,
-   "shop": 1,
-   "short": 1,
-   "shorts": 1,
-   "show": 1,
-   "silly": 1,
-   "sing": 1,
-   "sister": 1,
-   "sit": 1,
-   "skateboard": 1,
-   "skateboarding": 1,
-   "skirt": 1,
-   "sleep": 1,
-   "small": 1,
-   "smile": 1,
-   "snake": 1,
-   "so": 1,
-   "sock": 1,
-   "sofa": 1,
-   "some": 1,
-   "song": 1,
-   "sorry": 1,
-   "spell": 1,
-   "spider": 1,
-   "sport": 1,
-   "stand": 1,
-   "start": 1,
-   "stop": 1,
-   "store": 1,
-   "story": 1,
-   "street": 1,
-   "sue": 1,
-   "sun": 1,
-   "swim": 1,
-   "t-shirt": 1,
-   "table": 1,
-   "table tennis": 1,
-   "tablet": 1,
-   "tail": 1,
-   "talk": 1,
-   "teacher": 1,
-   "teddy": 1,
-   "television/tv": 1,
-   "tell": 1,
-   "tennis": 1,
-   "tennis racket": 1,
-   "thank you": 1,
-   "thanks": 1,
-   "that": 1,
-   "the": 1,
-   "their poss": 1,
-   "theirs": 1,
-   "them": 1,
-   "then": 1,
-   "there": 1,
-   "these": 1,
-   "they": 1,
-   "thing": 1,
-   "this": 1,
-   "those": 1,
-   "three": 1,
-   "throw": 1,
-   "tick": 1,
-   "tiger": 1,
-   "to": 1,
-   "today": 1,
-   "tom": 1,
-   "tomato": 1,
-   "too": 1,
-   "toy": 1,
-   "train": 1,
-   "tree": 1,
-   "trousers": 1,
-   "truck": 1,
-   "try": 1,
-   "tv/television": 1,
-   "two": 1,
-   "ugly": 1,
-   "under": 1,
-   "understand": 1,
-   "us": 1,
-   "very": 1,
-   "walk": 1,
-   "wall": 1,
-   "want": 1,
-   "watch": 1,
-   "water": 1,
-   "watermelon": 1,
-   "wave": 1,
-   "we": 1,
-   "wear": 1,
-   "well": 1,
-   "well done": 1,
-   "what": 1,
-   "where": 1,
-   "which": 1,
-   "white": 1,
-   "who": 1,
-   "whose": 1,
-   "window": 1,
-   "with": 1,
-   "woman/women": 1,
-   "word": 1,
-   "would like": 1,
-   "wow": 1,
-   "write": 1,
-   "year": 1,
-   "yellow": 1,
-   "yes": 1,
-   "you": 1,
-   "young": 1,
-   "your poss": 1,
-   "yours": 1,
-   "zebra": 1,
-   "zoo": 1
+   "a": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    8
+   ],
+   "a lot": [
+    7
+   ],
+   "a lot of": [
+    7
+   ],
+   "about": [],
+   "add": [],
+   "afternoon": [
+    8
+   ],
+   "again": [],
+   "alex": [
+    0
+   ],
+   "alice": [
+    0
+   ],
+   "alien": [
+    3
+   ],
+   "alphabet": [
+    6
+   ],
+   "an": [],
+   "and": [
+    0,
+    6,
+    7
+   ],
+   "angry": [
+    2
+   ],
+   "animal": [
+    1
+   ],
+   "ann/anna": [],
+   "answer": [],
+   "apple": [
+    4
+   ],
+   "arm": [
+    0
+   ],
+   "armchair": [
+    5
+   ],
+   "ask": [],
+   "baby": [
+    3
+   ],
+   "badminton": [
+    7
+   ],
+   "bag": [
+    2,
+    8
+   ],
+   "ball": [
+    7
+   ],
+   "balloon": [
+    3
+   ],
+   "banana": [
+    4
+   ],
+   "baseball": [
+    7
+   ],
+   "baseball cap": [],
+   "basketball": [
+    6
+   ],
+   "bath": [
+    5
+   ],
+   "bathroom": [
+    5
+   ],
+   "be": [],
+   "beach": [
+    7
+   ],
+   "bean": [],
+   "bear": [],
+   "beautiful": [
+    3
+   ],
+   "bed": [
+    5
+   ],
+   "bedroom": [
+    5
+   ],
+   "bee": [],
+   "behind": [],
+   "ben": [
+    0
+   ],
+   "between": [],
+   "big": [],
+   "bike": [
+    8
+   ],
+   "bill": [
+    0
+   ],
+   "bird": [
+    1
+   ],
+   "birthday": [
+    3
+   ],
+   "black": [
+    2
+   ],
+   "blue": [
+    2,
+    6,
+    7
+   ],
+   "board": [
+    6
+   ],
+   "board game": [],
+   "boat": [
+    8
+   ],
+   "body": [
+    0
+   ],
+   "book": [
+    0,
+    6
+   ],
+   "bookcase": [
+    5
+   ],
+   "bookshop": [
+    8
+   ],
+   "boots": [],
+   "bounce": [],
+   "box": [
+    5
+   ],
+   "boy": [
+    3,
+    7,
+    8
+   ],
+   "bread": [
+    4
+   ],
+   "breakfast": [
+    4
+   ],
+   "brother": [
+    3
+   ],
+   "brown": [
+    2
+   ],
+   "burger": [
+    4
+   ],
+   "bus": [
+    8
+   ],
+   "but": [],
+   "bye": [],
+   "cake": [
+    4
+   ],
+   "camera": [
+    7
+   ],
+   "can": [
+    5,
+    8
+   ],
+   "car": [
+    8
+   ],
+   "carrot": [
+    4
+   ],
+   "cat": [
+    5
+   ],
+   "catch": [],
+   "chair": [
+    5
+   ],
+   "chicken": [
+    1,
+    4
+   ],
+   "child/children": [],
+   "chips": [
+    4
+   ],
+   "chocolate": [
+    4
+   ],
+   "choose": [],
+   "clap": [],
+   "class": [
+    6
+   ],
+   "classmate": [],
+   "classroom": [
+    6
+   ],
+   "clean": [],
+   "clock": [
+    5
+   ],
+   "close": [
+    6
+   ],
+   "closed": [
+    4
+   ],
+   "clothes": [
+    2
+   ],
+   "coconut": [
+    4
+   ],
+   "colour": [
+    1,
+    2,
+    7,
+    8
+   ],
+   "come": [],
+   "complete": [],
+   "computer": [
+    6
+   ],
+   "cool": [],
+   "correct": [],
+   "count": [],
+   "cousin": [
+    3
+   ],
+   "cow": [
+    1
+   ],
+   "crayon": [],
+   "crocodile": [
+    1
+   ],
+   "cross": [
+    6
+   ],
+   "cupboard": [
+    5
+   ],
+   "dad": [
+    3
+   ],
+   "dan": [
+    0
+   ],
+   "day": [
+    8
+   ],
+   "desk": [
+    6
+   ],
+   "dining room": [
+    5
+   ],
+   "dinner": [
+    4
+   ],
+   "dirty": [],
+   "do": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "dog": [
+    1
+   ],
+   "doll": [
+    5
+   ],
+   "donkey": [],
+   "don’t worry": [],
+   "door": [
+    4,
+    5
+   ],
+   "double": [],
+   "draw": [
+    6
+   ],
+   "drawing": [
+    6
+   ],
+   "dress": [
+    2
+   ],
+   "drink": [
+    4
+   ],
+   "drive": [
+    8
+   ],
+   "duck": [
+    1
+   ],
+   "ear": [
+    0
+   ],
+   "eat": [
+    4
+   ],
+   "egg": [
+    4
+   ],
+   "elephant": [
+    1
+   ],
+   "end": [],
+   "english": [],
+   "enjoy": [
+    6
+   ],
+   "eraser": [
+    6
+   ],
+   "eva": [],
+   "evening": [
+    8
+   ],
+   "example": [],
+   "eye": [
+    0
+   ],
+   "face": [
+    0
+   ],
+   "family": [
+    3
+   ],
+   "father": [
+    3
+   ],
+   "find": [
+    0
+   ],
+   "fish": [],
+   "fishing": [
+    7
+   ],
+   "five": [],
+   "floor": [
+    6
+   ],
+   "flower": [
+    5
+   ],
+   "fly": [
+    8
+   ],
+   "food": [
+    4
+   ],
+   "foot": [
+    0
+   ],
+   "foot/feet": [],
+   "for": [
+    4
+   ],
+   "four": [],
+   "friend": [
+    3
+   ],
+   "frog": [
+    1
+   ],
+   "from": [
+    0
+   ],
+   "fruit": [
+    4,
+    8
+   ],
+   "fun": [],
+   "funny": [],
+   "game": [
+    7
+   ],
+   "garden": [
+    5
+   ],
+   "get": [],
+   "giraffe": [
+    1
+   ],
+   "girl": [
+    3
+   ],
+   "give": [
+    3,
+    7
+   ],
+   "glasses": [
+    2
+   ],
+   "go": [
+    8
+   ],
+   "go to bed": [],
+   "go to sleep": [],
+   "goat": [
+    1
+   ],
+   "good": [],
+   "goodbye": [],
+   "grace": [
+    0
+   ],
+   "grandfather": [
+    3
+   ],
+   "grandma": [
+    3
+   ],
+   "grandmother": [
+    3
+   ],
+   "grandpa": [
+    3
+   ],
+   "grape": [],
+   "gray": [
+    2
+   ],
+   "great": [],
+   "green": [
+    2
+   ],
+   "grey": [
+    2
+   ],
+   "guitar": [
+    7
+   ],
+   "hair": [
+    0
+   ],
+   "hall": [
+    5
+   ],
+   "hand": [
+    0
+   ],
+   "handbag": [
+    2
+   ],
+   "happy": [
+    0
+   ],
+   "hat": [
+    2
+   ],
+   "have": [
+    1
+   ],
+   "have got": [],
+   "he": [
+    3
+   ],
+   "head": [
+    0
+   ],
+   "helicopter": [
+    8
+   ],
+   "hello": [
+    0
+   ],
+   "her poss": [],
+   "here": [
+    0,
+    7
+   ],
+   "hers": [],
+   "hi": [],
+   "him": [
+    7
+   ],
+   "hippo": [
+    1
+   ],
+   "his poss": [],
+   "hit": [
+    7
+   ],
+   "hobby": [],
+   "hockey": [
+    6
+   ],
+   "hold": [],
+   "home": [
+    0,
+    5
+   ],
+   "hooray": [],
+   "horse": [
+    1
+   ],
+   "house": [
+    5
+   ],
+   "how": [
+    2,
+    3
+   ],
+   "how many": [
+    2
+   ],
+   "how old": [],
+   "hugo": [
+    0
+   ],
+   "i": [
+    3
+   ],
+   "ice cream": [],
+   "in": [],
+   "in front of": [
+    8
+   ],
+   "it": [
+    3
+   ],
+   "its poss": [],
+   "jacket": [
+    2
+   ],
+   "jeans": [
+    2
+   ],
+   "jellyfish": [],
+   "jill": [
+    0
+   ],
+   "juice": [
+    4
+   ],
+   "jump": [
+    7
+   ],
+   "keyboard": [],
+   "kick": [
+    7
+   ],
+   "kid": [],
+   "kim": [
+    0
+   ],
+   "kitchen": [
+    5
+   ],
+   "kite": [
+    7
+   ],
+   "kiwi": [],
+   "know": [],
+   "lamp": [
+    5
+   ],
+   "learn": [],
+   "leg": [
+    0
+   ],
+   "lemon": [
+    4
+   ],
+   "lemonade": [
+    4
+   ],
+   "lesson": [],
+   "let’s": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "like": [
+    1,
+    2,
+    4,
+    6,
+    7
+   ],
+   "lime": [
+    4
+   ],
+   "line": [
+    6
+   ],
+   "listen": [],
+   "live": [
+    5
+   ],
+   "living room": [
+    5
+   ],
+   "lizard": [
+    1
+   ],
+   "long": [],
+   "look": [
+    1,
+    6
+   ],
+   "look at": [
+    1,
+    6
+   ],
+   "lorry": [
+    8
+   ],
+   "lots": [
+    0
+   ],
+   "lots of": [
+    0
+   ],
+   "love": [],
+   "lucy": [
+    0
+   ],
+   "lunch": [
+    4
+   ],
+   "make": [],
+   "man/men": [],
+   "mango": [
+    4
+   ],
+   "many": [
+    2
+   ],
+   "mark": [],
+   "mat": [],
+   "matt": [],
+   "me": [
+    5
+   ],
+   "me too": [],
+   "meat": [
+    4
+   ],
+   "meatballs": [],
+   "milk": [
+    4
+   ],
+   "mine": [],
+   "mirror": [
+    5
+   ],
+   "monkey": [
+    1
+   ],
+   "monster": [
+    3
+   ],
+   "morning": [
+    8
+   ],
+   "mother": [
+    3
+   ],
+   "motorbike": [
+    8
+   ],
+   "mouse": [],
+   "mouse/mice": [],
+   "mouth": [
+    0
+   ],
+   "mum": [
+    3,
+    7
+   ],
+   "music": [
+    6
+   ],
+   "my poss": [],
+   "name": [
+    0
+   ],
+   "new": [],
+   "next to": [],
+   "nice": [],
+   "nick": [
+    0
+   ],
+   "night": [
+    5
+   ],
+   "no": [],
+   "nose": [
+    0
+   ],
+   "not": [],
+   "now": [],
+   "number": [],
+   "of": [
+    0,
+    7,
+    8
+   ],
+   "oh": [
+    1
+   ],
+   "oh dear": [
+    1
+   ],
+   "ok": [
+    1
+   ],
+   "old": [
+    3
+   ],
+   "on": [],
+   "one": [],
+   "onion": [
+    4
+   ],
+   "open": [
+    4,
+    6
+   ],
+   "or": [
+    0,
+    3,
+    4,
+    5
+   ],
+   "orange": [
+    2,
+    4
+   ],
+   "our poss": [],
+   "ours": [],
+   "page": [
+    0,
+    6
+   ],
+   "paint": [
+    7
+   ],
+   "painting": [
+    5
+   ],
+   "paper": [],
+   "pardon": [],
+   "park": [
+    3,
+    8
+   ],
+   "part": [
+    6
+   ],
+   "pat": [
+    0
+   ],
+   "pea": [],
+   "pear": [
+    4
+   ],
+   "pen": [
+    6
+   ],
+   "pencil": [
+    6
+   ],
+   "person/people": [],
+   "pet": [],
+   "phone": [
+    5
+   ],
+   "photo": [
+    7
+   ],
+   "piano": [
+    7
+   ],
+   "pick up": [],
+   "picture": [
+    0,
+    5
+   ],
+   "pie": [],
+   "pineapple": [
+    4
+   ],
+   "pink": [
+    2
+   ],
+   "plane": [
+    8
+   ],
+   "play": [],
+   "playground": [],
+   "please": [],
+   "point": [
+    8
+   ],
+   "polar bear": [],
+   "poster": [],
+   "potato": [
+    4
+   ],
+   "purple": [
+    2
+   ],
+   "put": [],
+   "question": [],
+   "radio": [
+    5
+   ],
+   "read": [],
+   "really": [
+    3
+   ],
+   "red": [
+    2
+   ],
+   "rice": [
+    4
+   ],
+   "ride": [
+    8
+   ],
+   "right": [],
+   "robot": [
+    3
+   ],
+   "room": [
+    5
+   ],
+   "rubber": [
+    6
+   ],
+   "rug": [
+    5
+   ],
+   "ruler": [
+    6
+   ],
+   "run": [],
+   "sad": [
+    0
+   ],
+   "sam": [
+    0
+   ],
+   "sand": [
+    7
+   ],
+   "sausage": [
+    4
+   ],
+   "say": [],
+   "scary": [],
+   "school": [
+    6
+   ],
+   "sea": [
+    7
+   ],
+   "see": [
+    2,
+    7,
+    8
+   ],
+   "see you": [],
+   "sentence": [
+    6
+   ],
+   "she": [
+    6
+   ],
+   "sheep": [],
+   "shell": [
+    7
+   ],
+   "ship": [],
+   "shirt": [
+    2
+   ],
+   "shoe": [
+    2
+   ],
+   "shop": [
+    2,
+    8
+   ],
+   "short": [],
+   "shorts": [
+    7
+   ],
+   "show": [
+    5
+   ],
+   "silly": [],
+   "sing": [
+    7
+   ],
+   "sister": [
+    3
+   ],
+   "sit": [],
+   "skateboard": [],
+   "skateboarding": [],
+   "skirt": [
+    2,
+    6
+   ],
+   "sleep": [
+    5
+   ],
+   "small": [],
+   "smile": [
+    0
+   ],
+   "snake": [
+    1
+   ],
+   "so": [],
+   "sock": [
+    2
+   ],
+   "sofa": [
+    5
+   ],
+   "some": [],
+   "song": [
+    7
+   ],
+   "sorry": [],
+   "spell": [
+    6
+   ],
+   "spider": [
+    1
+   ],
+   "sport": [
+    7
+   ],
+   "stand": [],
+   "start": [],
+   "stop": [
+    8
+   ],
+   "store": [
+    8
+   ],
+   "story": [],
+   "street": [
+    8
+   ],
+   "sue": [
+    0
+   ],
+   "sun": [
+    7
+   ],
+   "swim": [
+    7
+   ],
+   "t-shirt": [
+    2
+   ],
+   "table": [
+    5,
+    7
+   ],
+   "table tennis": [
+    7
+   ],
+   "tablet": [],
+   "tail": [
+    1
+   ],
+   "talk": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "teacher": [
+    6
+   ],
+   "teddy": [],
+   "television/tv": [],
+   "tell": [],
+   "tennis": [
+    7
+   ],
+   "tennis racket": [],
+   "thank you": [],
+   "thanks": [],
+   "that": [],
+   "the": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "their poss": [],
+   "theirs": [],
+   "them": [
+    0
+   ],
+   "then": [],
+   "there": [
+    7
+   ],
+   "these": [
+    4
+   ],
+   "they": [
+    0
+   ],
+   "thing": [],
+   "this": [],
+   "those": [],
+   "three": [],
+   "throw": [
+    7
+   ],
+   "tick": [
+    0,
+    6
+   ],
+   "tiger": [
+    1
+   ],
+   "to": [
+    2,
+    6,
+    7,
+    8
+   ],
+   "today": [],
+   "tom": [
+    0
+   ],
+   "tomato": [
+    4
+   ],
+   "too": [],
+   "toy": [
+    3
+   ],
+   "train": [
+    8
+   ],
+   "tree": [
+    8
+   ],
+   "trousers": [
+    2
+   ],
+   "truck": [
+    8
+   ],
+   "try": [],
+   "tv/television": [],
+   "two": [],
+   "ugly": [
+    3
+   ],
+   "under": [],
+   "understand": [],
+   "us": [],
+   "very": [
+    3
+   ],
+   "walk": [
+    7
+   ],
+   "wall": [
+    5
+   ],
+   "want": [],
+   "watch": [
+    2
+   ],
+   "water": [
+    4
+   ],
+   "watermelon": [
+    4
+   ],
+   "wave": [],
+   "we": [],
+   "wear": [
+    2
+   ],
+   "well": [],
+   "well done": [],
+   "what": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7,
+    8
+   ],
+   "where": [
+    0,
+    1,
+    5
+   ],
+   "which": [
+    0,
+    1,
+    7
+   ],
+   "white": [
+    2,
+    5
+   ],
+   "who": [
+    0
+   ],
+   "whose": [
+    3
+   ],
+   "window": [
+    5
+   ],
+   "with": [
+    7
+   ],
+   "woman/women": [],
+   "word": [],
+   "would like": [],
+   "wow": [
+    2
+   ],
+   "write": [
+    0
+   ],
+   "year": [],
+   "yellow": [
+    1,
+    2,
+    7
+   ],
+   "yes": [],
+   "you": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "young": [
+    0
+   ],
+   "your poss": [],
+   "yours": [
+    1
+   ],
+   "zebra": [],
+   "zoo": [
+    1
+   ]
   }
  },
  "voiceIndex": {

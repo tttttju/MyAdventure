@@ -122,3 +122,16 @@ console.log('PASS: state, legacy migration, listening evaluation, and Starters p
 const diagonal = {...coveTrial, candidates:[coveTrial.target, {id:'blue-hat',color:'blue',item:'hat'}]};
 assert.equal(Assessment.evaluateComboTrial(diagonal), null);
 assert.equal(Assessment.evaluateComboTrial({...coveTrial, person:'bird'}).person, 'bird');
+
+// 5. Combo observations credit component Starters words, error diagnostics, and theme summaries.
+const comboSummary = Assessment.summarizeStartersProgress([coveObservation, sameColorWrongItem], questsData, startersVocab);
+assert.equal(comboSummary.seenCount, 2, 'Combo observations should credit both color and item Starters words');
+assert.ok(comboSummary.singleListen.includes('red') && comboSummary.singleListen.includes('bag'));
+assert.ok(comboSummary.comboIndependent.includes('red bag'));
+const diag = Assessment.diagnoseErrors([coveObservation, sameColorWrongItem]);
+assert.equal(diag.colorErrorCount, 0);
+assert.equal(diag.itemErrorCount, 1);
+assert.ok(diag.weakWords.includes('bag'));
+const themeRows = Assessment.summarizeByTheme([coveObservation], startersVocab);
+const clothesTheme = themeRows.find(r => r.theme === 'At the clothes shop');
+assert.ok(clothesTheme && clothesTheme.seen >= 1 && clothesTheme.independent >= 1, 'Theme summary should reflect combo words');

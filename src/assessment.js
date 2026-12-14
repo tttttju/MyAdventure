@@ -17,7 +17,28 @@
 
  function isInStarters(word, startersVocab){
   const key = String(word || '').toLowerCase();
-  return Boolean(startersVocab?.words?.[key]);
+  return Boolean(startersVocab?.words && Object.prototype.hasOwnProperty.call(startersVocab.words, key));
+ }
+
+ function wordThemes(word, startersVocab){
+  const key = String(word || '').toLowerCase();
+  const entry = startersVocab?.words?.[key];
+  if(!entry) return [];
+  if(Array.isArray(entry)) return entry.map(idx => startersVocab.themes?.[idx]).filter(Boolean);
+  if(Array.isArray(entry.themes)) return entry.themes;
+  return [];
+ }
+
+ function extractWords(obs, startersVocab){
+  const list = [];
+  if(obs?.target && obs?.selected){
+   if(obs.target.color) list.push({word: String(obs.target.color).toLowerCase(), part: 'color', correct: obs.selected.color === obs.target.color});
+   if(obs.target.item) list.push({word: String(obs.target.item).toLowerCase(), part: 'item', correct: obs.selected.item === obs.target.item});
+   return list.filter(item => isInStarters(item.word, startersVocab));
+  }
+  const w = String(obs?.word || '').toLowerCase().trim();
+  if(isInStarters(w, startersVocab)) return [{word: w, part: 'single', correct: obs.level !== 'incorrect'}];
+  return [];
  }
 
  function evaluateListeningTrial(trial, isLegacy = false){
@@ -74,17 +95,24 @@
   const listenContexts = {};
   const speakIndependent = new Set();
   const seenWords = new Set();
+  const comboIndependent = new Set();
 
   for(const obs of observations || []){
-   const w = String(obs.word || '').toLowerCase();
-   if(!isInStarters(w, startersVocab)) continue;
-   seenWords.add(w);
-   if(obs.skill === 'listen' && obs.level === 'independent'){
-    listenContexts[w] ??= new Set();
-    listenContexts[w].add((obs.item || '') + ':' + (obs.person || ''));
+   const extracted = extractWords(obs, startersVocab);
+   if(!extracted.length) continue;
+   const ctxKey = (obs.questId || '') + ':' + (obs.item || obs.target?.item || '') + ':' + (obs.person || '');
+   if(obs.target && obs.selected && obs.skill === 'listen' && obs.level === 'independent'){
+    comboIndependent.add(String(obs.word || '').toLowerCase());
    }
-   if(obs.skill === 'speak' && obs.level === 'independent'){
-    speakIndependent.add(w);
+   for(const {word: w} of extracted){
+    seenWords.add(w);
+    if(obs.skill === 'listen' && obs.level === 'independent'){
+     listenContexts[w] ??= new Set();
+     listenContexts[w].add(ctxKey);
+    }
+    if(obs.skill === 'speak' && obs.level === 'independent'){
+     speakIndependent.add(w);
+    }
    }
   }
 
@@ -107,8 +135,87 @@
    masteredListen,
    singleListen,
    speakIndependent: [...speakIndependent],
+   comboIndependent: [...comboIndependent],
    practiceWords
   };
+ }
+
+ function diagnoseErrors(observations){
+  const colorMistakes = {};
+  const itemMistakes = {};
+  const weakWords = {};
+  let totalListen = 0, independentListen = 0, comboTrials = 0, colorErrorCount = 0, itemErrorCount = 0;
+  for(const obs of observations || []){
+   if(obs.skill !== 'listen') continue;
+   totalListen++;
+   if(obs.level === 'independent') independentListen++;
+   if(obs.target && obs.selected){
+    comboTrials++;
+    const wrongColor = obs.selected.color !== obs.target.color;
+    const wrongItem = obs.selected.item !== obs.target.item;
+    if(wrongColor){
+     colorErrorCount++;
+     colorMistakes[obs.target.color] = (colorMistakes[obs.target.color] || 0) + 1;
+     weakWords[obs.target.color] = (weakWords[obs.target.color] || 0) + 2;
+    }
+    if(wrongItem){
+     itemErrorCount++;
+     itemMistakes[obs.target.item] = (itemMistakes[obs.target.item] || 0) + 1;
+     weakWords[obs.target.item] = (weakWords[obs.target.item] || 0) + 2;
+    }
+    if(obs.level === 'after_hint' || obs.level === 'after_repeat'){
+     weakWords[obs.target.color] = (weakWords[obs.target.color] || 0) + 1;
+     weakWords[obs.target.item] = (weakWords[obs.target.item] || 0) + 1;
+    }
+   } else if(obs.word){
+    const w = String(obs.word).toLowerCase();
+    if(obs.level === 'incorrect') weakWords[w] = (weakWords[w] || 0) + 2;
+    else if(obs.level === 'after_hint' || obs.level === 'after_repeat') weakWords[w] = (weakWords[w] || 0) + 1;
+   }
+  }
+  const hints = [];
+  if(!totalListen){
+   hints.push('尚未形成完整听力观察，可先带孩子听完一封信并完成首趟装货出航。');
+  } else {
+   const rate = Math.round((independentListen / totalListen) * 100);
+   hints.push('听力独立正确率 ' + rate + '%（' + independentListen + '/' + totalListen + '）。');
+   if(comboTrials > 0){
+    if(colorErrorCount === 0 && itemErrorCount === 0) hints.push('双信息组合（颜色 + 物品）表现稳健！');
+    else if(itemErrorCount > colorErrorCount) hints.push('颜色辨识较稳，物品词（' + Object.keys(itemMistakes).join('、') + '）偶有混淆，每日邮袋将优先安排同色不同物对比。');
+    else if(colorErrorCount > itemErrorCount) hints.push('物品辨识较稳，颜色词（' + Object.keys(colorMistakes).join('、') + '）可结合同物不同色多巩固。');
+    else hints.push('颜色与物品同时辨认时偶有顾此失彼，可善用「🐢 慢速重听」帮孩子拆解两个信息点。');
+   }
+  }
+  return {
+   totalListen, independentListen, comboTrials, colorErrorCount, itemErrorCount,
+   colorMistakes, itemMistakes,
+   weakWords: Object.entries(weakWords).sort((a, b) => b[1] - a[1]).map(([w]) => w),
+   summaryText: hints.join(' ')
+  };
+ }
+
+ function summarizeByTheme(observations, startersVocab){
+  const themes = startersVocab?.themes || [];
+  const totalByTheme = Object.fromEntries(themes.map(t => [t, 0]));
+  const seenByTheme = Object.fromEntries(themes.map(t => [t, new Set()]));
+  const independentByTheme = Object.fromEntries(themes.map(t => [t, new Set()]));
+  for(const w of Object.keys(startersVocab?.words || {})){
+   for(const t of wordThemes(w, startersVocab)) totalByTheme[t] = (totalByTheme[t] || 0) + 1;
+  }
+  for(const obs of observations || []){
+   for(const {word: w} of extractWords(obs, startersVocab)){
+    for(const t of wordThemes(w, startersVocab)){
+     seenByTheme[t]?.add(w);
+     if(obs.level === 'independent') independentByTheme[t]?.add(w);
+    }
+   }
+  }
+  return themes.map(theme => ({
+   theme,
+   total: totalByTheme[theme] || 0,
+   seen: seenByTheme[theme]?.size || 0,
+   independent: independentByTheme[theme]?.size || 0
+  }));
  }
 
  const api = {
@@ -116,10 +223,14 @@
   SPEECH_LEVELS,
   SPEECH_HELP_ORDER,
   isInStarters,
+  wordThemes,
+  extractWords,
   evaluateListeningTrial,
   evaluateComboTrial, evaluateCoveTrial:evaluateComboTrial,
   createObservation,
-  summarizeStartersProgress
+  summarizeStartersProgress,
+  diagnoseErrors,
+  summarizeByTheme
  };
 
  if(typeof module !== 'undefined' && module.exports) module.exports = api;

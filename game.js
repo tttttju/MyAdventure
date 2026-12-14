@@ -428,7 +428,16 @@ function render(){
  renderPhaseCopy();
  $('status').textContent = storageOK ? note : '浏览器无法保存，当前进度仅在本页有效。';
  const totalHouses = firstQuest.residents.length;
- $('count').textContent = state.lit.length + ' / ' + totalHouses + ' lit';
+ const qNow = activeQuest();
+ let tallyText = state.lit.length + ' / ' + totalHouses + ' lit';
+ if(qNow.mode === 'review_single') tallyText = (state.reviewDone ? '1' : '0') + ' / 1 hat';
+ else if(qNow.mode === 'reed_cove') tallyText = (state.cove?.returned ? '1' : '0') + ' / 1 bag';
+ else if(qNow.mode === 'fixed_parcel') tallyText = (state.birdInvited ? '1' : '0') + ' / 1 letter';
+ else if(qNow.mode === 'combo_delivery'){
+  const doneCount = qNow.residents.filter(p => !available(p)).length;
+  tallyText = doneCount + ' / ' + qNow.residents.length + ' parcels';
+ }
+ $('count').textContent = tallyText;
  $('choices').replaceChildren();
  $('answerHint').hidden = !['load','route'].includes(state.phase) && !(state.phase === 'cove' && !state.cove.returned);
  $('answerHint').setAttribute('aria-label', state.phase === 'route' ? 'Hear an example' : 'Hear an answer clue');
@@ -589,7 +598,16 @@ function openAdultPanel(){
   availablePeople: () => peopleList().filter(available),
   accentNames:GameAudio.accentNames, availableAccents:GameAudio.availableAccents,
   currentAccent:GameAudio.accent, setAccent:GameAudio.setAccent,
-  dateKey: GameState.dateKey
+  dateKey: GameState.dateKey,
+  importState: parsed => {
+   const migrated = GameState.migrateSaved(parsed, questData);
+   if(!migrated) return false;
+   stopSound();
+   state = migrated;
+   note = '已导入存档并恢复进度。';
+   update();
+   return true;
+  }
  });
 }
 

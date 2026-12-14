@@ -162,6 +162,28 @@
    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }));
 
+  if(typeof ctx.importState === 'function'){
+   const fileInput = document.createElement('input');
+   fileInput.type = 'file';
+   fileInput.accept = '.json,application/json';
+   fileInput.hidden = true;
+   fileInput.onchange = async () => {
+    const file = fileInput.files?.[0];
+    if(!file) return;
+    try {
+     const parsed = JSON.parse(await file.text());
+     if(ctx.importState(parsed)){
+      ctx.closeDialog();
+     } else {
+      ctx.show('导入失败', '文件不是有效的月光邮局存档 JSON。', [ctx.action('返回', () => renderPanel(ctx))]);
+     }
+    } catch {
+     ctx.show('导入失败', '无法解析该 JSON 文件，请检查文件是否完整。', [ctx.action('返回', () => renderPanel(ctx))]);
+    }
+   };
+   body.append(fileInput, ctx.action('导入 JSON 存档', () => fileInput.click()));
+  }
+
   if(state.phase === 'complete' && ctx.activeQuest().lightsHouses){
    body.append(ctx.action('试玩次日委托', () => {
     ctx.closeDialog();

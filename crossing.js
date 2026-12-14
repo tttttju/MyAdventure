@@ -90,7 +90,7 @@ const Crossing = (() => {
    g.save();g.translate(403,118+Math.sin(elapsed*2));g.shadowColor='#ffc665';g.shadowBlur=7;
    g.beginPath();g.arc(0,0,7.2,0,Math.PI*2);g.fillStyle='#a5682b';g.fill();
    g.strokeStyle='#f4d396';g.lineWidth=1.3;g.stroke();g.shadowBlur=0;
-   g.fillStyle='#ffe9aa';g.textAlign='center';g.textBaseline='middle';g.font='11px Georgia';g.fillText('✦',0,.6);g.restore();
+   g.fillStyle='#ffe9aa';g.textAlign='center';g.textBaseline='middle';g.font='bold 11px Nunito,sans-serif';g.fillText('✦',0,.6);g.restore();
   }
   const walking=Math.abs(target-x)>2 && ['walk','ready'].includes(stage);
   const sway=walking?Math.sin(elapsed*12):0;

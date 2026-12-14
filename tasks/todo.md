@@ -5,7 +5,7 @@
 | ☑ | M0～M2A | 底座整备、引擎和第一节《书包与外套》已验收。[逐项记录](archive/ep2-1-deliveries/todo.md) |
 | ☑ | B1～B3 | 第二节《鞋子、袜子与礼服》三袋六单已可玩，旧档接续、离线与触屏回归通过。[逐项记录](archive/ep2-2-festival-outfits/todo.md) |
 | ☑ | A1 | 本地 Nunito 修复英文所有格，标题已统一，小鸟与 22 件货物已换为毛毡插画。[验收记录](archive/a1-typography-and-felt/todo.md) |
-| ☐ | U0 | Phase 0：修复组合词 Starters 评估漏计与错误归因；动态顶部进度计数；清除 `crossing.js` 衬线字体；家长面板支持 JSON 存档导入。 |
+| ☑ | U0 | Phase 0：修复组合词 Starters 评估漏计与错误归因；动态顶部进度计数；清除 `crossing.js` 衬线字体；家长面板支持 JSON 存档导入。 |
 | ☐ | U1 | Phase 1A：新增 `src/sfx.js` Web Audio 程序化拟音与静音开关；`src/audio.js` 支持 0.8× 慢速重听与朗读态反馈。 |
 | ☐ | U2 | Phase 1B：落地 A2/A3（焦点放大、字号 ≥16px、选中/送达动效、码头持久化服饰与彩旗、过桥快航双选）+ `src/journal.js` 有声插画集邮册。 |
 | ☐ | U3 | Phase 2A：新增 `src/speech.js` 船长魔法语音（零惩罚渐进增强）与陪伴模式 1-Tap 口语速记。 |
