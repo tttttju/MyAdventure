@@ -74,6 +74,9 @@
   }
 
   const progress = assessment.summarizeStartersProgress(state.observations, questData, startersVocab);
+  const diag = assessment.diagnoseErrors ? assessment.diagnoseErrors(state.observations) : null;
+  const themeRows = assessment.summarizeByTheme ? assessment.summarizeByTheme(state.observations, startersVocab) : [];
+
   const progEl = document.createElement('p');
   const parts = [
    'Starters 词表进度：本轮涉及 ' + progress.seenCount + ' / ' + progress.plannedCount + ' 词（总词表 ' + progress.totalStarters + ' 词）'
@@ -84,6 +87,27 @@
   if(progress.practiceWords.length) parts.push('待巩固：' + progress.practiceWords.join('、'));
   progEl.textContent = parts.join(' ｜ ');
   body.append(progEl);
+
+  if(diag){
+   const insight = document.createElement('div');
+   insight.className = 'parent-insight';
+   insight.textContent = '💡 学习洞察：' + diag.summaryText;
+   body.append(insight);
+  }
+
+  const activeThemes = themeRows.filter(r => r.seen > 0);
+  if(activeThemes.length){
+   const bars = document.createElement('div');
+   bars.className = 'theme-bars';
+   for(const row of activeThemes){
+    const pct = Math.min(100, Math.round((row.seen / Math.max(1, row.total)) * 100));
+    const item = document.createElement('div');
+    item.className = 'theme-bar-row';
+    item.innerHTML = '<span>' + row.theme + '</span><div class="theme-track"><div class="theme-fill" style="width:' + Math.max(6, pct) + '%"></div></div><b>' + row.seen + '/' + row.total + '</b>';
+    bars.append(item);
+   }
+   body.append(bars);
+  }
 
   const words = state.memories.filter(e => e.type === 'spontaneous_word');
   if(words.length){
@@ -165,6 +189,41 @@
   accentSel.onchange = () => ctx.setAccent(accentSel.value);
   accentRow.append(accentSel);
   body.append(accentRow);
+
+  body.append(ctx.action('下载 PNG 成长简报', () => {
+   const canvas = document.createElement('canvas');
+   canvas.width = 760; canvas.height = 460;
+   const c = canvas.getContext('2d');
+   c.fillStyle = '#fff6df'; c.fillRect(0, 0, 760, 460);
+   c.fillStyle = '#173e36'; c.fillRect(0, 0, 760, 84);
+   c.fillStyle = '#fff3cf'; c.font = 'bold 28px Nunito, sans-serif';
+   c.fillText('Moonlight Post · 月光邮局成长简报', 32, 52);
+   c.fillStyle = '#dbc997'; c.font = '16px Nunito, sans-serif';
+   c.fillText(ctx.dateKey(), 630, 50);
+   c.fillStyle = '#283f34'; c.font = 'bold 20px Nunito, sans-serif';
+   const deliveries = (state.memories || []).filter(e => e.type === 'delivery').length;
+   c.fillText('累计送达：' + deliveries + ' 份邮包   ｜   Starters 接触词：' + progress.seenCount + ' / ' + progress.totalStarters, 32, 132);
+   c.font = '17px sans-serif'; c.fillStyle = '#4a5445';
+   c.fillText((diag?.summaryText || '').slice(0, 42), 32, 174);
+   if((diag?.summaryText || '').length > 42) c.fillText(diag.summaryText.slice(42, 86), 32, 202);
+   c.fillStyle = '#283f34'; c.font = 'bold 17px sans-serif';
+   c.fillText('独立听懂：' + ([...progress.masteredListen, ...progress.singleListen].join('、') || '持续积累中'), 32, 256);
+   c.fillText('独立说出：' + (progress.speakIndependent.join('、') || '可开启船长语音或陪伴速记'), 32, 294);
+   c.fillText('待巩固词：' + (progress.practiceWords.join('、') || '暂无薄弱词'), 32, 332);
+   c.fillStyle = '#756342'; c.font = '15px sans-serif';
+   c.fillText('Cambridge Pre A1 Starters 绘本英语启蒙 · 游戏优先，英语即信息', 32, 420);
+   const a = document.createElement('a');
+   a.href = canvas.toDataURL('image/png');
+   a.download = '月光邮局-成长简报-' + ctx.dateKey() + '.png';
+   a.click();
+  }));
+
+  if(typeof ctx.startDailyReview === 'function'){
+   body.append(ctx.action('开启今日智能复习邮袋', () => {
+    ctx.closeDialog();
+    ctx.startDailyReview();
+   }, 'primary'));
+  }
 
   body.append(ctx.action('导出本轮 JSON', () => {
    const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], {type:'application/json'}));

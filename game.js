@@ -91,7 +91,8 @@ function selectLetter(person){
 function available(person){
  const q = activeQuest();
  if(!q.residents.includes(person)) return false;
- if(combo()) return !state.memories.some(e => e.type === 'delivery' && e.questId === q.id && e.person === person);
+ const runId = state.dailyReview?.questId === q.id ? state.dailyReview.runId : null;
+ if(combo()) return !state.memories.some(e => e.type === 'delivery' && e.questId === q.id && e.person === person && (!runId || e.reviewRun === runId));
  if(q.mode === 'fixed_parcel') return !state.birdInvited;
  return q.mode === 'review_single' ? person === state.reviewPerson : !state.lit.includes(person);
 }
@@ -165,7 +166,8 @@ function deliver(){
   say(requestVoice(p, true), null, () => say('guide-mismatch')); update(); return;
  }
  const goods = combo() ? candidate(state.cargo) : {item:state.item, color:state.cargo};
- event('delivery', {person:p, questId:state.questId, item:goods.item, color:goods.color});
+ const runId = state.dailyReview?.questId === state.questId ? state.dailyReview.runId : undefined;
+ event('delivery', {person:p, questId:state.questId, item:goods.item, color:goods.color, ...(runId ? {reviewRun: runId} : {})});
  state.phase = 'thanks'; state.cargo = null;
  const q = activeQuest();
  sfx(q.lightsHouses ? 'lamp' : 'deliver');
@@ -199,6 +201,16 @@ function advanceDelivery(){
   event('depart', {cargo:state.cargo, destination:state.dest, method:'only_route'});
  }
  note = ''; update(); say(phaseVoice('guide'));
+}
+function startDailyReview(){
+ const diag = Assessment.diagnoseErrors(state.observations);
+ const next = GameState.startDailyReview(state, questData, diag.weakWords);
+ if(!next) return;
+ stopSound();
+ state = next;
+ note = diag.weakWords.length ? 'Daily Post focus: ' + diag.weakWords.slice(0, 3).join(', ') : 'Daily Post is ready!';
+ update();
+ say(phaseVoice('guide'));
 }
 function finishQuest(){
  if(!state.completedQuests.includes(state.questId)) state.completedQuests.push(state.questId);
@@ -578,6 +590,7 @@ function render(){
   choose('Journal', journal); choose('Play again', restartDialog);
  } else {
   if(nextQuest()?.entryLabel && state.completedQuests.includes(activeQuest().id)) choose(nextQuest().entryLabel, advanceDelivery, 'primary');
+  else if(combo() && state.completedQuests.includes(activeQuest().id)) choose('Daily Post', startDailyReview, 'primary');
   if(state.reviewDone && activeQuest().mode === 'review_single' && coveQuest()) choose('Meet Frog', introduceFrog, 'primary');
   if(activeQuest().lightsHouses && (!state.postDay || state.postDay < GameState.dateKey())) choose('Open new mail', review, 'primary');
   choose('Journal', journal); choose('Play again', restartDialog);
@@ -677,6 +690,7 @@ function openAdultPanel(){
   accentNames:GameAudio.accentNames, availableAccents:GameAudio.availableAccents,
   currentAccent:GameAudio.accent, setAccent:GameAudio.setAccent,
   dateKey: GameState.dateKey,
+  startDailyReview,
   coplayMode: () => coplayMode,
   setCoplayMode: enabled => { coplayMode = Boolean(enabled); render(); },
   importState: parsed => {

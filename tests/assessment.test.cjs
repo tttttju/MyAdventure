@@ -135,3 +135,10 @@ assert.ok(diag.weakWords.includes('bag'));
 const themeRows = Assessment.summarizeByTheme([coveObservation], startersVocab);
 const clothesTheme = themeRows.find(r => r.theme === 'At the clothes shop');
 assert.ok(clothesTheme && clothesTheme.seen >= 1 && clothesTheme.independent >= 1, 'Theme summary should reflect combo words');
+
+// 6. Adaptive SRS Daily Review targets weak words and preserves history.
+const baseState = GameState.fresh(questsData);
+const daily = GameState.startDailyReview(baseState, questsData, ['pink', 'dress']);
+assert.equal(daily.questId, 'voyage-6-costumes', 'Daily review should pick the combo quest matching weak words');
+assert.ok(daily.dailyReview && daily.dailyReview.focusWords.includes('pink'));
+assert.equal(daily.phase, 'mail');

@@ -177,3 +177,11 @@ h1{font-size:21px;letter-spacing:.3px}
 .coplay-tag{background:#edf4e6!important;border:1px solid #96b087!important;border-radius:999px;padding:4px 10px!important;font-size:12px!important;color:#2c4d35}
 .coplay-toggle{display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
 .coplay-toggle input{width:18px;height:18px}
+
+/* Phase 2B: Parent Dashboard Insight & Theme Progress Bars */
+.parent-insight{background:#eef5e6;border:1px solid #9ab68c;border-radius:10px;padding:9px 12px;font-size:14px;color:#274432;margin:8px 0}
+.theme-bars{display:flex;flex-direction:column;gap:6px;margin:10px 0 12px}
+.theme-bar-row{display:grid;grid-template-columns:138px 1fr 48px;align-items:center;gap:8px;font-size:13px}
+.theme-track{height:10px;background:#e8dbb8;border-radius:999px;overflow:hidden}
+.theme-fill{height:100%;background:linear-gradient(90deg,#2d6a56,#e6b050);border-radius:999px}
+.theme-bar-row b{text-align:right;font-size:12px;color:#5a4d34}

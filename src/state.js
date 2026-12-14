@@ -82,6 +82,31 @@
    heard:{}, played:{}, help:{}, exposed:{}, corrected:{}, playbackFailed:{}, operationHelp:{}, speechHelp:0};
  }
 
+ function startDailyReview(state, questData = DEFAULT_QUESTS, weakWords = []){
+  const pool = questData.quests.filter(q => q.mode === 'combo_delivery');
+  if(!pool.length) return null;
+  const weakSet = new Set((weakWords || []).map(w => String(w).toLowerCase()));
+  const scored = pool.map(q => {
+   const hits = (q.candidates || []).filter(c => weakSet.has(c.color) || weakSet.has(c.item)).length;
+   return {q, hits};
+  }).sort((a, b) => b.hits - a.hits);
+  const best = scored[0].hits > 0 ? scored[0].q : drawFrom(pool);
+  const next = startDelivery(state, best);
+  if(weakSet.size && !best.targetItems){
+   for(const person of best.residents){
+    const preferred = best.candidates.filter(c => weakSet.has(c.color) || weakSet.has(c.item));
+    if(preferred.length){
+     const target = drawFrom(preferred);
+     next.requests[person] = target.id;
+     next.comboChoices[person] = buildComboChoices(best, target);
+    }
+   }
+  }
+  next.dailyReview = {date: dateKey(), runId: Date.now(), questId: best.id, focusWords: [...weakSet].slice(0, 4)};
+  next.completedQuests = (next.completedQuests || []).filter(id => id !== best.id);
+  return next;
+ }
+
  function newCove(quest, scene, color = drawFrom(quest.colors)){
   const target = quest.candidates.find(obj => obj.color === color && obj.item === quest.item);
   const candidates = shuffle(quest.candidates.filter(obj => obj.item === quest.item || obj.color === color));
@@ -201,7 +226,7 @@
  const api = {
   SAVE_KEY, DEFAULT_QUESTS, DEFAULT_VOCAB,
   dateKey, shuffle, drawFrom, startQuest, buildComboChoices, emptyHelp, activeQuest,
-  fresh, newTrip, startDelivery, newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState
+  fresh, newTrip, startDelivery, startDailyReview, newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState
  };
 
  if(typeof module !== 'undefined' && module.exports) module.exports = api;
