@@ -32,6 +32,8 @@ const candidate = id => activeQuest().candidates?.find(c => c.id === id);
 const nextQuest = () => questData.quests.find(q => q.id === activeQuest().nextQuest);
 let {state, storageOK} = GameState.loadSave(questData, preview);
 let note = '';
+let coplayMode = false;
+let micListening = false;
 Object.defineProperties(window, {
  audio:{get:() => GameAudio.current}, state:{get:() => state},
  fresh:{value:fresh}, activeQuest:{value:activeQuest}
@@ -341,7 +343,7 @@ function action(label, fn, classes = '', content = null){
 function choose(label, fn, classes = '', content = null){
  const el = action(label, fn, classes, content);
  if(!content){
-  const symbols = {'Set sail':'boat','Listen again':'speaker','Slow':'slow','Open mailbag':'mail','Change cargo':'parcel',
+  const symbols = {'Set sail':'boat','Listen again':'speaker','Slow':'slow','Say it':'mic','Listening…':'mic','Open mailbag':'mail','Change cargo':'parcel',
    'Back to port':'back','Read your letter':'mail','Sail home':'boat','Journal':'book','Play again':'back','Open new mail':'mail'};
   const glyph = symbols[label] || (label.startsWith('Give it') ? 'parcel' : label.startsWith('Visit') ? 'boat' : '');
   if(glyph) el.insertAdjacentHTML('afterbegin', icon(glyph));
@@ -493,6 +495,7 @@ function render(){
  for(const [id, r] of Object.entries(residentsMap())) locNames[id] = r.place;
  $('location').textContent = '◇  ' + (locNames[pos] || pos);
  syncPlaces(state, peopleList(), available);
+ renderCoplayBar();
  if(state.phase === 'mail'){
   for(const p of peopleList().filter(available)){
    choose(residentName(p) + '’s letter', () => selectLetter(p), 'letter', face(p) + icon('mail') + '<span>' + residentName(p) + '’s letter</span>');
@@ -513,10 +516,36 @@ function render(){
   choose('Slow', listenSlow);
   choose('Open mailbag', () => { state.phase = 'mail'; note = ''; update(); });
  } else if(state.phase === 'route'){
-  for(const p of peopleList().filter(available)){
+  const pending = peopleList().filter(available);
+  if(window.CaptainSpeech?.isSupported()){
+   choose(micListening ? 'Listening…' : 'Say it', () => {
+    if(micListening){ CaptainSpeech.stop(); micListening = false; render(); return; }
+    stopSound();
+    sfx('tap');
+    CaptainSpeech.listen({
+     candidates: pending,
+     lang: GameAudio.accent(),
+     onState: on => { micListening = on; render(); },
+     onMatch: (person, heardText) => {
+      const level = Assessment.SPEECH_HELP_ORDER[Math.min(state.speechHelp || 0, Assessment.SPEECH_HELP_ORDER.length - 1)] || 'independent';
+      note = 'Captain heard "' + heardText + '" → ' + residentName(person) + '!';
+      depart(person, level);
+     },
+     onNoMatch: () => {
+      note = 'Captain didn’t quite catch that — try again or tap a friend!';
+      render();
+     },
+     onError: () => {
+      note = 'Microphone unavailable — tap a friend to set sail.';
+      render();
+     }
+    });
+   }, 'primary mic-btn' + (micListening ? ' listening' : ''));
+  }
+  for(const p of pending){
    choose(residentName(p), () => depart(p, 'gesture'), 'letter', face(p) + residentName(p));
   }
-  choose('Change cargo', () => { state.phase = 'load'; note = ''; update(); });
+  choose('Change cargo', () => { window.CaptainSpeech?.stop(); micListening = false; state.phase = 'load'; note = ''; update(); });
  } else if(state.phase === 'bridge'){
   // All bridge actions are attached to objects in the playable scene.
   if(state.memories.some(e => e.type === 'bridge')){
@@ -602,6 +631,41 @@ function restartDialog(){
   action('Start again', () => { stopSound(); state = GameState.newTrip(questData, preview); note = ''; $('dialog').close(); update(); playCurrentPhase(); })
  ]);
 }
+function renderCoplayBar(){
+ const foot = document.querySelector('.desk-foot');
+ if(!foot) return;
+ foot.querySelector('.coplay-quick')?.remove();
+ if(!coplayMode) return;
+ const pending = peopleList().filter(available);
+ const wrap = document.createElement('span');
+ wrap.className = 'coplay-quick';
+ wrap.lang = 'zh-CN';
+ if(state.phase === 'route' && pending.length > 1){
+  const level = Assessment.SPEECH_HELP_ORDER[Math.min(state.speechHelp || 0, Assessment.SPEECH_HELP_ORDER.length - 1)] || 'independent';
+  for(const p of pending){
+   const b = document.createElement('button');
+   b.type = 'button';
+   b.className = 'coplay-tag';
+   b.textContent = '✓ 说了' + residentZh(p);
+   b.title = '家长 1-Tap 确认孩子口语表达';
+   b.onclick = () => { sfx('tap'); depart(p, level); };
+   wrap.append(b);
+  }
+ } else if((state.phase === 'bridge' && pending.length === 1) || (state.phase === 'thanks' && activeQuest().mode === 'fixed_parcel')){
+  const person = state.dest;
+  const item = activeQuest().candidates?.find(c => c.id === state.cargo)?.item || state.item;
+  const recorded = state.memories.some(e => e.type === 'spontaneous_word' && e.person === person && e.item === item && (!e.questId || e.questId === state.questId));
+  if(person && !recorded){
+   const b = document.createElement('button');
+   b.type = 'button';
+   b.className = 'coplay-tag';
+   b.textContent = '✓ 自发说了 ' + person;
+   b.onclick = () => { sfx('tap'); event('spontaneous_word', {person, item, questId: state.questId}); store(); renderCoplayBar(); };
+   wrap.append(b);
+  }
+ }
+ if(wrap.childElementCount) $('adult').before(wrap);
+}
 function openAdultPanel(){
  ParentPanel.openGate({
   state, questData, startersVocab, assessment: Assessment,
@@ -613,6 +677,8 @@ function openAdultPanel(){
   accentNames:GameAudio.accentNames, availableAccents:GameAudio.availableAccents,
   currentAccent:GameAudio.accent, setAccent:GameAudio.setAccent,
   dateKey: GameState.dateKey,
+  coplayMode: () => coplayMode,
+  setCoplayMode: enabled => { coplayMode = Boolean(enabled); render(); },
   importState: parsed => {
    const migrated = GameState.migrateSaved(parsed, questData);
    if(!migrated) return false;

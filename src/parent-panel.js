@@ -138,6 +138,19 @@
    body.append(eventList);
   }
 
+  if(typeof ctx.coplayMode === 'function' && typeof ctx.setCoplayMode === 'function'){
+   const coplayRow = document.createElement('p');
+   const toggle = document.createElement('label');
+   toggle.className = 'coplay-toggle';
+   const cb = document.createElement('input');
+   cb.type = 'checkbox';
+   cb.checked = ctx.coplayMode();
+   cb.onchange = () => ctx.setCoplayMode(cb.checked);
+   toggle.append(cb, ' 开启陪伴 1-Tap 口语速记（无需反复解算术题，选航线时在底栏轻点确认）');
+   coplayRow.append(toggle);
+   body.append(coplayRow);
+  }
+
   const accentRow = document.createElement('p');
   accentRow.textContent = '英语口音：';
   const accentSel = document.createElement('select');

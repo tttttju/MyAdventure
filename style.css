@@ -169,3 +169,11 @@ h1{font-size:21px;letter-spacing:.3px}
 .postcard-stamp{width:46px;height:46px;display:grid;place-items:center;background:#fff9ea;border:2px dashed #c9ab72;border-radius:10px}
 .postcard-stamp .cargo-art{width:34px;height:36px}
 @media(max-width:510px){.introduction p{font-size:14px}.action{font-size:15px}.desk-foot button,.desk-foot span{font-size:13px}.trophy-art{width:14px;height:14px}}
+
+/* Phase 2A: Captain Magic Voice Mic & Co-play 1-Tap Quick Tag */
+.mic-btn.listening{background:#a64d36;border-color:#7d3320;box-shadow:0 0 0 6px #ec786155;animation:speakPulse 1s ease-in-out infinite}
+.coplay-quick{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.coplay-quick + #adult{margin-left:8px}
+.coplay-tag{background:#edf4e6!important;border:1px solid #96b087!important;border-radius:999px;padding:4px 10px!important;font-size:12px!important;color:#2c4d35}
+.coplay-toggle{display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.coplay-toggle input{width:18px;height:18px}
