@@ -5,7 +5,16 @@ window.GameAudio = (() => {
  const index = MoonlightData.voiceIndex;
  let selected = index.defaultAccent;
  let current = null;
+ let lastKey = null;
  try { selected = localStorage.getItem(accentKey) || selected; } catch {}
+
+ function setSpeaking(active, key = ''){
+  if(typeof document === 'undefined' || !document.body) return;
+  document.body.classList.toggle('is-speaking', active);
+  if(active) document.body.dataset.speakingKey = key;
+  else delete document.body.dataset.speakingKey;
+ }
+
  function accent(){ return index.availableAccents.includes(selected) ? selected : index.defaultAccent; }
  function setAccent(code){
   if(!index.availableAccents.includes(code)) return;
@@ -18,21 +27,35 @@ window.GameAudio = (() => {
   current.onended = current.onerror = null;
   current.pause();
   current = null;
+  setSpeaking(false);
  }
- function play(key, failed, finished){
+ function play(key, failed, finished, options = {}){
   stop();
+  lastKey = key;
   const folder = key.startsWith('zh-') ? '' : accent() + '/';
   const clip = new Audio('assets/voice/' + folder + key + '.mp3');
+  const rate = typeof options === 'number' ? options : (options?.rate || 1);
+  if(rate && rate !== 1){
+   clip.playbackRate = rate;
+   if('preservesPitch' in clip) clip.preservesPitch = true;
+  }
   current = clip;
+  setSpeaking(true, key);
   const settle = callback => {
    if(current !== clip) return;
    clip.onended = clip.onerror = null;
    current = null;
+   setSpeaking(false);
    callback?.();
   };
   clip.onended = () => { if(clip.ended) settle(finished); };
   clip.onerror = () => settle(failed);
   clip.play().catch(() => settle(failed));
  }
- return {get current(){return current;}, play, stop, accent, setAccent, accentNames, availableAccents:() => index.availableAccents};
+ return {
+  get current(){return current;},
+  get lastKey(){return lastKey;},
+  play, stop, accent, setAccent, accentNames,
+  availableAccents:() => index.availableAccents
+ };
 })();

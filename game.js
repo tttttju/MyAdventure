@@ -46,10 +46,11 @@ function observe(skill, word, level, person){
  }));
 }
 const stopSound = GameAudio.stop;
-function say(key, failed, finished){
+const sfx = name => window.GameSFX?.play(name);
+function say(key, failed, finished, rate = 1){
  GameAudio.play(key, () => {
   failed?.(); note = '声音未能播放。请检查扬声器后重听。'; store(); render();
- }, finished);
+ }, finished, {rate});
 }
 function requestVoice(person, mismatch = false){
  const request = state.requests[person];
@@ -64,7 +65,7 @@ function phaseVoice(language){
  if(q.mode === 'fixed_parcel' && state.phase === 'thanks' && language === 'guide') return q.voices.thanks;
  return language + '-' + guideKey();
 }
-function playLetter(person, repeat = false, resume = false){
+function playLetter(person, repeat = false, resume = false, rate = 1){
  state.sender = person;
  state.played ??= {};
  if(!resume && (repeat || state.played[person])) state.help[person] = Math.max(1, state.help[person] || 0);
@@ -77,11 +78,12 @@ function playLetter(person, repeat = false, resume = false){
    state.heard[person] = true; store();
    if(state.phase === 'load') say(phaseVoice('guide'));
   }
- });
+ }, rate);
 }
 function selectLetter(person){
  if(!available(person)) return;
  if(combo() && state.sender !== person) state.cargo = null;
+ sfx('letter');
  state.phase = 'load'; playLetter(person); note = ''; update();
 }
 function available(person){
@@ -128,6 +130,7 @@ function loadCargo(id){
  if(state.phase !== 'load') return;
  const choices = combo() ? state.comboChoices[state.sender].map(c => c.id) : state.order;
  if(!choices.includes(id)) return;
+ sfx('load');
  state.cargo = id; note = 'On board: ' + cargoLabel(id); update();
 }
 function sail(){
@@ -146,6 +149,7 @@ function depart(person, method){
   observe('speak', person, method, person);
  }
  event('depart', {cargo: state.cargo, destination: person, method});
+ sfx('sail');
  state.dest = person; state.phase = 'bridge'; state.crossing = Crossing.initial();
  note = ''; update(); say('guide-bridge');
 }
@@ -154,6 +158,7 @@ function deliver(){
  if(state.phase !== 'deliver') return;
  const p = state.dest;
  if(state.requests[p] !== state.cargo){
+  sfx('mismatch');
   state.phase = 'mismatch'; state.corrected[p] = true; event('wrong_delivery', {person: p});
   say(requestVoice(p, true), null, () => say('guide-mismatch')); update(); return;
  }
@@ -161,6 +166,7 @@ function deliver(){
  event('delivery', {person:p, questId:state.questId, item:goods.item, color:goods.color});
  state.phase = 'thanks'; state.cargo = null;
  const q = activeQuest();
+ sfx(q.lightsHouses ? 'lamp' : 'deliver');
  if(q.mode === 'fixed_parcel'){
   state.birdInvited = true; finishQuest(); update(); say(q.voices.thanks); return;
  }
@@ -268,9 +274,12 @@ function confirmReturn(id){
  event('cove_return', {questId:state.questId, challengeId:c.challengeId, id, correct});
  c.scene = {...c.scene, heldId:null};
  if(correct){
+  sfx('deliver');
   c.returned = true; event('bag_returned', {questId:state.questId, id});
   $('answerHint').hidden = true;
   say('guide-thanks');
+ } else {
+  sfx('mismatch');
  }
  renderPhaseCopy();
  store();
@@ -329,7 +338,7 @@ function action(label, fn, classes = '', content = null){
 function choose(label, fn, classes = '', content = null){
  const el = action(label, fn, classes, content);
  if(!content){
-  const symbols = {'Set sail':'boat','Listen again':'speaker','Open mailbag':'mail','Change cargo':'parcel',
+  const symbols = {'Set sail':'boat','Listen again':'speaker','Slow':'slow','Open mailbag':'mail','Change cargo':'parcel',
    'Back to port':'back','Read your letter':'mail','Sail home':'boat','Journal':'book','Play again':'back','Open new mail':'mail'};
   const glyph = symbols[label] || (label.startsWith('Give it') ? 'parcel' : label.startsWith('Visit') ? 'boat' : '');
   if(glyph) el.insertAdjacentHTML('afterbegin', icon(glyph));
@@ -347,6 +356,7 @@ function cargoArt(color){
  return '<img class="cargo-art ' + color + '" src="' + art + '" alt="">';
 }
 function listenAgain(){ playLetter(state.sender, true); note = 'Playing the letter again.'; update(); }
+function listenSlow(){ playLetter(state.sender, true, false, 0.8); note = 'Playing slowly (0.8×).'; update(); }
 function guideKey(){
  if(state.phase === 'bridge'){
   if(state.crossing?.stage === 'walk') return 'shore';
@@ -497,6 +507,7 @@ function render(){
   }
   choose('Set sail', sail, 'primary').disabled = !state.cargo;
   choose('Listen again', listenAgain);
+  choose('Slow', listenSlow);
   choose('Open mailbag', () => { state.phase = 'mail'; note = ''; update(); });
  } else if(state.phase === 'route'){
   for(const p of peopleList().filter(available)){
@@ -512,6 +523,7 @@ function render(){
   const alt = other(state.dest);
   if(alt && available(alt)) choose('Visit ' + residentName(alt), () => depart(alt, 'reroute'));
   choose('Listen again', () => say(requestVoice(state.dest, true)));
+  choose('Slow', () => say(requestVoice(state.dest, true), null, null, 0.8));
  } else if(state.phase === 'thanks'){
   choose('Read your letter', journal);
   if(activeQuest().lightsHouses && coveQuest() && state.lit.length === totalHouses && !state.strapSeen){
@@ -556,7 +568,7 @@ function renderStoryArt(){
  world.classList.toggle('story-closeup', Boolean(art));
  world.classList.toggle('in-cove', state.phase === 'cove');
 }
-function collect(){ if(state.crossing?.stage !== 'under' || state.stamp) return; state.stamp = true; event('stamp'); note = 'Stamp added to your journal.'; update(); }
+function collect(){ if(state.crossing?.stage !== 'under' || state.stamp) return; sfx('stamp'); state.stamp = true; event('stamp'); note = 'Stamp added to your journal.'; update(); }
 function show(title, body, actions = []){
  const d = $('dialog'); d.lang = /[\u3400-\u9fff]/.test(title) ? 'zh-CN' : 'en';
  $('dialogTitle').textContent = title; $('dialogBody').replaceChildren();
@@ -622,6 +634,19 @@ $('reedStrap').onclick = inspectStrap;
 $('bridge').onclick = () => instructions('zh');
 $('narrate').onclick = () => instructions('guide');
 $('answerHint').onclick = answerClue;
+const sfxToggle = $('sfxToggle');
+function syncSfxButton(){
+ if(!sfxToggle || !window.GameSFX) return;
+ const muted = GameSFX.isMuted();
+ sfxToggle.setAttribute('aria-label', muted ? 'Unmute sound effects' : 'Mute sound effects');
+ sfxToggle.title = muted ? '开启音效' : '静音音效';
+ sfxToggle.classList.toggle('muted', muted);
+ sfxToggle.querySelector('i').innerHTML = icon(muted ? 'sfxOff' : 'sfxOn');
+}
+if(sfxToggle){
+ syncSfxButton();
+ sfxToggle.onclick = () => { GameSFX.toggleMute(); syncSfxButton(); };
+}
 const fullscreen = $('fullscreen');
 function syncFullscreen(){
  const active = Boolean(document.fullscreenElement);

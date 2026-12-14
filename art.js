@@ -12,7 +12,12 @@ const icons = {
  anchor:'<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 10h8M3 14q1 6 9 7 8-1 9-7"/>',
  paw:'<circle cx="5" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="7" r="2"/><circle cx="20" cy="12" r="2"/><path d="M7 17q4-10 9 0 1 5-4 3-6 2-5-3z"/>',
  key:'<circle cx="8" cy="9" r="4"/><path d="m11 12 8 8 2-2m-6-2 2-2"/>',
- speaker:'<path d="m3 10 4 0 5-5v14l-5-5H3zM16 8q5 4 0 8"/>'
+ speaker:'<path d="m3 10 4 0 5-5v14l-5-5H3zM16 8q5 4 0 8"/>',
+ sfxOn:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+ sfxOff:'<path d="M9 18V5l12-2v13M3 3l18 18"/><circle cx="6" cy="18" r="3"/>',
+ slow:'<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 1.5M9 3h6"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
+ star:'<path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9z"/>'
 };
 function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>'}
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
