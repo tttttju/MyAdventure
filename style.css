@@ -185,3 +185,13 @@ h1{font-size:21px;letter-spacing:.3px}
 .theme-track{height:10px;background:#e8dbb8;border-radius:999px;overflow:hidden}
 .theme-fill{height:100%;background:linear-gradient(90deg,#2d6a56,#e6b050);border-radius:999px}
 .theme-bar-row b{text-align:right;font-size:12px;color:#5a4d34}
+
+/* Feedback: press, selection, glowing stops and a delivery star (motion-aware). */
+.action.selected{animation:selectedPulse 1.6s ease-in-out infinite}
+@keyframes selectedPulse{50%{transform:scale(1.03)}}
+.place.active{animation:placeGlow 1.8s ease-in-out infinite}
+@keyframes placeGlow{50%{box-shadow:0 0 12px 4px #ffe49a66}}
+.world[data-phase="thanks"] .place.active::after{content:'✦';position:absolute;top:-15px;left:50%;color:#ffcf50;font-size:18px;text-shadow:0 0 8px #ffc850;animation:stampPop .7s ease-out 1 both}
+@keyframes stampPop{0%{transform:translateX(-50%) scale(.3);opacity:0}60%{transform:translateX(-50%) scale(1.25);opacity:1}100%{transform:translateX(-50%) scale(1)}}
+#dockGoods button{border-radius:8px;transition:transform .15s}
+#dockGoods button:active{transform:scale(.92)}
