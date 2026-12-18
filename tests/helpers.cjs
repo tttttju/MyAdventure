@@ -10,6 +10,7 @@ const MIME = {
  '.cjs': 'text/javascript',
  '.css': 'text/css',
  '.json': 'application/json',
+ '.png': 'image/png',
  '.webp': 'image/webp',
  '.mp3': 'audio/mpeg',
  '.woff2': 'font/woff2',
