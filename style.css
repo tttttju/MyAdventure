@@ -1116,12 +1116,12 @@ h1 {
   bottom: 27%;
   filter: drop-shadow(0 0 6px #ffe694aa);
 }
-.world:not(.in-crossing):not(.in-cove) .vessel {
+.world:not(.in-crossing):not(.in-cove) .vessel > img {
   animation: boatFloat 3.4s ease-in-out infinite;
 }
 @keyframes boatFloat {
   50% {
-    transform: translate(-50%, -86%);
+    transform: translateY(-3px);
   }
 }
 .place.waiting {

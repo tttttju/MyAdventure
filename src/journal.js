@@ -23,7 +23,7 @@ window.JournalView = (() => {
   const stamps = [];
   if(state.stamp) stamps.push({icon: '✦', label: 'Moon Bridge', voice: 'guide-under'});
   if(state.strapSeen) stamps.push({icon: '🌙', label: 'Reed Strap', voice: 'reed-peek'});
-  if(state.invitationOpened) stamps.push({icon: '🎂', label: 'Birthday Card', voice: 'bird-letter'});
+  if(state.invitationOpened) stamps.push({icon: '🎂', label: 'Bird’s Birthday Card', voice: 'bird-letter'});
 
   show('Stamp Album & Letters', '');
   const body = ctx.dialogBody;

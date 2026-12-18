@@ -138,7 +138,46 @@ assert.ok(clothesTheme && clothesTheme.seen >= 1 && clothesTheme.independent >= 
 
 // 6. Adaptive SRS Daily Review targets weak words and preserves history.
 const baseState = GameState.fresh(questsData);
+baseState.completedQuests.push('voyage-6-costumes', 'voyage-8-festival-finale');
 const daily = GameState.startDailyReview(baseState, questsData, ['pink', 'dress']);
 assert.equal(daily.questId, 'voyage-6-costumes', 'Daily review should pick the combo quest matching weak words');
 assert.ok(daily.dailyReview && daily.dailyReview.focusWords.includes('pink'));
 assert.equal(daily.phase, 'mail');
+assert.ok(daily.completedQuests.includes('voyage-8-festival-finale'), 'Daily review preserves completed quest history');
+
+// 7. Replay bag allocates a distinct runId while keeping commitments and completed quests intact.
+const costumeQuest = questsData.quests.find(q => q.id === 'voyage-6-costumes');
+const replayed = GameState.startReplayBag(daily, costumeQuest);
+assert.equal(replayed.questId, 'voyage-6-costumes');
+assert.equal(replayed.phase, 'mail');
+assert.equal(replayed.dailyReview, null, 'Replay bag clears dailyReview mode');
+assert.ok(replayed.bagRun && replayed.bagRun.runId > daily.dailyReview.runId, 'Replay runId is strictly monotonic');
+assert.ok(replayed.completedQuests.includes('voyage-6-costumes'));
+
+// 8. Independent mastery after an error decays weak word priority in diagnoseErrors.
+const wrongDress = Assessment.evaluateComboTrial({
+ questId: 'voyage-6-costumes', challengeId: 'bird', person: 'bird',
+ target: {id: 'pink-dress', color: 'pink', item: 'dress'},
+ selected: {id: 'pink-shirt', color: 'pink', item: 'shirt'},
+ candidates: [
+  {id: 'pink-dress', color: 'pink', item: 'dress'},
+  {id: 'pink-shirt', color: 'pink', item: 'shirt'},
+  {id: 'purple-dress', color: 'purple', item: 'dress'}
+ ],
+ heard: true
+});
+const goodDress1 = Assessment.evaluateComboTrial({
+ questId: 'voyage-6-costumes', challengeId: 'bird:review:1', person: 'bird',
+ target: {id: 'pink-dress', color: 'pink', item: 'dress'},
+ selected: {id: 'pink-dress', color: 'pink', item: 'dress'},
+ candidates: [
+  {id: 'pink-dress', color: 'pink', item: 'dress'},
+  {id: 'pink-shirt', color: 'pink', item: 'shirt'},
+  {id: 'purple-dress', color: 'purple', item: 'dress'}
+ ],
+ heard: true
+});
+const goodDress2 = {...goodDress1, challengeId: 'bird:review:2'};
+assert.ok(Assessment.diagnoseErrors([wrongDress]).weakWords.includes('dress'));
+assert.ok(Assessment.diagnoseErrors([wrongDress, goodDress1]).weakWords.includes('dress'), 'One independent win lowers but does not yet clear a prior mistake');
+assert.ok(!Assessment.diagnoseErrors([wrongDress, goodDress1, goodDress2]).weakWords.includes('dress'), 'Two independent wins clear the weak word');

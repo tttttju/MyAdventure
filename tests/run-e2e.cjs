@@ -7,7 +7,7 @@ const {spawn} = require('node:child_process');
 const path = require('node:path');
 const {serve} = require('./helpers.cjs');
 
-const ALL_CASES = ['river-startup.cjs', 'river-trip.cjs', 'river-adventure.cjs', 'reed-cove.cjs', 'ep2-1-jackets.cjs', 'ep2-2-festival.cjs'];
+const ALL_CASES = ['river-startup.cjs', 'river-trip.cjs', 'river-adventure.cjs', 'reed-cove.cjs', 'ep2-1-jackets.cjs', 'ep2-2-festival.cjs', 'upgrade-features.cjs'];
 const filters = process.argv.slice(2);
 const cases = filters.length ? ALL_CASES.filter(f => filters.some(w => f.includes(w))) : ALL_CASES;
 
@@ -35,8 +35,8 @@ function runCase(file, port){
 }
 
 (async () => {
- const port = 8793;
- const server = await serve(path.resolve(__dirname, '..'), port);
+ const server = await serve(path.resolve(__dirname, '..'), 0);
+ const port = server.address().port;
  const failed = [];
  for(const file of cases){
   process.stdout.write('▶ 运行 ' + file + '\n');
