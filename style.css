@@ -845,25 +845,42 @@ button .emoji {
 }
 dialog:has(.start-trip) {
   text-align: center;
-  padding: 30px;
-  border: 1px solid #c9ad7b;
-  border-radius: 24px;
-  background: radial-gradient(ellipse at 50% 0%, #fff9e7, #f6e9cb);
+  padding: 0;
+  width: min(440px, 92vw);
+  border: 2px solid #d5b476;
+  border-radius: 26px;
+  background: radial-gradient(ellipse at 50% 0%, #fffaf0, #f5e6c5);
+  box-shadow: 0 22px 54px #0e282088;
+  overflow: hidden;
+}
+dialog:has(.start-trip) article {
+  padding: 0 28px 28px;
 }
 dialog:has(.start-trip) article::before {
   content: "";
   display: block;
-  height: clamp(70px, 14vh, 128px);
-  background: url(assets/art/tangtang.webp) center/contain no-repeat;
-  margin-bottom: 8px;
+  margin: 0 -28px 14px;
+  height: clamp(132px, 22vh, 184px);
+  background:
+    url(assets/art/tangtang.webp) center bottom 10px / auto 66% no-repeat,
+    linear-gradient(180deg, #173e3622 0%, #173e3608 55%, #fffaf0 100%),
+    url(assets/art/forest-route.webp) 24% 62% / cover no-repeat;
+  border-bottom: 1px solid #e5d2a7;
 }
 dialog:has(.start-trip) .close {
   position: absolute;
   top: 10px;
-  right: 14px;
+  right: 12px;
+  background: #fff8e8d9;
+  border-radius: 999px;
+  width: 34px;
+  height: 34px;
+  line-height: 1;
 }
 dialog:has(.start-trip) h2 {
-  font: 700 clamp(26px, 4vw, 38px) var(--game-font);
+  font: 800 clamp(26px, 4vw, 36px)/1.15 var(--game-font);
+  color: #1c4438;
+  margin-bottom: 6px;
 }
 dialog::backdrop {
   background: #16362763;
@@ -871,8 +888,10 @@ dialog::backdrop {
 }
 #dialogBody .start-trip {
   font-size: 20px;
-  border-radius: 12px;
-  padding: 10px 36px;
+  border-radius: 14px;
+  padding: 11px 42px;
+  margin-top: 8px;
+  box-shadow: 0 6px 16px #18423744;
 }
 @media (max-width: 510px) {
   .resident {

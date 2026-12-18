@@ -862,3 +862,4 @@ show('Moonlight Post', preview ? (preview === 'reed-cove' ? '芦苇湾试玩' : 
  $('dialog').close();
  playCurrentPhase();
 }, 'primary start-trip', '<span aria-hidden="true">▶</span> Play')]);
+$('dialogBody').querySelector('.start-trip')?.focus();
