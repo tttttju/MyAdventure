@@ -99,6 +99,19 @@ P1 家庭试玩前的低成本优化（2026-12-13）已全部完成：
 - **M8 手帐邮票**：每单送达在手帐留一枚按颜色描边的货物邮票，文字回信保留。
 - **M9 样式整理**：`style.css` 用 Prettier 一次性格式化，纯格式变更。
 
-仍暂缓：第 3 章前的题型模块化重构（等 P1 试玩结果或第 3 章开工）。
+## 后续收口与体验深化（R1～R8，2026-12-18）
+
+围绕合并 U0～U5 与 M1～M9 后的缺陷收口、PWA 离线完整性、视觉复核以及第 3 章产能管线闭环按顺序推进：
+
+- **R1 重送邮袋与 SRS 复习闭环**：修复 `replayBag()` 因历史 `memories` 判重导致重送空信箱的 Bug（保留不重复计首次观察规则）；让 `startDailyReview()` 复习轮次独立记录学习观察、独立听懂后逐步消减薄弱词权重，并补齐复习声画预载。
+- **R2 手帐邮票合流与代码清理**：将 M8 颜色描边邮票合入 `src/journal.js` 有声集邮册，清理 `game.js` 中不可达的兜底手帐代码与冗余 `importSave`，给 `importState` 补齐导入后自动续播。
+- **R3 样式层叠与无障碍修复**：消除后置规则覆盖 M3 窄屏（≤510px）字号的问题；补齐 `prefers-reduced-motion: reduce` 对 `*:after` 伪元素动效的抑制。
+- **R4 测试与回归闭环**：`package.json` 单测纳入 `compile-episode.test.cjs` 与 `speech.test.cjs`；`run-e2e.cjs` 改用动态空闲端口防止冲突；补全 `replayBag` / SRS 复习单测及 U0～U5 端到端回归用例。
+- **R5 离线 PWA 做实**：`sw.js` 预缓存本地字体 `woff2` 与核心立绘，升级缓存版本；生成标准 `192×192` / `512×512` PNG 图标接入 `manifest.json` 与 `index.html`（兼顾 iOS 主屏幕安装）。
+- **R6 视觉待补看与开场打磨**：Playwright 验收吊桥与芦苇湾在桌面横屏与手机窄屏下的布局（更新 `aesthetic-review.md`），并微调开场邮局卡片视觉层次。
+- **R7 口语识别可扩展性**：`src/speech.js` 支持动态别名注册并内置第 3 章动物近音容错词表。
+- **R8 剧集编译器落盘闭环**：`scripts/compile-episode.cjs` 新增 `--apply` 增量合入 `quests.json` / `voice-manifest.json` / `art-manifest.json` 并校验幂等去重，为第 3 章《热闹的新码头》直接开工做好准备。
+
+仍暂缓：第 3 章前的题型模块化重构（等 P1 试玩结果或第 3 章正式开工）；正式 TTS 替换 69 条占位音与 `en-US` 生成（待配置 API Key）。
 
 [实时清单](todo.md) · [家庭记录表](playtest-guide.md) · [早期美学评估](aesthetic-review.md) · [后续章节](../STORY.md)
