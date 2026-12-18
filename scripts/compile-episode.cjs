@@ -7,9 +7,11 @@
  *
  * Usage:
  *   node scripts/compile-episode.cjs data/episodes/ch3-ep1-blueprint.json --dry-run
+ *   node scripts/compile-episode.cjs data/episodes/ch3-ep1-blueprint.json --apply
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const {spawnSync} = require('node:child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const vocab = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/starters-vocab.json'), 'utf8'));
@@ -120,33 +122,123 @@ function compileBlueprint(bp){
   completeCopy: bp.completeCopy || ['All parcels delivered!', 'New friends upriver are ready!', '上游的新朋友都收到包裹了！']
  };
 
- return {
-  quest,
-  voiceLines,
-  artEntries,
-  summary: {
-   questId: quest.id,
-   residents: quest.residents.length,
-   candidates: candidates.length,
-   voiceLines: voiceLines.length,
-   artEntries: artEntries.length
+  return {
+   quest,
+   residents: bp.residents.map((r, idx) => ({
+    id: r.id,
+    name: r.name,
+    zhName: r.zhName,
+    place: r.place,
+    art: 'assets/art/' + r.id + '.webp',
+    mapPos: r.mapPos || [28 + idx * 24, 38 + (idx % 2) * 14],
+    pin: r.pin || {landscape: [28 + idx * 24, 30 + (idx % 2) * 14], portrait: [24 + idx * 26, 36 + (idx % 2) * 16]},
+    vocabWord: r.vocabWord || r.id,
+    inStarters: true
+   })),
+   items: bp.targetItems.map(item => ({
+    id: item.id,
+    name: item.name,
+    zhName: item.zhName,
+    vocabWord: item.vocabWord || item.id,
+    inStarters: true,
+    art: 'assets/art/' + bp.colors[0].id + '-' + item.id + '.webp'
+   })),
+   colors: allColors.map(color => ({
+    id: color.id,
+    name: color.name,
+    zhName: color.zhName,
+    vocabWord: color.vocabWord || color.id,
+    inStarters: true,
+    pigment: color.pigment || '#c9ad7b'
+   })),
+   afterQuestId: bp.afterQuestId || null,
+   voiceLines,
+   artEntries,
+   summary: {
+    questId: quest.id,
+    residents: quest.residents.length,
+    candidates: candidates.length,
+    voiceLines: voiceLines.length,
+    artEntries: artEntries.length
+   }
+  };
+ }
+
+ function mergeCompiled(compiled, targets){
+  const questsData = JSON.parse(JSON.stringify(targets.questsData));
+  const voiceManifest = JSON.parse(JSON.stringify(targets.voiceManifest));
+  const artManifest = JSON.parse(JSON.stringify(targets.artManifest));
+  const added = {residents: 0, items: 0, colors: 0, quests: 0, voiceLines: 0, artEntries: 0};
+
+  for(const r of compiled.residents || []){
+   if(!questsData.residents[r.id]){ questsData.residents[r.id] = r; added.residents++; }
   }
- };
-}
+  for(const item of compiled.items || []){
+   if(!questsData.items[item.id]){ questsData.items[item.id] = item; added.items++; }
+  }
+  for(const color of compiled.colors || []){
+   if(!questsData.colors[color.id]){ questsData.colors[color.id] = color; added.colors++; }
+  }
+  if(!questsData.quests.some(q => q.id === compiled.quest.id)){
+   questsData.quests.push(compiled.quest);
+   added.quests++;
+  }
+  if(compiled.afterQuestId){
+   const prev = questsData.quests.find(q => q.id === compiled.afterQuestId);
+   if(prev && !prev.nextQuest) prev.nextQuest = compiled.quest.id;
+  }
 
-if(require.main === module){
- const file = process.argv[2];
- if(!file){
-  console.error('Usage: node scripts/compile-episode.cjs <blueprint.json> [--dry-run] [--out <file>]');
-  process.exit(1);
- }
- const bp = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8'));
- const compiled = compileBlueprint(bp);
- const outIdx = process.argv.indexOf('--out');
- if(outIdx >= 0 && process.argv[outIdx + 1]){
-  fs.writeFileSync(path.resolve(process.argv[outIdx + 1]), JSON.stringify(compiled, null, 2) + '\n');
- }
- console.log('Compiled episode OK:', JSON.stringify(compiled.summary));
-}
+  const existingVoiceKeys = new Set((voiceManifest.lines || []).map(l => l.key));
+  for(const line of compiled.voiceLines || []){
+   if(!existingVoiceKeys.has(line.key)){
+    voiceManifest.lines.push(line);
+    existingVoiceKeys.add(line.key);
+    added.voiceLines++;
+   }
+  }
 
-module.exports = {compileBlueprint};
+  const existingArtKeys = new Set((artManifest.assets || []).map(a => a.key));
+  for(const entry of compiled.artEntries || []){
+   if(!existingArtKeys.has(entry.key)){
+    artManifest.assets.push(entry);
+    existingArtKeys.add(entry.key);
+    added.artEntries++;
+   }
+  }
+
+  return {questsData, voiceManifest, artManifest, added};
+ }
+
+ if(require.main === module){
+  const file = process.argv[2];
+  if(!file){
+   console.error('Usage: node scripts/compile-episode.cjs <blueprint.json> [--dry-run] [--apply] [--out <file>]');
+   process.exit(1);
+  }
+  const bp = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8'));
+  const compiled = compileBlueprint(bp);
+  const outIdx = process.argv.indexOf('--out');
+  if(outIdx >= 0 && process.argv[outIdx + 1]){
+   fs.writeFileSync(path.resolve(process.argv[outIdx + 1]), JSON.stringify(compiled, null, 2) + '\n');
+  }
+  if(process.argv.includes('--apply')){
+   const questsPath = path.join(ROOT, 'data/quests.json');
+   const voicePath = path.join(ROOT, 'scripts/voice-manifest.json');
+   const artPath = path.join(ROOT, 'scripts/art-manifest.json');
+   const merged = mergeCompiled(compiled, {
+    questsData: JSON.parse(fs.readFileSync(questsPath, 'utf8')),
+    voiceManifest: JSON.parse(fs.readFileSync(voicePath, 'utf8')),
+    artManifest: JSON.parse(fs.readFileSync(artPath, 'utf8'))
+   });
+   fs.writeFileSync(questsPath, JSON.stringify(merged.questsData, null, 2) + '\n');
+   fs.writeFileSync(voicePath, JSON.stringify(merged.voiceManifest, null, 2) + '\n');
+   fs.writeFileSync(artPath, JSON.stringify(merged.artManifest, null, 2) + '\n');
+   const rebuilt = spawnSync(process.execPath, [path.join(ROOT, 'scripts/build-local-data.cjs')], {stdio: 'inherit'});
+   if(rebuilt.status !== 0) process.exit(rebuilt.status || 1);
+   console.log('Applied episode to manifests & rebuilt local-data.js:', JSON.stringify(merged.added));
+  } else {
+   console.log('Compiled episode OK:', JSON.stringify(compiled.summary));
+  }
+ }
+
+ module.exports = {compileBlueprint, mergeCompiled};

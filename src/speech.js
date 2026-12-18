@@ -4,8 +4,36 @@
   duck: ['duck', 'ducks', 'dark', 'dock', 'luck', 'tuck'],
   bear: ['bear', 'bears', 'bare', 'pear', 'pair'],
   frog: ['frog', 'frogs', 'fog', 'log'],
-  bird: ['bird', 'birds', 'bud', 'bert', 'board']
+  bird: ['bird', 'birds', 'bud', 'bert', 'board'],
+  monkey: ['monkey', 'monkeys', 'munky', 'money'],
+  elephant: ['elephant', 'elephants', 'elefant'],
+  giraffe: ['giraffe', 'giraffes', 'jeraf', 'raf'],
+  dog: ['dog', 'dogs', 'dock', 'dug'],
+  cow: ['cow', 'cows', 'cowl'],
+  horse: ['horse', 'horses', 'house', 'hoarse'],
+  sheep: ['sheep', 'ship', 'cheap'],
+  goat: ['goat', 'goats', 'coat', 'boat'],
+  tiger: ['tiger', 'tigers', 'tiga'],
+  hippo: ['hippo', 'hippos', 'hipo'],
+  mouse: ['mouse', 'mouth', 'mice'],
+  snake: ['snake', 'snakes', 'snack'],
+  crocodile: ['crocodile', 'crocodiles', 'croc'],
+  chicken: ['chicken', 'chickens', 'chick']
  };
+
+ function registerAliases(map){
+  if(!map || typeof map !== 'object') return;
+  for(const [id, words] of Object.entries(map)){
+   const key = normalize(id);
+   if(!key || !Array.isArray(words)) continue;
+   const existing = new Set(ALIASES[key] || [key]);
+   for(const w of words){
+    const clean = normalize(w);
+    if(clean) existing.add(clean);
+   }
+   ALIASES[key] = [...existing];
+  }
+ }
 
  function normalize(text){
   return String(text || '').toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -91,7 +119,7 @@
   }
  }
 
- const api = {isSupported, matchDestination, listen, stop};
+ const api = {isSupported, matchDestination, registerAliases, listen, stop};
  if(typeof module !== 'undefined' && module.exports) module.exports = api;
  global.CaptainSpeech = api;
 })(typeof window !== 'undefined' ? window : globalThis);

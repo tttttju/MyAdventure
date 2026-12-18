@@ -8,4 +8,9 @@ assert.equal(CaptainSpeech.matchDestination('pear', ['duck', 'bear']), 'bear', '
 assert.equal(CaptainSpeech.matchDestination('duck and bear', ['duck', 'bear']), null, 'Ambiguous utterance matching both candidates should not force a route');
 assert.equal(CaptainSpeech.matchDestination('fog', ['bird', 'frog']), 'frog');
 assert.equal(CaptainSpeech.matchDestination('hello there', ['bird', 'frog']), null);
-console.log('PASS: CaptainSpeech destination matching and ambiguity guard');
+assert.equal(CaptainSpeech.matchDestination('elefant please', ['monkey', 'elephant', 'giraffe']), 'elephant');
+assert.equal(CaptainSpeech.matchDestination('munky', ['monkey', 'elephant', 'giraffe']), 'monkey');
+assert.equal(CaptainSpeech.matchDestination('monkey and giraffe', ['monkey', 'elephant', 'giraffe']), null, 'Ambiguous 3-dock utterance must return null');
+CaptainSpeech.registerAliases({panda: ['panda', 'pander']});
+assert.equal(CaptainSpeech.matchDestination('pander', ['panda', 'tiger']), 'panda', 'Dynamic alias registration works for future chapters');
+console.log('PASS: CaptainSpeech destination matching, Ch3 aliases, dynamic registration, and ambiguity guard');

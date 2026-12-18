@@ -43,8 +43,8 @@
 | ☑ | R4 | `test:unit` 补全全部单测、`run-e2e.cjs` 改用动态端口、补充 R1/U0～U5 单测与 E2E 回归用例。 |
 | ☑ | R5 | PWA 离线增强：`sw.js` 预缓存字体与核心立绘，`manifest.json` 补齐 192/512 PNG 图标与 Apple Touch Icon。 |
 | ☑ | R6 | 补看吊桥与芦苇湾桌面/窄屏视觉验收并记录至 `aesthetic-review.md`，打磨开场邮局卡片。 |
-| ☐ | R7 | `src/speech.js` 扩展动态近音词表并预置第 3 章动物别名。 |
-| ☐ | R8 | `scripts/compile-episode.cjs` 支持 `--apply` 增量合入配置清单与幂等去重单测。 |
+| ☑ | R7 | `src/speech.js` 扩展动态近音词表并预置第 3 章动物别名。 |
+| ☑ | R8 | `scripts/compile-episode.cjs` 支持 `--apply` 增量合入配置清单与幂等去重单测。 |
 | ☐ | P1 | 待配置 TTS Key 替换 69 条第 2 章占位音，并收集真实家庭首日与隔日试玩记录。 |
 
 [家庭试玩记录表](playtest-guide.md) · [当前计划](plan.md)
