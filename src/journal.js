@@ -18,7 +18,7 @@ window.JournalView = (() => {
  }
 
  function render(ctx){
-  const {state, questData, show, say, sfx, residentName, itemName, itemReply} = ctx;
+  const {state, questData, show, say, sfx, residentName, itemName, itemReply, colorPigment} = ctx;
   const replies = (state.memories || []).filter(e => e.type === 'delivery');
   const stamps = [];
   if(state.stamp) stamps.push({icon: '✦', label: 'Moon Bridge', voice: 'guide-under'});
@@ -71,10 +71,12 @@ window.JournalView = (() => {
    card.type = 'button';
    card.className = 'postcard';
    card.setAttribute('aria-label', 'Hear ' + residentName(r.person) + '’s reply');
+   const edgeColor = r.color && r.color !== 'white' && colorPigment ? colorPigment(r.color) : '';
+   const stampStyle = edgeColor ? ' style="--stamp-edge:' + edgeColor + '"' : '';
    card.innerHTML =
     '<img class="postcard-face" src="' + residentArt + '" alt="">' +
     '<div class="postcard-copy"><strong>' + residentName(r.person) + '</strong><span>' + text + '</span></div>' +
-    '<span class="postcard-stamp"><img class="cargo-art ' + (art.direct ? 'direct' : (r.color || '')) + '" src="' + art.src + '" alt=""></span>';
+    '<span class="postcard-stamp"' + stampStyle + '><img class="cargo-art ' + (art.direct ? 'direct' : (r.color || '')) + '" src="' + art.src + '" alt=""></span>';
    card.onclick = () => {
     sfx?.('tap');
     say(voiceForDelivery(r, questData));

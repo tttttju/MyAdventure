@@ -38,8 +38,8 @@
 | ☑ | M8 | 手帐每单送达生成一枚颜色描边邮票，文字回信保留。 |
 | ☑ | M9 | style.css 经 Prettier 格式化，纯格式无逻辑变更。 |
 | ☑ | R1 | 修复 `replayBag()` 重送空信箱 Bug；打通 SRS 每日复习观察记录、薄弱词消减与声画预载。 |
-| ☐ | R2 | M8 颜色描边邮票合入 `src/journal.js`；清理 `game.js` 兜底死代码与冗余 `importSave`，导入后自动续播。 |
-| ☐ | R3 | 修复 `style.css` 窄屏字号被后置规则覆盖与 `prefers-reduced-motion` 遗漏 `*:after` 问题。 |
+| ☑ | R2 | M8 颜色描边邮票合入 `src/journal.js`；清理 `game.js` 兜底死代码与冗余 `importSave`，导入后自动续播。 |
+| ☑ | R3 | 修复 `style.css` 窄屏字号被后置规则覆盖与 `prefers-reduced-motion` 遗漏 `*:after` 问题。 |
 | ☐ | R4 | `test:unit` 补全全部单测、`run-e2e.cjs` 改用动态端口、补充 R1/U0～U5 单测与 E2E 回归用例。 |
 | ☐ | R5 | PWA 离线增强：`sw.js` 预缓存字体与核心立绘，`manifest.json` 补齐 192/512 PNG 图标与 Apple Touch Icon。 |
 | ☐ | R6 | 补看吊桥与芦苇湾桌面/窄屏视觉验收并记录至 `aesthetic-review.md`，打磨开场邮局卡片。 |

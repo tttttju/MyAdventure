@@ -479,7 +479,8 @@ dialog li {
 }
 @media (prefers-reduced-motion: reduce) {
   *,
-  *:before {
+  *:before,
+  *:after {
     animation: none !important;
     transition: none !important;
   }
@@ -1284,7 +1285,7 @@ h1 {
   display: grid;
   place-items: center;
   background: #fff9ea;
-  border: 2px dashed #c9ab72;
+  border: 2px dashed var(--stamp-edge, #c9ab72);
   border-radius: 10px;
 }
 .postcard-stamp .cargo-art {
@@ -1292,8 +1293,17 @@ h1 {
   height: 36px;
 }
 @media (max-width: 510px) {
+  header {
+    padding: 8px 12px;
+  }
+  h1 {
+    font-size: 19px;
+  }
+  .brand small {
+    font-size: 11px;
+  }
   .introduction p {
-    font-size: 14px;
+    font-size: 15px;
   }
   .action {
     font-size: 15px;
@@ -1430,28 +1440,4 @@ h1 {
 }
 #dockGoods button:active {
   transform: scale(0.92);
-}
-/* Journal keeps one colour-edged stamp per delivery, above the written replies. */
-.journal-stamps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 10px 0;
-}
-.journal-stamp {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 6px 8px 4px;
-  background: #fffaf0;
-  border: 2px solid var(--lamp, #c9ad7b);
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: bold;
-  color: #5b6354;
-}
-.journal-stamp .cargo-art {
-  width: 42px;
-  height: 48px;
 }

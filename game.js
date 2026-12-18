@@ -702,44 +702,12 @@ function journal(){
   JournalView.render({
    state, questData, show, say, sfx,
    dialogBody: $('dialogBody'),
-   residentName, itemName, itemReply
+   residentName, itemName, itemReply, colorPigment
   });
   return;
  }
  const replies = state.memories.filter(e => e.type === 'delivery');
  show('Journal', replies.length ? 'Letters from your friends' : 'Your first letter will go here.');
- if(replies.length){
-  const stamps = document.createElement('div');
-  stamps.className = 'journal-stamps';
-  for(const r of replies){
-   const candidates = questData.quests.find(q => q.id === r.questId)?.candidates;
-   const art = candidates?.find(c => c.id === r.color + '-' + r.item)?.art || itemsMap()[r.item]?.art;
-   if(!art) continue;
-   const stamp = document.createElement('span');
-   stamp.className = 'journal-stamp';
-   if(colorsMap()[r.color]) stamp.style.setProperty('--lamp', colorPigment(r.color));
-   const img = document.createElement('img');
-   img.className = 'cargo-art ' + (candidates ? 'direct' : r.color);
-   img.src = art; img.alt = '';
-   stamp.append(img, document.createTextNode(residentName(r.person)));
-   stamps.append(stamp);
-  }
-  $('dialogBody').append(stamps);
- }
- for(const r of replies){
-  const p = document.createElement('p');
-  p.textContent = '✉ ' + residentName(r.person) + '　' + (questData.quests.find(q => q.id === r.questId)?.mode === 'combo_delivery' ? 'Thank you for my ' + r.color + ' ' + itemName(r.item) + '!' : itemReply(r.item));
-  $('dialogBody').append(p);
- }
- if(state.strapSeen || state.invitationOpened){
-  const entries = [];
-  if(state.strapSeen) entries.push('A strap in the moonlit reeds.');
-  if(state.invitationOpened) entries.push('Bird’s birthday invitation.');
-  for(const line of entries){
-   const p = document.createElement('p'); p.textContent = line; $('dialogBody').append(p);
-  }
- }
- if(state.stamp) $('dialogBody').append(document.createTextNode('✦ Moon Bridge stamp'));
 }
 function restartDialog(){
  show('Start a new trip?', 'This will start a fresh journal. 家长可先导出本轮观察。', [
@@ -788,19 +756,6 @@ function openAdultPanel(){
   dialogBody: $('dialogBody'),
   show, action, store, depart, review, restartDialog, activeQuest, residentZh,
   recordEvent: event,
-  importSave: text => {
-   try {
-    const migrated = GameState.migrateSaved(JSON.parse(text), questData);
-    if(!migrated) return false;
-    stopSound();
-    state = migrated;
-    note = '已导入存档，接着这次旅程继续。';
-    $('dialog').close();
-    update();
-    playCurrentPhase();
-    return true;
-   } catch { return false; }
-  },
   closeDialog: () => $('dialog').close(),
   availablePeople: () => peopleList().filter(available),
   accentNames:GameAudio.accentNames, availableAccents:GameAudio.availableAccents,
@@ -814,8 +769,10 @@ function openAdultPanel(){
    if(!migrated) return false;
    stopSound();
    state = migrated;
+   preloadFor(activeQuest());
    note = '已导入存档并恢复进度。';
    update();
+   playCurrentPhase();
    return true;
   }
  });
