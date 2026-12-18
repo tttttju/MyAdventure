@@ -130,20 +130,28 @@ function selectLetter(person){
  sfx('letter');
  state.phase = 'load'; playLetter(person); note = ''; update();
 }
+function activeRunId(questId){
+ if(state.dailyReview?.questId === questId) return state.dailyReview.runId;
+ if(state.bagRun?.questId === questId) return state.bagRun.runId;
+ return null;
+}
 function available(person){
  const q = activeQuest();
  if(!q.residents.includes(person)) return false;
- const runId = state.dailyReview?.questId === q.id ? state.dailyReview.runId : null;
+ const runId = activeRunId(q.id);
  if(combo()) return !state.memories.some(e => e.type === 'delivery' && e.questId === q.id && e.person === person && (!runId || e.reviewRun === runId));
  if(q.mode === 'fixed_parcel') return !state.birdInvited;
  return q.mode === 'review_single' ? person === state.reviewPerson : !state.lit.includes(person);
 }
 function commitComboCargo(){
  const person = state.sender;
- const key = state.questId + ':' + person;
+ const reviewRun = state.dailyReview?.questId === state.questId ? state.dailyReview.runId : null;
+ const challengeId = reviewRun ? person + ':review:' + reviewRun : person;
+ const key = reviewRun ? 'review:' + reviewRun + ':' + state.questId + ':' + person : state.questId + ':' + person;
  if(state.commitments[key]) return;
  const trial = {
-  person, questId:state.questId, challengeId:person, target:candidate(state.requests[person]),
+  person, questId:state.questId, challengeId, ...(reviewRun ? {reviewRun} : {}),
+  target:candidate(state.requests[person]),
   selected:candidate(state.cargo), candidates:state.comboChoices[person], heard:!!state.heard[person],
   repeat:!!state.help[person], operationHelp:!!state.operationHelp[person], playbackFailed:!!state.playbackFailed[person],
   answerShown:!!(state.exposed[person] || state.corrected[person]), time:new Date().toISOString()
@@ -208,7 +216,7 @@ function deliver(){
   say(requestVoice(p, true), null, () => say('guide-mismatch')); update(); return;
  }
  const goods = combo() ? candidate(state.cargo) : {item:state.item, color:state.cargo};
- const runId = state.dailyReview?.questId === state.questId ? state.dailyReview.runId : undefined;
+ const runId = activeRunId(state.questId);
  event('delivery', {person:p, questId:state.questId, item:goods.item, color:goods.color, ...(runId ? {reviewRun: runId} : {})});
  state.phase = 'thanks'; state.cargo = null;
  const q = activeQuest();
@@ -250,6 +258,8 @@ function startDailyReview(){
  const next = GameState.startDailyReview(state, questData, diag.weakWords);
  if(!next) return;
  stopSound();
+ const reviewQuest = questData.quests.find(q => q.id === next.questId);
+ preloadFor(reviewQuest);
  state = next;
  note = diag.weakWords.length ? 'Daily Post focus: ' + diag.weakWords.slice(0, 3).join(', ') : 'Daily Post is ready!';
  update();
@@ -261,8 +271,10 @@ function replayBag(){
  stopSound();
  const quest = activeQuest();
  if(quest.mode !== 'combo_delivery' || !state.completedQuests.includes(quest.id)) return;
+ const next = GameState.startReplayBag(state, quest);
+ if(!next) return;
  preloadFor(quest);
- state = GameState.startDelivery(state, quest);
+ state = next;
  note = ''; update(); say(phaseVoice('guide'));
 }
 function finishQuest(){
@@ -275,7 +287,8 @@ function home(){
  const q = activeQuest();
  if(q.mode === 'fixed_parcel' && state.birdInvited){ advanceDelivery(); return; }
  if(q.mode === 'review_single' && state.reviewDone && coveQuest()){ introduceFrog(); return; }
- state.phase = state.completedQuests.includes(q.id) ? 'complete' : 'mail';
+ const questDone = q.mode === 'combo_delivery' ? !q.residents.some(available) : state.completedQuests.includes(q.id);
+ state.phase = questDone ? 'complete' : 'mail';
  state.dest = null; state.sender = null; state.cargo = null; state.speechHelp = 0; note = ''; update(); say(phaseVoice('guide'));
 }
 function review(){

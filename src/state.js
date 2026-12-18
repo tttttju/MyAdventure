@@ -78,8 +78,16 @@
   return {...state, questId:quest.id, item:quest.item, requests, comboChoices,
    unlockedResidents:[...new Set([...state.unlockedResidents, ...quest.residents])],
    sender:null, dest:parcel ? quest.residents[0] : null, cargo:parcel ? quest.item : null,
-   phase:parcel ? 'bridge' : 'mail', crossing:null,
+   phase:parcel ? 'bridge' : 'mail', crossing:null, bagRun:null, dailyReview:null,
    heard:{}, played:{}, help:{}, exposed:{}, corrected:{}, playbackFailed:{}, operationHelp:{}, speechHelp:0};
+ }
+
+ function startReplayBag(state, quest){
+  if(!quest || quest.mode !== 'combo_delivery') return null;
+  const next = startDelivery(state, quest);
+  const prevId = Math.max(state.bagRun?.runId || 0, state.dailyReview?.runId || 0);
+  next.bagRun = {questId: quest.id, runId: Math.max(Date.now(), prevId + 1)};
+  return next;
  }
 
  function startDailyReview(state, questData = DEFAULT_QUESTS, weakWords = []){
@@ -102,8 +110,8 @@
     }
    }
   }
-  next.dailyReview = {date: dateKey(), runId: Date.now(), questId: best.id, focusWords: [...weakSet].slice(0, 4)};
-  next.completedQuests = (next.completedQuests || []).filter(id => id !== best.id);
+  const prevId = Math.max(state.bagRun?.runId || 0, state.dailyReview?.runId || 0);
+  next.dailyReview = {date: dateKey(), runId: Math.max(Date.now(), prevId + 1), questId: best.id, focusWords: [...weakSet].slice(0, 4)};
   return next;
  }
 
@@ -233,7 +241,7 @@
  const api = {
   SAVE_KEY, DEFAULT_QUESTS, DEFAULT_VOCAB,
   dateKey, shuffle, drawFrom, startQuest, buildComboChoices, emptyHelp, activeQuest,
-  fresh, newTrip, startDelivery, startDailyReview, newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState
+  fresh, newTrip, startDelivery, startReplayBag, startDailyReview, newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState
  };
 
  if(typeof module !== 'undefined' && module.exports) module.exports = api;

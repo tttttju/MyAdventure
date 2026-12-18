@@ -163,7 +163,10 @@
      itemMistakes[obs.target.item] = (itemMistakes[obs.target.item] || 0) + 1;
      weakWords[obs.target.item] = (weakWords[obs.target.item] || 0) + 2;
     }
-    if(obs.level === 'after_hint' || obs.level === 'after_repeat'){
+    if(obs.level === 'independent'){
+     if(obs.target.color && weakWords[obs.target.color]) weakWords[obs.target.color] = Math.max(0, weakWords[obs.target.color] - 1);
+     if(obs.target.item && weakWords[obs.target.item]) weakWords[obs.target.item] = Math.max(0, weakWords[obs.target.item] - 1);
+    } else if(obs.level === 'after_hint' || obs.level === 'after_repeat'){
      weakWords[obs.target.color] = (weakWords[obs.target.color] || 0) + 1;
      weakWords[obs.target.item] = (weakWords[obs.target.item] || 0) + 1;
     }
@@ -171,6 +174,7 @@
     const w = String(obs.word).toLowerCase();
     if(obs.level === 'incorrect') weakWords[w] = (weakWords[w] || 0) + 2;
     else if(obs.level === 'after_hint' || obs.level === 'after_repeat') weakWords[w] = (weakWords[w] || 0) + 1;
+    else if(obs.level === 'independent' && weakWords[w]) weakWords[w] = Math.max(0, weakWords[w] - 1);
    }
   }
   const hints = [];
@@ -189,7 +193,7 @@
   return {
    totalListen, independentListen, comboTrials, colorErrorCount, itemErrorCount,
    colorMistakes, itemMistakes,
-   weakWords: Object.entries(weakWords).sort((a, b) => b[1] - a[1]).map(([w]) => w),
+   weakWords: Object.entries(weakWords).filter(([, score]) => score > 0).sort((a, b) => b[1] - a[1]).map(([w]) => w),
    summaryText: hints.join(' ')
   };
  }
