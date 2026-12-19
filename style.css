@@ -1807,3 +1807,75 @@ dialog:has(.start-trip) h2::before {
   flex-direction: column;
   font-size: clamp(12px, 2.8vw, 15px);
 }
+
+/* 启蒙语言脚手架：中文副标题与主操作按钮双语 */
+.introduction .prompt-zh {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: #4f6652;
+}
+.action .action-zh {
+  display: inline-block;
+  margin-left: 3px;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0.82;
+}
+.action.primary .action-zh {
+  opacity: 0.92;
+}
+dialog:has(.start-trip) #dialogBody p {
+  margin: 8px auto 4px;
+  max-width: 30em;
+  font-size: clamp(16px, 2.2vw, 18px);
+  font-weight: 650;
+  line-height: 1.75;
+  color: #334b3e;
+}
+dialog:has(.start-trip) #dialogBody p.invite-preview {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #6d6247;
+}
+#dialogBody .start-trip {
+  padding: 11px 30px;
+  font-size: 21px;
+  gap: 8px;
+}
+#dialogBody .start-trip .start-zh,
+#dialogBody .start-trip .start-en {
+  font-weight: 800;
+}
+@media (max-width: 510px) {
+  .introduction .prompt-zh {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .action .action-zh {
+    margin-left: 2px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  #dialogBody .start-trip {
+    padding: 10px 22px;
+    font-size: 19px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .introduction .prompt-zh {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .action .action-zh {
+    font-size: 12px;
+  }
+}

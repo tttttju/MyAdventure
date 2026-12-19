@@ -1,8 +1,8 @@
 # 启蒙语言脚手架进度
 
-- [ ] P0 开场中文邀请（弹窗文案进 data、糖糖邀请音进 voice-manifest，录音前以文字上线）
-- [ ] P0 中文副标题常驻（renderPhaseCopy 渲染第 4 元素 + 样式，窄屏/减弱动效可读）
-- [ ] P0 主操作按钮双语（choose 主副标签，中文映射进 quests.json ui 字段）
+- [x] P0 开场中文邀请（弹窗文案进 data、糖糖邀请音进 voice-manifest，录音前以文字上线）
+- [x] P0 中文副标题常驻（renderPhaseCopy 渲染第 4 元素 + 样式，窄屏/减弱动效可读）
+- [x] P0 主操作按钮双语（choose 主副标签，中文映射进 quests.json ui 字段）
 - [ ] P1 首次进入阶段自动播中文操作音（只记 operationHelp）
 - [ ] P1 卡住时糖糖主动提示（空闲检测 + Help 强调，复用 gesture/reduceMotion）
 - [ ] P1 糖糖中文伙伴、居民英语世界的语言分工统一
@@ -15,4 +15,4 @@
 
 - [ ] 零基础孩子仅凭「今天你当邮差」完成首盏灯交付；首次成人解释点推迟到听信辨色。
 - [ ] 自动操作音不污染学习记录；答案提示归因与旧规则一致。
-- [ ] npm run check / test:unit / test:e2e 通过；旧档迁移、preview、320px 窄屏、减弱动效回归通过。
+- [x] npm run check / test:unit / test:e2e 通过；旧档迁移、preview、320px 窄屏、减弱动效回归通过。

@@ -260,6 +260,7 @@
     { "key": "guide-thanks",      "role": "narrator_en", "text": "There's a letter for you." },
     { "key": "guide-complete",    "role": "narrator_en", "text": "Both lights are on. Come back tomorrow!" },
 
+    { "key": "zh-invite",         "role": "tangtang_zh", "text": "今晚灯塔熄了，小鸭和小熊在等邮差。你愿意帮我送信吗？", "pending": true },
     { "key": "zh-mail",           "role": "tangtang_zh", "text": "选一封信，听听居民需要什么。" },
     { "key": "zh-load",           "role": "tangtang_zh", "text": "点货物装船，再点另一件可以换货。" },
     { "key": "zh-route",          "role": "tangtang_zh", "text": "说出目的地，由家长确认，也可以直接点头像指路。" },

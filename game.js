@@ -37,6 +37,7 @@ let {state, storageOK, corrupted} = GameState.loadSave(questData, preview);
 let note = corrupted ? '上一次存档无法读取，已在本机留了备份；这一轮从新旅程开始。' : '';
 let coplayMode = false;
 let micListening = false;
+let inviteSpoken = false;
 Object.defineProperties(window, {
  audio:{get:() => GameAudio.current}, state:{get:() => state},
  fresh:{value:fresh}, activeQuest:{value:activeQuest}
@@ -478,14 +479,28 @@ function action(label, fn, classes = '', content = null){
  if(content) el.innerHTML = content; else el.textContent = label;
  el.onclick = fn; return el;
 }
+function actionZh(label){
+ const ui = questData.ui || {};
+ if(ui.actions?.[label]) return ui.actions[label];
+ for(const [prefix, template] of Object.entries(ui.patterns || {})){
+  if(!label.startsWith(prefix)) continue;
+  const rest = label.slice(prefix.length);
+  const person = Object.entries(residentsMap()).find(([, info]) => info.name === rest)?.[0];
+  return template.replace('{name}', person ? residentZh(person) : rest);
+ }
+ return '';
+}
 function choose(label, fn, classes = '', content = null){
- const el = action(label, fn, classes, content);
- if(!content){
+ let el;
+ if(content) el = action(label, fn, classes, content);
+ else {
   const symbols = {'Set sail':'boat','Listen again':'speaker','Slow':'slow','Say it':'mic','Listening…':'mic','Open mailbag':'mail','Change cargo':'parcel',
    'Back to port':'back','Read your letter':'mail','Sail home':'boat','Journal':'book','Play again':'back','Open new mail':'mail',
    'Deliver this bag again':'parcel'};
   const glyph = symbols[label] || (label.startsWith('Give it') ? 'parcel' : label.startsWith('Visit') ? 'boat' : '');
-  if(glyph) el.insertAdjacentHTML('afterbegin', icon(glyph));
+  const zh = actionZh(label);
+  const body = '<span class="action-label">' + label + (zh ? ' <small class="action-zh" lang="zh-CN">' + zh + '</small>' : '') + '</span>';
+  el = action(label, fn, classes, (glyph ? icon(glyph) : '') + body);
  }
  $('choices').append(el); return el;
 }
@@ -577,8 +592,10 @@ function phaseCopy(){
  }
 }
 function renderPhaseCopy(){
- const [speaker, title, prompt] = phaseCopy();
+ const [speaker, title, prompt, promptZh] = phaseCopy();
  $('speaker').textContent = speaker; $('heading').textContent = title; $('prompt').textContent = prompt;
+ $('promptZh').textContent = promptZh || '';
+ $('promptZh').hidden = !promptZh;
 }
 function render(){
  renderPhaseCopy();
@@ -767,7 +784,13 @@ function show(title, body, actions = []){
  $('dialogTitle').textContent = title;
  $('dialogBody').className = '';
  $('dialogBody').replaceChildren();
- const p = document.createElement('p'); p.textContent = body; if(body) $('dialogBody').append(p);
+ for(const entry of [].concat(body || [])){
+  const line = typeof entry === 'string' ? {text: entry} : entry || {};
+  if(!line.text) continue;
+  const p = document.createElement('p'); p.textContent = line.text;
+  if(line.className) p.className = line.className;
+  $('dialogBody').append(p);
+ }
  $('dialogBody').append(...actions);
  if(!d.open) d.showModal();
 }
@@ -929,11 +952,39 @@ function playCurrentPhase(){
  else say(phaseVoice('guide'));
 }
 
+function inviteCopy(){
+ const invite = questData.ui?.invite || {};
+ return {
+  title: invite.title || '糖糖请你帮个忙',
+  body: invite.body || '今晚灯塔熄了，小鸭和小熊在等邮差。你愿意帮我送信吗？',
+  button: invite.button || '开始送信',
+  buttonEn: invite.buttonEn || 'Play',
+  voice: invite.voice || ''
+ };
+}
+// Text-first voice: while the clip is pending, GameAudio finishes immediately and the invitation stays readable.
+function playInviteVoice(done){
+ const {voice} = inviteCopy();
+ if(!voice){ done?.(); return; }
+ GameAudio.play(voice, () => done?.(), () => { inviteSpoken = true; done?.(); });
+}
+function startFromInvite(){
+ if(inviteSpoken){ playCurrentPhase(); return; }
+ playInviteVoice(playCurrentPhase);
+}
+function openInviteDialog(){
+ const invite = inviteCopy();
+ const previewNote = preview ? ((preview === 'reed-cove' ? '芦苇湾试玩' : activeQuest().name) + ' · 进度保存在本标签页。') : '';
+ const body = [invite.body, previewNote && {text: previewNote, className: 'invite-preview'}].filter(Boolean);
+ show(invite.title, body, [action('Play', () => {
+  $('dialog').close();
+  startFromInvite();
+ }, 'primary start-trip', '<span class="start-zh">' + invite.button + '</span><span aria-hidden="true">▶</span><span class="start-en">' + invite.buttonEn + '</span>')]);
+ $('dialogBody').querySelector('.start-trip')?.focus();
+}
+
 window.addEventListener('focus', () => { if(state.phase === 'complete') render(); });
 preloadFor(activeQuest());
 store(); render();
-show('Moonlight Post', preview ? (preview === 'reed-cove' ? '芦苇湾试玩' : activeQuest().name) + ' · 进度保存在本标签页。' : '', [action('Play', () => {
- $('dialog').close();
- playCurrentPhase();
-}, 'primary start-trip', '<span aria-hidden="true">▶</span> Play')]);
-$('dialogBody').querySelector('.start-trip')?.focus();
+openInviteDialog();
+playInviteVoice();

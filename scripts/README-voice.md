@@ -14,7 +14,7 @@
 
 ## 当前配音资源
 
-英式和美式各 181 条，另有 66 条共用普通话提示。2026-12 本地补录采用 Kokoro v1.0（英文）和 Qwen3-TTS-12Hz-0.6B-CustomVoice 的 Vivian（中文）。音色记录在构建锁中。默认服务商的输入指纹与文件摘要用于保护已验收的音频，强制生成会更换音色。修改口音索引后运行 `node scripts/build-local-data.cjs` 同步离线入口。
+英式和美式各 181 条，另有 66 条已录共用普通话提示；开场邀请音 `zh-invite` 已写入清单并标记 `pending`，录音前先以文字上线。2026-12 本地补录采用 Kokoro v1.0（英文）和 Qwen3-TTS-12Hz-0.6B-CustomVoice 的 Vivian（中文）。音色记录在构建锁中。默认服务商的输入指纹与文件摘要用于保护已验收的音频，强制生成会更换音色。修改口音索引后运行 `node scripts/build-local-data.cjs` 同步离线入口。
 
 ## 1. 横向试听对比不同付费 API
 
@@ -48,7 +48,7 @@ GOOGLE_TTS_API_KEY=... python3 scripts/generate-voice.py \
 
 ## 2. 正式生成与增量更新
 
-选定服务商后，生成默认英式英语 + 中文（共 247 条）：
+选定服务商后，生成默认英式英语 + 中文（当前清单共 248 条，含 1 条待录）：
 
 ```bash
 OPENAI_API_KEY=sk-... python3 scripts/generate-voice.py --provider openai --accent en-GB
@@ -76,5 +76,6 @@ OPENAI_API_KEY=sk-... python3 scripts/generate-voice.py --provider openai --acce
 ## 3. 持续开发与扩展
 
 - **新增台词/新居民**：在 `scripts/voice-manifest.json` 的 `roles` / `lines` 中追加后，直接运行生成脚本即可增量补齐。
+- **文字先上线（待录音）**：新台词可先写入 `lines` 并加 `"pending": true`。`--check` 允许该条暂无音频，`--dry-run` 仍会列出待录条目；游戏运行时跳过音频请求并按文字显示。生成音频后移除 `pending` 并运行 `node scripts/build-local-data.cjs` 同步离线索引。
 - **保留家长真人录音**：在对应条目上加 `"source": "manual"`，脚本会自动跳过该条，避免被 TTS 覆盖。
 - **接入新付费接口（如豆包、MiniMax 等）**：在 `scripts/generate-voice.py` 中继承 `TTSProvider` 实现 `synthesize()` 并注册到 `PROVIDERS`，再在 `voice-manifest.json` 对应角色下补充该 provider 的音色配置即可。

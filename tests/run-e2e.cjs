@@ -7,7 +7,7 @@ const {spawn} = require('node:child_process');
 const path = require('node:path');
 const {serve} = require('./helpers.cjs');
 
-const ALL_CASES = ['river-startup.cjs', 'river-trip.cjs', 'river-adventure.cjs', 'reed-cove.cjs', 'ep2-1-jackets.cjs', 'ep2-2-festival.cjs', 'upgrade-features.cjs', 'animal-docks.cjs', 'review-route.cjs'];
+const ALL_CASES = ['river-startup.cjs', 'river-trip.cjs', 'river-adventure.cjs', 'reed-cove.cjs', 'ep2-1-jackets.cjs', 'ep2-2-festival.cjs', 'upgrade-features.cjs', 'animal-docks.cjs', 'review-route.cjs', 'scaffold-ui.cjs'];
 const filters = process.argv.slice(2);
 const cases = filters.length ? ALL_CASES.filter(f => filters.some(w => f.includes(w))) : ALL_CASES;
 

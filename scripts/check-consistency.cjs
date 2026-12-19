@@ -12,6 +12,7 @@ const root = path.resolve(__dirname, '..');
 const errors = [];
 const artPaths = new Set(art.assets.map(asset => 'assets/art/' + asset.key + '.webp'));
 const voiceKeys = new Set(voices.lines.map(line => line.key));
+const pendingVoices = new Set(voices.lines.filter(line => line.pending).map(line => line.key));
 const questIds = new Set(data.quests.map(quest => quest.id));
 
 function checkAsset(file, keys, key) {
@@ -20,6 +21,10 @@ function checkAsset(file, keys, key) {
  if (!stat?.isFile() || !stat.size) errors.push('Missing or empty: ' + file);
 }
 function checkVoice(key) {
+ if (pendingVoices.has(key)) {
+  if (!voiceKeys.has(key)) errors.push('Missing manifest entry: ' + key);
+  return;
+ }
  const folders = key.startsWith('zh-') ? [''] : index.availableAccents.map(accent => accent + '/');
  for (const folder of folders) checkAsset('assets/voice/' + folder + key + '.mp3', voiceKeys, key);
 }
@@ -92,6 +97,7 @@ function checkCombo(quest) {
  }
 }
 if (!questIds.has(data.startQuest)) errors.push('Unknown starting quest: ' + data.startQuest);
+if (data.ui?.invite?.voice) checkVoice(data.ui.invite.voice);
 for (const quest of data.quests) {
  if (quest.nextQuest && !questIds.has(quest.nextQuest)) errors.push('Unknown next quest: ' + quest.nextQuest);
  walk(quest.art || {}, checkArt);

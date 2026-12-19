@@ -3,6 +3,7 @@ window.GameAudio = (() => {
  const accentKey = 'moonlight-post-accent';
  const accentNames = {'en-GB':'英式英语（默认）', 'en-US':'美式英语'};
  const index = MoonlightData.voiceIndex;
+ const pending = new Set(index.pending || []);
  let selected = index.defaultAccent;
  let current = null;
  let lastKey = null;
@@ -26,7 +27,7 @@ window.GameAudio = (() => {
  // Warm the cache without playing; invalid keys surface only in devtools.
  const preloaded = new Set();
  function preload(key){
-  if(preloaded.has(key)) return;
+  if(pending.has(key) || preloaded.has(key)) return;
   preloaded.add(key);
   const folder = key.startsWith('zh-') ? '' : accent() + '/';
   const clip = new Audio('assets/voice/' + folder + key + '.mp3');
@@ -43,6 +44,7 @@ window.GameAudio = (() => {
  function play(key, failed, finished, options = {}){
   stop();
   lastKey = key;
+  if(pending.has(key)){ finished?.(); return; }
   const folder = key.startsWith('zh-') ? '' : accent() + '/';
   const clip = new Audio('assets/voice/' + folder + key + '.mp3');
   const rate = typeof options === 'number' ? options : (options?.rate || 1);
@@ -67,6 +69,7 @@ window.GameAudio = (() => {
   get current(){return current;},
   get lastKey(){return lastKey;},
   play, stop, preload, accent, setAccent, accentNames,
+  isPending: key => pending.has(key),
   availableAccents:() => index.availableAccents
  };
 })();

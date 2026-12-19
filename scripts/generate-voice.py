@@ -397,7 +397,7 @@ def update_index(manifest: dict[str, Any], out_dir: Path) -> dict[str, Any]:
     en_keys = [
         line["key"]
         for line in manifest["lines"]
-        if manifest["roles"][line["role"]]["lang"] == "en"
+        if manifest["roles"][line["role"]]["lang"] == "en" and not line.get("pending")
     ]
     available: list[str] = []
     for accent in manifest.get("supported_accents", ["en-GB", "en-US"]):
@@ -432,8 +432,12 @@ def run_check(manifest: dict[str, Any], out_dir: Path) -> int:
         if not line.get("text"):
             errors.append(f"Line '{key}' has empty text")
 
+    pending_lines = 0
     default_accent = manifest.get("default_accent", "en-GB")
     for line in lines:
+        if line.get("pending"):
+            pending_lines += 1
+            continue
         lang = roles[line["role"]]["lang"]
         accent = "zh" if lang == "zh" else default_accent
         path, rel = resolve_output_path(out_dir, line["key"], lang, accent)
@@ -454,8 +458,9 @@ def run_check(manifest: dict[str, Any], out_dir: Path) -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
+    pending_note = f", {pending_lines} pending (text-only)" if pending_lines else ""
     print(
-        f"Voice check OK: {len(lines)} manifest lines, default accent '{default_accent}' complete."
+        f"Voice check OK: {len(lines)} manifest lines, default accent '{default_accent}' complete{pending_note}."
     )
     return 0
 

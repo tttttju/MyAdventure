@@ -675,6 +675,49 @@ window.MoonlightData = {
     "reply": "Ready for the show!"
    }
   },
+  "ui": {
+   "invite": {
+    "title": "糖糖请你帮个忙",
+    "body": "今晚灯塔熄了，小鸭和小熊在等邮差。你愿意帮我送信吗？",
+    "button": "开始送信",
+    "buttonEn": "Play",
+    "voice": "zh-invite"
+   },
+   "actions": {
+    "Set sail": "开船",
+    "Listen again": "再听一遍",
+    "Say it": "说一说",
+    "Listening…": "正在听…",
+    "Change cargo": "换货",
+    "Quick sail": "直接靠岸",
+    "Back to port": "回港换货",
+    "Read your letter": "看回信",
+    "Look in the reeds": "看看芦苇里",
+    "Open parcel letters": "拆开包裹来信",
+    "Sail home": "返航",
+    "Go to Reed Cove": "去芦苇湾",
+    "Back to the bank": "回岸边",
+    "Sail to Bird": "去给小鸟送信",
+    "Journal": "手帐",
+    "Play again": "重新开始",
+    "Daily Post": "每日邮路",
+    "Deliver this bag again": "再送一遍这袋",
+    "Meet Frog": "去见青蛙",
+    "Open new mail": "拆新信",
+    "Open costume letters": "拆开节庆服饰来信",
+    "Open dance letters": "拆开舞会鞋袜来信",
+    "Open the last mailbag": "拆开最后一袋信",
+    "Open Busy Animal Docks": "拆开动物码头来信",
+    "Open The costume show": "拆开演出服来信",
+    "Open Meadow Bank": "拆开草地河岸来信",
+    "Open Across the river": "拆开对岸来信",
+    "Open The picnic boat": "拆开野餐船来信"
+   },
+   "patterns": {
+    "Give it to ": "交给{name}",
+    "Visit ": "去找{name}"
+   }
+  },
   "quests": [
    {
     "id": "voyage-1-lamps",
@@ -2980,6 +3023,9 @@ window.MoonlightData = {
   "availableAccents": [
    "en-GB",
    "en-US"
+  ],
+  "pending": [
+   "zh-invite"
   ]
  }
 };
