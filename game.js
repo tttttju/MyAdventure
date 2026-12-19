@@ -124,11 +124,49 @@ function playLetter(person, repeat = false, resume = false, rate = 1){
   }
  }, rate);
 }
+// Animate only the event, never a render, a replayed voice or a restored save.
+// Individual rotate/translate tracks leave the boat's floating transform intact.
+const tangtangPoses = {
+ letter: [
+  {rotate:'8deg', translate:'0 6%'},
+  {rotate:'-5deg', translate:'0 -3%', offset:0.65},
+  {rotate:'0deg', translate:'0 0'}
+ ],
+ cargo: [
+  {rotate:'0deg'},
+  {rotate:'23deg', offset:0.7},
+  {} // Settle into the loaded pose defined by the current screen.
+ ],
+ thanks: [
+  {rotate:'0deg', translate:'0 0'},
+  {rotate:'12deg', translate:'0 9%', offset:0.45},
+  {rotate:'0deg', translate:'0 0'}
+ ]
+};
+const companions = document.querySelectorAll('#partner img, .onboard-cat');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function stopGesture(){
+ for(const image of companions){
+  for(const animation of image.getAnimations()){
+   if(animation.id === 'tangtang') animation.cancel();
+  }
+ }
+}
+reduceMotion.addEventListener('change', stopGesture);
+function gesture(event){
+ stopGesture();
+ if(reduceMotion.matches) return;
+ for(const image of companions){
+  image.animate(tangtangPoses[event], {id:'tangtang', duration:480, easing:'ease-in-out'});
+ }
+}
+
 function selectLetter(person){
  if(!available(person)) return;
  if(combo() && state.sender !== person) state.cargo = null;
  sfx('letter');
  state.phase = 'load'; playLetter(person); note = ''; update();
+ gesture('letter');
 }
 function activeRunId(questId){
  if(state.dailyReview?.questId === questId) return state.dailyReview.runId;
@@ -185,6 +223,7 @@ function loadCargo(id){
  if(!choices.includes(id)) return;
  sfx('load');
  state.cargo = id; note = 'On board: ' + cargoLabel(id); update();
+ gesture('cargo');
 }
 function sail(){
  if(!state.cargo) return;
@@ -221,6 +260,7 @@ function deliver(){
  state.phase = 'thanks'; state.cargo = null;
  const q = activeQuest();
  sfx(q.lightsHouses ? 'lamp' : 'deliver');
+ gesture('thanks');
  $('world').classList.remove('just-delivered');
  void $('world').offsetWidth;
  $('world').classList.add('just-delivered');
@@ -366,6 +406,7 @@ function confirmReturn(id){
  c.scene = {...c.scene, heldId:null};
  if(correct){
   sfx('deliver');
+  gesture('thanks');
   c.returned = true; event('bag_returned', {questId:state.questId, id});
   $('answerHint').hidden = true;
   say('guide-thanks');

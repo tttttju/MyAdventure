@@ -754,10 +754,12 @@ button .emoji {
   border-radius: 18px;
 }
 .portrait img {
-  width: 88%;
-  height: 94%;
-  object-fit: contain;
-  align-self: end;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: contrast(1.12) saturate(1.08);
+  transform-origin: 52% 72%;
 }
 .resident {
   width: 40px;
@@ -848,7 +850,7 @@ dialog:has(.start-trip) article::before {
   margin: 0 -28px 14px;
   height: clamp(132px, 22vh, 184px);
   background:
-    url(assets/art/tangtang.webp) center bottom 10px / auto 66% no-repeat,
+    url(assets/art/tangtang.webp) center bottom -5px / auto 84% no-repeat,
     linear-gradient(180deg, #173e3622 0%, #173e3608 55%, #fffaf0 100%),
     url(assets/art/forest-route.webp) 24% 62% / cover no-repeat;
   border-bottom: 1px solid #e5d2a7;
@@ -1053,7 +1055,6 @@ body.is-speaking .portrait {
   box-shadow:
     inset 0 0 0 4px #ffebbe,
     0 0 0 4px #f5ca7399;
-  animation: speakPulse 1.2s ease-in-out infinite;
 }
 body.is-speaking #narrate {
   color: #a8671c;
@@ -1107,13 +1108,12 @@ h1 {
     transform 0.14s ease,
     box-shadow 0.14s ease;
 }
-.action:active:not(:disabled) {
+.action:active:not(:disabled, :has(.cargo-art)) {
   transform: translateY(2px);
 }
 .action.selected {
   outline: 3px solid #d49635;
   box-shadow: 0 0 0 6px #f7d58855;
-  transform: translateY(-2px);
 }
 .desk-foot button,
 .desk-foot span {
@@ -1154,14 +1154,15 @@ h1 {
   filter: drop-shadow(0 1px 1px #143c3866);
 }
 .onboard-cat {
-  width: 19%;
-  right: 14%;
+  width: 22%;
+  right: 20%;
   bottom: 24%;
-  filter: drop-shadow(0 2px 1px #24190d7a);
+  transform-origin: 52% 80%;
+  filter: contrast(1.16) drop-shadow(0 1px 1px #251909aa);
 }
 #postie {
   width: 18%;
-  right: 35%;
+  right: 40%;
   bottom: 25%;
   filter: drop-shadow(0 2px 1px #24190d7a);
 }
@@ -1522,14 +1523,12 @@ h1 {
   color: #5a4d34;
 }
 
-/* Feedback: press, selection, glowing stops and a delivery star (motion-aware). */
-.action.selected {
-  animation: selectedPulse 1.6s ease-in-out infinite;
+/* Keep choices still while Tangtang reacts. */
+.world[data-phase="load"]:has(#cargoDot:not([hidden])) .onboard-cat {
+  rotate: 18deg;
 }
-@keyframes selectedPulse {
-  50% {
-    transform: scale(1.03);
-  }
+.world[data-phase="load"]:has(#cargoDot:not([hidden])) ~ .desk .portrait img {
+  rotate: 16deg;
 }
 .place.active {
   animation: placeGlow 1.8s ease-in-out infinite;
@@ -1572,10 +1571,6 @@ h1 {
 }
 #dockGoods button {
   border-radius: 8px;
-  transition: transform 0.15s;
-}
-#dockGoods button:active {
-  transform: scale(0.92);
 }
 
 /* Loading desk */
