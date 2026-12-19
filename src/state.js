@@ -28,12 +28,8 @@
 
  function startQuest(data){ return data.quests.find(q => q.id === data.startQuest) || data.quests.find(q => q.mode === 'all_residents'); }
 
- function buildComboChoices(quest, target){
-  const sameColor = quest.candidates.filter(c => c.color === target.color && c.item !== target.item);
-  const sameItem = quest.candidates.filter(c => c.item === target.item && c.color !== target.color);
-  if(!sameColor.length || !sameItem.length) throw Error('Incomplete contrasts for ' + target.id);
-  return shuffle([target, drawFrom(sameColor), drawFrom(sameItem)]);
- }
+ const mailbag = global.Mailbag || require('./mailbag.js');
+ const buildComboChoices = (quest, target) => mailbag.choices(quest, target, shuffle, drawFrom);
 
  function activeQuest(state, questData){
   const quests = questData.quests;
@@ -62,19 +58,7 @@
 
  function startDelivery(state, quest){
   const parcel = quest.mode === 'fixed_parcel';
-  const requests = {}, comboChoices = {};
-  const items = quest.targetItems && shuffle(quest.targetItems);
-  const colors = items && shuffle(quest.colors);
-  for(const [index, person] of quest.residents.entries()){
-   if(parcel) requests[person] = quest.item;
-   else {
-    const target = items
-     ? quest.candidates.find(c => c.item === items[index] && c.color === colors[index])
-     : drawFrom(quest.candidates);
-    requests[person] = target.id;
-    comboChoices[person] = buildComboChoices(quest, target);
-   }
-  }
+  const {requests, comboChoices} = mailbag.deal(quest, shuffle, drawFrom);
   return {...state, questId:quest.id, item:quest.item, requests, comboChoices,
    unlockedResidents:[...new Set([...state.unlockedResidents, ...quest.residents])],
    sender:null, dest:parcel ? quest.residents[0] : null, cargo:parcel ? quest.item : null,

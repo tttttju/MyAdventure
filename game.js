@@ -185,8 +185,6 @@ function commitComboCargo(){
  const person = state.sender;
  const reviewRun = state.dailyReview?.questId === state.questId ? state.dailyReview.runId : null;
  const challengeId = reviewRun ? person + ':review:' + reviewRun : person;
- const key = reviewRun ? 'review:' + reviewRun + ':' + state.questId + ':' + person : state.questId + ':' + person;
- if(state.commitments[key]) return;
  const trial = {
   person, questId:state.questId, challengeId, ...(reviewRun ? {reviewRun} : {}),
   target:candidate(state.requests[person]),
@@ -198,9 +196,7 @@ function commitComboCargo(){
   trial.pairedContext = peopleList().some(p => p !== person &&
    (state.heard[p] || state.exposed[p] || state.corrected[p] || !available(p)));
  }
- const observation = Assessment.evaluateComboTrial(trial);
- state.commitments[key] = trial;
- if(observation) state.observations.push(observation);
+ Mailbag.record(state, trial, Assessment.evaluateComboTrial);
 }
 function commitCargo(person){
  const legacy = activeQuest().legacyCommitment === true;

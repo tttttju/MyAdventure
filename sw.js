@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'moonlight-post-v7';
+const CACHE_NAME = 'moonlight-post-v8';
 const CORE_ASSETS = [
  './',
  './index.html',
@@ -26,7 +26,7 @@ const CORE_ASSETS = [
  './assets/art/hat.webp',
  './src/reed-cove.css',
  './src/reed-cove.js',
- './src/state.js',
+ './src/mailbag.js', './src/state.js',
  './src/assessment.js',
  './src/parent-panel.js',
  './src/sfx.js',
