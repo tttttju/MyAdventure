@@ -41,6 +41,13 @@ FAL_KEY=... python3 scripts/generate-art.py \
   python3 scripts/generate-art.py --check
   ```
 
+## 2.1 本地程序化分层素材（芦苇湾样板）
+
+- 无需绘图 API：`scripts/render-cove-art.py` 使用 Pillow + numpy 以固定随机种子渲染透明 WebP。当前产出 `cove-shore.webp`（含左侧 11% 处长苔石台）、`cove-boardwalk.webp`、`cove-reeds.webp`（后景芦苇窝）与 `cove-reeds-front.webp`（前景草叶唇）。
+- 重新生成：`python3 scripts/render-cove-art.py`（默认写入 `assets/art/`；试画可传入 `tmp/audition/...` 目录）。脚本会打印每张图的尺寸与透明边界，便于核对。
+- 成品在 `scripts/art-manifest.json` 中以 `"source": "manual"`、`origin`、`dimensions`、`alpha_bbox` 登记，`generate-art.py` 不会覆盖。
+- 运行时由 `data/quests.json` 对应航程的 `art` 键（`shore`、`boardwalk`、`reeds`、`reeds-front`）经 `src/reed-cove.js` 写入 `--cove-*` CSS 变量，装饰层不接收点击事件；修改布局时保持 `src/reed-cove.js` 的百分位点位为基准。
+
 ## 3. 接入新绘图接口
 
 在 `scripts/generate-art.py` 中继承 `ImageProvider` 实现 `generate(job) -> bytes` 并注册到 `PROVIDERS` 即可（如即梦、豆包、Replicate、Stability 等）；后处理的白底抠图、裁切、缩放和 WebP 压缩会自动复用。

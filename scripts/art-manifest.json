@@ -374,6 +374,82 @@
       "remove_bg": true,
       "max_size": 512,
       "prompt": "Handcrafted needle-felted wool miniature of a pair of thick round spectacle frames with clear open lens holes and a curved bridge. Use clearly yellow wool, subtle tonal seams and soft side lighting. Keep the complete silhouette consistent across colors and recognizable at 32 pixels. No wearer, hanger or lettering."
+    },
+    {
+      "key": "cove-shore",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 1600,
+      "source": "manual",
+      "origin": "scripts/render-cove-art.py (Pillow + numpy)",
+      "dimensions": [
+        1600,
+        320
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        1599,
+        320
+      ],
+      "prompt": "Transparent near-shore band for Reed Cove in warm morning light: mossy grass lip, winding pale dirt path, wet dark bank with pebbles, and a low mossy stone platform at left (x 11%) with stepping stones descending toward the boardwalk. No characters, cargo or UI."
+    },
+    {
+      "key": "cove-boardwalk",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 900,
+      "source": "manual",
+      "origin": "scripts/render-cove-art.py (Pillow + numpy)",
+      "dimensions": [
+        900,
+        300
+      ],
+      "alpha_bbox": [
+        0,
+        33,
+        900,
+        297
+      ],
+      "prompt": "Short weathered wooden boardwalk in side view: four uneven timber planks with grain, nails and moss, two timber piles entering the water with wet darkening and small water ripples. Deck top at one-third height."
+    },
+    {
+      "key": "cove-reeds",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "source": "manual",
+      "origin": "scripts/render-cove-art.py (Pillow + numpy)",
+      "dimensions": [
+        512,
+        440
+      ],
+      "alpha_bbox": [
+        0,
+        21,
+        512,
+        440
+      ],
+      "prompt": "Transparent reed cluster back layer: flanking cattails and leaves around a low woven reed nest bowl with an open centre so a candidate bag or hat can sit in it. No front lip."
+    },
+    {
+      "key": "cove-reeds-front",
+      "kind": "sprite",
+      "remove_bg": true,
+      "max_size": 512,
+      "source": "manual",
+      "origin": "scripts/render-cove-art.py (Pillow + numpy)",
+      "dimensions": [
+        512,
+        440
+      ],
+      "alpha_bbox": [
+        19,
+        279,
+        495,
+        440
+      ],
+      "prompt": "Transparent front reed lip layer: low woven rim with grass blades short in the centre and taller at the flanks, masking only the bottom edge of a find while handles, buckles and pompoms stay visible."
     }
   ]
 }

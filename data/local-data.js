@@ -413,6 +413,10 @@ window.MoonlightData = {
       }
      },
      "cove": "assets/art/reed-cove.webp",
+     "shore": "assets/art/cove-shore.webp",
+     "boardwalk": "assets/art/cove-boardwalk.webp",
+     "reeds": "assets/art/cove-reeds.webp",
+     "reeds-front": "assets/art/cove-reeds-front.webp",
      "frog": "assets/art/frog.webp",
      "invitation": "assets/art/bird-invitation.webp"
     }
