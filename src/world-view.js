@@ -1,5 +1,87 @@
 'use strict';
 window.WorldView = (() => {
+ // Positions use the two map illustrations, scaled with the same stretch as .scene-art.
+ const nightMaps = {
+  landscape: {
+   size: [800, 400], post: [162, 242],
+   duck: {windows: [[355,146,4,7],[370,146,6,8],[412,141,7,8],[438,146,4,8]], shore: [403,187], water: [395,229,48]},
+   bear: {windows: [[684,81,4,7],[670,102,2,7],[684,124,4,7]], shore: [680,157], water: [673,217,29]}
+  },
+  portrait: {
+   size: [400, 600], post: [86,382],
+   duck: {windows: [[134,198,5,8],[168,198,5,6],[194,197,4,8]], shore: [166,237], water: [166,286,40]},
+   bear: {windows: [[351,133,15,9],[358,172,4,7],[358,199,4,7]], shore: [330,250], water: [287,337,29]}
+  }
+ };
+
+ function paintNight(canvas, portrait, lit){
+  const map = portrait ? nightMaps.portrait : nightMaps.landscape;
+  const [width,height] = map.size;
+  canvas.width = width * 3;
+  canvas.height = height * 3;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(3,3);
+  function glow(x,y,w,h,color){
+   ctx.save();
+   ctx.translate(x,y);
+   ctx.scale(w,h);
+   const gradient = ctx.createRadialGradient(0,0,0,0,0,1);
+   gradient.addColorStop(0,color);
+   gradient.addColorStop(1,'transparent');
+   ctx.fillStyle = gradient;
+   ctx.fillRect(-1,-1,2,2);
+   ctx.restore();
+  }
+  ctx.fillStyle = '#10204d99';
+  ctx.fillRect(0,0,width,height);
+  glow(...map.post,29,33,'#ffb438ba');
+  glow(...map.post,7,11,'#fff6ac');
+  for(const id of ['duck','bear']){
+   const on = lit.includes(id);
+   const {windows,shore,water} = map[id];
+   for(const [x,y,w,h] of windows){
+    glow(x,y,w*4,h*3,on ? '#ffab23cc' : '#122138bb');
+    ctx.fillStyle = on ? '#fff2a5' : '#182943';
+    ctx.beginPath();
+    ctx.roundRect(x-w,y-h,w*2,h*2,[w,w,1,1]);
+    ctx.fill();
+    ctx.fillStyle = on ? '#ae5a1a' : '#101c30';
+    ctx.fillRect(x-.6,y-h,1.2,h*2);
+    ctx.fillRect(x-w,y,w*2,1);
+   }
+   if(!on) continue;
+   glow(...shore,55,19,'#ffb64866');
+   const [x,y,r] = water;
+   glow(x,y,r,40,'#ffa12f73');
+   for(let i=0;i<26;i++){
+    const spread = Math.sin(i*7)*r*.45;
+    ctx.fillStyle = i%3 ? '#ffba4f80' : '#fff4b8cc';
+    ctx.fillRect(x+spread-5,y-24+i*2,8+6*Math.cos(i*3),1);
+   }
+  }
+ }
+
+ function mountNight(world){
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden','true');
+  world.querySelector('.scene-art').append(canvas);
+  const portrait = window.matchMedia('(orientation: portrait)');
+  let lastFrame;
+  let lights;
+  function draw(){
+   if(canvas.hidden) return;
+   const frame = portrait.matches + ':' + lights.join(',');
+   if(frame === lastFrame) return;
+   paintNight(canvas, portrait.matches, lights);
+   lastFrame = frame;
+  }
+  portrait.addEventListener('change', draw);
+  return (night, lit) => {
+   canvas.hidden = !night;
+   lights = lit;
+   draw();
+  };
+ }
  function position(el, coords){
   const [x,y] = coords.landscape;
   const [px,py] = coords.portrait;
@@ -19,6 +101,7 @@ window.WorldView = (() => {
  function mount(world, residents, questData){
   const anchor = world.querySelector('.place.home');
   const places = [];
+  const syncNight = mountNight(world);
   for(const r of Object.values(residents)){
    const button = document.createElement('button');
    button.className = 'place resident-place ' + r.id;
@@ -26,14 +109,10 @@ window.WorldView = (() => {
    const img = document.createElement('img');
    img.className = 'map-face'; img.src = r.art; img.alt = '';
    button.append(img);
-   let shine;
    if(r.light){
     const beacon = document.createElement('b');
-    beacon.className = 'beacon'; button.append(beacon);
-    shine = document.createElement('span');
-    shine.className = 'shine ' + r.id + '-light';
-    shine.setAttribute('aria-hidden','true');
-    position(shine, r.light); anchor.before(shine);
+    beacon.className = 'beacon';
+    button.append(beacon);
    }
    const label = document.createElement('span');
    label.className = 'place-name';
@@ -44,14 +123,15 @@ window.WorldView = (() => {
    trophies.setAttribute('aria-hidden', 'true');
    button.append(trophies);
    position(button, r.pin); anchor.after(button);
-   places.push({id:r.id, button, shine, trophies, lastKey:''});
+   places.push({id:r.id, button, trophies, lastKey:''});
   }
   return (state, activeResidents, availableFn) => {
+   syncNight(Boolean(GameState.activeQuest(state, questData).lightsHouses), state.lit);
    const deliveries = (state.memories || []).filter(e => e.type === 'delivery');
    const festivalDone = (state.completedQuests || []).includes('voyage-8-festival-finale');
    world.classList.toggle('festival-ready', festivalDone);
    for(const item of places){
-    const {id, button, shine, trophies} = item;
+    const {id, button, trophies} = item;
     const lit = state.lit.includes(id);
     button.hidden = !state.unlockedResidents.includes(id) && !activeResidents.includes(id);
     button.classList.toggle('active', state.dest === id);
@@ -71,10 +151,6 @@ window.WorldView = (() => {
       badge.alt = '';
       trophies.append(badge);
      }
-    }
-    if(shine){
-     world.classList.toggle(id + '-lit', lit);
-     shine.classList.toggle('lit', lit); shine.hidden = button.hidden;
     }
    }
   };

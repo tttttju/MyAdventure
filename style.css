@@ -485,25 +485,11 @@ dialog li {
     transition: none !important;
   }
 }
-.shine {
-  position: absolute;
-  width: 7%;
-  height: 15%;
-  border-radius: 50%;
-  opacity: 0;
+.scene-art canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
   pointer-events: none;
-  transition: opacity 1s;
-  background: radial-gradient(
-    ellipse,
-    #fff8a5 0%,
-    #ffe672ae 10%,
-    #fcc55677 30%,
-    transparent 72%
-  );
-  mix-blend-mode: screen;
-}
-.shine.lit {
-  opacity: 1;
 }
 h1,
 .map-title h2 {
@@ -944,10 +930,9 @@ dialog::backdrop {
   z-index: -1;
   pointer-events: none;
 }
-.homebound > .resident-place,
+.homebound > .place,
 .homebound > .bridge,
 .homebound > .vessel,
-.homebound > .shine,
 .homebound > .map-title {
   visibility: hidden;
 }
@@ -964,7 +949,22 @@ dialog::backdrop {
   background: transparent;
   padding: 0;
 }
+@media (orientation: portrait) {
+  #riverLight {
+    object-position: 43% 64%;
+  }
+  #reedStrap {
+    width: clamp(66px, 19vw, 110px);
+    left: 71%;
+    top: 72%;
+  }
+  .world[data-phase="strap"] #reedStrap {
+    left: 69%;
+    top: 63%;
+  }
+}
 #reedStrap img {
+  filter: drop-shadow(0 2px 3px #2c190eaa);
   width: 100%;
   display: block;
 }
@@ -1008,14 +1008,12 @@ dialog::backdrop {
   }
 }
 
-.resident-place,
-.shine {
+.resident-place {
   left: var(--x);
   top: var(--y);
 }
 @media (orientation: portrait) {
-  .resident-place,
-  .shine {
+  .resident-place {
     left: var(--px);
     top: var(--py);
   }
@@ -1744,4 +1742,30 @@ dialog:has(.start-trip) h2::before {
   text-align: center;
   background: var(--post-seal);
   color: #fff6dd;
+}
+
+/* Keep the delivery stamp and pins clear of the window lights. */
+.world[data-phase="thanks"]:has(.scene-art canvas:not([hidden])) .place.active::after {
+  left: 15%;
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .world:has(.scene-art canvas:not([hidden])) .duck {
+    left: 31%;
+    top: 44%;
+  }
+  .world:has(.scene-art canvas:not([hidden])) .bear {
+    top: 55%;
+  }
+  .world:has(.scene-art canvas:not([hidden])) .mapfoot {
+    display: none;
+  }
+  #riverLight {
+    object-position: 50% 54%;
+  }
+}
+@media (orientation: portrait) and (max-width: 510px) {
+  .world:has(.scene-art canvas:not([hidden])) .duck {
+    left: 25%;
+    top: 44%;
+  }
 }

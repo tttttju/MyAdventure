@@ -240,7 +240,13 @@ function deliver(){
   state.hatColor = state.requests[p];
  }
  const finalLamp = q.lightsHouses && state.lit.length === q.residents.length;
- say(p + '-thanks', null, () => say(finalLamp ? coveQuest().voices.night : 'guide-thanks')); update();
+ say(p + '-thanks', null, () => say(finalLamp ? coveQuest().voices.night : 'guide-thanks'));
+ update();
+ // Only a live delivery pauses on both windows. Restored trips open on the sail.
+ if(finalLamp && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  $('riverLight').animate({opacity:[0,0,1], offset:[0,0.6,1]}, 1900);
+  $('reedStrap').animate({opacity:[0,0,1], visibility:['hidden','hidden','visible'], offset:[0,0.8,1]}, 2450);
+ }
 }
 function advanceDelivery(){
  const quest = nextQuest();
@@ -673,6 +679,11 @@ function renderStoryArt(){
  const world = $('world');
  const strap = $('reedStrap');
  const finalLight = activeQuest().lightsHouses && state.lit.length === firstQuest.residents.length;
+ if(state.phase !== 'thanks'){
+  for(const el of [strap, $('riverLight')]){
+   for(const animation of el.getAnimations()) animation.cancel();
+  }
+ }
  strap.hidden = !(q && finalLight && ['thanks','strap'].includes(state.phase));
  if(!strap.hidden) strap.querySelector('img').src = q.art.strap;
  const glow = $('riverLight');
