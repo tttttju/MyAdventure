@@ -591,6 +591,7 @@ function render(){
   for(const {id:c, label:name, art, revealed} of goods){
    const label = name[0].toUpperCase() + name.slice(1);
    const el = choose(label, () => loadCargo(c), state.cargo === c ? 'selected' : '', art + label + (revealed ? ' ☜' : ''));
+   el.setAttribute("aria-pressed", String(state.cargo === c));
    el.draggable = true; el.ondragstart = e => e.dataTransfer.setData('text/plain', c);
   }
   choose('Set sail', sail, 'primary').disabled = !state.cargo;
