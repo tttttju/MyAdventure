@@ -184,10 +184,10 @@
    const rate = Math.round((independentListen / totalListen) * 100);
    hints.push('听力独立正确率 ' + rate + '%（' + independentListen + '/' + totalListen + '）。');
    if(comboTrials > 0){
-    if(colorErrorCount === 0 && itemErrorCount === 0) hints.push('双信息组合（颜色 + 物品）表现稳健！');
-    else if(itemErrorCount > colorErrorCount) hints.push('颜色辨识较稳，物品词（' + Object.keys(itemMistakes).join('、') + '）偶有混淆，每日邮袋将优先安排同色不同物对比。');
-    else if(colorErrorCount > itemErrorCount) hints.push('物品辨识较稳，颜色词（' + Object.keys(colorMistakes).join('、') + '）可结合同物不同色多巩固。');
-    else hints.push('颜色与物品同时辨认时偶有顾此失彼，可善用「🐢 慢速重听」帮孩子拆解两个信息点。');
+    if(colorErrorCount === 0 && itemErrorCount === 0) hints.push('双信息组合（特征 + 物品）表现稳健！');
+    else if(itemErrorCount > colorErrorCount) hints.push('特征辨识较稳，物品词（' + Object.keys(itemMistakes).join('、') + '）偶有混淆，每日邮袋将优先安排同特征不同物对比。');
+    else if(colorErrorCount > itemErrorCount) hints.push('物品辨识较稳，特征词（' + Object.keys(colorMistakes).join('、') + '）可结合同物不同特征多巩固。');
+    else hints.push('特征与物品同时辨认时偶有顾此失彼，可善用「🐢 慢速重听」帮孩子拆解两个信息点。');
    }
   }
   return {
@@ -222,7 +222,23 @@
   }));
  }
 
+ function recentListening(observations){
+  const days = new Map();
+  for(const o of observations){
+   if(o.skill !== 'listen' || !o.time || o.level === 'paired_practice') continue;
+   const time = new Date(o.time);
+   if(!Number.isFinite(time.getTime())) continue;
+   const date = time.toLocaleDateString('sv-SE');
+   const row = days.get(date) || {date, total:0, independent:0};
+   row.total++;
+   if(o.level === 'independent') row.independent++;
+   days.set(date,row);
+  }
+  return [...days.values()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,7);
+ }
+
  const api = {
+  recentListening,
   LEVEL_LABELS,
   SPEECH_LEVELS,
   SPEECH_HELP_ORDER,

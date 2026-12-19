@@ -29,7 +29,10 @@ const previewId = new URLSearchParams(location.search).get('preview');
 const preview = previewId === 'reed-cove' || questData.quests.some(q => q.previewLabel && q.id === previewId) ? previewId : false;
 const combo = () => activeQuest().mode === 'combo_delivery';
 const candidate = id => activeQuest().candidates?.find(c => c.id === id);
-const nextQuest = () => questData.quests.find(q => q.id === activeQuest().nextQuest);
+function nextQuest(){
+ const origin = questData.quests.find(q => q.id === state.dailyReview?.returnQuest);
+ return questData.quests.find(q => q.id === (origin || activeQuest()).nextQuest);
+}
 let {state, storageOK, corrupted} = GameState.loadSave(questData, preview);
 let note = corrupted ? '上一次存档无法读取，已在本机留了备份；这一轮从新旅程开始。' : '';
 let coplayMode = false;
@@ -312,7 +315,9 @@ function startDailyReview(){
  const reviewQuest = questData.quests.find(q => q.id === next.questId);
  preloadFor(reviewQuest);
  state = next;
- note = diag.weakWords.length ? 'Daily Post focus: ' + diag.weakWords.slice(0, 3).join(', ') : 'Daily Post is ready!';
+ const {focusWords,challenge} = state.dailyReview;
+ note = focusWords.length ? 'Daily Post focus: ' + focusWords.join(', ') :
+  challenge ? 'Daily Post: four choices!' : 'Daily Post is ready!';
  update();
  say(phaseVoice('guide'));
 }
@@ -725,7 +730,7 @@ function render(){
  } else {
   if(nextQuest()?.entryLabel && state.completedQuests.includes(activeQuest().id)) choose(nextQuest().entryLabel, advanceDelivery, 'primary');
   if(combo() && state.completedQuests.includes(activeQuest().id)) choose('Daily Post', startDailyReview, 'primary');
-  if(activeQuest().mode === 'combo_delivery' && state.completedQuests.includes(activeQuest().id)) choose('Deliver this bag again', replayBag);
+  if(!state.dailyReview && activeQuest().mode === 'combo_delivery' && state.completedQuests.includes(activeQuest().id)) choose('Deliver this bag again', replayBag);
   if(state.reviewDone && activeQuest().mode === 'review_single' && coveQuest()) choose('Meet Frog', introduceFrog, 'primary');
   if(activeQuest().lightsHouses && (!state.postDay || state.postDay < GameState.dateKey())) choose('Open new mail', review, 'primary');
   choose('Journal', journal); choose('Play again', restartDialog);
@@ -830,7 +835,7 @@ function openAdultPanel(){
   accentNames:GameAudio.accentNames, availableAccents:GameAudio.availableAccents,
   currentAccent:GameAudio.accent, setAccent:GameAudio.setAccent,
   dateKey: GameState.dateKey,
-  startDailyReview,
+  startDailyReview: state.phase === 'complete' ? startDailyReview : null,
   coplayMode: () => coplayMode,
   setCoplayMode: enabled => { coplayMode = Boolean(enabled); render(); },
   importState: parsed => {

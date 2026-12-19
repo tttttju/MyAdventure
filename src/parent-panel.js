@@ -130,9 +130,10 @@
    const li = document.createElement('li');
    const choices = (trial.candidates || []).map(candidate => candidate.color + ' ' + candidate.item).join('、') || '候选信息未保存';
    const selected = trial.selected.color + ' ' + trial.selected.item;
+   const feature = questData.colors[trial.target.color]?.dimension ? '长短或大小' : '颜色';
    const mismatch = trial.selected.color !== trial.target.color && trial.selected.item !== trial.target.item
-    ? '颜色和物品都不匹配'
-    : trial.selected.color !== trial.target.color ? '颜色不匹配' : trial.selected.item !== trial.target.item ? '物品不匹配' : '颜色与物品匹配';
+    ? feature + '和物品都不匹配'
+    : trial.selected.color !== trial.target.color ? feature + '不匹配' : trial.selected.item !== trial.target.item ? '物品不匹配' : feature + '与物品匹配';
    const help = [trial.operationHelp && '操作帮助', trial.answerShown && '答案帮助', trial.repeat && '主动重听'].filter(Boolean);
    li.textContent = (trial.person ? ctx.residentZh(trial.person) + '首次装货' : '找包首次交还') + ' · 留言目标 ' + trial.target.color + ' ' + trial.target.item + ' · 候选 ' + choices +
     ' · ' + (trial.heard ? '留言已听完' : '留言未听完') + (trial.playbackFailed ? '，播放失败' : '') +
@@ -224,7 +225,30 @@
    a.click();
   }));
 
-  if(typeof ctx.startDailyReview === 'function'){
+  const recent = assessment.recentListening(state.observations);
+  if(recent.length){
+   const trend = document.createElement('p');
+   trend.textContent = '最近学习日 · 独立听辨 / 有效首答（不含配套练习）';
+   body.append(trend);
+   for(const row of recent){
+    const line = document.createElement('div');
+    const bar = document.createElement('meter');
+    bar.max = row.total;
+    bar.value = row.independent;
+    bar.setAttribute('aria-label', row.date + ' 独立听辨');
+    line.append(row.date + ' ', bar, ' ' + row.independent + ' / ' + row.total);
+    body.append(line);
+   }
+  }
+  const plan = GameState.reviewPlan(state,questData,diag.weakWords);
+  const summary = document.createElement('p');
+  summary.textContent = plan ? '推荐复习「' + plan.q.name + '」' +
+   (plan.overdue < 0 ? '，距建议复习还有 ' + (-plan.overdue) + ' 天' : '，今天可练习') +
+   (plan.focusWords.length ? '。重点词 ' + plan.focusWords.join('、') : plan.challenge ? '。尝试四选一' : '。练习三选一') :
+   '完成第一袋组合投递后即可复习。';
+  if(plan && !ctx.startDailyReview) summary.textContent += '。当前邮路完成后可开启。';
+  body.append(summary);
+  if(plan && typeof ctx.startDailyReview === 'function'){
    body.append(ctx.action('开启今日智能复习邮袋', () => {
     ctx.closeDialog();
     ctx.startDailyReview();

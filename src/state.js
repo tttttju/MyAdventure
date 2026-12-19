@@ -75,28 +75,65 @@
   return next;
  }
 
+ // Use local calendar days so a daylight-saving change never advances a review.
+ function reviewPlan(state, questData, weakWords = [], today = dateKey()){
+  const history = new Map();
+  const day = key => Date.parse(key + 'T00:00:00Z') / 86400000;
+  for(const o of state.observations){
+   if(o.skill !== 'listen' || !o.time || o.level === 'paired_practice') continue;
+   const date = new Date(o.time);
+   if(!Number.isFinite(date.getTime())) continue;
+   const last = day(date.toLocaleDateString('sv-SE'));
+   const prior = history.get(o.questId);
+   if(prior && last < prior.last) continue;
+   const independent = o.level === 'independent' && (prior?.last !== last || prior.streak > 0);
+   const streak = independent ? (prior?.streak || 0) + Number(prior?.last !== last) : 0;
+   history.set(o.questId,{last, streak});
+  }
+  const weak = new Set(weakWords);
+  const plans = questData.quests.filter(q => q.mode === 'combo_delivery' && state.completedQuests.includes(q.id)).map(q => {
+   const {last,streak} = history.get(q.id) || {last:null,streak:0};
+   const gap = [1, 3, 7, 14][Math.min(streak,3)];
+   const overdue = last === null ? 0 : day(today) - last - gap;
+   // Extra colours used only as distractors cannot be requested.
+   const words = new Set(q.candidates.filter(c=>!q.targetItems || q.colors.includes(c.color)).flatMap(c=>[c.color,c.item]));
+   if(q.sealed) for(const p of q.residents) words.add(p);
+   const focusWords = [...weak].filter(w=>words.has(w));
+   const challenge = !focusWords.length && streak >= 2;
+   return {q, focusWords, overdue, challenge};
+  });
+  plans.sort((a,b)=> Number(b.overdue>=0)-Number(a.overdue>=0) ||
+   b.focusWords.length-a.focusWords.length || b.overdue-a.overdue);
+  return plans[0] || null;
+ }
+
  function startDailyReview(state, questData = DEFAULT_QUESTS, weakWords = []){
-  const pool = questData.quests.filter(q => q.mode === 'combo_delivery');
-  if(!pool.length) return null;
-  const weakSet = new Set((weakWords || []).map(w => String(w).toLowerCase()));
-  const scored = pool.map(q => {
-   const hits = (q.candidates || []).filter(c => weakSet.has(c.color) || weakSet.has(c.item)).length;
-   return {q, hits};
-  }).sort((a, b) => b.hits - a.hits);
-  const best = scored[0].hits > 0 ? scored[0].q : drawFrom(pool);
+  const plan = reviewPlan(state, questData, weakWords);
+  if(!plan) return null;
+  const {q:best,focusWords,challenge} = plan;
   const next = startDelivery(state, best);
-  if(weakSet.size && !best.targetItems){
-   for(const person of best.residents){
-    const preferred = best.candidates.filter(c => weakSet.has(c.color) || weakSet.has(c.item));
-    if(preferred.length){
-     const target = drawFrom(preferred);
-     next.requests[person] = target.id;
-     next.comboChoices[person] = buildComboChoices(best, target);
-    }
+  const focus = new Set(focusWords);
+  const matches = c => focus.has(c.color) || focus.has(c.item);
+  if(focus.size && !best.targetItems){
+   const preferred = shuffle(best.candidates.filter(matches));
+   const rest = shuffle(best.candidates.filter(c=>!matches(c)));
+   const deck = [...preferred,...rest];
+   for(const [i,p] of best.residents.entries()){
+    const target = deck[i % deck.length];
+    next.requests[p] = target.id;
+    next.comboChoices[p] = buildComboChoices(best,target);
+   }
+  }
+  if(challenge){
+   for(const p of best.residents){
+    const choices = next.comboChoices[p];
+    const extra = best.candidates.filter(c=>!choices.some(o=>o.id===c.id));
+    if(extra.length) next.comboChoices[p] = shuffle([...choices,drawFrom(extra)]);
    }
   }
   const prevId = Math.max(state.bagRun?.runId || 0, state.dailyReview?.runId || 0);
-  next.dailyReview = {date: dateKey(), runId: Math.max(Date.now(), prevId + 1), questId: best.id, focusWords: [...weakSet].slice(0, 4)};
+  next.dailyReview = {date:dateKey(), runId:Math.max(Date.now(), prevId+1), questId:best.id,
+   focusWords, challenge, returnQuest:state.dailyReview?.returnQuest || state.questId};
   return next;
  }
 
@@ -226,7 +263,7 @@
  const api = {
   SAVE_KEY, DEFAULT_QUESTS, DEFAULT_VOCAB,
   dateKey, shuffle, drawFrom, startQuest, buildComboChoices, emptyHelp, activeQuest,
-  fresh, newTrip, startDelivery, startReplayBag, startDailyReview, newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState
+  fresh, newTrip, startDelivery, startReplayBag, reviewPlan, startDailyReview, newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState
  };
 
  if(typeof module !== 'undefined' && module.exports) module.exports = api;

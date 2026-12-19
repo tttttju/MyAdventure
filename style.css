@@ -1802,3 +1802,8 @@ dialog:has(.start-trip) h2::before {
   }
   .upriver ~ .desk .letter:has(img) svg { display: none; }
 }
+.choices:has(:nth-child(4) .cargo-art) .action:has(.cargo-art) {
+  grid-column: span 3;
+  flex-direction: column;
+  font-size: clamp(12px, 2.8vw, 15px);
+}
