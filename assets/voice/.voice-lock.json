@@ -1690,7 +1690,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "4f10c68604f35f62168135623e6da18b8acb963b518ea95d187ebc25791c4128",
+    "sha256": "e8131268edb1cb4593d7efc49fa5e61fd262bddff6f10f29df320b62123f403f",
     "voice": "bf_isabella",
     "accepted_input": "10324149fc711456e310887cafcf1f65ab1b81a568713d0ecee3017b609df3a2"
   },
@@ -1762,7 +1762,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "6c4510abbb91849c1816cea179f8ed5af8518402407fc6d24a2cf76ca720aa87",
+    "sha256": "53bee9966afa1b180fa4cebaeed88656c086ae25ae3a5ed16e9e25262f12d4be",
     "voice": "bf_isabella",
     "accepted_input": "40322a80318691dc33b3a2b34030ddda5fd2cfe343227e0b26faaa02fc1c1ebe"
   },
@@ -1771,7 +1771,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "4a9153afa6b24fc5eb45f360c4d99563fe4bbadf2209d94a1d6c1cc24c134a4f",
+    "sha256": "79f8054f9f92c99118b33a8291534665b6757a56090a69eb38894fb3420b3305",
     "voice": "bf_isabella",
     "accepted_input": "04a5ecc66f3c912cd1fe8cd89039420e1bf6977c47f09b2b204bea9ce4c9a6c5"
   },
@@ -1780,7 +1780,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "8d26085985eb39524b4474885fa6fc51464dfaebcbd505fe556fae63d4e920d7",
+    "sha256": "23dd5867bdc270218636d706774b78673bcb2db66e4f3d747311512a1ba76122",
     "voice": "bf_isabella",
     "accepted_input": "4cde4182a53d42e20cad1539004fec550e6ac498a12a8cb2d32ec9c175f818eb"
   },
@@ -1897,7 +1897,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "04a6fcc0dc3569ba8f142155aa12f66daf26a8b896d8eb0113aa23a3a4981ad4",
+    "sha256": "086109932b9872ac6bd800eee4e6f1f5b853fb63626c64d1d1afe7f3f6ff21ca",
     "voice": "bf_isabella",
     "accepted_input": "caafdd59d1b1c1e4266ac3977def5d9463c99007944c3409d6f0804181b75690"
   },
@@ -1915,7 +1915,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "2641fc93019a5622a21fc6bef571eed6df9d1cdd27ede3df1d88090ca0c2ece8",
+    "sha256": "f102940e8161c86ed027338b44725000f44b749bbdad7476fe79078b7ef98281",
     "voice": "bf_isabella",
     "accepted_input": "5a5c2429e382affebd5a069a3a60007e7e63af03119f2109dde5ec299cfa0ac1"
   },
@@ -1951,7 +1951,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "07a1317959bd3a6d61f2f6f2ac9109b8f1cae67862ffa47b92b183bb2bbd145f",
+    "sha256": "496ce096d165d23ba0506b53a770ed5e30d99934d4fee4d396ac9e39de3b6f4c",
     "voice": "bf_isabella",
     "accepted_input": "534147543e268d7bfedc81769ec18577dc0bd8cedaebce17d4f99457134571fc"
   },
@@ -1960,7 +1960,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "105892fddc8ed24bce7d1d1e83e186206afb8b371c2e52a5666e23eed30b69c7",
+    "sha256": "52bcb8285dd02f003e0b386611f7544109cd899a998d9b5acac1ee3f0d5a46b7",
     "voice": "bf_isabella",
     "accepted_input": "6e1b86f177bca54b7ce6ae77adc9184081a61c3f5e832e075f5ead8f3f4c3d6d"
   },
@@ -2176,7 +2176,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "f9ec24e0131c99de26b25a73802b571838f29bac275476cdbc3896d81c3e5379",
+    "sha256": "fbdf2da28cdc81667c993bbda9add2237d3ef18689e679142dd7d25eb95d4046",
     "voice": "bf_isabella",
     "accepted_input": "6569cb5fc7db20da04e65fc8a4a8bb6aac45fbcfb453643dd48e1d7fda9eb4e4"
   },
@@ -2185,7 +2185,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "20bde0761b52f01d4dbc8c2a3e113c48b52d46fec004fce1488d8e2d59b36080",
+    "sha256": "f52b196b2b115c0edaef59621b581a016d250d9f96c7e2f59bd92f17b5fcb47a",
     "voice": "bf_isabella",
     "accepted_input": "a1acaf131ddf826aa985f244d368c180af64486c17432c5de09e85409de9dda2"
   },
@@ -2572,7 +2572,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "2a70964684c9ac2cf342f4c059b0afc1b4c5a6f7f59033446d2682440351e422",
+    "sha256": "180172eec4392fd74c052d7f765baf7f5fefbaf79a344db978c1545a1a19eb6c",
     "voice": "af_sarah",
     "accepted_input": "05e60699f1ae0c0a0463db4e093277817c938fed824a9fd4e0b5f1101220758f"
   },
@@ -2581,7 +2581,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "4da2ed23dfa3253c9bf608dd9a425778fbeb51a124d8acb2349ee50bc9914ae8",
+    "sha256": "49318fc4d984430a6472142b2c57405cde919e41afbf7e94f078f41804488729",
     "voice": "af_sarah",
     "accepted_input": "63f7b7352139dcbb31cd5712b5ad65f0789aeda51e60e7601bc85f74b2431a8b"
   },
@@ -2590,7 +2590,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "89974d231d81650318cbd47aa65059d31bde818bdb481696cabe4b5a4f874422",
+    "sha256": "628b128745fd90f55e410616780067575a46601d3d02c1ef7d35af06c53fa27e",
     "voice": "af_sarah",
     "accepted_input": "b1ca2763362f90a0d325a51e719c6e7eb220e7f18d73ca9d0c12ea83e6fe3bd0"
   },
@@ -2599,7 +2599,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "ae2a374af180f5023f0bc30e0d6e6de680564151a6de9e2183d414189ccb4e2b",
+    "sha256": "7fbfa863ac83e634a86cc78b42b83b0a02a6e158d65a9ba7cf649699e383679e",
     "voice": "af_sarah",
     "accepted_input": "f8101d223a30d15bad8a8de0ecfbd04c7f8a510661a639a0d88fe4c75f5a5ead"
   },
@@ -2608,7 +2608,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "c079d3ca70b89c1fa5a7e33c788947fd8386821b390a3b814f6d8aebe530e231",
+    "sha256": "3eb7e69ce43c9bc72b5692eb168c4cc8ff7d667f6f357c530a35eebc0603d49c",
     "voice": "af_sarah",
     "accepted_input": "e8bdf03bca2215ae2c47d11efff29a96841cbb0b7a92164ab93d071082e56f2e"
   },
@@ -2617,7 +2617,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "fd81ea6a5895e451ee43df560587b54211d5c1ff8ff5cda7c521f93e4a5a5af3",
+    "sha256": "b7997d6a6fec16d819cbf5157f91319b1ddce1513dd5edca15e1bf465aa1667b",
     "voice": "af_sarah",
     "accepted_input": "a446efc3ed2b80f1788bf2361df75cf97e0ea6144d91341001340504e6d0a00b"
   },
@@ -2626,7 +2626,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "425dcb4e0813f6f6288613e5daee4db5fb82843620461f6057a146b0d77ffe64",
+    "sha256": "f396f46d4fb50198be857c494a0e2b04f00dffd5198914b536654b3b334b115f",
     "voice": "af_sarah",
     "accepted_input": "7a71268f21ddf9bffd87881c6fa361b08bfe2c8abe5b8e70aed10ebd21429fee"
   },
@@ -2635,7 +2635,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "dcb8d689271114ef1312b8904ee097a9a788f68902effaf6257a333d5e385460",
+    "sha256": "108457d842352bc606cb2ca2e3704bee97a9c63153486d417c7f63054876be55",
     "voice": "af_sarah",
     "accepted_input": "7772fd85cd14d6a834776e12252d53716fb1f883a6a2c3347a564b7590090229"
   },
@@ -2644,7 +2644,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "d7498205a2ec579d88f742c16c009d0695d352df3f00ede3cfc52ef281676d00",
+    "sha256": "6938bd61563139d6a42f48146ef18519ee831df667bc09d226465d48c6ee5074",
     "voice": "af_sarah",
     "accepted_input": "6d676a6cebdfbaaeccb4ea6192ea38740bfa2d784217d2fea8a6a8dd4c58d5fe"
   },
@@ -2653,7 +2653,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "aa62382d86f2dc2689a3009d7f627ee3b5013479a59fc8c2d3456d937ff0ed2c",
+    "sha256": "f551c6cb9ad8a07ac36934f92730e4f3e9522417ebe1de78a886acd154166abc",
     "voice": "af_sarah",
     "accepted_input": "e32af8cd6fd1b48068f53036ea67688102e44e39e327e6bfcb2d9e3010aec6a1"
   },
@@ -2662,7 +2662,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "11873001fc2317ffd6089ecf75070290e87fde470b4c512cd10b1ce4c3830440",
+    "sha256": "ffdc772cd36d48b2a6f3b5fdf3cb9be804f10b1aa5f3806c338aa747b773f436",
     "voice": "af_sarah",
     "accepted_input": "7fa47f6f1602c49d943bc5c2c1df4cd6779a490effbd1d723ec6e8a49392c852"
   },
@@ -2671,7 +2671,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "7fa169f97f15d214d786e05918e9d9d4dd0a01fb09d0d30b8ab409bca6162beb",
+    "sha256": "d9529c981a6aefb573b50a22c65a02a250dcd36114c902c7ba27c2b85d95cb34",
     "voice": "af_sarah",
     "accepted_input": "df17337cd8a4c7536f28286812dd4b2dee49b477627d1883be90626a489d9bb7"
   },
@@ -2779,8 +2779,8 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "7f5be94fac6ae7747d62d577ea0f52eeefdef1668026312d705489c3981eafe6",
-    "voice": "af_sarah",
+    "sha256": "34925ed90acd4122a15fbe4450bb2d173ea72a3b3e6f81742052b6909df1c8e3",
+    "voice": "af_heart",
     "accepted_input": "4ad436ad5d8722c13e9a8134bc1836f1688f7cfc1e3a73348f01a9021f1e5be3"
   },
   "en-US/dock-crocodile.mp3": {
@@ -2842,8 +2842,8 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "58422850f6c91274037425929bef44290bb8edbebfa0f05b3cd47b30915e3a97",
-    "voice": "af_sarah",
+    "sha256": "c9768d31e81878af5389c8eece8c284c57cd536f1e8777497704669b58fac9df",
+    "voice": "af_heart",
     "accepted_input": "276624d63b423c6d27284ae0c299462cff4ff7b2620728b28fdb84a9c531f8ba"
   },
   "en-US/dock-load.mp3": {
@@ -2878,7 +2878,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "fd3b462cb0a6e6f8fd2df911595a7ca246d52ed7b83f41980d79ebfa67f5db96",
+    "sha256": "27d4b46902981097bb16a203821f1b247a2b47f90eee698ec1662e1f73ea3970",
     "voice": "af_sarah",
     "accepted_input": "4cc110fa2d22d9662eddb6194c6eda85c00549db95aba0aa3819edb37f3ec8de"
   },
@@ -2887,8 +2887,8 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "4389801ab3c09a1a682c2247e69626dff0c9a5c700a4c9eb98f0312481e9f287",
-    "voice": "af_sarah",
+    "sha256": "e25062253b2fc9a1ecf8a3588e1fe985cc0540f8696849323dd080605463f579",
+    "voice": "af_heart",
     "accepted_input": "bd549d4bcb2479ee1d867b7573664dfe4e5f5371eecf956348578adc44abafb3"
   },
   "en-US/dock-thanks.mp3": {
@@ -2914,7 +2914,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "d5fcee6c06555d03e08acae2623d70842175259fc98415bc7f250ed120d31159",
+    "sha256": "4c7f7f189a65a9f964972080518ea016f13622336a9078f3b22c3e00cd8d359e",
     "voice": "af_sarah",
     "accepted_input": "9b5528d2da9ca98515bef9b87f8124af50674ae81b104c2557cfa4f5cd205ce1"
   },
@@ -2923,7 +2923,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "79e018702c550a2b62e86da470c081e00cbac59e543a635e6be399e56977f093",
+    "sha256": "e8456a12b645b3f9471f979e261c04dbfab4cc340bda3930ad1b8b3ae8f55721",
     "voice": "af_sarah",
     "accepted_input": "c3596e8983bdbb1f869e03fb6d7d8d1b322b974ea6e54e983b04dff06f82569d"
   },
@@ -2932,7 +2932,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "f5f2acd6c32dc6ff73369d253d2f1d641e9865022555f5207530016122a8c005",
+    "sha256": "9ddeb415dc84c8b644915e6bd2b9d6dc62eb2605604e56a3f2dda075774f03b5",
     "voice": "af_sarah",
     "accepted_input": "2bdb38381e7b3f256af6a0cb0206fcc4d81f26b84bb6e4df8999e2c504cc799b"
   },
@@ -2941,7 +2941,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "69266580f20c383a43c817e05d1e7025f19a68063fdfbe081bb9b8252b28e376",
+    "sha256": "69f0599db57605ee7d28c061df861d867e58b273a079e11443a033c8ffa767bb",
     "voice": "af_sarah",
     "accepted_input": "905f11a71e49719ce73266455971d92115376861b9c208af582daeba56d517d5"
   },
@@ -2950,7 +2950,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "2c8816f75c8d0b96a5eabcd3a64e0769daae49583582659294b5f0f98ce154ac",
+    "sha256": "41d33b7deab36ed21002282f6a33d3f6fb2cde5f373864fc0a477a042310dacb",
     "voice": "af_sarah",
     "accepted_input": "c4bc85ded0cc2d0c7c88713387d0aa7898a17bc7c6f21c177fb0e35648263c2f"
   },
@@ -2959,7 +2959,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "6e4b077cc30b0544d0da69b87d55553e1fd6b76667e78dac4d5e86bd478a4f05",
+    "sha256": "672b3bec16aea04d184969a69930ab889eecb69a5dab0731c83e27512ef49e14",
     "voice": "af_sarah",
     "accepted_input": "1eb204239b2a7bc5d6850a68832eeae04bbb360f33ac2896607c10383a8123e6"
   },
@@ -2968,7 +2968,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "cd992d4ba85e78575f97925ab473df9dab00629019fc7f0ff09a9e5b90ddfa4e",
+    "sha256": "334b1e8face829346cd6d4aadad8316918bceb1251d34732ba2d97250bfdf8bf",
     "voice": "af_sarah",
     "accepted_input": "e8c1a0a5ac87dfbe6013f1caf871042a5d4cf7d44e5d04c6637912ab3aec441c"
   },
@@ -2977,7 +2977,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "349d9e33d640afd354420e2abff7b14b5ebef6c9666342d99acb1fa9ba6db21e",
+    "sha256": "7a4ebc3e4b9bc9dab2d62381c58e90cb3e177ed374e12d7b660e97e861483572",
     "voice": "af_sarah",
     "accepted_input": "0a40ad85a312fd5340e88b167705d5d8b0d535f5f491b1b6ce73fcc2d4b35e60"
   },
@@ -2986,7 +2986,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "f6724f3d3d842d1822d35a55e221ae76903e6adf9f0eddcb5429d0b778c4a6aa",
+    "sha256": "8768577148d72e222a7a69bc88ecb032e79d8085a87f286d79d4a0012d3c8f8f",
     "voice": "af_sarah",
     "accepted_input": "c102d805d506ae3851d7d1bfe95de69bdf6c2e7efebd3cbaff91684e512cf048"
   },
@@ -2995,7 +2995,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "8caaf027cee14b58499d659411c50ff80c23d2da26663f525ed458f833dd7b61",
+    "sha256": "096764c017f90166cfcc8ded3cc24856f5258bd74244ab5482aacc3e2b889001",
     "voice": "af_sarah",
     "accepted_input": "3ceefd78b6e2672a0e3af32a25bb7adf40d58919ececdedfe4975159d00510cd"
   },
@@ -3004,7 +3004,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "a4a6f167c5ee164f4c218ab3733ba212746c4e2eeb845997e9eb02870013ac6f",
+    "sha256": "fd7e7be27def3c4c38ee0389d6e629030e477f93188091c6f730969e1d09b15a",
     "voice": "af_sarah",
     "accepted_input": "ea37958324e9bad54bfdac3ad6b2f5dce55e579dbe12bc08740e5a559d6706ae"
   },
@@ -3013,7 +3013,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "6e63e3585e4262721a738060588601b65a0b0985f5908129bc33a1656734fa1f",
+    "sha256": "357c13a1a19fa75bb7b01838fe64f85fcae27cf29cfd17a0a51a658697d648b8",
     "voice": "af_sarah",
     "accepted_input": "f9890e0eba2af09c277de82b5780ee96d140c5f2bc377846540f9e3d881c5994"
   },
@@ -3022,7 +3022,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "54284f003d0e01e452701cae03a1fb8cdcd6db5da58cef157e294f9fd881430b",
+    "sha256": "fc8e4eff075a8fcf08fccade46edbd2fe626f00219af130ec296181afcc61ddd",
     "voice": "af_sarah",
     "accepted_input": "6d0cb250123b30a1b73051e399362b0f5e1aba6097b7e907fb04285e2724e747"
   },
@@ -3031,7 +3031,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "7cae594d422286962eb8825fe4ac9de7fd5dca9730abaed0de08bf00207155b9",
+    "sha256": "58765dd25c83f6899bbc4cbfe501e78338cdd44c56421b11ee08fbf686003daf",
     "voice": "af_sarah",
     "accepted_input": "5b4292d2c73d9f3825ed200f68fffb82e90c57ad75c0d73615e6515038eef4fc"
   },
@@ -3040,7 +3040,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "514f6257f5bfbb41904510ebc63f8935536480ee9c93da5d9729dbc7185e9ac2",
+    "sha256": "5a56239b2d401717bc72d2ae986950b73154d56aa39c978337196d77613d98e6",
     "voice": "af_sarah",
     "accepted_input": "da00b810280524509af4be7429fdddcc23e26144b332e57889a5e531b165a9d9"
   },
@@ -3049,7 +3049,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "6030b407501f50903cfea552edc280e05aa38aad413fad4e0435449748f9f7f9",
+    "sha256": "8cbd9e769d2025fbfd821bc16e8e29c7310a77b79f327ed7f2a6524ea61d2b80",
     "voice": "af_sarah",
     "accepted_input": "de95bab747e1aa144cfa7139f34e58971f66e4283ba6f630319cd91a396604dd"
   },
@@ -3058,7 +3058,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "c64771edea26f842fbe5465bea371f4e1bcc3e08ccc2cf0d2c258f398c083333",
+    "sha256": "e2ca5449a35400c2d3f5f59094676e728bff73d7aa67828e970308567a0052ff",
     "voice": "af_sarah",
     "accepted_input": "b41ba55d2c9f5f4ae0915703187beef7c93787ea1b5f64ac6f82b86075768ea9"
   },
@@ -3067,7 +3067,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "0e7090d3328d13563e0a30bf24a696f1457e88e8fcf369aff624885bd2b88f9f",
+    "sha256": "c2ed0f8b26f6545057904920e0eaf58fbe15cd8bcf225846b781173bab6a34c2",
     "voice": "af_sarah",
     "accepted_input": "fac679790d512a8966688e9bf0e99099e46d77ce4ffab8396a09ad9500b61c7f"
   },
@@ -3076,7 +3076,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "b0b41699d6c73215577a5f20afdeacad5700b1a4544bae6e5281c377095e2d71",
+    "sha256": "93307cfcc39b003cc3da39308672bed9e383a9dbc11ccf42d969d52eda645b14",
     "voice": "af_sarah",
     "accepted_input": "1ab94f0327f1536ef67850641b0cd34e697a1d7b70975aad31884d4828dcd8c4"
   },
@@ -3085,7 +3085,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "b01841d4dcbe9b91a7fedce9ae9986828b8c6bd026d398a06eaa4f0e445e2c0c",
+    "sha256": "438e629b2ef37517f2ca884843b88694a4682667824e5cd87edc6805595ee073",
     "voice": "af_sarah",
     "accepted_input": "55066326e66cb624d52e7bd21f176b3b5de82ae53bb0f2f5382c1fc07b7fc583"
   },
@@ -3094,7 +3094,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "d12138ae3ad78abd057fc3bfb3b02da8984ffa401851429ca1c05fbc2711f395",
+    "sha256": "9313a61ee05d1fb72a8f90a465a7baaf7c4ba71b8d53886d49cb3d601fd1d62f",
     "voice": "af_sarah",
     "accepted_input": "a232b3198607ca457c96655a1c058fff193368daad3ac5ed98293e71bae6c68f"
   },
@@ -3103,7 +3103,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "f08a1fbc3b262c87138b6310e9b76a7999ee836f2629ed73d30381916a2cc5d1",
+    "sha256": "ab9170827135a03d5e0de9765d58075cd07534b63d82abca063d284b70612783",
     "voice": "af_sarah",
     "accepted_input": "df99c2020114d0f7c9305c5339f1f39f9ae4f2164a8ac707eca13f1683b17a15"
   },
@@ -3112,7 +3112,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "06c2456bcd6eba3b2ceef2d7dd1e124b8eab7577a4f40988ab32564dfa6af2a2",
+    "sha256": "ef8e1e14188b5f0c4b36d674c090a3611ea2ef72cd40773aa92af54e3d95bf39",
     "voice": "af_sarah",
     "accepted_input": "518ee0645625a23fc85cd5bcdb6dea9a67aa5116ee1a9935f825757fe404bb48"
   },
@@ -3121,7 +3121,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "69f71b20de4cc973a52bf23f5a4bd06cd7bae577b83c035735b543fb40d7399a",
+    "sha256": "7cca1da135cad5fbea02cadfaf99976268cb013638dbda7465c6d04f85c56426",
     "voice": "af_sarah",
     "accepted_input": "5a01632bf73a75e8ab42f29507e170951061f5e9be8373fa5bbdf3445da75c83"
   },
@@ -3130,7 +3130,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "bf65bbc8a485b218896c2792499d3cbc93daf2522e1dcbb27beac496a82d1ef0",
+    "sha256": "41cccf4a2b012fa5cb589cd7fbe0159bd651dbb84171d77977f42252dcc398a0",
     "voice": "af_sarah",
     "accepted_input": "0d82603cb5fbea13a1a2b1f315228965dbbe63b790359b8fdc08edbc871bec1a"
   },
@@ -3139,7 +3139,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "76495c87eebb9244cd435ba53ffd62026ca23cd6cc5735f89f1a4ab4f15c5508",
+    "sha256": "76588e5aeaf65ca0c0cf62cb7d95f7b4d7dfecde3fc0a26f8e20a8e1b11ff540",
     "voice": "af_sarah",
     "accepted_input": "30404f7feb2d87731b5954ad37e58d4cd9d6ebf5d55f60cff16f8d20004dbbf0"
   },
@@ -3148,7 +3148,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "f368cd6829c315eb37720b25fcb386e904507d8be916dcff9a01f53893fc305a",
+    "sha256": "e2c1dd3b0f7c194eed275528d5cb0bc65769ab1f7b208bf442195f83ae60603f",
     "voice": "af_sarah",
     "accepted_input": "946324a0442a4303bcd49a2a9d06f1f1b49c7c9d5214d61017e11f66883ac2f1"
   },
@@ -3157,7 +3157,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "3ef71fee001c5839f388980aa278e2be8988ec00134e11be2764e26293022273",
+    "sha256": "5333486c099f5f73239d929afe62740752f99725ffd135144d8336594204fea4",
     "voice": "af_sarah",
     "accepted_input": "f2c89689ab1444ef7d76ae5f1b7afe2db10c9c1574ca055283728b08298efea0"
   },
@@ -3166,7 +3166,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "79636d5c6b5615885f219cc488a4ce2d3c59df225c639de90127d64785c49522",
+    "sha256": "53cb8d5a89a3fac252fcd02b0e4ad2a5d4c205f0dcc7d6c179bd51fd3a1969e9",
     "voice": "af_sarah",
     "accepted_input": "376099b87af6f7e4f2c37db20fa4e49301b77624042494f8c65b2547771a8f64"
   },
@@ -3175,7 +3175,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "df79db68a3d463d80692e3dc4a89d7c6630fb1c11dacc9f5027a778f8a9ba051",
+    "sha256": "a6a7329eeccc4bbd851c4721bdbaabc58d80dc9803552932ef0a6ed48b5ebfc7",
     "voice": "af_sarah",
     "accepted_input": "dfd919df64b8f550061d45a0b6153e4d3689ea3263c92497777dbcda7403575f"
   },
@@ -3184,7 +3184,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "ac8d0f8f6265d19f831fae6c22947dcf0be6acb913301fcd9cb2710dc6a91275",
+    "sha256": "d38cb7a4b2a891d3f1b3dbe84cae083515bd91abedc5e8da67e8b091c95e7675",
     "voice": "af_sarah",
     "accepted_input": "329db58cae46feb9fec119b33017eea7d457ba81c7bb1d5ae079d504d98230f7"
   },
@@ -3193,7 +3193,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "20049c0406b6ca2bf3f9ece4affa36127ad72efaac2fb30a2dc7cf9c76ffe671",
+    "sha256": "a58da874b0fd072326f31ef9b944db01734a26b2fedf372f777a8cc60d3c9cc3",
     "voice": "af_sarah",
     "accepted_input": "19b802883167a1ab060c9eeeaaff84b1fcf86dd2b3877329dd237b94233abe20"
   },
@@ -3202,7 +3202,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "ca00970cf490531ccc205a6d00954e955e25b7bd81f52dba6ad4b3c14910d332",
+    "sha256": "ed68e35b0036a3993e26c3808bf0cb8b633c1f696ee07a140cd887bb94ca135a",
     "voice": "af_sarah",
     "accepted_input": "3e0dba36fa78cf21afab563e27b82842f53453e933f944f890a6975ce0aa6640"
   },
@@ -3211,7 +3211,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "d20fb11e0417ad67082a05b8a6dcaddc3c26a2ce5cd9163fe50b415a4534e069",
+    "sha256": "577e199f0fbb55a6aaac876ae1a573c44e3d7be5ae0b526ac8e01098ef072842",
     "voice": "af_sarah",
     "accepted_input": "db9b1ba4703c324a805ff33f9f48cefb6d696a396a61f2cce617ce3a38f047e3"
   },
@@ -3220,7 +3220,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "a586befca63932c6ac9ca3de393856fd137afc34c72b63852d23eb4ccc0833ae",
+    "sha256": "ef07f48a6bf1bef8b36b7e096e50f12f4b5caacd390a4e821783bcf711323b42",
     "voice": "af_sarah",
     "accepted_input": "45d5f7b566ad38448e2168729b91750f379fd3a2b9a12644f40ce86f7643bc9b"
   },
@@ -3229,7 +3229,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "f7678a6af44b4909ab262c0e4c0365667b067cecf7f73eea772508e5f28d0ce6",
+    "sha256": "906b2403f03b22803e8bb03b9cfcfd785e11c0f5ec8b1d9d3f2e5ded396b4b47",
     "voice": "af_sarah",
     "accepted_input": "e28539c959b1dc1073458ce2cfa7a881c1914adbf546959772f6805723e3d77d"
   },
@@ -3238,7 +3238,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "6697e4529d852f6e35528db7bc4972eec70e10e603f755ceec6056befda41110",
+    "sha256": "e5aa7f8575773f06e40b5ae7ff2f468bb287d869423659d318a17f7ae10862b9",
     "voice": "af_sarah",
     "accepted_input": "2c47e0bcd9dee0a0a3b2ec8bdb39eafd8eac4fb64ef7661dcff4b2c004bb7dce"
   },
@@ -3247,7 +3247,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "d7bcfb015b8a361d5d6bc630631bc43c4677fabfe12744855b42b3bedae3b7a1",
+    "sha256": "b18a47cae5bd6381107c36093ea90123798ec63f3b81e69df862ef301b68887b",
     "voice": "af_sarah",
     "accepted_input": "8f3250c44311e0fb633dad08d87bdcb55774582ee7ab51820c908fae20bd5b8d"
   },
@@ -3265,7 +3265,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "39c794cbe5fac0287a3676b466baf51b952a7413a423192ea3e37f9a8e0c5bc7",
+    "sha256": "5fdf65a5a44ce0b9fe5f9f188a16c06d12849f90307559cf228577a3ff7ea9f4",
     "voice": "af_sarah",
     "accepted_input": "39705ec9d75dae5826d2f8af0e590bd61c47ac23efda5d39d9f72ccc4a155416"
   },
@@ -3274,7 +3274,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "71cfa7279d68c38dee549f5cce053399820780bf674f368376ee1be73cfded81",
+    "sha256": "84c623b710d5ec95ff7776f1b9b281b0f8bdf274ac131e3170d41a1879a8fb2a",
     "voice": "af_sarah",
     "accepted_input": "bb23b6bc7a485f8195156714cc4bb676c93a233fb69f56ad8834770a17541422"
   },
@@ -3283,7 +3283,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "ab840191da7293f272fa6569f62824a51d4c3701094bc5dadb7a76af4ee4dc99",
+    "sha256": "6d6a96f47ee853d357e0619dd50574d29be7c4ec75c2d01d51c964dfac57c59f",
     "voice": "af_sarah",
     "accepted_input": "45492492b76bb0dfa541080a5c5aa7fa2dfd5ea691dda714fabe8ecf5d32baea"
   },
@@ -3292,7 +3292,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "47f1099b5395e20dd37d7312a8ff4dcd77225f30542ff6e78f5ab884634ac465",
+    "sha256": "c588f71ba61dcb81940a48c784f810a8f34235ca39ae5b82d8c318399384645e",
     "voice": "af_sarah",
     "accepted_input": "de7b5296dd77d08b14844b442217656efd4fd967cee19cae8be21948bb9e954f"
   },
@@ -3301,7 +3301,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "b27302cf45b7d0bd6583de1353e2a848c6ab8ae90ac8bc813b0554d92262c950",
+    "sha256": "f5784a1f5839fbe1a4fbfb3dc37eca8cee0a3837b8f34a6e98a57c973e9f1dc3",
     "voice": "af_sarah",
     "accepted_input": "f8c74e0f52bba534ff8491181b4dfffea6bcd1f649e75933eb931936cc133ccb"
   },
@@ -3310,7 +3310,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "960495cc247bd7d1fb84d6cf727a9f8c4eb5bffba4f63dcf5fb999aa97544030",
+    "sha256": "bbd94f78327c115c09ae6ee2a4e2c0e71b3d564d465c4f0b838ada3551fb35d2",
     "voice": "af_sarah",
     "accepted_input": "e88aace60711a51dcbc93f5c63589a68d20f7c449dfd7cf9774640de8e14bdb3"
   },
@@ -3319,7 +3319,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "bfeadcd961e52f74b1da7e8954c18e2537ab72914ba83165cf44d538053e5bd2",
+    "sha256": "18550969025994cd29a28f6bd98f978aad332ed3614185b4fcc69558498231ea",
     "voice": "af_sarah",
     "accepted_input": "6f95f6fb50b8a7f62349413b32ad856fd82fd3864aa24871224b17ba6f1e6200"
   },
@@ -3328,7 +3328,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "a840b4e7660c5d3f41ef9e538d83d85391057aefd74e78d99afd0a252680c494",
+    "sha256": "777257b737076d40d234b9844bf1a905de4c91aa67ab713a3ddf5bd9f8bf66de",
     "voice": "af_sarah",
     "accepted_input": "76acba6bc3ce24c6fb744f5e5bc670c29abcadc7775873739940309141e912c6"
   },
@@ -3337,7 +3337,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "168f415ac07299e24beac0e169c10e49eac730ddd92916249633c80719727d40",
+    "sha256": "44bf6639d1f31e7c51e211cef6ba96741aacc130c552bc3441dc498332b99dba",
     "voice": "af_sarah",
     "accepted_input": "06576924d332ea94427e6efa90b00de7eb51d6aaea7a86f0fee7d187a0aa5851"
   },
@@ -3346,7 +3346,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "3719d2dcdf9a7ac30e0cc8aa3e4ccb749ddcf0ff301d1c9df454f59515ea5a37",
+    "sha256": "360bd1e992beaeffa66e70a7e62ca574f9b66b7a7f1ab42e3eb09f76f6ecfcd1",
     "voice": "af_sarah",
     "accepted_input": "525608689be05716eb1d019d1850f2c08713305f1853502cf55c45e221d44c01"
   },
@@ -3355,7 +3355,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "ca98d041b114dae0e941ccb8b0ed56cd9c5f38a179ac035d43bf17e359875c81",
+    "sha256": "d41a4f57fc5d33f7a7301f50a89cd23f685a559502e81e4ae05627dc5a47176f",
     "voice": "af_sarah",
     "accepted_input": "80d538f1e18f0e611e724468d748372d36b33ac4dfd61716c5873e9e26cd8413"
   },
@@ -3364,7 +3364,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "22d442e9b91adbc7a6dabb9162aa69aa7484fdf8cd7bd0d0f49f4f96ece52295",
+    "sha256": "b14f6373aada8e0a72f1e933a2a71bd37b646f58cbbc51e7215e201a3efed99e",
     "voice": "af_sarah",
     "accepted_input": "357bc8ddf85fde474caf9c03c623554fead5987ef1b822897cce05fb72fa4cb0"
   },
@@ -3373,7 +3373,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "7bff44c5020295a129816045f68cfa64d81e6f30a992af5fd653427c9e323c68",
+    "sha256": "ea406c9360a625e2f6769dee18777aa2c79bc69b1ae3ada0b04728f54df6b32c",
     "voice": "af_sarah",
     "accepted_input": "07581b4d9220e72dde72d8ae4bced87280dde564be24c26da8f3b551245e698f"
   },
@@ -3382,7 +3382,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "031f2b4b44f2c5b304b8df3619b895e3307608adc426f0d724716b566107aa1a",
+    "sha256": "41902c2f0fda26e74db98628c3623f2182dc43fb5327956d62285d58b5a4c1be",
     "voice": "af_sarah",
     "accepted_input": "ead8af0945a0a0cbd098456c738abc4847df6d90290e873c654da298332aa5b6"
   },
@@ -3391,7 +3391,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "0bb8379d30eecc0e7daf5c5229b8389f0e9ad8102cf973b4ac81f07f8cfa7175",
+    "sha256": "f34b1d69fa615d43320e44d4bbcae98454dfba4b46ecc8f794c13c67c61b78da",
     "voice": "af_sarah",
     "accepted_input": "31a6b65b5b0756d34e066f7cbab74bdf5be3f8451a64a086355ce0af9c271dba"
   },
@@ -3400,7 +3400,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "dd3a31da06d829c0c840cca8b8efd950e1f05167a934e81192a5df651abe7bd6",
+    "sha256": "8d38220b2e71dd5611414455225a2f5b2eafa6bc533b97179b5d44e3b51f287f",
     "voice": "af_sarah",
     "accepted_input": "95fb5c00888c6edf1e46bad76dc207279a6261e08983dab508cfe01dce17798e"
   },
@@ -3409,7 +3409,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "be45f4e2bbeebf897f5add83cf141b86c1d700a282046359405a4efc3ddba4e8",
+    "sha256": "94434a93cd0784f525abc7865cbb499bdf9d6c46e91e84b8b22cda7c8d3b6de7",
     "voice": "af_sarah",
     "accepted_input": "14ad79e92ef6d9acc2b66410f0fa44e6fe53373281d9211a161d6d66620edc14"
   },
@@ -3418,7 +3418,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "863865ed3da22f570ceeeee0d0408b2f4a17d4bfa2ba8d140212101d0a6bf7d1",
+    "sha256": "0ad90efc9e6d4625c7ee12a2f4064f91897a492aa836d8b7a464b4719d61c3fd",
     "voice": "af_sarah",
     "accepted_input": "aaeb64ad969b5997cdb013df0216c65bf5b6e188c7924a4963c1df1c4b92deec"
   },
@@ -3427,7 +3427,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "ce318b3ae6e025e70030a942488058dec4c5ba2661c99dda8e8fb0f3ba71660d",
+    "sha256": "d950fd163ee2e00f28d685ddccbf5656a4123f7c4ef98c9413232569d4bc62ac",
     "voice": "af_sarah",
     "accepted_input": "d93e7c2eac8aad740cc5937d0c9b18d2d5b717abae2b0e277f02e42e392d1ef1"
   },
@@ -3436,7 +3436,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "533289d358fb3e2bc6cc8ca5636cea65e99697efc2832d7379adb73f611bf256",
+    "sha256": "1095289ca34a4df5263c670e152a9e7391e3a4774123775d144586d81f678bff",
     "voice": "af_sarah",
     "accepted_input": "5579b70e603278a094a0d4e3a63b4d9867265f22674d3c7cdbaf032a161e87dd"
   },
@@ -3445,7 +3445,7 @@
     "model": "kokoro-multi-lang-v1_0",
     "provider": "kokoro",
     "role": "narrator_en",
-    "sha256": "703530b4779036121915fdbe0c238265bebbfefec8420d766349c10ae5a64215",
+    "sha256": "da4356f43ff37b5364f77abd5b17327f9655bb023ea9255f60d14e5bc280b318",
     "voice": "af_sarah",
     "accepted_input": "675c95bbe4c14a23d30d8de6fae6e69aedcf1b18bdf22da631bf4f38b99a8421"
   },
