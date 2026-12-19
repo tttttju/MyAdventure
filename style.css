@@ -1117,23 +1117,128 @@ h1 {
 }
 .vessel {
   width: clamp(84px, 12%, 235px);
-  filter: drop-shadow(0 6px 5px #153b3c70);
+  filter: none;
+}
+.vessel::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 14%;
+  bottom: -4%;
+  height: 18%;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      #10373499 0%,
+      #1645405e 46%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse at 28% 72%,
+      #ede4b880 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 74% 68%,
+      #ede4b86e 0%,
+      transparent 46%
+    );
+}
+.vessel .hull {
+  filter: drop-shadow(0 1px 1px #143c3866);
 }
 .onboard-cat {
   width: 19%;
   right: 14%;
-  bottom: 28%;
+  bottom: 24%;
+  filter: drop-shadow(0 2px 1px #24190d7a);
 }
 #postie {
   width: 18%;
   right: 35%;
-  bottom: 28%;
+  bottom: 25%;
+  filter: drop-shadow(0 2px 1px #24190d7a);
 }
 #cargoDot {
   width: 20%;
   right: -2%;
-  bottom: 27%;
-  filter: drop-shadow(0 0 6px #ffe694aa);
+  bottom: 26%;
+  filter: drop-shadow(0 2px 2px #24190d66);
+}
+/* V2: Calibrate map footbridge abutments and water contact in landscape and portrait. */
+.place {
+  z-index: 2;
+}
+.bridge {
+  z-index: 1;
+  left: 62.4%;
+  top: 33.2%;
+  width: 12.2%;
+  transform: rotate(-13deg);
+  filter: none;
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .bridge {
+    left: 63.2%;
+    top: 29%;
+    width: 10%;
+    transform: rotate(-11deg);
+  }
+}
+.bridge img {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 1px #153c3666);
+}
+.bridge::before,
+.bridge::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+/* Softly feathered under-arch water reflection + left bank stone abutment (no box clip). */
+.bridge::before {
+  left: -14%;
+  right: -10%;
+  bottom: -18%;
+  height: 62%;
+  background:
+    radial-gradient(
+      ellipse 22% 24% at 22% 54%,
+      #5d644c 0%,
+      #3f4e3c99 48%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 38% 28% at 58% 60%,
+      #143b346e 0%,
+      #16443d30 50%,
+      transparent 76%
+    );
+}
+/* Right bank abutment stones & soft shoreline shadow. */
+.bridge::after {
+  right: -18%;
+  top: 22%;
+  width: 44%;
+  height: 44%;
+  background: radial-gradient(
+    ellipse 46% 36% at 52% 54%,
+    #5f654d 0%,
+    #3f4e3c88 46%,
+    transparent 74%
+  );
+}
+@media (orientation: portrait) {
+  .bridge {
+    left: 58.2%;
+    top: 29.8%;
+    width: 15.2%;
+    transform: rotate(3deg);
+  }
 }
 .world:not(.in-crossing):not(.in-cove) .vessel > img {
   animation: boatFloat 3.4s ease-in-out infinite;
