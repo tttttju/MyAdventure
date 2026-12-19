@@ -95,6 +95,27 @@ function preloadFor(quest){
  for(const person of quest.residents) new Image().src = residentsMap()[person]?.art || 'assets/art/' + person + '.webp';
 }
 const sfx = name => window.GameSFX?.play(name);
+const scaffoldOn = () => state.englishLevel !== 'basic';
+const guideLang = () => scaffoldOn() ? 'zh' : 'guide';
+function firstTimeAuto(phase){
+ if(!scaffoldOn()) return false;
+ if(state.memories.some(row => row.type === 'auto_guide' && row.phase === phase)) return false;
+ event('auto_guide', {phase});
+ store();
+ return true;
+}
+function markLoadOperationHelp(){
+ if(!state.operationHelp) state.operationHelp = {};
+ if(state.sender) state.operationHelp[state.sender] = true;
+}
+function saySequence(keys, done){
+ const queue = [...keys].filter(Boolean);
+ (function next(){
+  const key = queue.shift();
+  if(!key) return done?.();
+  say(key, null, next);
+ })();
+}
 function say(key, failed, finished, rate = 1){
  GameAudio.play(key, () => {
   failed?.(); note = '声音未能播放。请检查扬声器后重听。'; store(); render();
@@ -105,7 +126,7 @@ function requestVoice(person, mismatch = false){
  if(combo()) return activeQuest().voices.messages[person][request];
  return person + '-' + request + (mismatch ? '' : '-' + state.item);
 }
-function phaseVoice(language){
+function phaseVoice(language = guideLang()){
  const q = activeQuest();
  if(state.phase === 'mail' && q.voices?.mail && q.residents.every(available)) return language === 'zh' ? q.voices.zhMail : q.voices.mail;
  if(combo() && state.phase === 'load') return language === 'zh' ? q.voices.zhLoad : q.voices.load;
@@ -113,7 +134,65 @@ function phaseVoice(language){
  if(q.mode === 'fixed_parcel' && state.phase === 'thanks' && language === 'guide') return q.voices.thanks;
  return language + '-' + guideKey();
 }
-function playLetter(person, repeat = false, resume = false, rate = 1){
+function sayDefaultGuidance(){
+ const phase = state.phase, zero = scaffoldOn();
+ if(phase === 'route'){
+  if(zero){ firstTimeAuto('route'); saySequence(['zh-route', 'where']); }
+  else say('where');
+  return;
+ }
+ const first = zero && firstTimeAuto(phase);
+ if(phase === 'load' && zero) markLoadOperationHelp();
+ if(phase === 'thanks' && activeQuest().mode === 'fixed_parcel'){
+  const thanks = activeQuest().voices.thanks;
+  if(first) saySequence(['zh-thanks', thanks]); else say(thanks);
+  return;
+ }
+ if(!zero){ say(phaseVoice('guide')); return; }
+ if(first){
+  const zh = phaseVoice('zh'), en = phaseVoice('guide');
+  if(zh === en) say(zh); else saySequence([zh, en]);
+  return;
+ }
+ say(phaseVoice('zh'));
+}
+function sayIntroGuidance(){
+ const q = activeQuest();
+ const intro = q.voices.intro[state.reviewPerson];
+ if(scaffoldOn() && firstTimeAuto('intro')) saySequence([q.voices.zh.approach, intro]);
+ else say(intro);
+}
+function sayCoveGuidance(){
+ const q = activeQuest();
+ if(!scaffoldOn()){ say(q.voices.guide.approach); return; }
+ if(state.cove) state.cove.operationHelp = true;
+ if(firstTimeAuto('cove')) saySequence([q.voices.zh.approach, q.voices.guide.approach]);
+ else say(q.voices.zh.approach);
+}
+function sayCrossingGuide(key){
+ if(scaffoldOn() && (key === 'shore' || key === 'under')){ say('zh-' + key); return; }
+ say('guide-' + key);
+}
+function sayMismatchFlow(request){
+ if(scaffoldOn()){
+  if(firstTimeAuto('mismatch')) saySequence(['zh-mismatch', request]);
+  else saySequence([request, 'zh-mismatch']);
+  return;
+ }
+ saySequence([request, 'guide-mismatch']);
+}
+// Resident thanks stay in English. Only Tangtang's follow-up guidance follows the level.
+function sayThanksFlow(residentVoice, followGuide = false, contentAfter = null){
+ if(scaffoldOn()){
+  if(firstTimeAuto('thanks')){ saySequence(['zh-thanks', residentVoice, contentAfter]); return; }
+  if(followGuide){ saySequence([residentVoice, contentAfter || 'zh-thanks']); return; }
+  say(residentVoice); return;
+ }
+ if(contentAfter){ saySequence([residentVoice, contentAfter]); return; }
+ if(followGuide){ saySequence([residentVoice, 'guide-thanks']); return; }
+ say(residentVoice);
+}
+function playLetter(person, repeat = false, resume = false, rate = 1, skipGuide = false){
  state.sender = person;
  state.played ??= {};
  if(!resume && (repeat || state.played[person])) state.help[person] = Math.max(1, state.help[person] || 0);
@@ -124,7 +203,7 @@ function playLetter(person, repeat = false, resume = false, rate = 1){
  say(requestVoice(person), () => { state.playbackFailed[person] = true; }, () => {
   if(state.questId === quest && state.requests[person] === request){
    state.heard[person] = true; store();
-   if(state.phase === 'load') say(phaseVoice('guide'));
+   if(state.phase === 'load' && !skipGuide) sayDefaultGuidance();
   }
  }, rate);
 }
@@ -145,6 +224,12 @@ const tangtangPoses = {
   {rotate:'0deg', translate:'0 0'},
   {rotate:'12deg', translate:'0 9%', offset:0.45},
   {rotate:'0deg', translate:'0 0'}
+ ],
+ idle: [
+  {rotate:'0deg', translate:'0 0'},
+  {rotate:'-5deg', translate:'0 -4%', offset:0.35},
+  {rotate:'4deg', translate:'0 1%', offset:0.7},
+  {rotate:'0deg', translate:'0 0'}
  ]
 };
 const companions = document.querySelectorAll('#partner img, .onboard-cat');
@@ -157,19 +242,55 @@ function stopGesture(){
  }
 }
 reduceMotion.addEventListener('change', stopGesture);
-function gesture(event){
+function gesture(event, duration = 480){
  stopGesture();
  if(reduceMotion.matches) return;
  for(const image of companions){
-  image.animate(tangtangPoses[event], {id:'tangtang', duration:480, easing:'ease-in-out'});
+  image.animate(tangtangPoses[event], {id:'tangtang', duration, easing:'ease-in-out'});
  }
 }
 
+const IDLE_HELP_MS = 9000;
+let idleTimer = 0;
+function idleHelpAllowed(){
+ if(!scaffoldOn() || state.phase === 'complete' || document.hidden) return false;
+ return !$('dialog').open;
+}
+function clearIdleHint(){
+ clearTimeout(idleTimer); idleTimer = 0;
+ $('help').classList.remove('idle-hint');
+}
+function armIdleHelp(delay = IDLE_HELP_MS){
+ clearTimeout(idleTimer); idleTimer = 0;
+ if(!idleHelpAllowed()) return;
+ idleTimer = setTimeout(runIdleHelp, delay);
+}
+function runIdleHelp(){
+ idleTimer = 0;
+ if(!idleHelpAllowed()) return;
+ if(GameAudio.current){ armIdleHelp(1500); return; }
+ $('help').classList.add('idle-hint');
+ gesture('idle', 1400);
+}
+// Any tap or key resets the quiet help timer; switching to English-first clears the hint.
+function noteActivity(){
+ $('help').classList.remove('idle-hint');
+ if(!idleHelpAllowed()){ clearTimeout(idleTimer); idleTimer = 0; return; }
+ armIdleHelp();
+}
 function selectLetter(person){
  if(!available(person)) return;
  if(combo() && state.sender !== person) state.cargo = null;
  sfx('letter');
- state.phase = 'load'; playLetter(person); note = ''; update();
+ state.phase = 'load'; state.sender = person; note = '';
+ const first = scaffoldOn() && firstTimeAuto('load');
+ if(first) markLoadOperationHelp();
+ update();
+ if(first){
+  say('zh-load', null, () => {
+   if(state.phase === 'load' && state.sender === person) playLetter(person, false, false, 1, true);
+  });
+ } else playLetter(person);
  gesture('letter');
 }
 function activeRunId(questId){
@@ -230,7 +351,7 @@ function sail(){
  const pending = peopleList().filter(available);
  state.phase = 'route'; note = '';
  if(pending.length === 1){ depart(pending[0], 'only_route'); return; }
- say('where'); update();
+ sayDefaultGuidance(); update();
 }
 function depart(person, method){
  if(!available(person) || !state.cargo) return;
@@ -252,16 +373,17 @@ function depart(person, method){
  event('depart', {cargo: state.cargo, destination: person, method});
  sfx('sail');
  state.dest = person; state.phase = 'bridge'; state.crossing = Crossing.initial();
- note = ''; update(); say('guide-bridge');
+ note = ''; update(); sayDefaultGuidance();
 }
-function arrive(){ state.phase = 'deliver'; state.crossing = null; note = ''; update(); say('guide-deliver'); }
+function arrive(){ state.phase = 'deliver'; state.crossing = null; note = ''; update(); sayDefaultGuidance(); }
 function deliver(){
  if(state.phase !== 'deliver') return;
  const p = state.dest;
  if(state.requests[p] !== state.cargo || (activeQuest().uniqueOrders && p !== state.sender)){
   sfx('mismatch');
   state.phase = 'mismatch'; state.corrected[activeQuest().uniqueOrders ? state.sender : p] = true; event('wrong_delivery', {person: p});
-  say(requestVoice(activeQuest().uniqueOrders ? state.sender : p, true), null, () => say('guide-mismatch')); update(); return;
+  const voicePerson = activeQuest().uniqueOrders ? state.sender : p;
+  sayMismatchFlow(requestVoice(voicePerson, true)); update(); return;
  }
  const goods = combo() ? candidate(state.cargo) : {item:state.item, color:state.cargo};
  const runId = activeRunId(state.questId);
@@ -274,11 +396,11 @@ function deliver(){
  void $('world').offsetWidth;
  $('world').classList.add('just-delivered');
  if(q.mode === 'fixed_parcel'){
-  state.birdInvited = true; finishQuest(); update(); say(q.voices.thanks); return;
+  state.birdInvited = true; finishQuest(); update(); sayThanksFlow(q.voices.thanks); return;
  }
  if(combo()){
   if(!q.residents.some(available)) finishQuest();
-  update(); say(q.voices.thanks[p]); return;
+  update(); sayThanksFlow(q.voices.thanks[p]); return;
  }
  if(q.lightsHouses){
   if(!state.lit.includes(p)) state.lit.push(p);
@@ -289,7 +411,7 @@ function deliver(){
   state.hatColor = state.requests[p];
  }
  const finalLamp = q.lightsHouses && state.lit.length === q.residents.length;
- say(p + '-thanks', null, () => say(finalLamp ? coveQuest().voices.night : 'guide-thanks'));
+ sayThanksFlow(p + '-thanks', true, finalLamp ? coveQuest().voices.night : null);
  update();
  // Only a live delivery pauses on both windows. Restored trips open on the sail.
  if(finalLamp && !matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -306,7 +428,7 @@ function advanceDelivery(){
   state.crossing = Crossing.initial();
   event('depart', {cargo:state.cargo, destination:state.dest, method:'only_route'});
  }
- note = ''; update(); say(phaseVoice('guide'));
+ note = ''; update(); sayDefaultGuidance();
 }
 function startDailyReview(){
  const diag = Assessment.diagnoseErrors(state.observations);
@@ -320,7 +442,7 @@ function startDailyReview(){
  note = focusWords.length ? 'Daily Post focus: ' + focusWords.join(', ') :
   challenge ? 'Daily Post: four choices!' : 'Daily Post is ready!';
  update();
- say(phaseVoice('guide'));
+ sayDefaultGuidance();
 }
 // Replay the finished mailbag with fresh requests; the journal and the first-choice
 // evidence for this quest are kept, so replay trials add no duplicate observation.
@@ -332,7 +454,7 @@ function replayBag(){
  if(!next) return;
  preloadFor(quest);
  state = next;
- note = ''; update(); say(phaseVoice('guide'));
+ note = ''; update(); sayDefaultGuidance();
 }
 function finishQuest(){
  if(!state.completedQuests.includes(state.questId)) state.completedQuests.push(state.questId);
@@ -346,7 +468,7 @@ function home(){
  if(q.mode === 'review_single' && state.reviewDone && coveQuest()){ introduceFrog(); return; }
  const questDone = q.mode === 'combo_delivery' ? !q.residents.some(available) : state.completedQuests.includes(q.id);
  state.phase = questDone ? 'complete' : 'mail';
- state.dest = null; state.sender = null; state.cargo = null; state.speechHelp = 0; note = ''; update(); say(phaseVoice('guide'));
+ state.dest = null; state.sender = null; state.cargo = null; state.speechHelp = 0; note = ''; update(); sayDefaultGuidance();
 }
 function review(){
  const reviewQuest = questByMode('review_single');
@@ -365,7 +487,7 @@ function review(){
  state.phase = 'mail';
  state.help = GameState.emptyHelp(questData);
  state.heard = {}; state.played = {}; state.exposed = {}; state.corrected = {};
- state.sender = null; state.dest = null; state.cargo = null; note = ''; update(); say('guide-mail');
+ state.sender = null; state.dest = null; state.cargo = null; note = ''; update(); sayDefaultGuidance();
 }
 function introduceFrog(){
  const quest = coveQuest();
@@ -375,13 +497,13 @@ function introduceFrog(){
  state.hatColor = hat?.color || state.hatColor || state.requests[state.reviewPerson];
  unlock(quest); state.questId = quest.id; state.item = quest.item; state.phase = 'intro';
  state.dest = state.sender = state.cargo = null;
- note = ''; update(); say(quest.voices.intro[state.reviewPerson]);
+ note = ''; update(); sayIntroGuidance();
 }
 
 function enterCove(){
  if(state.phase !== 'intro') return;
  if(!state.cove) state.cove = GameState.newCove(activeQuest(), ReedCove.initial(), preview ? 'red' : undefined);
- state.phase = 'cove'; note = ''; update(); say(activeQuest().voices.guide.approach);
+ state.phase = 'cove'; note = ''; update(); sayCoveGuidance();
 }
 
 function playFrog(){
@@ -420,7 +542,7 @@ function confirmReturn(id){
   gesture('thanks');
   c.returned = true; event('bag_returned', {questId:state.questId, id});
   $('answerHint').hidden = true;
-  say('guide-thanks');
+  say(scaffoldOn() ? 'zh-thanks' : 'guide-thanks');
  } else {
   sfx('mismatch');
  }
@@ -458,7 +580,9 @@ function syncCove(){
     event('cove_pickup', {questId:state.questId, id:scene.heldId});
     if(firstPickup && !audio){
      c.operationHelp = true;
-     say(activeQuest().voices.guide.return);
+     const q = activeQuest();
+     if(scaffoldOn()) saySequence([q.voices.zh.return, q.voices.guide.return]);
+     else say(q.voices.guide.return);
     }
    }
    (pickedUp || !walking) ? storeNow() : storeSoon();
@@ -480,6 +604,7 @@ function action(label, fn, classes = '', content = null){
  el.onclick = fn; return el;
 }
 function actionZh(label){
+ if(!scaffoldOn()) return '';
  const ui = questData.ui || {};
  if(ui.actions?.[label]) return ui.actions[label];
  for(const [prefix, template] of Object.entries(ui.patterns || {})){
@@ -593,9 +718,10 @@ function phaseCopy(){
 }
 function renderPhaseCopy(){
  const [speaker, title, prompt, promptZh] = phaseCopy();
+ const showZh = scaffoldOn() && promptZh;
  $('speaker').textContent = speaker; $('heading').textContent = title; $('prompt').textContent = prompt;
- $('promptZh').textContent = promptZh || '';
- $('promptZh').hidden = !promptZh;
+ $('promptZh').textContent = showZh || '';
+ $('promptZh').hidden = !showZh;
 }
 function render(){
  renderPhaseCopy();
@@ -630,7 +756,7 @@ function render(){
    cargoImage:combo() || activeQuest().mode === 'fixed_parcel' ? $('cargoDot') : null,
    save: store, hasStamp: () => state.stamp, arrive, stamp: collect,
    path: way => { event('bridge', {path: way === 'wheel' ? 'shore' : 'boat'}); store(); },
-   guide: key => { render(); say('guide-' + key); }
+   guide: key => { render(); sayCrossingGuide(key); }
   });
  } else Crossing.close();
  const positions = {home:[38,83], bridge:[44,60], under:[52,56]};
@@ -752,6 +878,7 @@ function render(){
   if(activeQuest().lightsHouses && (!state.postDay || state.postDay < GameState.dateKey())) choose('Open new mail', review, 'primary');
   choose('Journal', journal); choose('Play again', restartDialog);
  }
+ noteActivity();
 }
 function renderStoryArt(){
  const q = coveQuest();
@@ -857,6 +984,15 @@ function openAdultPanel(){
   availablePeople: () => peopleList().filter(available),
   accentNames:GameAudio.accentNames, availableAccents:GameAudio.availableAccents,
   currentAccent:GameAudio.accent, setAccent:GameAudio.setAccent,
+  englishLevel: () => state.englishLevel,
+  setEnglishLevel: level => {
+   const next = level === 'basic' ? 'basic' : 'zero';
+   if(state.englishLevel === next) return;
+   stopSound();
+   state.englishLevel = next;
+   note = next === 'zero' ? '已切换到零基础档：中文脚手架已开启。' : '已切换到简单问答档：以英文为主。';
+   update();
+  },
   dateKey: GameState.dateKey,
   startDailyReview: state.phase === 'complete' ? startDailyReview : null,
   coplayMode: () => coplayMode,
@@ -916,6 +1052,11 @@ fullscreen.onclick = async () => {
  }
 };
 document.addEventListener('fullscreenchange', syncFullscreen);
+document.addEventListener('pointerdown', noteActivity, true);
+document.addEventListener('keydown', noteActivity, true);
+document.addEventListener('visibilitychange', () => {
+ if(document.hidden) clearIdleHint(); else noteActivity();
+});
 $('journal').onclick = journal; $('partner').onclick = hint; $('help').onclick = hint; $('adult').onclick = openAdultPanel;
 $('pause').onclick = () => {
  stopSound();
@@ -924,7 +1065,7 @@ $('pause').onclick = () => {
  ]);
 };
 $('dialog').querySelector('.close').onclick = () => $('dialog').close();
-$('dialog').onclose = () => ParentPanel.close();
+$('dialog').onclose = () => { ParentPanel.close(); noteActivity(); };
 document.querySelectorAll('[data-place]').forEach(el => el.onclick = () => {
  const p = el.dataset.place;
  if(p !== 'home' && state.phase === 'route' && available(p)){ depart(p, 'gesture'); return; }
@@ -941,15 +1082,18 @@ if(state.phase === 'route' && peopleList().filter(available).length === 1){
 
 function playCurrentPhase(){
  if(state.phase === 'load'){
-  if(combo() && state.heard[state.sender]) say(phaseVoice('guide'));
+  if(combo() && state.heard[state.sender]) sayDefaultGuidance();
   else playLetter(state.sender, false, combo());
  }
- else if(state.phase === 'route') say('where');
- else if(state.phase === 'intro') say(activeQuest().voices.intro[state.reviewPerson]);
- else if(state.phase === 'cove') say(state.cove.returned ? 'guide-thanks' : activeQuest().voices.guide.approach);
+ else if(state.phase === 'route') sayDefaultGuidance();
+ else if(state.phase === 'intro') sayIntroGuidance();
+ else if(state.phase === 'cove'){
+  if(state.cove.returned) say(scaffoldOn() ? 'zh-thanks' : 'guide-thanks');
+  else sayCoveGuidance();
+ }
  else if(state.phase === 'strap') say(coveQuest().voices.peek);
  else if(state.phase === 'invitation') say(coveQuest().voices.reveal);
- else say(phaseVoice('guide'));
+ else sayDefaultGuidance();
 }
 
 function inviteCopy(){
@@ -964,6 +1108,7 @@ function inviteCopy(){
 }
 // Text-first voice: while the clip is pending, GameAudio finishes immediately and the invitation stays readable.
 function playInviteVoice(done){
+ if(!scaffoldOn()){ done?.(); return; }
  const {voice} = inviteCopy();
  if(!voice){ done?.(); return; }
  GameAudio.play(voice, () => done?.(), () => { inviteSpoken = true; done?.(); });
@@ -973,8 +1118,16 @@ function startFromInvite(){
  playInviteVoice(playCurrentPhase);
 }
 function openInviteDialog(){
- const invite = inviteCopy();
  const previewNote = preview ? ((preview === 'reed-cove' ? '芦苇湾试玩' : activeQuest().name) + ' · 进度保存在本标签页。') : '';
+ if(!scaffoldOn()){
+  show('Moonlight Post', previewNote, [action('Play', () => {
+   $('dialog').close();
+   playCurrentPhase();
+  }, 'primary start-trip', '<span aria-hidden="true">▶</span> Play')]);
+  $('dialogBody').querySelector('.start-trip')?.focus();
+  return;
+ }
+ const invite = inviteCopy();
  const body = [invite.body, previewNote && {text: previewNote, className: 'invite-preview'}].filter(Boolean);
  show(invite.title, body, [action('Play', () => {
   $('dialog').close();

@@ -47,6 +47,7 @@
    : [firstQuest.colors[0], firstQuest.colors[1]];
   return {
    version: 3, questId: firstQuest.id, phase: 'mail', requests, order,
+   englishLevel: 'zero',
    sender: null, dest: null, cargo: null, help: emptyHelp(questData),
    heard: {}, exposed: {}, corrected: {}, speechHelp: 0,
    item: firstQuest.item, lit: [], stamp: false, memories: [], observations: [], commitments: {},
@@ -160,7 +161,9 @@
    if(cove) base.completedQuests.push(cove.id);
   }
   base.unlockedResidents = [...new Set([...base.unlockedResidents, ...quest.residents])];
-  if(saved.version === 3) return {...base, ...saved, questId:quest.id, item:quest.item};
+  // Saves from before the scaffold setting default to the English-first level.
+  const englishLevel = saved.englishLevel === 'zero' || saved.englishLevel === 'basic' ? saved.englishLevel : 'basic';
+  if(saved.version === 3) return {...base, ...saved, englishLevel, questId:quest.id, item:quest.item};
   const firstQuest = startQuest(questData);
   const mappedRequests = {};
   for(const [k, v] of Object.entries(saved.requests)) mappedRequests[migrateResident(k)] = v;
@@ -187,6 +190,7 @@
    ...base,
    ...saved,
    version: 3,
+   englishLevel,
    item: quest.item,
    questId: quest.id,
    requests: mappedRequests,

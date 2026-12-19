@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const {fresh, activeQuest, migrateSaved} = require('../src/state.js');
+const {fresh, activeQuest, migrateSaved, newTrip, startDelivery} = require('../src/state.js');
 const quests = require('../data/quests.json');
 const fixtures = require('./fixtures/river-saves.json');
 const resume = save => migrateSaved(save, quests);
@@ -13,6 +13,14 @@ assert.deepEqual(second.memories[0], {type:'delivery', person:'duck', item:'lamp
 assert.equal(second.commitments['lamp-duck'].color, 'red');
 assert.equal(resume(fixtures.v3).strapSeen, false);
 assert.equal(resume(fixtures.v3).postDay, '2020-01-01');
+// The scaffold level defaults to zero for new trips and English-first for old saves.
+assert.equal(fresh(quests).englishLevel, 'zero');
+assert.equal(newTrip(quests, 'reed-cove').englishLevel, 'zero');
+assert.equal(resume(fresh(quests)).englishLevel, 'zero');
+assert.equal(resume({...fresh(quests), englishLevel: undefined}).englishLevel, 'basic');
+for(const fixture of [fixtures.v1, fixtures.v2, fixtures.v3, fixtures.hatMidway]){
+ assert.equal(resume(fixture).englishLevel, 'basic');
+}
 const hat = resume(fixtures.hatMidway);
 assert.equal(hat.phase, 'load');
 assert.equal(hat.cargo, 'blue');
@@ -44,9 +52,9 @@ assert.deepEqual(fresh({...quests, quests:[...quests.quests].reverse()}).unlocke
 
 const parcel = quests.quests.find(q => q.mode === 'fixed_parcel');
 const jackets = quests.quests.find(q => q.mode === 'combo_delivery');
-const {startDelivery} = require('../src/state.js');
 const sent = startDelivery(fresh(quests),parcel);
 assert.equal(sent.phase,'bridge');
+assert.equal(sent.englishLevel,'zero');
 assert.equal(sent.cargo,parcel.item);
 assert(sent.unlockedResidents.includes('bird'));
 assert.deepEqual(sent.observations,[]);

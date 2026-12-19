@@ -182,6 +182,21 @@
    body.append(coplayRow);
   }
 
+  if(typeof ctx.englishLevel === 'function' && typeof ctx.setEnglishLevel === 'function'){
+   const levelRow = document.createElement('p');
+   levelRow.textContent = '英语基础：';
+   const levelSel = document.createElement('select');
+   levelSel.setAttribute('aria-label', '英语基础');
+   levelSel.add(new Option('零基础', 'zero'));
+   levelSel.add(new Option('会简单问答', 'basic'));
+   levelSel.value = ctx.englishLevel() === 'basic' ? 'basic' : 'zero';
+   levelSel.onchange = () => ctx.setEnglishLevel(levelSel.value);
+   const hint = document.createElement('small');
+   hint.textContent = ' 零基础开启中文脚手架；会简单问答以英文为主。';
+   levelRow.append(levelSel, hint);
+   body.append(levelRow);
+  }
+
   const accentRow = document.createElement('p');
   accentRow.textContent = '英语口音：';
   const accentSel = document.createElement('select');

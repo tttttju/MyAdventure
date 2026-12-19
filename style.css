@@ -1879,3 +1879,18 @@ dialog:has(.start-trip) #dialogBody p.invite-preview {
     font-size: 12px;
   }
 }
+
+/* P1 启蒙语言脚手架：卡住时帮助按钮呼吸发光（减弱动效时保留静态高亮） */
+#help.idle-hint {
+  color: #8a3f20;
+  background: #ffe1ae;
+  border-radius: 999px;
+  padding-inline: 8px;
+  box-shadow: 0 0 0 2px #e7a64b, 0 0 14px rgba(244, 182, 90, 0.85);
+  animation: helpBreathe 1.8s ease-in-out infinite;
+}
+@keyframes helpBreathe {
+  50% {
+    box-shadow: 0 0 0 4px #f0c575, 0 0 22px rgba(242, 178, 75, 0.95);
+  }
+}
