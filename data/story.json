@@ -114,8 +114,9 @@
           "order": 1,
           "title": "New Neighbours Upriver",
           "zhTitle": "上游的新邻居",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-9-docks",
+          "segments": [{"id": "voyage-9-docks", "questId": "voyage-9-docks", "status": "playable", "title": "Busy Animal Docks"}, {"id": "voyage-10-docks", "questId": "voyage-10-docks", "status": "playable", "title": "The costume show"}],
           "mechanic": "multi_dock_route_and_size",
           "newVocab": ["monkey", "elephant", "giraffe", "dog", "big", "small", "long", "short", "tail"],
           "reviewVocab": ["duck", "bear", "frog", "bird"],
@@ -127,12 +128,13 @@
           "order": 2,
           "title": "Meadow Bank Post",
           "zhTitle": "草地河岸的来信",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-11-docks",
+          "segments": [{"id": "voyage-11-docks", "questId": "voyage-11-docks", "status": "playable", "title": "Meadow Bank"}, {"id": "voyage-12-docks", "questId": "voyage-12-docks", "status": "playable", "title": "Across the river"}, {"id": "voyage-13-docks", "questId": "voyage-13-docks", "status": "playable", "title": "The picnic boat"}],
           "mechanic": "multi_dock_route",
           "newVocab": ["cow", "horse", "sheep", "goat", "tiger", "hippo", "mouse", "snake", "crocodile", "chicken"],
           "reviewVocab": ["monkey", "elephant", "giraffe", "big", "small"],
-          "letterExample": "A brown hat for Horse, please.",
+          "letterExample": "A red hat for Horse, please.",
           "replyPreview": "All our neighbours got their mail!"
         }
       ]

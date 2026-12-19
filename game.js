@@ -231,6 +231,15 @@ function sail(){
 function depart(person, method){
  if(!available(person) || !state.cargo) return;
  const choosing = state.phase === 'route';
+ if(choosing && activeQuest().sealed && !state.routeAttempts[state.sender]){
+  const sender = state.sender;
+  state.routeAttempts[sender] = person;
+  if(!state.bagRun && state.heard[sender] && !state.playbackFailed[sender]){
+   const level = person !== sender ? 'incorrect' : state.speechHelp ? 'after_hint' :
+    state.help[sender] ? 'after_repeat' : 'independent';
+   observe('listen', sender, level, sender);
+  }
+ }
  if(choosing && combo()) commitComboCargo();
  else if(choosing && person === state.sender) commitCargo(person);
  if(choosing && peopleList().filter(available).length > 1 && !['gesture','only_route'].includes(method)){
@@ -245,10 +254,10 @@ function arrive(){ state.phase = 'deliver'; state.crossing = null; note = ''; up
 function deliver(){
  if(state.phase !== 'deliver') return;
  const p = state.dest;
- if(state.requests[p] !== state.cargo){
+ if(state.requests[p] !== state.cargo || (activeQuest().uniqueOrders && p !== state.sender)){
   sfx('mismatch');
-  state.phase = 'mismatch'; state.corrected[p] = true; event('wrong_delivery', {person: p});
-  say(requestVoice(p, true), null, () => say('guide-mismatch')); update(); return;
+  state.phase = 'mismatch'; state.corrected[activeQuest().uniqueOrders ? state.sender : p] = true; event('wrong_delivery', {person: p});
+  say(requestVoice(activeQuest().uniqueOrders ? state.sender : p, true), null, () => say('guide-mismatch')); update(); return;
  }
  const goods = combo() ? candidate(state.cargo) : {item:state.item, color:state.cargo};
  const runId = activeRunId(state.questId);
@@ -522,7 +531,7 @@ function answerClue(){
  }
  if(state.phase === 'load'){
   const target = combo() ? candidate(state.requests[p]) : {color:state.requests[p], item:state.item};
-  state.exposed[p] = true; note = '糖糖说：信里要' + colorZh(target.color) + '色的' + itemZh(target.item) + '。';
+  state.exposed[p] = true; note = '糖糖说：信里要' + colorZh(target.color) + (colorsMap()[target.color]?.dimension ? '的' : '色的') + itemZh(target.item) + '。';
   event('answer_clue', {person:p, item:target.item, questId:state.questId}); say(combo() ? activeQuest().voices.answers[target.id] : 'zh-' + state.requests[p] + '-' + state.item);
  } else if(state.phase === 'route'){
   state.speechHelp = 3; note = '糖糖示范了一个目的地。'; say(combo() ? activeQuest().voices.destinations[p] : p);
@@ -542,7 +551,9 @@ function phaseCopy(){
  case 'mail':
   if(activeQuest().mailCopy && peopleList().every(available)) return ['Tangtang', ...activeQuest().mailCopy];
   return ['Tangtang', activeQuest().lightsHouses ? 'You have mail!' : 'A new letter!', 'Open a letter and listen.', '选一封信，听听居民需要什么。'];
- case 'load': if(combo()) return [residentName(state.sender) + '’s letter', 'Which parcel?', 'Listen for the colour and the thing.', '听听颜色和物品，点一件装船，也可以换货。'];
+ case 'load':
+  if(activeQuest().uniqueOrders) return ['Tangtang', 'Which parcel?', 'Listen for the parcel and the animal.', '听清物品和收件的小动物。'];
+  if(combo()) return [residentName(state.sender) + '’s letter', 'Which parcel?', 'Listen for the colour and the thing.', '听听颜色和物品，点一件装船，也可以换货。'];
   return [residentName(state.sender) + '’s letter', 'Which ' + item + '?', 'Tap one to put it on the boat.', '点货物装船，再点另一件可以换货。'];
  case 'route': return ['Captain', 'Where to?', 'Say where you want to go, or tap a friend.', '说出目的地，由家长确认，也可以直接点头像指路。'];
  case 'bridge':
@@ -569,6 +580,9 @@ function render(){
  $('status').textContent = storageOK ? note : '浏览器无法保存，当前进度仅在本页有效。';
  const totalHouses = firstQuest.residents.length;
  const qNow = activeQuest();
+ const upriver = qNow.region === 'upriver';
+ $('world').classList.toggle('upriver', upriver);
+ document.querySelector('.map-title h2').textContent = upriver ? qNow.name : 'Moonlight Forest';
  let tallyText = state.lit.length + ' / ' + totalHouses + ' lit';
  if(qNow.mode === 'review_single') tallyText = (state.reviewDone ? '1' : '0') + ' / 1 hat';
  else if(qNow.mode === 'reed_cove') tallyText = (state.cove?.returned ? '1' : '0') + ' / 1 bag';
@@ -622,7 +636,13 @@ function render(){
  syncPlaces(state, peopleList(), available);
  renderCoplayBar();
  if(state.phase === 'mail'){
-  for(const p of peopleList().filter(available)){
+  const letters = qNow.sealed ? state.letterOrder : peopleList();
+  for(const p of letters.filter(available)){
+   if(qNow.sealed){
+    const label = 'Letter ' + (letters.indexOf(p) + 1);
+    choose(label, () => selectLetter(p), 'letter', icon('mail') + label);
+    continue;
+   }
    choose(residentName(p) + '’s letter', () => selectLetter(p), 'letter', face(p) + icon('mail') + '<span>' + residentName(p) + '’s letter</span>');
   }
  } else if(state.phase === 'load'){
@@ -671,6 +691,7 @@ function render(){
   for(const p of pending){
    choose(residentName(p), () => depart(p, 'gesture'), 'letter', face(p) + residentName(p));
   }
+  if(qNow.sealed) choose('Listen again', () => playLetter(state.sender, true));
   choose('Change cargo', () => { window.CaptainSpeech?.stop(); micListening = false; state.phase = 'load'; note = ''; update(); });
  } else if(state.phase === 'bridge'){
   // All bridge actions are attached to objects in the playable scene.
@@ -681,10 +702,9 @@ function render(){
   choose('Give it to ' + residentName(state.dest), deliver, 'primary');
  } else if(state.phase === 'mismatch'){
   choose('Back to port', home, 'primary');
-  const alt = other(state.dest);
-  if(alt && available(alt)) choose('Visit ' + residentName(alt), () => depart(alt, 'reroute'));
-  choose('Listen again', () => say(requestVoice(state.dest, true)));
-  choose('Slow', () => say(requestVoice(state.dest, true), null, null, 0.8));
+  for(const alt of peopleList().filter(p => p !== state.dest && available(p))) choose('Visit ' + residentName(alt), () => depart(alt, 'reroute'));
+  choose('Listen again', () => say(requestVoice(activeQuest().uniqueOrders ? state.sender : state.dest, true)));
+  choose('Slow', () => say(requestVoice(activeQuest().uniqueOrders ? state.sender : state.dest, true), null, null, 0.8));
  } else if(state.phase === 'thanks'){
   choose('Read your letter', journal);
   if(activeQuest().lightsHouses && coveQuest() && state.lit.length === totalHouses && !state.strapSeen){
@@ -704,7 +724,7 @@ function render(){
   choose('Journal', journal); choose('Play again', restartDialog);
  } else {
   if(nextQuest()?.entryLabel && state.completedQuests.includes(activeQuest().id)) choose(nextQuest().entryLabel, advanceDelivery, 'primary');
-  else if(combo() && state.completedQuests.includes(activeQuest().id)) choose('Daily Post', startDailyReview, 'primary');
+  if(combo() && state.completedQuests.includes(activeQuest().id)) choose('Daily Post', startDailyReview, 'primary');
   if(activeQuest().mode === 'combo_delivery' && state.completedQuests.includes(activeQuest().id)) choose('Deliver this bag again', replayBag);
   if(state.reviewDone && activeQuest().mode === 'review_single' && coveQuest()) choose('Meet Frog', introduceFrog, 'primary');
   if(activeQuest().lightsHouses && (!state.postDay || state.postDay < GameState.dateKey())) choose('Open new mail', review, 'primary');
@@ -880,7 +900,7 @@ $('dialog').onclose = () => ParentPanel.close();
 document.querySelectorAll('[data-place]').forEach(el => el.onclick = () => {
  const p = el.dataset.place;
  if(p !== 'home' && state.phase === 'route' && available(p)){ depart(p, 'gesture'); return; }
- if(p !== 'home' && ['mail','load'].includes(state.phase) && available(p)){ selectLetter(p); return; }
+ if(!activeQuest().sealed && p !== 'home' && ['mail','load'].includes(state.phase) && available(p)){ selectLetter(p); return; }
  if(p !== 'home' && p !== state.dest && state.phase === 'mismatch' && available(p)){ depart(p, 'reroute'); return; }
  if(p === 'home' && ['mismatch','thanks','strap'].includes(state.phase)){ home(); return; }
  if(p === state.dest && state.phase === 'deliver'){ deliver(); return; }

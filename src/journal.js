@@ -21,6 +21,9 @@ window.JournalView = (() => {
   const {state, questData, show, say, sfx, residentName, itemName, itemReply, colorPigment} = ctx;
   const replies = (state.memories || []).filter(e => e.type === 'delivery');
   const stamps = [];
+  for(const q of questData.quests){
+   if(q.stamp && state.completedQuests.includes(q.id)) stamps.push({icon:'★', label:q.stamp, voice:q.voices.complete});
+  }
   if(state.stamp) stamps.push({icon: '✦', label: 'Moon Bridge', voice: 'guide-under'});
   if(state.strapSeen) stamps.push({icon: '🌙', label: 'Reed Strap', voice: 'reed-peek'});
   if(state.invitationOpened) stamps.push({icon: '🎂', label: 'Bird’s Birthday Card', voice: 'bird-letter'});

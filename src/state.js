@@ -60,6 +60,7 @@
   const parcel = quest.mode === 'fixed_parcel';
   const {requests, comboChoices} = mailbag.deal(quest, shuffle, drawFrom);
   return {...state, questId:quest.id, item:quest.item, requests, comboChoices,
+   letterOrder:quest.sealed ? shuffle(quest.residents) : null, routeAttempts:{},
    unlockedResidents:[...new Set([...state.unlockedResidents, ...quest.residents])],
    sender:null, dest:parcel ? quest.residents[0] : null, cargo:parcel ? quest.item : null,
    phase:parcel ? 'bridge' : 'mail', crossing:null, bagRun:null, dailyReview:null,

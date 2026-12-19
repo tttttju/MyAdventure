@@ -106,6 +106,7 @@ window.WorldView = (() => {
    const button = document.createElement('button');
    button.className = 'place resident-place ' + r.id;
    button.dataset.place = r.id;
+   if(r.region) button.setAttribute("aria-label", r.name + " Dock");
    const img = document.createElement('img');
    img.className = 'map-face'; img.src = r.art; img.alt = '';
    button.append(img);
@@ -129,11 +130,13 @@ window.WorldView = (() => {
    syncNight(Boolean(GameState.activeQuest(state, questData).lightsHouses), state.lit);
    const deliveries = (state.memories || []).filter(e => e.type === 'delivery');
    const festivalDone = (state.completedQuests || []).includes('voyage-8-festival-finale');
-   world.classList.toggle('festival-ready', festivalDone);
+   const region = GameState.activeQuest(state, questData).region;
+   world.classList.toggle('festival-ready', festivalDone && !region);
    for(const item of places){
     const {id, button, trophies} = item;
     const lit = state.lit.includes(id);
-    button.hidden = !state.unlockedResidents.includes(id) && !activeResidents.includes(id);
+    button.hidden = region !== residents[id].region ||
+     (!activeResidents.includes(id) && (Boolean(region) || !state.unlockedResidents.includes(id)));
     button.classList.toggle('active', state.dest === id);
     button.classList.toggle('lit', lit);
     const waiting = ['mail','route'].includes(state.phase) && activeResidents.includes(id) && (!availableFn || availableFn(id));

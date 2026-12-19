@@ -20,7 +20,7 @@ const realTargets = {
  artManifest: JSON.parse(fs.readFileSync(path.join(__dirname, '../scripts/art-manifest.json'), 'utf8'))
 };
 const firstMerge = mergeCompiled(compiled, realTargets);
-assert.equal(firstMerge.added.residents, 3, 'Adds Monkey, Elephant, Giraffe');
+assert.equal(firstMerge.added.residents, 0, 'Reuses Monkey, Elephant, Giraffe from the playable chapter');
 assert.equal(firstMerge.added.items, 1, 'Adds only new item "box", preserving existing bag/hat');
 assert.equal(firstMerge.added.colors, 0, 'Preserves all existing colors');
 assert.equal(firstMerge.added.quests, 1, 'Adds voyage-9-upriver-docks');

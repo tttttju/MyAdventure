@@ -357,6 +357,611 @@
     {"key": "festival-finale-mail", "role": "tangtang_en", "text": "Two letters left before the festival."},
     {"key": "zh-festival-finale-mail", "role": "tangtang_zh", "text": "庆典前还有两封信，听一听要送什么。"},
     {"key": "festival-finale-complete", "role": "tangtang_en", "text": "Now we are ready for the festival! Friends are waving upriver."},
-    {"key": "zh-festival-finale-complete", "role": "tangtang_zh", "text": "庆典服饰送齐了！看，上游的朋友在招手。"}
+    {"key": "zh-festival-finale-complete", "role": "tangtang_zh", "text": "庆典服饰送齐了！看，上游的朋友在招手。"},
+    {
+      "key": "dock-0-mail",
+      "role": "narrator_en",
+      "text": "Four new docks! Listen for big or small."
+    },
+    {
+      "key": "zh-dock-0-mail",
+      "role": "tangtang_zh",
+      "text": "四座新码头开张啦！听听要大件还是小件。"
+    },
+    {
+      "key": "dock-0-done",
+      "role": "narrator_en",
+      "text": "The bags and hats fit! Time for the costume show."
+    },
+    {
+      "key": "zh-dock-0-done",
+      "role": "tangtang_zh",
+      "text": "包和帽子都合适！该准备服装表演了。"
+    },
+    {
+      "key": "dock-load",
+      "role": "narrator_en",
+      "text": "Listen for the parcel and the animal."
+    },
+    {
+      "key": "zh-dock-load",
+      "role": "tangtang_zh",
+      "text": "听清物品和收件的小动物。"
+    },
+    {
+      "key": "dock-monkey",
+      "role": "narrator_en",
+      "text": "Monkey."
+    },
+    {
+      "key": "dock-thanks",
+      "role": "narrator_en",
+      "text": "Thank you! See you at the festival!"
+    },
+    {
+      "key": "monkey-big-bag",
+      "role": "narrator_en",
+      "text": "A big bag for Monkey, please."
+    },
+    {
+      "key": "zh-dock-big-bag",
+      "role": "tangtang_zh",
+      "text": "信里要大的包。"
+    },
+    {
+      "key": "monkey-big-hat",
+      "role": "narrator_en",
+      "text": "A big hat for Monkey, please."
+    },
+    {
+      "key": "zh-dock-big-hat",
+      "role": "tangtang_zh",
+      "text": "信里要大的帽子。"
+    },
+    {
+      "key": "monkey-small-bag",
+      "role": "narrator_en",
+      "text": "A small bag for Monkey, please."
+    },
+    {
+      "key": "zh-dock-small-bag",
+      "role": "tangtang_zh",
+      "text": "信里要小的包。"
+    },
+    {
+      "key": "monkey-small-hat",
+      "role": "narrator_en",
+      "text": "A small hat for Monkey, please."
+    },
+    {
+      "key": "zh-dock-small-hat",
+      "role": "tangtang_zh",
+      "text": "信里要小的帽子。"
+    },
+    {
+      "key": "dock-elephant",
+      "role": "narrator_en",
+      "text": "Elephant."
+    },
+    {
+      "key": "elephant-big-bag",
+      "role": "narrator_en",
+      "text": "A big bag for Elephant, please."
+    },
+    {
+      "key": "elephant-big-hat",
+      "role": "narrator_en",
+      "text": "A big hat for Elephant, please."
+    },
+    {
+      "key": "elephant-small-bag",
+      "role": "narrator_en",
+      "text": "A small bag for Elephant, please."
+    },
+    {
+      "key": "elephant-small-hat",
+      "role": "narrator_en",
+      "text": "A small hat for Elephant, please."
+    },
+    {
+      "key": "dock-giraffe",
+      "role": "narrator_en",
+      "text": "Giraffe."
+    },
+    {
+      "key": "giraffe-big-bag",
+      "role": "narrator_en",
+      "text": "A big bag for Giraffe, please."
+    },
+    {
+      "key": "giraffe-big-hat",
+      "role": "narrator_en",
+      "text": "A big hat for Giraffe, please."
+    },
+    {
+      "key": "giraffe-small-bag",
+      "role": "narrator_en",
+      "text": "A small bag for Giraffe, please."
+    },
+    {
+      "key": "giraffe-small-hat",
+      "role": "narrator_en",
+      "text": "A small hat for Giraffe, please."
+    },
+    {
+      "key": "dock-dog",
+      "role": "narrator_en",
+      "text": "Dog."
+    },
+    {
+      "key": "dog-big-bag",
+      "role": "narrator_en",
+      "text": "A big bag for Dog, please."
+    },
+    {
+      "key": "dog-big-hat",
+      "role": "narrator_en",
+      "text": "A big hat for Dog, please."
+    },
+    {
+      "key": "dog-small-bag",
+      "role": "narrator_en",
+      "text": "A small bag for Dog, please."
+    },
+    {
+      "key": "dog-small-hat",
+      "role": "narrator_en",
+      "text": "A small hat for Dog, please."
+    },
+    {
+      "key": "dock-1-mail",
+      "role": "narrator_en",
+      "text": "Find a long or short tail or sock."
+    },
+    {
+      "key": "zh-dock-1-mail",
+      "role": "tangtang_zh",
+      "text": "找一找长短不同的表演用尾巴和袜子。"
+    },
+    {
+      "key": "dock-1-done",
+      "role": "narrator_en",
+      "text": "The show is on! More letters from the meadow!"
+    },
+    {
+      "key": "zh-dock-1-done",
+      "role": "tangtang_zh",
+      "text": "演出开始啦！草地那边也寄来了信。"
+    },
+    {
+      "key": "monkey-long-tail",
+      "role": "narrator_en",
+      "text": "A long tail for Monkey, please."
+    },
+    {
+      "key": "zh-dock-long-tail",
+      "role": "tangtang_zh",
+      "text": "信里要长的道具尾巴。"
+    },
+    {
+      "key": "monkey-long-sock",
+      "role": "narrator_en",
+      "text": "A long sock for Monkey, please."
+    },
+    {
+      "key": "zh-dock-long-sock",
+      "role": "tangtang_zh",
+      "text": "信里要长的袜子。"
+    },
+    {
+      "key": "monkey-short-tail",
+      "role": "narrator_en",
+      "text": "A short tail for Monkey, please."
+    },
+    {
+      "key": "zh-dock-short-tail",
+      "role": "tangtang_zh",
+      "text": "信里要短的道具尾巴。"
+    },
+    {
+      "key": "monkey-short-sock",
+      "role": "narrator_en",
+      "text": "A short sock for Monkey, please."
+    },
+    {
+      "key": "zh-dock-short-sock",
+      "role": "tangtang_zh",
+      "text": "信里要短的袜子。"
+    },
+    {
+      "key": "elephant-long-tail",
+      "role": "narrator_en",
+      "text": "A long tail for Elephant, please."
+    },
+    {
+      "key": "elephant-long-sock",
+      "role": "narrator_en",
+      "text": "A long sock for Elephant, please."
+    },
+    {
+      "key": "elephant-short-tail",
+      "role": "narrator_en",
+      "text": "A short tail for Elephant, please."
+    },
+    {
+      "key": "elephant-short-sock",
+      "role": "narrator_en",
+      "text": "A short sock for Elephant, please."
+    },
+    {
+      "key": "giraffe-long-tail",
+      "role": "narrator_en",
+      "text": "A long tail for Giraffe, please."
+    },
+    {
+      "key": "giraffe-long-sock",
+      "role": "narrator_en",
+      "text": "A long sock for Giraffe, please."
+    },
+    {
+      "key": "giraffe-short-tail",
+      "role": "narrator_en",
+      "text": "A short tail for Giraffe, please."
+    },
+    {
+      "key": "giraffe-short-sock",
+      "role": "narrator_en",
+      "text": "A short sock for Giraffe, please."
+    },
+    {
+      "key": "dog-long-tail",
+      "role": "narrator_en",
+      "text": "A long tail for Dog, please."
+    },
+    {
+      "key": "dog-long-sock",
+      "role": "narrator_en",
+      "text": "A long sock for Dog, please."
+    },
+    {
+      "key": "dog-short-tail",
+      "role": "narrator_en",
+      "text": "A short tail for Dog, please."
+    },
+    {
+      "key": "dog-short-sock",
+      "role": "narrator_en",
+      "text": "A short sock for Dog, please."
+    },
+    {
+      "key": "dock-2-mail",
+      "role": "narrator_en",
+      "text": "Four friends are waiting by the meadow."
+    },
+    {
+      "key": "zh-dock-2-mail",
+      "role": "tangtang_zh",
+      "text": "草地边有四位朋友在等你。"
+    },
+    {
+      "key": "dock-2-done",
+      "role": "narrator_en",
+      "text": "The meadow is bright. Who is across the river?"
+    },
+    {
+      "key": "zh-dock-2-done",
+      "role": "tangtang_zh",
+      "text": "草地亮起来了。对岸还有谁呢？"
+    },
+    {
+      "key": "dock-cow",
+      "role": "narrator_en",
+      "text": "Cow."
+    },
+    {
+      "key": "cow-red-hat",
+      "role": "narrator_en",
+      "text": "A red hat for Cow, please."
+    },
+    {
+      "key": "zh-dock-red-hat",
+      "role": "tangtang_zh",
+      "text": "信里要红色的帽子。"
+    },
+    {
+      "key": "cow-red-bag",
+      "role": "narrator_en",
+      "text": "A red bag for Cow, please."
+    },
+    {
+      "key": "zh-dock-red-bag",
+      "role": "tangtang_zh",
+      "text": "信里要红色的包。"
+    },
+    {
+      "key": "cow-blue-hat",
+      "role": "narrator_en",
+      "text": "A blue hat for Cow, please."
+    },
+    {
+      "key": "zh-dock-blue-hat",
+      "role": "tangtang_zh",
+      "text": "信里要蓝色的帽子。"
+    },
+    {
+      "key": "cow-blue-bag",
+      "role": "narrator_en",
+      "text": "A blue bag for Cow, please."
+    },
+    {
+      "key": "zh-dock-blue-bag",
+      "role": "tangtang_zh",
+      "text": "信里要蓝色的包。"
+    },
+    {
+      "key": "dock-horse",
+      "role": "narrator_en",
+      "text": "Horse."
+    },
+    {
+      "key": "horse-red-hat",
+      "role": "narrator_en",
+      "text": "A red hat for Horse, please."
+    },
+    {
+      "key": "horse-red-bag",
+      "role": "narrator_en",
+      "text": "A red bag for Horse, please."
+    },
+    {
+      "key": "horse-blue-hat",
+      "role": "narrator_en",
+      "text": "A blue hat for Horse, please."
+    },
+    {
+      "key": "horse-blue-bag",
+      "role": "narrator_en",
+      "text": "A blue bag for Horse, please."
+    },
+    {
+      "key": "dock-sheep",
+      "role": "narrator_en",
+      "text": "Sheep."
+    },
+    {
+      "key": "sheep-red-hat",
+      "role": "narrator_en",
+      "text": "A red hat for Sheep, please."
+    },
+    {
+      "key": "sheep-red-bag",
+      "role": "narrator_en",
+      "text": "A red bag for Sheep, please."
+    },
+    {
+      "key": "sheep-blue-hat",
+      "role": "narrator_en",
+      "text": "A blue hat for Sheep, please."
+    },
+    {
+      "key": "sheep-blue-bag",
+      "role": "narrator_en",
+      "text": "A blue bag for Sheep, please."
+    },
+    {
+      "key": "dock-goat",
+      "role": "narrator_en",
+      "text": "Goat."
+    },
+    {
+      "key": "goat-red-hat",
+      "role": "narrator_en",
+      "text": "A red hat for Goat, please."
+    },
+    {
+      "key": "goat-red-bag",
+      "role": "narrator_en",
+      "text": "A red bag for Goat, please."
+    },
+    {
+      "key": "goat-blue-hat",
+      "role": "narrator_en",
+      "text": "A blue hat for Goat, please."
+    },
+    {
+      "key": "goat-blue-bag",
+      "role": "narrator_en",
+      "text": "A blue bag for Goat, please."
+    },
+    {
+      "key": "dock-3-mail",
+      "role": "narrator_en",
+      "text": "Three more friends need hats and bags."
+    },
+    {
+      "key": "zh-dock-3-mail",
+      "role": "tangtang_zh",
+      "text": "对岸的三位朋友也需要帽子和包。"
+    },
+    {
+      "key": "dock-3-done",
+      "role": "narrator_en",
+      "text": "Look! The last boat is here."
+    },
+    {
+      "key": "zh-dock-3-done",
+      "role": "tangtang_zh",
+      "text": "看！最后一班船到了。"
+    },
+    {
+      "key": "dock-tiger",
+      "role": "narrator_en",
+      "text": "Tiger."
+    },
+    {
+      "key": "tiger-big-hat",
+      "role": "narrator_en",
+      "text": "A big hat for Tiger, please."
+    },
+    {
+      "key": "tiger-big-bag",
+      "role": "narrator_en",
+      "text": "A big bag for Tiger, please."
+    },
+    {
+      "key": "tiger-small-hat",
+      "role": "narrator_en",
+      "text": "A small hat for Tiger, please."
+    },
+    {
+      "key": "tiger-small-bag",
+      "role": "narrator_en",
+      "text": "A small bag for Tiger, please."
+    },
+    {
+      "key": "dock-hippo",
+      "role": "narrator_en",
+      "text": "Hippo."
+    },
+    {
+      "key": "hippo-big-hat",
+      "role": "narrator_en",
+      "text": "A big hat for Hippo, please."
+    },
+    {
+      "key": "hippo-big-bag",
+      "role": "narrator_en",
+      "text": "A big bag for Hippo, please."
+    },
+    {
+      "key": "hippo-small-hat",
+      "role": "narrator_en",
+      "text": "A small hat for Hippo, please."
+    },
+    {
+      "key": "hippo-small-bag",
+      "role": "narrator_en",
+      "text": "A small bag for Hippo, please."
+    },
+    {
+      "key": "dock-mouse",
+      "role": "narrator_en",
+      "text": "Mouse."
+    },
+    {
+      "key": "mouse-big-hat",
+      "role": "narrator_en",
+      "text": "A big hat for Mouse, please."
+    },
+    {
+      "key": "mouse-big-bag",
+      "role": "narrator_en",
+      "text": "A big bag for Mouse, please."
+    },
+    {
+      "key": "mouse-small-hat",
+      "role": "narrator_en",
+      "text": "A small hat for Mouse, please."
+    },
+    {
+      "key": "mouse-small-bag",
+      "role": "narrator_en",
+      "text": "A small bag for Mouse, please."
+    },
+    {
+      "key": "dock-4-mail",
+      "role": "narrator_en",
+      "text": "Three letters left on the picnic boat."
+    },
+    {
+      "key": "zh-dock-4-mail",
+      "role": "tangtang_zh",
+      "text": "野餐船上还有三封信。"
+    },
+    {
+      "key": "dock-4-done",
+      "role": "narrator_en",
+      "text": "All aboard! What shall we eat at the picnic?"
+    },
+    {
+      "key": "zh-dock-4-done",
+      "role": "tangtang_zh",
+      "text": "大家到齐啦！野餐要吃什么呢？"
+    },
+    {
+      "key": "dock-snake",
+      "role": "narrator_en",
+      "text": "Snake."
+    },
+    {
+      "key": "snake-red-bag",
+      "role": "narrator_en",
+      "text": "A red bag for Snake, please."
+    },
+    {
+      "key": "snake-red-hat",
+      "role": "narrator_en",
+      "text": "A red hat for Snake, please."
+    },
+    {
+      "key": "snake-blue-bag",
+      "role": "narrator_en",
+      "text": "A blue bag for Snake, please."
+    },
+    {
+      "key": "snake-blue-hat",
+      "role": "narrator_en",
+      "text": "A blue hat for Snake, please."
+    },
+    {
+      "key": "dock-crocodile",
+      "role": "narrator_en",
+      "text": "Crocodile."
+    },
+    {
+      "key": "crocodile-red-bag",
+      "role": "narrator_en",
+      "text": "A red bag for Crocodile, please."
+    },
+    {
+      "key": "crocodile-red-hat",
+      "role": "narrator_en",
+      "text": "A red hat for Crocodile, please."
+    },
+    {
+      "key": "crocodile-blue-bag",
+      "role": "narrator_en",
+      "text": "A blue bag for Crocodile, please."
+    },
+    {
+      "key": "crocodile-blue-hat",
+      "role": "narrator_en",
+      "text": "A blue hat for Crocodile, please."
+    },
+    {
+      "key": "dock-chicken",
+      "role": "narrator_en",
+      "text": "Chicken."
+    },
+    {
+      "key": "chicken-red-bag",
+      "role": "narrator_en",
+      "text": "A red bag for Chicken, please."
+    },
+    {
+      "key": "chicken-red-hat",
+      "role": "narrator_en",
+      "text": "A red hat for Chicken, please."
+    },
+    {
+      "key": "chicken-blue-bag",
+      "role": "narrator_en",
+      "text": "A blue bag for Chicken, please."
+    },
+    {
+      "key": "chicken-blue-hat",
+      "role": "narrator_en",
+      "text": "A blue hat for Chicken, please."
+    }
   ]
 }

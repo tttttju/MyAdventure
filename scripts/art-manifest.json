@@ -450,6 +450,144 @@
         440
       ],
       "prompt": "Transparent front reed lip layer: low woven rim with grass blades short in the centre and taller at the flanks, masking only the bottom edge of a find while handles, buckles and pompoms stay visible."
+    },
+    {
+      "key": "monkey",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt monkey for the animal docks"
+    },
+    {
+      "key": "elephant",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt elephant for the animal docks"
+    },
+    {
+      "key": "giraffe",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt giraffe for the animal docks"
+    },
+    {
+      "key": "dog",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt dog for the animal docks"
+    },
+    {
+      "key": "cow",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt cow for the animal docks"
+    },
+    {
+      "key": "horse",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt horse for the animal docks"
+    },
+    {
+      "key": "sheep",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt sheep for the animal docks"
+    },
+    {
+      "key": "goat",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt goat for the animal docks"
+    },
+    {
+      "key": "tiger",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt tiger for the animal docks"
+    },
+    {
+      "key": "hippo",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt hippo for the animal docks"
+    },
+    {
+      "key": "mouse",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt mouse for the animal docks"
+    },
+    {
+      "key": "snake",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt snake for the animal docks"
+    },
+    {
+      "key": "crocodile",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt crocodile for the animal docks"
+    },
+    {
+      "key": "chicken",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt chicken for the animal docks"
+    },
+    {
+      "key": "big-hat",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt big hat for the animal docks"
+    },
+    {
+      "key": "big-bag",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt big bag for the animal docks"
+    },
+    {
+      "key": "small-hat",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt small hat for the animal docks"
+    },
+    {
+      "key": "small-bag",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt small bag for the animal docks"
+    },
+    {
+      "key": "long-tail",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt long tail for the animal docks"
+    },
+    {
+      "key": "long-sock",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt long sock for the animal docks"
+    },
+    {
+      "key": "short-tail",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt short tail for the animal docks"
+    },
+    {
+      "key": "short-sock",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt short sock for the animal docks"
+    },
+    {
+      "key": "upriver",
+      "kind": "scene",
+      "source": "manual",
+      "prompt": "Felt forest river with four wooden docks"
     }
   ]
 }

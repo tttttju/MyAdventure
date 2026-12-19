@@ -1684,5 +1684,1976 @@
     "sha256": "e4c0a55b523953b93ad8c407aa1a7adb982101577daf1382cc6dbebec712f330",
     "voice": "Vivian",
     "accepted_input": "0d5f9c74f425ecbdfa449ad6c52f80bab2de92931d3eb49fb4260c1d347a7551"
+  },
+  "en-GB/chicken-blue-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "4f10c68604f35f62168135623e6da18b8acb963b518ea95d187ebc25791c4128",
+    "voice": "bf_isabella",
+    "accepted_input": "10324149fc711456e310887cafcf1f65ab1b81a568713d0ecee3017b609df3a2"
+  },
+  "en-GB/chicken-blue-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "4c2439cec8771fd0e1cf3de82431d742904110efb96349bf559590d8848397ef",
+    "voice": "bf_isabella",
+    "accepted_input": "2358ddbd1431acd740ebe833b9b5c61adfce0d6855a6ee2ba0b7f040f9e196e4"
+  },
+  "en-GB/chicken-red-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "f18b3308638294829f3cec42d98ad61b3ccbcc3ae0f25705e737b0adf0a929e7",
+    "voice": "bf_isabella",
+    "accepted_input": "db96214da92238e4abf793bad7f507fcf188bf3fc9495378f137a9ddcae62b3a"
+  },
+  "en-GB/chicken-red-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "34ddfe65848c677a6241a2947d113ab4a2635f923e6a51ca8b7d1a3562123a19",
+    "voice": "bf_isabella",
+    "accepted_input": "354d9d9b0bd27be1a36826a8654e9936f14eab9b2d38e2bb41a01e7f0fb62a97"
+  },
+  "en-GB/cow-blue-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "9de0b96ca51bd70334bed53d5d1c964a6e97eda61f0894580feb3e7df7d3dcfe",
+    "voice": "bf_isabella",
+    "accepted_input": "78422555e531b3ab4f25e910769681d5ead38b534a31975ca7e26240f9363f4e"
+  },
+  "en-GB/cow-blue-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "e90504fa1b5c0606b4b66011ac7bd364d2d3cc709e7c0f3036d7c90dafe1971f",
+    "voice": "bf_isabella",
+    "accepted_input": "d2063edea068b15749d523ddd0c2b8c4dc4835e3ffd16fc20d772c0cc0b365d0"
+  },
+  "en-GB/cow-red-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "5d0de993a99db5413b0875f71e22ec96fa910fd85fffab7d698a9e073d533d7d",
+    "voice": "bf_isabella",
+    "accepted_input": "a5a92c2a8548b3cf059e20121ee61a907af712f6637779c35b6cbdfb7214fe07"
+  },
+  "en-GB/cow-red-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "0afb2645d5ab6ffc1a537dc7f2f1e566db1dfd903b555f5695fc89523e31eff6",
+    "voice": "bf_isabella",
+    "accepted_input": "b6dfe4ddccab7ebc9e0f195b1b98ccf7d5c693feded44588a7a5cb0f04ba0083"
+  },
+  "en-GB/crocodile-blue-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "6c4510abbb91849c1816cea179f8ed5af8518402407fc6d24a2cf76ca720aa87",
+    "voice": "bf_isabella",
+    "accepted_input": "40322a80318691dc33b3a2b34030ddda5fd2cfe343227e0b26faaa02fc1c1ebe"
+  },
+  "en-GB/crocodile-blue-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "4a9153afa6b24fc5eb45f360c4d99563fe4bbadf2209d94a1d6c1cc24c134a4f",
+    "voice": "bf_isabella",
+    "accepted_input": "04a5ecc66f3c912cd1fe8cd89039420e1bf6977c47f09b2b204bea9ce4c9a6c5"
+  },
+  "en-GB/crocodile-red-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "8d26085985eb39524b4474885fa6fc51464dfaebcbd505fe556fae63d4e920d7",
+    "voice": "bf_isabella",
+    "accepted_input": "4cde4182a53d42e20cad1539004fec550e6ac498a12a8cb2d32ec9c175f818eb"
+  },
+  "en-GB/crocodile-red-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "778b7a42259b92c8f744c6160ed66ca8d116e7c999e7673459e74ccb0bec58ae",
+    "voice": "bf_isabella",
+    "accepted_input": "7d0dfaf5e611415c39283e812717295523bd8fb6348e024975e8abfdfc37144c"
+  },
+  "en-GB/dock-0-done.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "a1037480ba847c90c84198feaecf3f39149bc87b512e9f61aa9dec73a3b7c0b8",
+    "voice": "bf_isabella",
+    "accepted_input": "c85cb801a541877f2a445c39d8faf6dc64db1cd7b1cb97fe82741fe02060b929"
+  },
+  "en-GB/dock-0-mail.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "44dbbc05f458ccb2e02d0e2b3b176ba8b0c443c9927893f17b831c981d508799",
+    "voice": "bf_isabella",
+    "accepted_input": "08a91f39e5e8a190b5c03b6d69b6df38fd590d5bf84be38bfbc6ba5f4b6d3bdd"
+  },
+  "en-GB/dock-1-done.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "1f966f58092d5fda6f35e729963d21b4469cc6ca5ccf121e0ee6414d7659998a",
+    "voice": "bf_isabella",
+    "accepted_input": "c1f72c7463df26be687207be86429353537fc19173564d1cd5a71f5314090d00"
+  },
+  "en-GB/dock-1-mail.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "9ee4ea5615990633f7bf8ea35a75ae6d81cfa2601ac6c137a3a4852bca60d8a5",
+    "voice": "bf_isabella",
+    "accepted_input": "2b9ffe79d90e42f4c40ae1af7a775477b5f8e076f9a8c5c2652daf4bd14ee3b3"
+  },
+  "en-GB/dock-2-done.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "00112a32584a269cba836854eeee029484bb2fcf8baa9ebf9b6070ec012a5ca8",
+    "voice": "bf_isabella",
+    "accepted_input": "9f2f47742cc853da0e507028664e2d4ad6d1e1f49a6bf80c4f6c77df26579910"
+  },
+  "en-GB/dock-2-mail.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "6b53fbfea58954f49cdb9eabb16fdb4e26116be714fbe44df0338c502cd5b768",
+    "voice": "bf_isabella",
+    "accepted_input": "f1f08464223e59e7e6a930b90b5bb75a9981b9f781a32c7e333ea9be7f0d7ed9"
+  },
+  "en-GB/dock-3-done.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "a97188f7caac35a762dddca5881c304703a88f78a7d286735db1335899c94154",
+    "voice": "bf_isabella",
+    "accepted_input": "73ff3a3fe024e1e2d08c54ba0ef537e8a5397c7778c9577cd947113f48e92d8a"
+  },
+  "en-GB/dock-3-mail.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "133f7cd934a684138092afc8ef2322ab37fffb6a9d6ac0cc98155080f65a73ff",
+    "voice": "bf_isabella",
+    "accepted_input": "be730c123023e8550ce11ae96ef779ca7f727438bc685ca96bedd92c84d8cad3"
+  },
+  "en-GB/dock-4-done.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "5ea4f1d8573d8129db68346fda78b2b110ed2751064300ed85ee49e5e4d5cab6",
+    "voice": "bf_isabella",
+    "accepted_input": "059c6a22245bd7c7fea1b3b77c89e554af5b0285de0cc3dd9702ba5811021afe"
+  },
+  "en-GB/dock-4-mail.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "d10acdb76b97286acdf445b6cc355d3a6a5678f44895eef5aa0d23a01b8a3517",
+    "voice": "bf_isabella",
+    "accepted_input": "d13a16e2bdd3ff115c8e034ddcb1151dc2c5b9fc2bfe800b37c94ce91e2eea0b"
+  },
+  "en-GB/dock-chicken.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "f02f2f245914fa1fcafda2c78893f3d2644aa49a8dfb8cb88a9e1623b09e4e69",
+    "voice": "bf_isabella",
+    "accepted_input": "9b1beb76421af4ac50122270c6245812ed40e84d96d879aef601bedd5a560a21"
+  },
+  "en-GB/dock-cow.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "04a6fcc0dc3569ba8f142155aa12f66daf26a8b896d8eb0113aa23a3a4981ad4",
+    "voice": "bf_isabella",
+    "accepted_input": "caafdd59d1b1c1e4266ac3977def5d9463c99007944c3409d6f0804181b75690"
+  },
+  "en-GB/dock-crocodile.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "5463f4713f542672e3344ae900c1dcdb5092667700978529a57cd21c078048bd",
+    "voice": "bf_isabella",
+    "accepted_input": "5855b5f8234bcde1bb5ff50db40cd831506b7da8c8f27bbe997803290aa6b20f"
+  },
+  "en-GB/dock-dog.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "2641fc93019a5622a21fc6bef571eed6df9d1cdd27ede3df1d88090ca0c2ece8",
+    "voice": "bf_isabella",
+    "accepted_input": "5a5c2429e382affebd5a069a3a60007e7e63af03119f2109dde5ec299cfa0ac1"
+  },
+  "en-GB/dock-elephant.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "48a3e591bd7c50f908b9b5e385fc35b590004d8bf8a0c098d28393f04029e8dc",
+    "voice": "bf_isabella",
+    "accepted_input": "c81a7ccef107bd6221511ede8b6d69fdda0e773c27f1b03eaf6db6001a366cbc"
+  },
+  "en-GB/dock-giraffe.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "e329e44870294d5601b25c41f11f1cff0fd22d30cd146b14e95c98e2aca1eb49",
+    "voice": "bf_isabella",
+    "accepted_input": "805c3d85f1f52f8fd928d910ec4e66bba01805da43ff3d5f978543d079dee4a3"
+  },
+  "en-GB/dock-goat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "504a7b7a80e7e97ec408bb085e96b6958c44f86cb9de6a6d74258313f52f5f0c",
+    "voice": "bf_isabella",
+    "accepted_input": "02d4a590e6553176deb52ba78a001130b39efea684d26e215c3b02fc70af7e6f"
+  },
+  "en-GB/dock-hippo.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "07a1317959bd3a6d61f2f6f2ac9109b8f1cae67862ffa47b92b183bb2bbd145f",
+    "voice": "bf_isabella",
+    "accepted_input": "534147543e268d7bfedc81769ec18577dc0bd8cedaebce17d4f99457134571fc"
+  },
+  "en-GB/dock-horse.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "105892fddc8ed24bce7d1d1e83e186206afb8b371c2e52a5666e23eed30b69c7",
+    "voice": "bf_isabella",
+    "accepted_input": "6e1b86f177bca54b7ce6ae77adc9184081a61c3f5e832e075f5ead8f3f4c3d6d"
+  },
+  "en-GB/dock-load.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "9fb2e1262d9e1ee6452ef73a352ad790b77df8712d1dd85014c1c14a0b58a993",
+    "voice": "bf_isabella",
+    "accepted_input": "6b895d06f799735763bd10e3690be4bbeb88cc0c0490bcb0f2c3cc8121677a7d"
+  },
+  "en-GB/dock-monkey.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "e9014f53174f55bb38c28bafb99e8ef65bb4eee59c388841ea430d15833687c4",
+    "voice": "bf_isabella",
+    "accepted_input": "412394c13c65c52989a75131cd55ee84ba0443ad1cd51e863688b1117f39178a"
+  },
+  "en-GB/dock-mouse.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "511680b004959d94c23437a644cf32982375e0188f4cf4ec8cca96dafb678f8e",
+    "voice": "bf_isabella",
+    "accepted_input": "521771806f6e4e43887b187f046b6cda68393204cb20f06b4f8fce162b9cc1fd"
+  },
+  "en-GB/dock-sheep.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "b03fc45b6083c1d77e64fcfea9361287ddda1d806827d5eb2b2de67fa8a72a6f",
+    "voice": "bf_isabella",
+    "accepted_input": "5ef4c52f26f0dcb28a78a827e7ba1cd20f57b55ad8ac0d0d5f0732f25e539959"
+  },
+  "en-GB/dock-snake.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "5c09111e845b1d4a9729054af8a796e098540364c2102b0c3e03cf06a408ad11",
+    "voice": "bf_isabella",
+    "accepted_input": "29262682816cd02bd0289aca37785bccdc8c50235c09b8bf5d4a1ddc2ec2a127"
+  },
+  "en-GB/dock-thanks.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "cef53ff6523716f38779d6eeebb6b09e50e5a9c471ab03f7c57140e14541626a",
+    "voice": "bf_isabella",
+    "accepted_input": "b49ed9f78c9c98f8ed2f2844ec373334538728858da43ad7c9fb4b2d8701e35f"
+  },
+  "en-GB/dock-tiger.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "3cef58c393303fde108a23864b991ccb66944c00e86ae8e1bffc738c14746e6a",
+    "voice": "bf_isabella",
+    "accepted_input": "51b6404214340b6172ea475dcc2fa063edb27d03c4990f9d3a34a08b495fe792"
+  },
+  "en-GB/dog-big-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "e04e94b52b1c1b64ff5b037418c5d3226160d478bb57b61776dd07fd7c4d3659",
+    "voice": "bf_isabella",
+    "accepted_input": "d1c6a8268e1eff1c27bd7d53c5152af1905d6aee4aaaad19a74b46aa7976be63"
+  },
+  "en-GB/dog-big-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "e275e91c154cad8ce24c690b81188b2d1e416fa2429725ab520c040c26621df4",
+    "voice": "bf_isabella",
+    "accepted_input": "c9e042e3915d55cd2d6f071fad85482b3382df76d528ddea7c043d65786b08cb"
+  },
+  "en-GB/dog-long-sock.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "074dbeb951951e64e9f7193175cd98dbbc42e50142cc5bfd9af596f51447c2f6",
+    "voice": "bf_isabella",
+    "accepted_input": "f67e25b4ae455f92dd3a9a2e3ef2c735853a61e3b71b1bc8a883e0bd59db9ef2"
+  },
+  "en-GB/dog-long-tail.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "f25a5a98bfcc414f05ec8f9bdcd48a7445305801042715569f5d5bdd50dba15e",
+    "voice": "bf_isabella",
+    "accepted_input": "c74760ac474234ba2bb67400aa95847ca25352ea04e5910e802674acbe8342a9"
+  },
+  "en-GB/dog-short-sock.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "caa0c755ee595e6e61f1c1f7bee0fcfe94cde9b437d6203afe1c1b508c20f725",
+    "voice": "bf_isabella",
+    "accepted_input": "f9800039722edbe66a6e6e554416386e57c5c9c64dfd6761d4f66545caba3c13"
+  },
+  "en-GB/dog-short-tail.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "c0bd4811a02de600ae18a620c3b1248c5e580ae4ab2adae261afd923596ce89d",
+    "voice": "bf_isabella",
+    "accepted_input": "c5e236c472eb48b26e091fddbcaf103c588e40e86402c6219b8faf96ba21f050"
+  },
+  "en-GB/dog-small-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "4997d68112b46b88d56bbfcddbdafc147b607f2976c15352b4426e98ce4419d7",
+    "voice": "bf_isabella",
+    "accepted_input": "411f28e311f1b82c157981d95bfbc3025bb0141a066547edb7573161587d218e"
+  },
+  "en-GB/dog-small-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "71e62c6fbee0b5d745873a92bb1c804505b5056c0f57dd59a5e1daa21738a24d",
+    "voice": "bf_isabella",
+    "accepted_input": "87b2f9a5a11fb59cda7a9102a4fe1e2954415a316eac520b1219fda932171c98"
+  },
+  "en-GB/elephant-big-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "ada6f17651c5d7387da1da1bb68edb7d2f1419624ff877d7e36b8b40327f6c12",
+    "voice": "bf_isabella",
+    "accepted_input": "00128e116f704b1f558aa21bfa964dd9159bcc9ceda97860ec9c3fb717240f50"
+  },
+  "en-GB/elephant-big-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "fec1557855545722cf8e5cc1b2b98bacb2c11a7309ac3ce2dc859d91fff6f554",
+    "voice": "bf_isabella",
+    "accepted_input": "576c53f76d086b5d4c0986bc723b1c0325743837319e85841e4ff7feac1285a0"
+  },
+  "en-GB/elephant-long-sock.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "e92e8d044fc1c9ea059dc8ad47d00b74de8e12a36bc24a8d44bc37b87144fbd8",
+    "voice": "bf_isabella",
+    "accepted_input": "369f4f2ff34052ec83e682943743677420b2c67e69d81428adf5ea8cd52c57e6"
+  },
+  "en-GB/elephant-long-tail.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "007180fd0e2a31ed422a8b479fcfc9ce28ca714230daed515552f7021b09f00a",
+    "voice": "bf_isabella",
+    "accepted_input": "28cf4a64f46dfafa7518ee254015e5bacc67a096b3bfb46d69ec1c6ce31da59b"
+  },
+  "en-GB/elephant-short-sock.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "c4cad8c397f296582cee5e41479ef4afba15c17762be7eb9011d51501e4a80bf",
+    "voice": "bf_isabella",
+    "accepted_input": "d8f222128a28d14b51f1013c863f4e90644081c1a40aafdc23a4d9218cebd6cc"
+  },
+  "en-GB/elephant-short-tail.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "62cf3830312c21445beff25332ce0abcbebcb9a41ac0a0e28a6567f6e5a7459a",
+    "voice": "bf_isabella",
+    "accepted_input": "8733c99c96f4ce511b5b44bdf81f54d52de7958a271815665c55b2db04f30004"
+  },
+  "en-GB/elephant-small-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "f58388a4a31b4e865d4d0f24915d3425f288c316351212edd784f31d70ab4f98",
+    "voice": "bf_isabella",
+    "accepted_input": "ad0a6aa89296601d8242d02cdaf00aaad1a8acef32e24b5175c6767eb3590325"
+  },
+  "en-GB/elephant-small-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "8fe25d202f8bac110654ff43435d8920983f8dc4fd819fab311d168f2c8aae0d",
+    "voice": "bf_isabella",
+    "accepted_input": "81c0ce5302864b970439fc4286dbea6ddd05a476ed76b90a2a5ccb7b6f4f1d8b"
+  },
+  "en-GB/giraffe-big-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "f9ec24e0131c99de26b25a73802b571838f29bac275476cdbc3896d81c3e5379",
+    "voice": "bf_isabella",
+    "accepted_input": "6569cb5fc7db20da04e65fc8a4a8bb6aac45fbcfb453643dd48e1d7fda9eb4e4"
+  },
+  "en-GB/giraffe-big-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "20bde0761b52f01d4dbc8c2a3e113c48b52d46fec004fce1488d8e2d59b36080",
+    "voice": "bf_isabella",
+    "accepted_input": "a1acaf131ddf826aa985f244d368c180af64486c17432c5de09e85409de9dda2"
+  },
+  "en-GB/giraffe-long-sock.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "bf225cd09fbc37673284481de8bb7900953db091e26dea693e34498496399c71",
+    "voice": "bf_isabella",
+    "accepted_input": "72b9f324729e064487455fe1af112f75a441c076479e75711375b085e7a1499d"
+  },
+  "en-GB/giraffe-long-tail.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "9e1ebfc04286852a96e51ccbc1f5a8b9b7f01be75df892a5f1b88450348a6b96",
+    "voice": "bf_isabella",
+    "accepted_input": "5a48a421cdef1a4a4cd9d62af8e46fcf6ad73f590ba48f0c51ee0c9dfb78b155"
+  },
+  "en-GB/giraffe-short-sock.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "ec3f05e5ddd1600ad2aff17e28880aa4caba579a95be6007cfc153c606473271",
+    "voice": "bf_isabella",
+    "accepted_input": "49e620b2a38c54aba1b9cba945824aeb97faebd3e07c0013a4375afc52c9a334"
+  },
+  "en-GB/giraffe-short-tail.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "f6be6770c938d9e047c26b4279935566de23def7fa9e592c1a2cee648f9d0e01",
+    "voice": "bf_isabella",
+    "accepted_input": "3c6cd59e9a6c0561c41928ce14782a024f293beb014e23f3107e93749c8777ed"
+  },
+  "en-GB/giraffe-small-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "ad73cfbd0e1a629071f71985e52f1e56f6663cd8814fe8f0f14a70879aee1f7e",
+    "voice": "bf_isabella",
+    "accepted_input": "182b5de6215e45466dc3da34d75ab7e6d06446e456a0641ae34f935fdeedecae"
+  },
+  "en-GB/giraffe-small-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "ea4f96233b65c1f16de7b5940f5090415dbbf530cbf2ee26dfc2ca2a7e3320c9",
+    "voice": "bf_isabella",
+    "accepted_input": "2e61e9992308560de6a2168897c36aeef5eebd93455535c69783bcb98fd83db1"
+  },
+  "en-GB/goat-blue-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "bd9bfbb78b0eafaaf9bd3a2ad328f565271d3efb60892a458e80c42918fbd1fa",
+    "voice": "bf_isabella",
+    "accepted_input": "c1bf37e61c3ed5d36e4513a3845a34840fa6f37d99d73b0f91dcab180fb00f91"
+  },
+  "en-GB/goat-blue-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "6ff3c4969f3717ec5be3a11c3c21c4d6e7c19ca9b73ab77a782128e367ec170d",
+    "voice": "bf_isabella",
+    "accepted_input": "6dabcf69f31c9cbc5fd7b96fd433c45f4d4d64ec25f231bf939da24a4b37067e"
+  },
+  "en-GB/goat-red-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "c156a71f764ec8d8d651b678c8c7e74fdf98bd2eb7c1b6c9c3baa4b69868af41",
+    "voice": "bf_isabella",
+    "accepted_input": "bcccdd35075831ca86d3639b32211cd21b0cbb32e971bfd89101843e7e04e85a"
+  },
+  "en-GB/goat-red-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "b29629a2297df9ffa0a53993a23be0696a814f750d3fd07c2b3eb74eb29ec39e",
+    "voice": "bf_isabella",
+    "accepted_input": "d1bc65e1a1dd8602cf287dd6600e59bf12713060e068b489b428adca3b03113a"
+  },
+  "en-GB/hippo-big-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "43c57c29dca29f8a580e2a289bd3f5be18c7f9dfc8a7358f7f9c7c0ae1fc1e56",
+    "voice": "bf_isabella",
+    "accepted_input": "cbe5a2d291b95ac60e26111e786b536dc65660211973ce8682e72886457da783"
+  },
+  "en-GB/hippo-big-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "6b1cf05072ae460219be65fbd7e61d4e7034d8ee478576279d7a4dd0770dbb1f",
+    "voice": "bf_isabella",
+    "accepted_input": "5acc2da555de9d9d34938005fb78003d81eb51d9bb3a199b065e70ac866cc483"
+  },
+  "en-GB/hippo-small-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "d07d07dc1945412a4e4b254d11cb0c90cccde7597f94dd9f463834036497261f",
+    "voice": "bf_isabella",
+    "accepted_input": "4d4a3658727587efb5f47b17cdce8f5c07a58c7ff0049a4a3f518675392d1214"
+  },
+  "en-GB/hippo-small-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "15205a3bb283f7f57f5b0539c6f8e8da5c5d22be4b0864c22bbb1fc22ee7cd58",
+    "voice": "bf_isabella",
+    "accepted_input": "6bb7af8286f508988afc6445327ed2985e1e2d967c3f51c1f0736af3779d08d9"
+  },
+  "en-GB/horse-blue-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "fbe4705f300f8f9b2bc3e365be884ff3e173f99cb84187ad169ce9ced9ae9f54",
+    "voice": "bf_isabella",
+    "accepted_input": "b0c9389b868975faf4b468d0bfb37aab67e4e09a21d54e14d0317e4069020f49"
+  },
+  "en-GB/horse-blue-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "dbcdc8e74f46afebf2f059987befaf00bd259ca758b1e849fa3fee8af35e0475",
+    "voice": "bf_isabella",
+    "accepted_input": "05a306d5111d01fea7450b1aef1df647625f9a695615e9ff5fc67a0945a576d4"
+  },
+  "en-GB/horse-red-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "1c9160865349d47a8b0c5213e75dbcc39c18f4c47b971d4051497fe9a976dc83",
+    "voice": "bf_isabella",
+    "accepted_input": "f77159156eb1144a4f4cc29c2bb024afc20d2e58c9cfeebdd396b26f4c341f76"
+  },
+  "en-GB/horse-red-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "65ce1b50bdeee727db7754902172ff0dabcbf74233199f82b5a483926edb03ed",
+    "voice": "bf_isabella",
+    "accepted_input": "1edd99373470891da04abbe20cdca1763f7aa353e7597db8f70a0ef19d43027b"
+  },
+  "en-GB/monkey-big-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "a98ab17ba01ade1ef5d5a4eca20ababdb886647db6cec0c9e3631cad97666cea",
+    "voice": "bf_isabella",
+    "accepted_input": "d3213893409b5c7db1320d371d2bf32b069804d94ed068910e326b0017bcc592"
+  },
+  "en-GB/monkey-big-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "353f365c6f6ac3a07625bf7e9cfcd31ed5f928303be5f359daa26faa5d644be3",
+    "voice": "bf_isabella",
+    "accepted_input": "036dd1066e42b15790184c050d76d1c7dc21df8d6ca6af571e8cda3701dcd7a1"
+  },
+  "en-GB/monkey-long-sock.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "84a3209fb02dfd34a827cf30bb83f76eefcb57fcdb6b6346a634358705bc945c",
+    "voice": "bf_isabella",
+    "accepted_input": "9a227e50bf6fb033f5ab8bcda4cffa19afe90e23dcb85d5e903d29d7d7eb9eba"
+  },
+  "en-GB/monkey-long-tail.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "9909f82ca245da9f35b8ecc8759de4588fee183bc09f5c3b5b37af68d4412135",
+    "voice": "bf_isabella",
+    "accepted_input": "f99ba0138495917691ff7ae3b3a73580bb8a2fb500f12986b82353ef7f09633b"
+  },
+  "en-GB/monkey-short-sock.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "31ed969c85c95e27bc6e70ad7ce9d5752571e0586c789846ce9c091a43d119dd",
+    "voice": "bf_isabella",
+    "accepted_input": "cf9ab0ec2ff00790c4268e70e6b07b538783757877c74bc540d5f4a27e5274f7"
+  },
+  "en-GB/monkey-short-tail.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "b93eb590150bf3c7b4a0581a159c399d18aaf29a11e7f26b1747c81ae267f548",
+    "voice": "bf_isabella",
+    "accepted_input": "8777936fcdb8192e82cd3d93136f9194d1877b6640b4ce9ed389dffd50861bd3"
+  },
+  "en-GB/monkey-small-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "cfebcc1b217771dab88a3f193de2834052d33221b26b46ed37045366fba8c906",
+    "voice": "bf_isabella",
+    "accepted_input": "2bdda9603e0382b620b8501747dae0d69e29cca4ebb237e892d39046d02b6d2f"
+  },
+  "en-GB/monkey-small-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "59a557ee15cda659f36404065de17d3f9a42b1515dd1c974e9aaf5652ec14dc8",
+    "voice": "bf_isabella",
+    "accepted_input": "ed725b87f6fb7a66cc9b87d0922c7d80d54b073f30fc9b9dd4593f7e9fb38123"
+  },
+  "en-GB/mouse-big-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "398ffe0ded72987c4f86afe1709fc3dc817187f99873ad1769b95ba902ffcbce",
+    "voice": "bf_isabella",
+    "accepted_input": "cf9049c39da695389075192521c867f601b0ca2b381c63bdd5834d38cc109884"
+  },
+  "en-GB/mouse-big-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "a4354a949aebca6def67caacc5b5dddad6b7c050cfa6ad75818d7f3496d831d4",
+    "voice": "bf_isabella",
+    "accepted_input": "1438c71a0f55a6dc5ed7ee738c88331e65009d6e9acfeb2a8a558c08dfc795f9"
+  },
+  "en-GB/mouse-small-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "4b30df3e1ece24c0ff298906568abdd292f3e122005036aa0d650a594996826a",
+    "voice": "bf_isabella",
+    "accepted_input": "c9653efb0e0a4a7dadc95c4fffa0592d68da460155394b70b0bc705b4e3dbf7a"
+  },
+  "en-GB/mouse-small-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "5b125fbe542dafc80b8800eba18c2978c962c9c3fc8013777682e0b1dad4bfa0",
+    "voice": "bf_isabella",
+    "accepted_input": "f493b09ed409b15020dc617ae2e139d42b5a3d000e33e5616d2ccad981f8f0ac"
+  },
+  "en-GB/sheep-blue-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "471c8f2042b27b7825e38851a11d5147bed423152cf823130d9e76ae241dc08f",
+    "voice": "bf_isabella",
+    "accepted_input": "0b9d23419df2f808bab5beda9ec95a824d69cb6a45defae8c0aee560f2bff482"
+  },
+  "en-GB/sheep-blue-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "1d3f243491f3d1074bc3509366b80ea32ca9c41f5c8f4b68047d50a24fff9acd",
+    "voice": "bf_isabella",
+    "accepted_input": "5dc9cd9ce8d766911008e42b48268a010948d67decc7857c01c779ff5df304d2"
+  },
+  "en-GB/sheep-red-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "b243f8b0d0845bbc720a355fd2ac2bd7a98fdb79887a06cc125d7b73d390a32e",
+    "voice": "bf_isabella",
+    "accepted_input": "840cbbdad9c570055fb865b31457aa0360a75bd442a1359b0e8585dd9e953ebb"
+  },
+  "en-GB/sheep-red-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "bb780b7ab0c8550e2f5b464095f90ec45634103de9eaa5404909852471e53e34",
+    "voice": "bf_isabella",
+    "accepted_input": "916125802eccaa8ca82853b7ae7adeea016ecf4f1e3c5fcef84ac255675dfb47"
+  },
+  "en-GB/snake-blue-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "ad720eaeb62e7c1b90a7cff4288bbf87f135c0e4ed7d75e161ad2a3172b46106",
+    "voice": "bf_isabella",
+    "accepted_input": "cb3a75a65080239307d2a4ac2908a3dcd16e13976b347cb7fb235564af55eaad"
+  },
+  "en-GB/snake-blue-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "1147b8764f83744d4553069632fd52d790a3dd0b5dd38db237c9e1a42f4ac10e",
+    "voice": "bf_isabella",
+    "accepted_input": "0462f033c0a03b6e82b234fc8022d7ed58fe1877019b31f075551f4d7a56838a"
+  },
+  "en-GB/snake-red-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "cf62bf3fc4d8f72598c7f63590c4c5f4dd630f9e8c441020f0b76d55c72de480",
+    "voice": "bf_isabella",
+    "accepted_input": "010f5e9fa755a934ef691145063b94e6851a2a8069676bb6cddd18ec040b8894"
+  },
+  "en-GB/snake-red-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "29dca547e0d0df362bd1a58f3845b975294e83bb27b65a4c4264a04b5471f5c7",
+    "voice": "bf_isabella",
+    "accepted_input": "bde2bbce559b4a0987564188a5e13aadf72e09c80ae3077fd706149217a6afa1"
+  },
+  "en-GB/tiger-big-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "b817b39352a678ff3fb5f54a223263a7c3ee3f6ae3815e8667d5dfb44078c828",
+    "voice": "bf_isabella",
+    "accepted_input": "6475a2841973ac6cd2c5746ffcb78388def6ba94197f29f849140e191e31b9aa"
+  },
+  "en-GB/tiger-big-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "c8d96bc17fbe8ecd93474ef0a3da48f56167fa3382d945458acd81a1d4b3739e",
+    "voice": "bf_isabella",
+    "accepted_input": "b241173a26b7de4115cf0d3b3a2ea1be302b092b1584874f6e5cb488432c5d3e"
+  },
+  "en-GB/tiger-small-bag.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "d04d4a901680b29e5f46e49e8904ca29dde020f98be8b36a3b38b85534f06594",
+    "voice": "bf_isabella",
+    "accepted_input": "ab7f6c31bab7ce299c1716826368efb47ef272f1349233f64a051af88db7c8de"
+  },
+  "en-GB/tiger-small-hat.mp3": {
+    "accent": "en-GB",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "06076a32bc1af6be10fa468f439853212e705f91bf959f5ddea54ff8d1ac4d82",
+    "voice": "bf_isabella",
+    "accepted_input": "74307a29bdb4b079785633491d07a5fce07d14d8afe2d73e0ebf0804ceae85cf"
+  },
+  "en-US/chicken-blue-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "2a70964684c9ac2cf342f4c059b0afc1b4c5a6f7f59033446d2682440351e422",
+    "voice": "af_sarah",
+    "accepted_input": "05e60699f1ae0c0a0463db4e093277817c938fed824a9fd4e0b5f1101220758f"
+  },
+  "en-US/chicken-blue-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "4da2ed23dfa3253c9bf608dd9a425778fbeb51a124d8acb2349ee50bc9914ae8",
+    "voice": "af_sarah",
+    "accepted_input": "63f7b7352139dcbb31cd5712b5ad65f0789aeda51e60e7601bc85f74b2431a8b"
+  },
+  "en-US/chicken-red-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "89974d231d81650318cbd47aa65059d31bde818bdb481696cabe4b5a4f874422",
+    "voice": "af_sarah",
+    "accepted_input": "b1ca2763362f90a0d325a51e719c6e7eb220e7f18d73ca9d0c12ea83e6fe3bd0"
+  },
+  "en-US/chicken-red-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "ae2a374af180f5023f0bc30e0d6e6de680564151a6de9e2183d414189ccb4e2b",
+    "voice": "af_sarah",
+    "accepted_input": "f8101d223a30d15bad8a8de0ecfbd04c7f8a510661a639a0d88fe4c75f5a5ead"
+  },
+  "en-US/cow-blue-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "c079d3ca70b89c1fa5a7e33c788947fd8386821b390a3b814f6d8aebe530e231",
+    "voice": "af_sarah",
+    "accepted_input": "e8bdf03bca2215ae2c47d11efff29a96841cbb0b7a92164ab93d071082e56f2e"
+  },
+  "en-US/cow-blue-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "fd81ea6a5895e451ee43df560587b54211d5c1ff8ff5cda7c521f93e4a5a5af3",
+    "voice": "af_sarah",
+    "accepted_input": "a446efc3ed2b80f1788bf2361df75cf97e0ea6144d91341001340504e6d0a00b"
+  },
+  "en-US/cow-red-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "425dcb4e0813f6f6288613e5daee4db5fb82843620461f6057a146b0d77ffe64",
+    "voice": "af_sarah",
+    "accepted_input": "7a71268f21ddf9bffd87881c6fa361b08bfe2c8abe5b8e70aed10ebd21429fee"
+  },
+  "en-US/cow-red-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "dcb8d689271114ef1312b8904ee097a9a788f68902effaf6257a333d5e385460",
+    "voice": "af_sarah",
+    "accepted_input": "7772fd85cd14d6a834776e12252d53716fb1f883a6a2c3347a564b7590090229"
+  },
+  "en-US/crocodile-blue-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "d7498205a2ec579d88f742c16c009d0695d352df3f00ede3cfc52ef281676d00",
+    "voice": "af_sarah",
+    "accepted_input": "6d676a6cebdfbaaeccb4ea6192ea38740bfa2d784217d2fea8a6a8dd4c58d5fe"
+  },
+  "en-US/crocodile-blue-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "aa62382d86f2dc2689a3009d7f627ee3b5013479a59fc8c2d3456d937ff0ed2c",
+    "voice": "af_sarah",
+    "accepted_input": "e32af8cd6fd1b48068f53036ea67688102e44e39e327e6bfcb2d9e3010aec6a1"
+  },
+  "en-US/crocodile-red-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "11873001fc2317ffd6089ecf75070290e87fde470b4c512cd10b1ce4c3830440",
+    "voice": "af_sarah",
+    "accepted_input": "7fa47f6f1602c49d943bc5c2c1df4cd6779a490effbd1d723ec6e8a49392c852"
+  },
+  "en-US/crocodile-red-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "7fa169f97f15d214d786e05918e9d9d4dd0a01fb09d0d30b8ab409bca6162beb",
+    "voice": "af_sarah",
+    "accepted_input": "df17337cd8a4c7536f28286812dd4b2dee49b477627d1883be90626a489d9bb7"
+  },
+  "en-US/dock-0-done.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "282ad9fd705de844e0470f774ee0ec18a1d5b51fbcf974b9b053d612c9c30feb",
+    "voice": "af_sarah",
+    "accepted_input": "6eddcc35211fcb7ec877c5c6ce48bf2ef2bf513c33558175fcbf2abe1be2f575"
+  },
+  "en-US/dock-0-mail.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "813a0c7847c3a6f29e8d5ed8a9fc802bd2ee861ac9886d0b194e7a7526605e9f",
+    "voice": "af_sarah",
+    "accepted_input": "aa7db5320e650696f3042914277cf0f5fe15467aa13568dfd818dc833a619f96"
+  },
+  "en-US/dock-1-done.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "12416c0fd23d91f9e558b04301800c4dec03ca5bc1c1c2bea611ded6277b2688",
+    "voice": "af_sarah",
+    "accepted_input": "895f7160899cf4168f592068213d68d195b5a4d533dbee22bbb445f832ec264d"
+  },
+  "en-US/dock-1-mail.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "6eaeff8e694369a87356b1b0318f1dddbbbd11051ead120ce5a39d4602bb0524",
+    "voice": "af_sarah",
+    "accepted_input": "a0c5570dd302ab691c86c89ba722a77e05a224edeafecffafe4802bfabef63b6"
+  },
+  "en-US/dock-2-done.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "116d00c8f8ee6c316be49cccc28b52db4777c30a5548e10291ff82988c1e5140",
+    "voice": "af_sarah",
+    "accepted_input": "797c7681c1a7e93c7c30b3230c9b84107ef74f26e5edab18ba6f5899502652cd"
+  },
+  "en-US/dock-2-mail.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "a2140f48a402e23a43002ac0c54250e350ae92d31546ae39f0119ace2e28898a",
+    "voice": "af_sarah",
+    "accepted_input": "d8c7c4da20ef37a62892020d1ab296bb35ac0e37f55006164845311c7f2c0bb9"
+  },
+  "en-US/dock-3-done.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "58f0bef297ac4a464802171e4be7baad30520233546f7e12c21c1828a922a423",
+    "voice": "af_sarah",
+    "accepted_input": "d214f17907cfcde381522a8f4439a60952404b24d30497fe66e89d3f4761c375"
+  },
+  "en-US/dock-3-mail.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "997e9cd426664565b6e4d195bcb952d4a08725c93c99a1015a399091fee63d69",
+    "voice": "af_sarah",
+    "accepted_input": "415496c8c78e64a31a3ec7535ba9e91cc73918ee12dd27c7e846e5fb00752f1d"
+  },
+  "en-US/dock-4-done.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "b39ea3a6423c558554316bfbaaba8480cc89776c0970f6d76e6e044dc3aebcad",
+    "voice": "af_sarah",
+    "accepted_input": "4479dea2c6b2fad919f690d4ffea8b5160d9ea55a51305a6024e0856097a6c4e"
+  },
+  "en-US/dock-4-mail.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "98718818973fbfd2d3e25bd0cf5b58097bc1fefb3dd3248cb3239a41e4056f1f",
+    "voice": "af_sarah",
+    "accepted_input": "38dcb6bd6b21e9260efb78b8646253ce675f632c00f104966af576704fa3b4ce"
+  },
+  "en-US/dock-chicken.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "54f7cdd9135fc41180664a13127ecdff63bf40cebb1809a37e840c6b062f2715",
+    "voice": "af_sarah",
+    "accepted_input": "0a460ae8f362cb4cf0555ea9b2bd689cc47b17dcbffd2a06d299be478e9e709c"
+  },
+  "en-US/dock-cow.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "7f5be94fac6ae7747d62d577ea0f52eeefdef1668026312d705489c3981eafe6",
+    "voice": "af_sarah",
+    "accepted_input": "4ad436ad5d8722c13e9a8134bc1836f1688f7cfc1e3a73348f01a9021f1e5be3"
+  },
+  "en-US/dock-crocodile.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "80796f05783ef407380e86f0af9eb38de0c2bc3ab0b802e6076be93a4c739efe",
+    "voice": "af_sarah",
+    "accepted_input": "206885c554f6fc41e7e2a9bda971278df99514ca8f7282419a7cfe9fbb4d051e"
+  },
+  "en-US/dock-dog.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "3145f72d6580ed07b47a5d0dfbb95b7f9c48b5f751a01fa99e0e48bd0d01b42f",
+    "voice": "af_sarah",
+    "accepted_input": "08146f7d7aa663b00ee142d96166eaa8964be8cafc3e74f669956a169dd55a47"
+  },
+  "en-US/dock-elephant.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "9377d8ea24a75b49f1ca22857e894c0bcd6333e6917304cc9131257fe6973843",
+    "voice": "af_sarah",
+    "accepted_input": "efc8498589c11532fa1c482a9bdc868ebf39df55280eaf93b42cbac8366bbb1d"
+  },
+  "en-US/dock-giraffe.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "add919cdfe324fbe1249863aa99fd3be74fee2f9090d2657507ba12608ced092",
+    "voice": "af_sarah",
+    "accepted_input": "cc2a83564f8ca0e5644b200f8c30f5430291d34cd1d7961548cccc93968ab8a7"
+  },
+  "en-US/dock-goat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "174a9c6a5adcb74b9d37168795afda08af1b3c43366ecc7da87f1805c76a9eb4",
+    "voice": "af_sarah",
+    "accepted_input": "c517a907f885e8399209538413825aa0bb47632afcc52eeb5e2c90a7c09c66d8"
+  },
+  "en-US/dock-hippo.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "5b3bd41d3d218c52eace2c7da04126a44e3a69ca49ab30738410336ed252fee8",
+    "voice": "af_sarah",
+    "accepted_input": "9a70fd07dcf441c61993a0cbe212f004bc113ce6701ed35ef87c38ca033e6ade"
+  },
+  "en-US/dock-horse.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "58422850f6c91274037425929bef44290bb8edbebfa0f05b3cd47b30915e3a97",
+    "voice": "af_sarah",
+    "accepted_input": "276624d63b423c6d27284ae0c299462cff4ff7b2620728b28fdb84a9c531f8ba"
+  },
+  "en-US/dock-load.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "9b98d177fcab4efa56c75b9627649996bf9cdbc728ddd99f5e99a234fb247087",
+    "voice": "af_sarah",
+    "accepted_input": "921e6f99dac4ab247cef7ae73b30e258c826984c3cc4c9a84eb194e399b3b44e"
+  },
+  "en-US/dock-monkey.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "b8c608574f5c85c2fcb07b853c4cd89567a7346e264e65cdc78a34c699d510bb",
+    "voice": "af_sarah",
+    "accepted_input": "1ebd3ec2f31488558804bcd2e57a7dc6b2c3e8da2cefa1399f32bfe768d41ce0"
+  },
+  "en-US/dock-mouse.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "ea9581ef61afc34ea79f36ec06a05732529f6096f2d7c0ee6c7ef7732a1060b4",
+    "voice": "af_sarah",
+    "accepted_input": "b048e716ab08695c9ecf41968d1006f531ff6a97cf614a497b67a954ecb531c7"
+  },
+  "en-US/dock-sheep.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "fd3b462cb0a6e6f8fd2df911595a7ca246d52ed7b83f41980d79ebfa67f5db96",
+    "voice": "af_sarah",
+    "accepted_input": "4cc110fa2d22d9662eddb6194c6eda85c00549db95aba0aa3819edb37f3ec8de"
+  },
+  "en-US/dock-snake.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "4389801ab3c09a1a682c2247e69626dff0c9a5c700a4c9eb98f0312481e9f287",
+    "voice": "af_sarah",
+    "accepted_input": "bd549d4bcb2479ee1d867b7573664dfe4e5f5371eecf956348578adc44abafb3"
+  },
+  "en-US/dock-thanks.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "f674c8ea6478eec3e9ec042cae728c2f1e6873bed18f787871794862ac0e60fc",
+    "voice": "af_sarah",
+    "accepted_input": "dafb58988839b6df71d7ecb111e5ed0163a4262662f115de26875a2bebd18d83"
+  },
+  "en-US/dock-tiger.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "debde2887fedfaf709b5481a13a061cb60f0bb8142bd0a19cf084ae8c697ab31",
+    "voice": "af_sarah",
+    "accepted_input": "a0a385a6c7e7add4acc7e1589823a47493720fc43711e13e5fa52136a7155629"
+  },
+  "en-US/dog-big-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "d5fcee6c06555d03e08acae2623d70842175259fc98415bc7f250ed120d31159",
+    "voice": "af_sarah",
+    "accepted_input": "9b5528d2da9ca98515bef9b87f8124af50674ae81b104c2557cfa4f5cd205ce1"
+  },
+  "en-US/dog-big-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "79e018702c550a2b62e86da470c081e00cbac59e543a635e6be399e56977f093",
+    "voice": "af_sarah",
+    "accepted_input": "c3596e8983bdbb1f869e03fb6d7d8d1b322b974ea6e54e983b04dff06f82569d"
+  },
+  "en-US/dog-long-sock.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "f5f2acd6c32dc6ff73369d253d2f1d641e9865022555f5207530016122a8c005",
+    "voice": "af_sarah",
+    "accepted_input": "2bdb38381e7b3f256af6a0cb0206fcc4d81f26b84bb6e4df8999e2c504cc799b"
+  },
+  "en-US/dog-long-tail.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "69266580f20c383a43c817e05d1e7025f19a68063fdfbe081bb9b8252b28e376",
+    "voice": "af_sarah",
+    "accepted_input": "905f11a71e49719ce73266455971d92115376861b9c208af582daeba56d517d5"
+  },
+  "en-US/dog-short-sock.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "2c8816f75c8d0b96a5eabcd3a64e0769daae49583582659294b5f0f98ce154ac",
+    "voice": "af_sarah",
+    "accepted_input": "c4bc85ded0cc2d0c7c88713387d0aa7898a17bc7c6f21c177fb0e35648263c2f"
+  },
+  "en-US/dog-short-tail.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "6e4b077cc30b0544d0da69b87d55553e1fd6b76667e78dac4d5e86bd478a4f05",
+    "voice": "af_sarah",
+    "accepted_input": "1eb204239b2a7bc5d6850a68832eeae04bbb360f33ac2896607c10383a8123e6"
+  },
+  "en-US/dog-small-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "cd992d4ba85e78575f97925ab473df9dab00629019fc7f0ff09a9e5b90ddfa4e",
+    "voice": "af_sarah",
+    "accepted_input": "e8c1a0a5ac87dfbe6013f1caf871042a5d4cf7d44e5d04c6637912ab3aec441c"
+  },
+  "en-US/dog-small-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "349d9e33d640afd354420e2abff7b14b5ebef6c9666342d99acb1fa9ba6db21e",
+    "voice": "af_sarah",
+    "accepted_input": "0a40ad85a312fd5340e88b167705d5d8b0d535f5f491b1b6ce73fcc2d4b35e60"
+  },
+  "en-US/elephant-big-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "f6724f3d3d842d1822d35a55e221ae76903e6adf9f0eddcb5429d0b778c4a6aa",
+    "voice": "af_sarah",
+    "accepted_input": "c102d805d506ae3851d7d1bfe95de69bdf6c2e7efebd3cbaff91684e512cf048"
+  },
+  "en-US/elephant-big-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "8caaf027cee14b58499d659411c50ff80c23d2da26663f525ed458f833dd7b61",
+    "voice": "af_sarah",
+    "accepted_input": "3ceefd78b6e2672a0e3af32a25bb7adf40d58919ececdedfe4975159d00510cd"
+  },
+  "en-US/elephant-long-sock.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "a4a6f167c5ee164f4c218ab3733ba212746c4e2eeb845997e9eb02870013ac6f",
+    "voice": "af_sarah",
+    "accepted_input": "ea37958324e9bad54bfdac3ad6b2f5dce55e579dbe12bc08740e5a559d6706ae"
+  },
+  "en-US/elephant-long-tail.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "6e63e3585e4262721a738060588601b65a0b0985f5908129bc33a1656734fa1f",
+    "voice": "af_sarah",
+    "accepted_input": "f9890e0eba2af09c277de82b5780ee96d140c5f2bc377846540f9e3d881c5994"
+  },
+  "en-US/elephant-short-sock.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "54284f003d0e01e452701cae03a1fb8cdcd6db5da58cef157e294f9fd881430b",
+    "voice": "af_sarah",
+    "accepted_input": "6d0cb250123b30a1b73051e399362b0f5e1aba6097b7e907fb04285e2724e747"
+  },
+  "en-US/elephant-short-tail.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "7cae594d422286962eb8825fe4ac9de7fd5dca9730abaed0de08bf00207155b9",
+    "voice": "af_sarah",
+    "accepted_input": "5b4292d2c73d9f3825ed200f68fffb82e90c57ad75c0d73615e6515038eef4fc"
+  },
+  "en-US/elephant-small-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "514f6257f5bfbb41904510ebc63f8935536480ee9c93da5d9729dbc7185e9ac2",
+    "voice": "af_sarah",
+    "accepted_input": "da00b810280524509af4be7429fdddcc23e26144b332e57889a5e531b165a9d9"
+  },
+  "en-US/elephant-small-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "6030b407501f50903cfea552edc280e05aa38aad413fad4e0435449748f9f7f9",
+    "voice": "af_sarah",
+    "accepted_input": "de95bab747e1aa144cfa7139f34e58971f66e4283ba6f630319cd91a396604dd"
+  },
+  "en-US/giraffe-big-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "c64771edea26f842fbe5465bea371f4e1bcc3e08ccc2cf0d2c258f398c083333",
+    "voice": "af_sarah",
+    "accepted_input": "b41ba55d2c9f5f4ae0915703187beef7c93787ea1b5f64ac6f82b86075768ea9"
+  },
+  "en-US/giraffe-big-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "0e7090d3328d13563e0a30bf24a696f1457e88e8fcf369aff624885bd2b88f9f",
+    "voice": "af_sarah",
+    "accepted_input": "fac679790d512a8966688e9bf0e99099e46d77ce4ffab8396a09ad9500b61c7f"
+  },
+  "en-US/giraffe-long-sock.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "b0b41699d6c73215577a5f20afdeacad5700b1a4544bae6e5281c377095e2d71",
+    "voice": "af_sarah",
+    "accepted_input": "1ab94f0327f1536ef67850641b0cd34e697a1d7b70975aad31884d4828dcd8c4"
+  },
+  "en-US/giraffe-long-tail.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "b01841d4dcbe9b91a7fedce9ae9986828b8c6bd026d398a06eaa4f0e445e2c0c",
+    "voice": "af_sarah",
+    "accepted_input": "55066326e66cb624d52e7bd21f176b3b5de82ae53bb0f2f5382c1fc07b7fc583"
+  },
+  "en-US/giraffe-short-sock.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "d12138ae3ad78abd057fc3bfb3b02da8984ffa401851429ca1c05fbc2711f395",
+    "voice": "af_sarah",
+    "accepted_input": "a232b3198607ca457c96655a1c058fff193368daad3ac5ed98293e71bae6c68f"
+  },
+  "en-US/giraffe-short-tail.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "f08a1fbc3b262c87138b6310e9b76a7999ee836f2629ed73d30381916a2cc5d1",
+    "voice": "af_sarah",
+    "accepted_input": "df99c2020114d0f7c9305c5339f1f39f9ae4f2164a8ac707eca13f1683b17a15"
+  },
+  "en-US/giraffe-small-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "06c2456bcd6eba3b2ceef2d7dd1e124b8eab7577a4f40988ab32564dfa6af2a2",
+    "voice": "af_sarah",
+    "accepted_input": "518ee0645625a23fc85cd5bcdb6dea9a67aa5116ee1a9935f825757fe404bb48"
+  },
+  "en-US/giraffe-small-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "69f71b20de4cc973a52bf23f5a4bd06cd7bae577b83c035735b543fb40d7399a",
+    "voice": "af_sarah",
+    "accepted_input": "5a01632bf73a75e8ab42f29507e170951061f5e9be8373fa5bbdf3445da75c83"
+  },
+  "en-US/goat-blue-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "bf65bbc8a485b218896c2792499d3cbc93daf2522e1dcbb27beac496a82d1ef0",
+    "voice": "af_sarah",
+    "accepted_input": "0d82603cb5fbea13a1a2b1f315228965dbbe63b790359b8fdc08edbc871bec1a"
+  },
+  "en-US/goat-blue-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "76495c87eebb9244cd435ba53ffd62026ca23cd6cc5735f89f1a4ab4f15c5508",
+    "voice": "af_sarah",
+    "accepted_input": "30404f7feb2d87731b5954ad37e58d4cd9d6ebf5d55f60cff16f8d20004dbbf0"
+  },
+  "en-US/goat-red-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "f368cd6829c315eb37720b25fcb386e904507d8be916dcff9a01f53893fc305a",
+    "voice": "af_sarah",
+    "accepted_input": "946324a0442a4303bcd49a2a9d06f1f1b49c7c9d5214d61017e11f66883ac2f1"
+  },
+  "en-US/goat-red-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "3ef71fee001c5839f388980aa278e2be8988ec00134e11be2764e26293022273",
+    "voice": "af_sarah",
+    "accepted_input": "f2c89689ab1444ef7d76ae5f1b7afe2db10c9c1574ca055283728b08298efea0"
+  },
+  "en-US/hippo-big-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "79636d5c6b5615885f219cc488a4ce2d3c59df225c639de90127d64785c49522",
+    "voice": "af_sarah",
+    "accepted_input": "376099b87af6f7e4f2c37db20fa4e49301b77624042494f8c65b2547771a8f64"
+  },
+  "en-US/hippo-big-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "df79db68a3d463d80692e3dc4a89d7c6630fb1c11dacc9f5027a778f8a9ba051",
+    "voice": "af_sarah",
+    "accepted_input": "dfd919df64b8f550061d45a0b6153e4d3689ea3263c92497777dbcda7403575f"
+  },
+  "en-US/hippo-small-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "ac8d0f8f6265d19f831fae6c22947dcf0be6acb913301fcd9cb2710dc6a91275",
+    "voice": "af_sarah",
+    "accepted_input": "329db58cae46feb9fec119b33017eea7d457ba81c7bb1d5ae079d504d98230f7"
+  },
+  "en-US/hippo-small-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "20049c0406b6ca2bf3f9ece4affa36127ad72efaac2fb30a2dc7cf9c76ffe671",
+    "voice": "af_sarah",
+    "accepted_input": "19b802883167a1ab060c9eeeaaff84b1fcf86dd2b3877329dd237b94233abe20"
+  },
+  "en-US/horse-blue-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "ca00970cf490531ccc205a6d00954e955e25b7bd81f52dba6ad4b3c14910d332",
+    "voice": "af_sarah",
+    "accepted_input": "3e0dba36fa78cf21afab563e27b82842f53453e933f944f890a6975ce0aa6640"
+  },
+  "en-US/horse-blue-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "d20fb11e0417ad67082a05b8a6dcaddc3c26a2ce5cd9163fe50b415a4534e069",
+    "voice": "af_sarah",
+    "accepted_input": "db9b1ba4703c324a805ff33f9f48cefb6d696a396a61f2cce617ce3a38f047e3"
+  },
+  "en-US/horse-red-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "a586befca63932c6ac9ca3de393856fd137afc34c72b63852d23eb4ccc0833ae",
+    "voice": "af_sarah",
+    "accepted_input": "45d5f7b566ad38448e2168729b91750f379fd3a2b9a12644f40ce86f7643bc9b"
+  },
+  "en-US/horse-red-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "f7678a6af44b4909ab262c0e4c0365667b067cecf7f73eea772508e5f28d0ce6",
+    "voice": "af_sarah",
+    "accepted_input": "e28539c959b1dc1073458ce2cfa7a881c1914adbf546959772f6805723e3d77d"
+  },
+  "en-US/monkey-big-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "6697e4529d852f6e35528db7bc4972eec70e10e603f755ceec6056befda41110",
+    "voice": "af_sarah",
+    "accepted_input": "2c47e0bcd9dee0a0a3b2ec8bdb39eafd8eac4fb64ef7661dcff4b2c004bb7dce"
+  },
+  "en-US/monkey-big-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "d7bcfb015b8a361d5d6bc630631bc43c4677fabfe12744855b42b3bedae3b7a1",
+    "voice": "af_sarah",
+    "accepted_input": "8f3250c44311e0fb633dad08d87bdcb55774582ee7ab51820c908fae20bd5b8d"
+  },
+  "en-US/monkey-long-sock.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "5d104ef2fcf30d7ebe2023b58f126390155049136f87b26e77872bce87139397",
+    "voice": "af_sarah",
+    "accepted_input": "ff4b95d93256c2aa498d94f4079f7f536f486d1e4a1d0a3b5a9fca30440cf3b2"
+  },
+  "en-US/monkey-long-tail.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "39c794cbe5fac0287a3676b466baf51b952a7413a423192ea3e37f9a8e0c5bc7",
+    "voice": "af_sarah",
+    "accepted_input": "39705ec9d75dae5826d2f8af0e590bd61c47ac23efda5d39d9f72ccc4a155416"
+  },
+  "en-US/monkey-short-sock.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "71cfa7279d68c38dee549f5cce053399820780bf674f368376ee1be73cfded81",
+    "voice": "af_sarah",
+    "accepted_input": "bb23b6bc7a485f8195156714cc4bb676c93a233fb69f56ad8834770a17541422"
+  },
+  "en-US/monkey-short-tail.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "ab840191da7293f272fa6569f62824a51d4c3701094bc5dadb7a76af4ee4dc99",
+    "voice": "af_sarah",
+    "accepted_input": "45492492b76bb0dfa541080a5c5aa7fa2dfd5ea691dda714fabe8ecf5d32baea"
+  },
+  "en-US/monkey-small-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "47f1099b5395e20dd37d7312a8ff4dcd77225f30542ff6e78f5ab884634ac465",
+    "voice": "af_sarah",
+    "accepted_input": "de7b5296dd77d08b14844b442217656efd4fd967cee19cae8be21948bb9e954f"
+  },
+  "en-US/monkey-small-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "b27302cf45b7d0bd6583de1353e2a848c6ab8ae90ac8bc813b0554d92262c950",
+    "voice": "af_sarah",
+    "accepted_input": "f8c74e0f52bba534ff8491181b4dfffea6bcd1f649e75933eb931936cc133ccb"
+  },
+  "en-US/mouse-big-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "960495cc247bd7d1fb84d6cf727a9f8c4eb5bffba4f63dcf5fb999aa97544030",
+    "voice": "af_sarah",
+    "accepted_input": "e88aace60711a51dcbc93f5c63589a68d20f7c449dfd7cf9774640de8e14bdb3"
+  },
+  "en-US/mouse-big-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "bfeadcd961e52f74b1da7e8954c18e2537ab72914ba83165cf44d538053e5bd2",
+    "voice": "af_sarah",
+    "accepted_input": "6f95f6fb50b8a7f62349413b32ad856fd82fd3864aa24871224b17ba6f1e6200"
+  },
+  "en-US/mouse-small-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "a840b4e7660c5d3f41ef9e538d83d85391057aefd74e78d99afd0a252680c494",
+    "voice": "af_sarah",
+    "accepted_input": "76acba6bc3ce24c6fb744f5e5bc670c29abcadc7775873739940309141e912c6"
+  },
+  "en-US/mouse-small-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "168f415ac07299e24beac0e169c10e49eac730ddd92916249633c80719727d40",
+    "voice": "af_sarah",
+    "accepted_input": "06576924d332ea94427e6efa90b00de7eb51d6aaea7a86f0fee7d187a0aa5851"
+  },
+  "en-US/sheep-blue-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "3719d2dcdf9a7ac30e0cc8aa3e4ccb749ddcf0ff301d1c9df454f59515ea5a37",
+    "voice": "af_sarah",
+    "accepted_input": "525608689be05716eb1d019d1850f2c08713305f1853502cf55c45e221d44c01"
+  },
+  "en-US/sheep-blue-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "ca98d041b114dae0e941ccb8b0ed56cd9c5f38a179ac035d43bf17e359875c81",
+    "voice": "af_sarah",
+    "accepted_input": "80d538f1e18f0e611e724468d748372d36b33ac4dfd61716c5873e9e26cd8413"
+  },
+  "en-US/sheep-red-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "22d442e9b91adbc7a6dabb9162aa69aa7484fdf8cd7bd0d0f49f4f96ece52295",
+    "voice": "af_sarah",
+    "accepted_input": "357bc8ddf85fde474caf9c03c623554fead5987ef1b822897cce05fb72fa4cb0"
+  },
+  "en-US/sheep-red-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "7bff44c5020295a129816045f68cfa64d81e6f30a992af5fd653427c9e323c68",
+    "voice": "af_sarah",
+    "accepted_input": "07581b4d9220e72dde72d8ae4bced87280dde564be24c26da8f3b551245e698f"
+  },
+  "en-US/snake-blue-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "031f2b4b44f2c5b304b8df3619b895e3307608adc426f0d724716b566107aa1a",
+    "voice": "af_sarah",
+    "accepted_input": "ead8af0945a0a0cbd098456c738abc4847df6d90290e873c654da298332aa5b6"
+  },
+  "en-US/snake-blue-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "0bb8379d30eecc0e7daf5c5229b8389f0e9ad8102cf973b4ac81f07f8cfa7175",
+    "voice": "af_sarah",
+    "accepted_input": "31a6b65b5b0756d34e066f7cbab74bdf5be3f8451a64a086355ce0af9c271dba"
+  },
+  "en-US/snake-red-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "dd3a31da06d829c0c840cca8b8efd950e1f05167a934e81192a5df651abe7bd6",
+    "voice": "af_sarah",
+    "accepted_input": "95fb5c00888c6edf1e46bad76dc207279a6261e08983dab508cfe01dce17798e"
+  },
+  "en-US/snake-red-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "be45f4e2bbeebf897f5add83cf141b86c1d700a282046359405a4efc3ddba4e8",
+    "voice": "af_sarah",
+    "accepted_input": "14ad79e92ef6d9acc2b66410f0fa44e6fe53373281d9211a161d6d66620edc14"
+  },
+  "en-US/tiger-big-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "863865ed3da22f570ceeeee0d0408b2f4a17d4bfa2ba8d140212101d0a6bf7d1",
+    "voice": "af_sarah",
+    "accepted_input": "aaeb64ad969b5997cdb013df0216c65bf5b6e188c7924a4963c1df1c4b92deec"
+  },
+  "en-US/tiger-big-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "ce318b3ae6e025e70030a942488058dec4c5ba2661c99dda8e8fb0f3ba71660d",
+    "voice": "af_sarah",
+    "accepted_input": "d93e7c2eac8aad740cc5937d0c9b18d2d5b717abae2b0e277f02e42e392d1ef1"
+  },
+  "en-US/tiger-small-bag.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "533289d358fb3e2bc6cc8ca5636cea65e99697efc2832d7379adb73f611bf256",
+    "voice": "af_sarah",
+    "accepted_input": "5579b70e603278a094a0d4e3a63b4d9867265f22674d3c7cdbaf032a161e87dd"
+  },
+  "en-US/tiger-small-hat.mp3": {
+    "accent": "en-US",
+    "model": "kokoro-multi-lang-v1_0",
+    "provider": "kokoro",
+    "role": "narrator_en",
+    "sha256": "703530b4779036121915fdbe0c238265bebbfefec8420d766349c10ae5a64215",
+    "voice": "af_sarah",
+    "accepted_input": "675c95bbe4c14a23d30d8de6fae6e69aedcf1b18bdf22da631bf4f38b99a8421"
+  },
+  "zh-dock-0-done.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "f3efc52d8a9c86dfbc86e21045325688d216b7923b812e883773e058c52ffc37",
+    "voice": "Vivian",
+    "accepted_input": "6f1cf0b40fffea1f8f715215c0c01fcc8b9971c14423bcf7623620f35ceb59b6"
+  },
+  "zh-dock-0-mail.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "d5772d26c00a212c055575d71f00a8adf6888e36359afa8e494a37f9815f7782",
+    "voice": "Vivian",
+    "accepted_input": "2b6849391cb5a0c017392205f93ab9da94436d14753d1393b30e75f782e25c3f"
+  },
+  "zh-dock-1-done.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "914dfacec5261c44dc53452b895dbbfa3055eb2ec2d4da1d184cd3a9f2706476",
+    "voice": "Vivian",
+    "accepted_input": "afc8df9e0cf1d318666d12deffd770df6c77d7a99086d9a47a99ab7a5bca1c42"
+  },
+  "zh-dock-1-mail.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "5657496ef00b981ae7f202da36ecbb2f4223819af39b166fc004bdaaf1f77b2b",
+    "voice": "Vivian",
+    "accepted_input": "c626aeb6318adb9258c99d524652dde69739127f08c6aa8770a7625809000c42"
+  },
+  "zh-dock-2-done.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "be7f018c82f6628a7680f16c07f73139fb7f38fb5915466012af71ab25fdc346",
+    "voice": "Vivian",
+    "accepted_input": "6a3bbd0a53c2cb8ebe9b36ce4cfcba5d26c5cd294e43176c2dfd3a968e1ff127"
+  },
+  "zh-dock-2-mail.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "c44c5bfb8225283f21bd1d6fb6e3052fa0290634e2c0b6ebf03e1d7f3c3a253e",
+    "voice": "Vivian",
+    "accepted_input": "2ba902a06a28d6027a31b8c6c575264b5d88d94f23b5efdfbe8697d9f922af8a"
+  },
+  "zh-dock-3-done.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "57bf1cb487385fa46de2982e50363338ba1e89888b1442b65e8445804e53b57b",
+    "voice": "Vivian",
+    "accepted_input": "ebd4d8d48bc890aa69a7216ffd6e0fcd5ac224ce8f69b241a477dd40bb232479"
+  },
+  "zh-dock-3-mail.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "95085274baf0b4a9680336291647bd0d50bb27495a247b0f34b592880bdd867e",
+    "voice": "Vivian",
+    "accepted_input": "479d93d53509fa312067d2e36493809f0bf6a7798b26c9d3e46b1988170a831a"
+  },
+  "zh-dock-4-done.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "e570d0f55182e30d4972ee5a69c172e0376aba2e8362ec67d4182bbabb650057",
+    "voice": "Vivian",
+    "accepted_input": "2a161f012730e9c72e5fbd45bc679efc4106f7e998607fb50d7cb6d55ae2e828"
+  },
+  "zh-dock-4-mail.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "adcaa4b51fec807732ceb0dbf26bee909f1e4ec41459be2a1d8c9bd6bb4631a5",
+    "voice": "Vivian",
+    "accepted_input": "8c2c6fd2be25f16eb0fa43ba01683a2e16e449d2595fe5ceab41e725a30e2cee"
+  },
+  "zh-dock-big-bag.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "a839f0edc8c76161c8f237c28e67ce27938cf6c4bc7a34b345ee900cb6500679",
+    "voice": "Vivian",
+    "accepted_input": "41341330f583d52085434ffa4569b5fa828c13df997af31ae99c11f155129373"
+  },
+  "zh-dock-big-hat.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "739be3f61d2389ae4ac371a2cd1155f96d8098a679cff60b34677bd14d27b403",
+    "voice": "Vivian",
+    "accepted_input": "c654fc58af830c23013e2d24b28882b056b3294fbf2361c376e857f961449d02"
+  },
+  "zh-dock-blue-bag.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "5a5be77104997a62e07cded61c3c1f5fcafc02bfd4570f899ea1f9d6a831cb73",
+    "voice": "Vivian",
+    "accepted_input": "7da559bd50a4d765c7329cd15e6be68d462fde6d5c21a8c04fa8db649b97e461"
+  },
+  "zh-dock-blue-hat.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "5d5febc6f8e6d7643f30b5ad09a3a0a6c75fc59d15195444fe25d3b2669b4be8",
+    "voice": "Vivian",
+    "accepted_input": "86d08d9a9c5c2ad53becd98f84bce6b7835c61696b6a792a500b7f985401ffe2"
+  },
+  "zh-dock-load.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "47e643864648181b868c982346c3668b23d60d2b5f52d45c5dc3795ef908b22d",
+    "voice": "Vivian",
+    "accepted_input": "9b4cf60972b260adcd7804373652cc942c01ce5669a4f055c96c6992bf54244d"
+  },
+  "zh-dock-long-sock.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "87bf1992a99f8b3ef9a95fd11f9a35234cc4ca9605c32f245435caa194a201ea",
+    "voice": "Vivian",
+    "accepted_input": "888a3d209cd41d56f67ab2c0f614cbe3970dd6c33e7ddcac790b6285e9e27654"
+  },
+  "zh-dock-long-tail.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "3241a9c4a5c390da7a1ae8b51ffba34ee20cec46fd9028aabefe214c1d6cca1c",
+    "voice": "Vivian",
+    "accepted_input": "c59769388e475090feeae97744cb6ee091f442b8f200e4eebec705419a43db06"
+  },
+  "zh-dock-red-bag.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "13a0c7f2a8007f44eee62db65eba3b99a8d551e31c8b5bdea795d12325d4c5b6",
+    "voice": "Vivian",
+    "accepted_input": "f766ce53fb84041dbc9798f0ece6926bb4fd3df3a30baa4ecc175e0cc1a20e8d"
+  },
+  "zh-dock-red-hat.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "356181d8a8bb221bd31b622add9aaa1d9b58b690f23324e5100b336784fe0a6f",
+    "voice": "Vivian",
+    "accepted_input": "23b5bf6d5ca136532292c1d9e857421a90b2f1e8ca7cb06c77173e449961758b"
+  },
+  "zh-dock-short-sock.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "15bb1619851211ccdfa4dd6ca2070a9814ca115079166fe4d09bbc35fd0f0d84",
+    "voice": "Vivian",
+    "accepted_input": "dc59e306c9fddcd60d71df1345046511ba910b7484898d317b46b316b57897d1"
+  },
+  "zh-dock-short-tail.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "ef5062b4a4086998438bda4f22fd4d5569d9d31a31e83ca7346fdd55c0671535",
+    "voice": "Vivian",
+    "accepted_input": "3d6fe13c58a558c1997f7d774e1a218c9d6da71d040670a814002211408bf522"
+  },
+  "zh-dock-small-bag.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "0bda014081e1a949ec7cb702be64baafb3ee88cff905d88c5719282224b55f70",
+    "voice": "Vivian",
+    "accepted_input": "3c518cfde5fa2036954512e04e8ed9859b9307fe3a22528481cad085c8aeeecb"
+  },
+  "zh-dock-small-hat.mp3": {
+    "accent": "zh",
+    "model": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "provider": "qwen3-tts",
+    "role": "tangtang_zh",
+    "sha256": "ed221eb1cd5b2eabcf36d82007c875e7e6eb61f5d178971846ff38ad48f2a2a2",
+    "voice": "Vivian",
+    "accepted_input": "8ec5f540f62cd26036a258db39a8bb76e3499768f2e8328f8764e42cde1190b1"
   }
 }

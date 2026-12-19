@@ -1764,3 +1764,41 @@ dialog:has(.start-trip) h2::before {
     top: 44%;
   }
 }
+
+/* Upriver piers share the same four anchors in both orientations. */
+.world.upriver, .world.upriver .scene-art {
+  background: #225960 url(assets/art/upriver.webp) center / 100% 100% no-repeat;
+}
+.upriver > .bridge { display: none; }
+.upriver .resident-place:not([hidden]) {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 3px 5px;
+  font-size: clamp(10px, 2.6vw, 14px);
+}
+.upriver .resident-place .map-face {
+  width: clamp(30px, 8vw, 56px);
+  height: clamp(30px, 8vw, 56px);
+  margin: -20px 0 0;
+}
+.upriver .dock-trophies { top: 95%; }
+@media (max-width: 560px) {
+  .world.upriver ~ * .letter { padding-inline: 5px; }
+  .upriver .map-title h2 { font-size: 15px; }
+}
+@media (max-width: 560px) {
+  .upriver .map-title { display: none; }
+  .upriver ~ .desk .choices:has(.letter) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .upriver ~ .desk .choices .letter {
+    min-width: 0;
+    font-size: 13px;
+    gap: 3px;
+    padding: 6px 3px;
+  }
+  .upriver ~ .desk .letter:has(img) svg { display: none; }
+}

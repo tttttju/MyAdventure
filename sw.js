@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'moonlight-post-v8';
+const CACHE_NAME = 'moonlight-post-v9';
 const CORE_ASSETS = [
  './',
  './index.html',
@@ -12,7 +12,7 @@ const CORE_ASSETS = [
  './assets/fonts/nunito.css',
  './assets/icons/icon-192.png',
  './assets/icons/icon-512.png',
- './assets/art/forest-route.webp',
+ './assets/art/upriver.webp', './assets/art/forest-route.webp',
  './assets/art/forest-route-portrait.webp',
  './assets/art/boat.webp',
  './assets/art/postie.webp',

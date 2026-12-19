@@ -63,6 +63,342 @@
           54
         ]
       }
+    },
+    "monkey": {
+      "id": "monkey",
+      "name": "Monkey",
+      "zhName": "猴子",
+      "place": "Monkey",
+      "art": "assets/art/monkey.webp",
+      "mapPos": [
+        17,
+        56
+      ],
+      "pin": {
+        "landscape": [
+          17,
+          38
+        ],
+        "portrait": [
+          17,
+          38
+        ]
+      },
+      "vocabWord": "monkey",
+      "inStarters": true,
+      "region": "upriver"
+    },
+    "elephant": {
+      "id": "elephant",
+      "name": "Elephant",
+      "zhName": "大象",
+      "place": "Elephant",
+      "art": "assets/art/elephant.webp",
+      "mapPos": [
+        40,
+        56
+      ],
+      "pin": {
+        "landscape": [
+          40,
+          38
+        ],
+        "portrait": [
+          40,
+          38
+        ]
+      },
+      "vocabWord": "elephant",
+      "inStarters": true,
+      "region": "upriver"
+    },
+    "giraffe": {
+      "id": "giraffe",
+      "name": "Giraffe",
+      "zhName": "长颈鹿",
+      "place": "Giraffe",
+      "art": "assets/art/giraffe.webp",
+      "mapPos": [
+        62,
+        56
+      ],
+      "pin": {
+        "landscape": [
+          62,
+          38
+        ],
+        "portrait": [
+          62,
+          38
+        ]
+      },
+      "vocabWord": "giraffe",
+      "inStarters": true,
+      "region": "upriver"
+    },
+    "dog": {
+      "id": "dog",
+      "name": "Dog",
+      "zhName": "小狗",
+      "place": "Dog",
+      "art": "assets/art/dog.webp",
+      "mapPos": [
+        84,
+        56
+      ],
+      "pin": {
+        "landscape": [
+          84,
+          38
+        ],
+        "portrait": [
+          84,
+          38
+        ]
+      },
+      "vocabWord": "dog",
+      "inStarters": true,
+      "region": "upriver"
+    },
+    "cow": {
+      "id": "cow",
+      "name": "Cow",
+      "zhName": "奶牛",
+      "place": "Cow",
+      "art": "assets/art/cow.webp",
+      "mapPos": [
+        17,
+        56
+      ],
+      "pin": {
+        "landscape": [
+          17,
+          38
+        ],
+        "portrait": [
+          17,
+          38
+        ]
+      },
+      "vocabWord": "cow",
+      "inStarters": true,
+      "region": "upriver"
+    },
+    "horse": {
+      "id": "horse",
+      "name": "Horse",
+      "zhName": "马",
+      "place": "Horse",
+      "art": "assets/art/horse.webp",
+      "mapPos": [
+        40,
+        56
+      ],
+      "pin": {
+        "landscape": [
+          40,
+          38
+        ],
+        "portrait": [
+          40,
+          38
+        ]
+      },
+      "vocabWord": "horse",
+      "inStarters": true,
+      "region": "upriver"
+    },
+    "sheep": {
+      "id": "sheep",
+      "name": "Sheep",
+      "zhName": "绵羊",
+      "place": "Sheep",
+      "art": "assets/art/sheep.webp",
+      "mapPos": [
+        62,
+        56
+      ],
+      "pin": {
+        "landscape": [
+          62,
+          38
+        ],
+        "portrait": [
+          62,
+          38
+        ]
+      },
+      "vocabWord": "sheep",
+      "inStarters": true,
+      "region": "upriver"
+    },
+    "goat": {
+      "id": "goat",
+      "name": "Goat",
+      "zhName": "山羊",
+      "place": "Goat",
+      "art": "assets/art/goat.webp",
+      "mapPos": [
+        84,
+        56
+      ],
+      "pin": {
+        "landscape": [
+          84,
+          38
+        ],
+        "portrait": [
+          84,
+          38
+        ]
+      },
+      "vocabWord": "goat",
+      "inStarters": true,
+      "region": "upriver"
+    },
+    "tiger": {
+      "id": "tiger",
+      "name": "Tiger",
+      "zhName": "老虎",
+      "place": "Tiger",
+      "art": "assets/art/tiger.webp",
+      "mapPos": [
+        17,
+        56
+      ],
+      "pin": {
+        "landscape": [
+          17,
+          38
+        ],
+        "portrait": [
+          17,
+          38
+        ]
+      },
+      "vocabWord": "tiger",
+      "inStarters": true,
+      "region": "upriver"
+    },
+    "hippo": {
+      "id": "hippo",
+      "name": "Hippo",
+      "zhName": "河马",
+      "place": "Hippo",
+      "art": "assets/art/hippo.webp",
+      "mapPos": [
+        40,
+        56
+      ],
+      "pin": {
+        "landscape": [
+          40,
+          38
+        ],
+        "portrait": [
+          40,
+          38
+        ]
+      },
+      "vocabWord": "hippo",
+      "inStarters": true,
+      "region": "upriver"
+    },
+    "mouse": {
+      "id": "mouse",
+      "name": "Mouse",
+      "zhName": "老鼠",
+      "place": "Mouse",
+      "art": "assets/art/mouse.webp",
+      "mapPos": [
+        62,
+        56
+      ],
+      "pin": {
+        "landscape": [
+          62,
+          38
+        ],
+        "portrait": [
+          62,
+          38
+        ]
+      },
+      "vocabWord": "mouse",
+      "inStarters": true,
+      "region": "upriver"
+    },
+    "snake": {
+      "id": "snake",
+      "name": "Snake",
+      "zhName": "蛇",
+      "place": "Snake",
+      "art": "assets/art/snake.webp",
+      "mapPos": [
+        17,
+        56
+      ],
+      "pin": {
+        "landscape": [
+          17,
+          38
+        ],
+        "portrait": [
+          17,
+          38
+        ]
+      },
+      "vocabWord": "snake",
+      "inStarters": true,
+      "region": "upriver"
+    },
+    "crocodile": {
+      "id": "crocodile",
+      "name": "Crocodile",
+      "zhName": "鳄鱼",
+      "place": "Crocodile",
+      "art": "assets/art/crocodile.webp",
+      "mapPos": [
+        40,
+        56
+      ],
+      "pin": {
+        "landscape": [
+          40,
+          38
+        ],
+        "portrait": [
+          40,
+          38
+        ]
+      },
+      "vocabWord": "crocodile",
+      "inStarters": true,
+      "region": "upriver"
+    },
+    "chicken": {
+      "id": "chicken",
+      "name": "Chicken",
+      "zhName": "小鸡",
+      "place": "Chicken",
+      "art": "assets/art/chicken.webp",
+      "mapPos": [
+        62,
+        56
+      ],
+      "pin": {
+        "landscape": [
+          62,
+          38
+        ],
+        "portrait": [
+          62,
+          38
+        ]
+      },
+      "vocabWord": "chicken",
+      "inStarters": true,
+      "region": "upriver"
     }
   },
   "colors": {
@@ -131,6 +467,42 @@
       "vocabWord": "white",
       "inStarters": true,
       "pigment": "#fcfaf1"
+    },
+    "big": {
+      "id": "big",
+      "name": "Big",
+      "zhName": "大",
+      "pigment": "#58958a",
+      "vocabWord": "big",
+      "inStarters": true,
+      "dimension": true
+    },
+    "small": {
+      "id": "small",
+      "name": "Small",
+      "zhName": "小",
+      "pigment": "#58958a",
+      "vocabWord": "small",
+      "inStarters": true,
+      "dimension": true
+    },
+    "long": {
+      "id": "long",
+      "name": "Long",
+      "zhName": "长",
+      "pigment": "#58958a",
+      "vocabWord": "long",
+      "inStarters": true,
+      "dimension": true
+    },
+    "short": {
+      "id": "short",
+      "name": "Short",
+      "zhName": "短",
+      "pigment": "#58958a",
+      "vocabWord": "short",
+      "inStarters": true,
+      "dimension": true
     }
   },
   "items": {
@@ -225,6 +597,15 @@
       "vocabWord": "glasses",
       "inStarters": true,
       "art": "assets/art/black-glasses.webp"
+    },
+    "tail": {
+      "id": "tail",
+      "name": "tail",
+      "zhName": "道具尾巴",
+      "art": "assets/art/long-tail.webp",
+      "vocabWord": "tail",
+      "inStarters": true,
+      "reply": "Ready for the show!"
     }
   },
   "quests": [
@@ -647,6 +1028,7 @@
     },
     {
       "id": "voyage-8-festival-finale",
+      "nextQuest": "voyage-9-docks",
       "episodeId": "ep2-2-festival-outfits",
       "name": "The last festival mailbag",
       "entryLabel": "Open the last mailbag",
@@ -748,6 +1130,539 @@
         "Now we are ready for the festival! Friends are waving upriver.",
         "庆典服饰送齐了！看，上游的朋友在招手。"
       ]
+    },
+    {
+      "id": "voyage-9-docks",
+      "episodeId": "ep3-1-tall-and-small",
+      "name": "Busy Animal Docks",
+      "entryLabel": "Open Busy Animal Docks",
+      "mode": "combo_delivery",
+      "region": "upriver",
+      "uniqueOrders": true,
+      "item": "bag",
+      "residents": [
+        "monkey",
+        "elephant",
+        "giraffe",
+        "dog"
+      ],
+      "colors": [
+        "big",
+        "small"
+      ],
+      "candidates": [
+        {
+          "id": "big-bag",
+          "color": "big",
+          "item": "bag",
+          "art": "assets/art/big-bag.webp"
+        },
+        {
+          "id": "big-hat",
+          "color": "big",
+          "item": "hat",
+          "art": "assets/art/big-hat.webp"
+        },
+        {
+          "id": "small-bag",
+          "color": "small",
+          "item": "bag",
+          "art": "assets/art/small-bag.webp"
+        },
+        {
+          "id": "small-hat",
+          "color": "small",
+          "item": "hat",
+          "art": "assets/art/small-hat.webp"
+        }
+      ],
+      "voices": {
+        "messages": {
+          "monkey": {
+            "big-bag": "monkey-big-bag",
+            "big-hat": "monkey-big-hat",
+            "small-bag": "monkey-small-bag",
+            "small-hat": "monkey-small-hat"
+          },
+          "elephant": {
+            "big-bag": "elephant-big-bag",
+            "big-hat": "elephant-big-hat",
+            "small-bag": "elephant-small-bag",
+            "small-hat": "elephant-small-hat"
+          },
+          "giraffe": {
+            "big-bag": "giraffe-big-bag",
+            "big-hat": "giraffe-big-hat",
+            "small-bag": "giraffe-small-bag",
+            "small-hat": "giraffe-small-hat"
+          },
+          "dog": {
+            "big-bag": "dog-big-bag",
+            "big-hat": "dog-big-hat",
+            "small-bag": "dog-small-bag",
+            "small-hat": "dog-small-hat"
+          }
+        },
+        "answers": {
+          "big-bag": "zh-dock-big-bag",
+          "big-hat": "zh-dock-big-hat",
+          "small-bag": "zh-dock-small-bag",
+          "small-hat": "zh-dock-small-hat"
+        },
+        "destinations": {
+          "monkey": "dock-monkey",
+          "elephant": "dock-elephant",
+          "giraffe": "dock-giraffe",
+          "dog": "dock-dog"
+        },
+        "thanks": {
+          "monkey": "dock-thanks",
+          "elephant": "dock-thanks",
+          "giraffe": "dock-thanks",
+          "dog": "dock-thanks"
+        },
+        "mail": "dock-0-mail",
+        "zhMail": "zh-dock-0-mail",
+        "complete": "dock-0-done",
+        "zhComplete": "zh-dock-0-done",
+        "load": "dock-load",
+        "zhLoad": "zh-dock-load"
+      },
+      "mailCopy": [
+        "Busy Animal Docks",
+        "Four new docks! Listen for big or small.",
+        "四座新码头开张啦！听听要大件还是小件。"
+      ],
+      "completeCopy": [
+        "Special delivery!",
+        "The bags and hats fit! Time for the costume show.",
+        "包和帽子都合适！该准备服装表演了。"
+      ],
+      "previewLabel": "第三章 · 上游的新邻居",
+      "nextQuest": "voyage-10-docks"
+    },
+    {
+      "id": "voyage-10-docks",
+      "episodeId": "ep3-1-tall-and-small",
+      "name": "The costume show",
+      "entryLabel": "Open The costume show",
+      "mode": "combo_delivery",
+      "region": "upriver",
+      "uniqueOrders": true,
+      "item": "tail",
+      "residents": [
+        "monkey",
+        "elephant",
+        "giraffe",
+        "dog"
+      ],
+      "colors": [
+        "long",
+        "short"
+      ],
+      "candidates": [
+        {
+          "id": "long-tail",
+          "color": "long",
+          "item": "tail",
+          "art": "assets/art/long-tail.webp"
+        },
+        {
+          "id": "long-sock",
+          "color": "long",
+          "item": "sock",
+          "art": "assets/art/long-sock.webp"
+        },
+        {
+          "id": "short-tail",
+          "color": "short",
+          "item": "tail",
+          "art": "assets/art/short-tail.webp"
+        },
+        {
+          "id": "short-sock",
+          "color": "short",
+          "item": "sock",
+          "art": "assets/art/short-sock.webp"
+        }
+      ],
+      "voices": {
+        "messages": {
+          "monkey": {
+            "long-tail": "monkey-long-tail",
+            "long-sock": "monkey-long-sock",
+            "short-tail": "monkey-short-tail",
+            "short-sock": "monkey-short-sock"
+          },
+          "elephant": {
+            "long-tail": "elephant-long-tail",
+            "long-sock": "elephant-long-sock",
+            "short-tail": "elephant-short-tail",
+            "short-sock": "elephant-short-sock"
+          },
+          "giraffe": {
+            "long-tail": "giraffe-long-tail",
+            "long-sock": "giraffe-long-sock",
+            "short-tail": "giraffe-short-tail",
+            "short-sock": "giraffe-short-sock"
+          },
+          "dog": {
+            "long-tail": "dog-long-tail",
+            "long-sock": "dog-long-sock",
+            "short-tail": "dog-short-tail",
+            "short-sock": "dog-short-sock"
+          }
+        },
+        "answers": {
+          "long-tail": "zh-dock-long-tail",
+          "long-sock": "zh-dock-long-sock",
+          "short-tail": "zh-dock-short-tail",
+          "short-sock": "zh-dock-short-sock"
+        },
+        "destinations": {
+          "monkey": "dock-monkey",
+          "elephant": "dock-elephant",
+          "giraffe": "dock-giraffe",
+          "dog": "dock-dog"
+        },
+        "thanks": {
+          "monkey": "dock-thanks",
+          "elephant": "dock-thanks",
+          "giraffe": "dock-thanks",
+          "dog": "dock-thanks"
+        },
+        "mail": "dock-1-mail",
+        "zhMail": "zh-dock-1-mail",
+        "complete": "dock-1-done",
+        "zhComplete": "zh-dock-1-done",
+        "load": "dock-load",
+        "zhLoad": "zh-dock-load"
+      },
+      "mailCopy": [
+        "The costume show",
+        "Find a long or short tail or sock.",
+        "找一找长短不同的表演用尾巴和袜子。"
+      ],
+      "completeCopy": [
+        "Special delivery!",
+        "The show is on! More letters from the meadow!",
+        "演出开始啦！草地那边也寄来了信。"
+      ],
+      "stamp": "Costume Star",
+      "nextQuest": "voyage-11-docks"
+    },
+    {
+      "id": "voyage-11-docks",
+      "episodeId": "ep3-2-meadow-bank",
+      "sealed": true,
+      "name": "Meadow Bank",
+      "entryLabel": "Open Meadow Bank",
+      "mode": "combo_delivery",
+      "region": "upriver",
+      "uniqueOrders": true,
+      "item": "hat",
+      "residents": [
+        "cow",
+        "horse",
+        "sheep",
+        "goat"
+      ],
+      "colors": [
+        "red",
+        "blue"
+      ],
+      "candidates": [
+        {
+          "id": "red-hat",
+          "color": "red",
+          "item": "hat",
+          "art": "assets/art/red-hat.webp"
+        },
+        {
+          "id": "red-bag",
+          "color": "red",
+          "item": "bag",
+          "art": "assets/art/red-bag.webp"
+        },
+        {
+          "id": "blue-hat",
+          "color": "blue",
+          "item": "hat",
+          "art": "assets/art/blue-hat.webp"
+        },
+        {
+          "id": "blue-bag",
+          "color": "blue",
+          "item": "bag",
+          "art": "assets/art/blue-bag.webp"
+        }
+      ],
+      "voices": {
+        "messages": {
+          "cow": {
+            "red-hat": "cow-red-hat",
+            "red-bag": "cow-red-bag",
+            "blue-hat": "cow-blue-hat",
+            "blue-bag": "cow-blue-bag"
+          },
+          "horse": {
+            "red-hat": "horse-red-hat",
+            "red-bag": "horse-red-bag",
+            "blue-hat": "horse-blue-hat",
+            "blue-bag": "horse-blue-bag"
+          },
+          "sheep": {
+            "red-hat": "sheep-red-hat",
+            "red-bag": "sheep-red-bag",
+            "blue-hat": "sheep-blue-hat",
+            "blue-bag": "sheep-blue-bag"
+          },
+          "goat": {
+            "red-hat": "goat-red-hat",
+            "red-bag": "goat-red-bag",
+            "blue-hat": "goat-blue-hat",
+            "blue-bag": "goat-blue-bag"
+          }
+        },
+        "answers": {
+          "red-hat": "zh-dock-red-hat",
+          "red-bag": "zh-dock-red-bag",
+          "blue-hat": "zh-dock-blue-hat",
+          "blue-bag": "zh-dock-blue-bag"
+        },
+        "destinations": {
+          "cow": "dock-cow",
+          "horse": "dock-horse",
+          "sheep": "dock-sheep",
+          "goat": "dock-goat"
+        },
+        "thanks": {
+          "cow": "dock-thanks",
+          "horse": "dock-thanks",
+          "sheep": "dock-thanks",
+          "goat": "dock-thanks"
+        },
+        "mail": "dock-2-mail",
+        "zhMail": "zh-dock-2-mail",
+        "complete": "dock-2-done",
+        "zhComplete": "zh-dock-2-done",
+        "load": "dock-load",
+        "zhLoad": "zh-dock-load"
+      },
+      "mailCopy": [
+        "Meadow Bank",
+        "Four friends are waiting by the meadow.",
+        "草地边有四位朋友在等你。"
+      ],
+      "completeCopy": [
+        "Special delivery!",
+        "The meadow is bright. Who is across the river?",
+        "草地亮起来了。对岸还有谁呢？"
+      ],
+      "previewLabel": "第三章 · 草地河岸的来信",
+      "nextQuest": "voyage-12-docks"
+    },
+    {
+      "id": "voyage-12-docks",
+      "episodeId": "ep3-2-meadow-bank",
+      "sealed": true,
+      "name": "Across the river",
+      "entryLabel": "Open Across the river",
+      "mode": "combo_delivery",
+      "region": "upriver",
+      "uniqueOrders": true,
+      "item": "hat",
+      "residents": [
+        "tiger",
+        "hippo",
+        "mouse"
+      ],
+      "colors": [
+        "big",
+        "small"
+      ],
+      "candidates": [
+        {
+          "id": "big-hat",
+          "color": "big",
+          "item": "hat",
+          "art": "assets/art/big-hat.webp"
+        },
+        {
+          "id": "big-bag",
+          "color": "big",
+          "item": "bag",
+          "art": "assets/art/big-bag.webp"
+        },
+        {
+          "id": "small-hat",
+          "color": "small",
+          "item": "hat",
+          "art": "assets/art/small-hat.webp"
+        },
+        {
+          "id": "small-bag",
+          "color": "small",
+          "item": "bag",
+          "art": "assets/art/small-bag.webp"
+        }
+      ],
+      "voices": {
+        "messages": {
+          "tiger": {
+            "big-hat": "tiger-big-hat",
+            "big-bag": "tiger-big-bag",
+            "small-hat": "tiger-small-hat",
+            "small-bag": "tiger-small-bag"
+          },
+          "hippo": {
+            "big-hat": "hippo-big-hat",
+            "big-bag": "hippo-big-bag",
+            "small-hat": "hippo-small-hat",
+            "small-bag": "hippo-small-bag"
+          },
+          "mouse": {
+            "big-hat": "mouse-big-hat",
+            "big-bag": "mouse-big-bag",
+            "small-hat": "mouse-small-hat",
+            "small-bag": "mouse-small-bag"
+          }
+        },
+        "answers": {
+          "big-hat": "zh-dock-big-hat",
+          "big-bag": "zh-dock-big-bag",
+          "small-hat": "zh-dock-small-hat",
+          "small-bag": "zh-dock-small-bag"
+        },
+        "destinations": {
+          "tiger": "dock-tiger",
+          "hippo": "dock-hippo",
+          "mouse": "dock-mouse"
+        },
+        "thanks": {
+          "tiger": "dock-thanks",
+          "hippo": "dock-thanks",
+          "mouse": "dock-thanks"
+        },
+        "mail": "dock-3-mail",
+        "zhMail": "zh-dock-3-mail",
+        "complete": "dock-3-done",
+        "zhComplete": "zh-dock-3-done",
+        "load": "dock-load",
+        "zhLoad": "zh-dock-load"
+      },
+      "mailCopy": [
+        "Across the river",
+        "Three more friends need hats and bags.",
+        "对岸的三位朋友也需要帽子和包。"
+      ],
+      "completeCopy": [
+        "Special delivery!",
+        "Look! The last boat is here.",
+        "看！最后一班船到了。"
+      ],
+      "nextQuest": "voyage-13-docks"
+    },
+    {
+      "id": "voyage-13-docks",
+      "episodeId": "ep3-2-meadow-bank",
+      "sealed": true,
+      "name": "The picnic boat",
+      "entryLabel": "Open The picnic boat",
+      "mode": "combo_delivery",
+      "region": "upriver",
+      "uniqueOrders": true,
+      "item": "bag",
+      "residents": [
+        "snake",
+        "crocodile",
+        "chicken"
+      ],
+      "colors": [
+        "red",
+        "blue"
+      ],
+      "candidates": [
+        {
+          "id": "red-bag",
+          "color": "red",
+          "item": "bag",
+          "art": "assets/art/red-bag.webp"
+        },
+        {
+          "id": "red-hat",
+          "color": "red",
+          "item": "hat",
+          "art": "assets/art/red-hat.webp"
+        },
+        {
+          "id": "blue-bag",
+          "color": "blue",
+          "item": "bag",
+          "art": "assets/art/blue-bag.webp"
+        },
+        {
+          "id": "blue-hat",
+          "color": "blue",
+          "item": "hat",
+          "art": "assets/art/blue-hat.webp"
+        }
+      ],
+      "voices": {
+        "messages": {
+          "snake": {
+            "red-bag": "snake-red-bag",
+            "red-hat": "snake-red-hat",
+            "blue-bag": "snake-blue-bag",
+            "blue-hat": "snake-blue-hat"
+          },
+          "crocodile": {
+            "red-bag": "crocodile-red-bag",
+            "red-hat": "crocodile-red-hat",
+            "blue-bag": "crocodile-blue-bag",
+            "blue-hat": "crocodile-blue-hat"
+          },
+          "chicken": {
+            "red-bag": "chicken-red-bag",
+            "red-hat": "chicken-red-hat",
+            "blue-bag": "chicken-blue-bag",
+            "blue-hat": "chicken-blue-hat"
+          }
+        },
+        "answers": {
+          "red-bag": "zh-dock-red-bag",
+          "red-hat": "zh-dock-red-hat",
+          "blue-bag": "zh-dock-blue-bag",
+          "blue-hat": "zh-dock-blue-hat"
+        },
+        "destinations": {
+          "snake": "dock-snake",
+          "crocodile": "dock-crocodile",
+          "chicken": "dock-chicken"
+        },
+        "thanks": {
+          "snake": "dock-thanks",
+          "crocodile": "dock-thanks",
+          "chicken": "dock-thanks"
+        },
+        "mail": "dock-4-mail",
+        "zhMail": "zh-dock-4-mail",
+        "complete": "dock-4-done",
+        "zhComplete": "zh-dock-4-done",
+        "load": "dock-load",
+        "zhLoad": "zh-dock-load"
+      },
+      "mailCopy": [
+        "The picnic boat",
+        "Three letters left on the picnic boat.",
+        "野餐船上还有三封信。"
+      ],
+      "completeCopy": [
+        "Special delivery!",
+        "All aboard! What shall we eat at the picnic?",
+        "大家到齐啦！野餐要吃什么呢？"
+      ],
+      "stamp": "Meadow Picnic"
     }
   ]
 }

@@ -93,3 +93,9 @@ scripts/art-manifest.json    ← 美术清单（generate-art.py 增量生成统�
 1. **先写剧情再落关卡**：新增一节时，先在 `data/story.json` 登记章节位置、前后衔接与目标词，确认全部目标词都在 `data/starters-vocab.json` 内。
 2. **状态标记驱动开发**：`data/story.json` 中每节带 `status`（`playable` / `in_progress` / `planned`），已实现的节通过 `questId` 指向 `data/quests.json`。
 3. **自动校验防漂移**：后续可通过校验脚本一键核对 `story.json` → `quests.json` → `starters-vocab.json` → `voice-manifest.json` → `art-manifest.json` 五份文件的引用一致性。
+
+### 第三章 · 热闹的新码头
+
+小鸟在上游看见的朋友开了四座新码头。小猴、大象、长颈鹿和小狗先收大小不同的包和帽子，再挑长短不同的道具尾巴和袜子。表演结束，手帐里会多一枚 Costume Star 邮票。
+
+草地河岸送来了没有署名的信。听清收件动物，把红蓝帽子和包送给奶牛、马、绵羊和山羊，再去对岸为老虎、河马和老鼠选大小。蛇、鳄鱼和小鸡收齐最后三件包裹后，大家登上野餐船。Meadow Picnic 邮票引出第四章的食物委托。
