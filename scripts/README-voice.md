@@ -12,6 +12,10 @@
 - `assets/voice/index.json`：可用口音索引，由脚本自动维护。
 - `assets/voice/.voice-lock.json`：SHA-256 增量构建锁，避免重复调用付费 API。
 
+## 当前配音资源
+
+英式和美式各 83 条，另有 43 条共用普通话提示。2026-12 本地补录采用 Kokoro v1.0（英文）和 Qwen3-TTS-12Hz-0.6B-CustomVoice 的 Vivian（中文）。音色记录在构建锁中。默认服务商的输入指纹与文件摘要用于保护已验收的音频，强制生成会更换音色。修改口音索引后运行 `node scripts/build-local-data.cjs` 同步离线入口。
+
 ## 1. 横向试听对比不同付费 API
 
 建议先选 4 条代表性台词（小兔、小熊、船长、糖糖中文）输出到临时目录盲听对比，不改动正式资源：
@@ -44,13 +48,13 @@ GOOGLE_TTS_API_KEY=... python3 scripts/generate-voice.py \
 
 ## 2. 正式生成与增量更新
 
-选定服务商后，生成默认英式英语 + 中文（共 42 条）：
+选定服务商后，生成默认英式英语 + 中文（共 126 条）：
 
 ```bash
 OPENAI_API_KEY=sk-... python3 scripts/generate-voice.py --provider openai --accent en-GB
 ```
 
-如需同时提供美式英语供家长面板切换（只生成英文 28 条，不重刷中文）：
+如需同时提供美式英语供家长面板切换（只生成英文 83 条，不重刷中文）：
 
 ```bash
 OPENAI_API_KEY=sk-... python3 scripts/generate-voice.py --provider openai --accent en-US --no-zh

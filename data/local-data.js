@@ -2063,7 +2063,8 @@ window.MoonlightData = {
  "voiceIndex": {
   "defaultAccent": "en-GB",
   "availableAccents": [
-   "en-GB"
+   "en-GB",
+   "en-US"
   ]
  }
 };
