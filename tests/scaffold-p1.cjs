@@ -150,6 +150,23 @@ async function checkScaffolds(browser){
   await page.locator('#dialog').waitFor({state:'hidden'});
   assert.equal(await page.locator('#promptZh').isVisible(), false);
 
+  // P1-7: starting a new trip keeps the parent's English level instead of silently returning to zero.
+  await openParentPanel(page);
+  await click(page, '重新开局');
+  await click(page, 'Start again');
+  await page.locator('#dialog').waitFor({state:'hidden'});
+  assert.equal(await page.evaluate(() => state.englishLevel), 'basic');
+  assert.equal(await page.evaluate(() => state.questId), 'voyage-1-lamps');
+  assert.equal(await page.locator('#promptZh').isVisible(), false);
+  assert.equal(await page.locator('#choices .action-zh').count(), 0);
+
+  // A damaged but readable save keeps its chosen level when rebuilt.
+  await page.evaluate(key => localStorage.setItem(key, JSON.stringify({englishLevel:'basic'})), SAVE_KEY);
+  await page.reload();
+  await page.getByRole('button', {name:'Play', exact:true}).waitFor();
+  assert.equal(await page.evaluate(() => state.englishLevel), 'basic');
+  assert.equal(await page.locator('#dialogTitle').innerText(), 'Moonlight Post');
+
   assert.deepEqual(errors, []);
  } finally { await page.close(); }
 }

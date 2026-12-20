@@ -39,7 +39,11 @@
    || quests.find(q => q.item === item) || startQuest(questData);
  }
 
- function fresh(questData = DEFAULT_QUESTS){
+ function levelOr(value, fallback = 'zero'){
+  return value === 'zero' || value === 'basic' ? value : fallback;
+ }
+
+ function fresh(questData = DEFAULT_QUESTS, englishLevel = 'zero'){
   const firstQuest = startQuest(questData);
   const requests = Object.fromEntries(firstQuest.residents.map(p => [p, drawFrom(firstQuest.colors)]));
   const order = Math.random() < .5
@@ -47,7 +51,7 @@
    : [firstQuest.colors[0], firstQuest.colors[1]];
   return {
    version: 3, questId: firstQuest.id, phase: 'mail', requests, order,
-   englishLevel: 'zero',
+   englishLevel: levelOr(englishLevel),
    sender: null, dest: null, cargo: null, help: emptyHelp(questData),
    heard: {}, exposed: {}, corrected: {}, speechHelp: 0,
    item: firstQuest.item, lit: [], stamp: false, memories: [], observations: [], commitments: {},
@@ -237,7 +241,7 @@
   }
   base.unlockedResidents = [...new Set([...base.unlockedResidents, ...quest.residents])];
   // Saves from before the scaffold setting default to the English-first level.
-  const englishLevel = saved.englishLevel === 'zero' || saved.englishLevel === 'basic' ? saved.englishLevel : 'basic';
+  const englishLevel = levelOr(saved.englishLevel, 'basic');
   if(saved.version === 3) return {...base, ...saved, englishLevel, questId:quest.id, item:quest.item};
   const firstQuest = startQuest(questData);
   const mappedRequests = {};
@@ -294,8 +298,8 @@
   return typeof preview === 'string' && preview !== 'reed-cove' ? SAVE_KEY + ':' + preview : SAVE_KEY;
  }
 
- function newTrip(questData, preview){
-  const state = fresh(questData);
+ function newTrip(questData, preview, englishLevel){
+  const state = fresh(questData, englishLevel);
   if(!preview) return state;
   const cove = questData.quests.find(q => q.mode === 'reed_cove');
   const earlier = [startQuest(questData), questData.quests.find(q => q.mode === 'review_single')];
@@ -318,9 +322,11 @@
   try { raw = storage.getItem(storageKey(preview)); }
   catch { return {state: newTrip(questData, preview), storageOK: false}; }
   if(!raw) return {state: newTrip(questData, preview), storageOK: true};
+  let recoverLevel;
+  try { recoverLevel = JSON.parse(raw)?.englishLevel; } catch {}
   const keepBrokenSave = () => {
    try { storage.setItem(storageKey(preview) + ':backup', raw); } catch {}
-   return {state: newTrip(questData, preview), storageOK: true, corrupted: true};
+   return {state: newTrip(questData, preview, recoverLevel), storageOK: true, corrupted: true};
   };
   try {
    const migrated = migrateSaved(JSON.parse(raw), questData);

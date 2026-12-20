@@ -949,7 +949,7 @@ function journal(){
 function restartDialog(){
  show('Start a new trip?', 'This will start a fresh journal. 家长可先导出本轮观察。', [
   action('Keep this trip', () => $('dialog').close()),
-  action('Start again', () => { stopSound(); state = GameState.newTrip(questData, preview); note = ''; $('dialog').close(); update(); playCurrentPhase(); })
+  action('Start again', () => { const level = state.englishLevel; stopSound(); state = GameState.newTrip(questData, preview, level); note = ''; $('dialog').close(); update(); playCurrentPhase(); })
  ]);
 }
 function renderCoplayBar(){

@@ -16,6 +16,8 @@ assert.equal(resume(fixtures.v3).postDay, '2020-01-01');
 // The scaffold level defaults to zero for new trips and English-first for old saves.
 assert.equal(fresh(quests).englishLevel, 'zero');
 assert.equal(newTrip(quests, 'reed-cove').englishLevel, 'zero');
+assert.equal(newTrip(quests, 'reed-cove', 'basic').englishLevel, 'basic');
+assert.equal(newTrip(quests, 'reed-cove', 'unknown').englishLevel, 'zero');
 assert.equal(resume(fresh(quests)).englishLevel, 'zero');
 assert.equal(resume({...fresh(quests), englishLevel: undefined}).englishLevel, 'basic');
 for(const fixture of [fixtures.v1, fixtures.v2, fixtures.v3, fixtures.hatMidway]){
