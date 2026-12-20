@@ -182,6 +182,7 @@ async function checkInvitePlayback(browser){
    const log = [];
    const fake = {current:null, lastKey:null, finish:null};
    GameAudio.play = function(key, failed, finished){
+    fake.current = null; // real play() stops whatever is still speaking
     log.push(key);
     fake.lastKey = key;
     if(key === 'zh-invite'){
@@ -191,25 +192,44 @@ async function checkInvitePlayback(browser){
     }
     finished?.();
    };
-   Object.defineProperty(GameAudio, 'current', {configurable:true, get:() => fake.current});
-   Object.defineProperty(GameAudio, 'lastKey', {configurable:true, get:() => fake.lastKey});
+   Object.defineProperty(GameAudio, 'current', {configurable:true, get: () => fake.current});
+   Object.defineProperty(GameAudio, 'lastKey', {configurable:true, get: () => fake.lastKey});
+
+   // A: the invitation is still playing when the child presses Play — cut it, start the phase, never repeat it.
    inviteSpoken = false;
-   invitePendingStart = false;
    playInviteVoice();
    const afterAuto = [...log];
    startFromInvite();
-   const afterClick = [...log];
-   fake.finish();
-   return {afterAuto, afterClick, afterFinish:log, spoken:inviteSpoken, pending:invitePendingStart};
+   const whilePlaying = log.slice(afterAuto.length);
+
+   // B: the invitation already finished — Play goes straight to the phase.
+   log.length = 0;
+   inviteSpoken = true;
+   startFromInvite();
+   const afterSpoken = [...log];
+
+   // C: autoplay was blocked — Play gives the invitation one playback, then hands over.
+   log.length = 0;
+   inviteSpoken = false;
+   fake.current = null; fake.lastKey = null;
+   startFromInvite();
+   const blockedStart = [...log];
+   const blockedWaiting = fake.current ? 'invite' : 'guidance';
+   fake.finish?.();
+   const blockedDone = [...log];
+   return {afterAuto, whilePlaying, afterSpoken, blockedStart, blockedWaiting, blockedDone, spoken:inviteSpoken};
   });
   assert.deepEqual(outcome.afterAuto, ['zh-invite']);
-  assert.deepEqual(outcome.afterClick, ['zh-invite'], 'Starting while the invite clip plays must not replay it');
-  assert.equal(outcome.afterFinish.filter(key => key === 'zh-invite').length, 1);
-  assert(outcome.afterFinish.length > 1, 'Phase guidance starts after the current invite clip ends');
+  assert.equal(outcome.whilePlaying[0], 'zh-mail', 'Play cuts the invitation and starts the phase at once');
+  assert(!outcome.whilePlaying.includes('zh-invite'), 'Starting while the invite clip plays must not replay it');
+  assert.deepEqual(outcome.afterSpoken, ['zh-mail'], 'A finished invitation is not replayed on Play');
+  assert.deepEqual(outcome.blockedStart, ['zh-invite'], 'A blocked autoplay still gets one playback');
+  assert.equal(outcome.blockedWaiting, 'invite');
+  assert.equal(outcome.blockedDone[0], 'zh-invite');
+  assert(outcome.blockedDone.includes('zh-mail'), 'Phase guidance follows the single invitation playback');
   assert.equal(outcome.spoken, true);
-  assert.equal(outcome.pending, false);
   assert.deepEqual(errors, []);
-  console.log('PASS: starting during invitation playback waits for the current clip instead of replaying it');
+  console.log('PASS: Play ends the invitation at once, never repeats it, and still plays it once when autoplay was blocked');
  } finally { await page.close(); }
 }
 

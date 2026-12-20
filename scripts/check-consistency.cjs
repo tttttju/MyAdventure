@@ -116,6 +116,15 @@ for (const match of gameSource.matchAll(/choose\('([^']+)'/g)) {
 for (const quest of data.quests) {
  if (quest.entryLabel && !actionCopy[quest.entryLabel]) errors.push('Missing ui.actions entryLabel for ' + quest.id + ': ' + quest.entryLabel);
 }
+// A preview quest may override invitation fields; an override is merged over the base copy, so blank is never valid.
+for (const quest of data.quests) {
+ if (!quest.ui?.invite) continue;
+ for (const field of ['title', 'body', 'button', 'buttonEn']) {
+  const value = quest.ui.invite[field];
+  if (value === undefined) continue;
+  if (typeof value !== 'string' || !value) errors.push('Invalid ui.invite.' + field + ' for ' + quest.id);
+ }
+}
 const scaffold = data.ui?.scaffold;
 if (!scaffold) errors.push('Missing ui.scaffold configuration');
 else {

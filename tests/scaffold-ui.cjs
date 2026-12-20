@@ -38,6 +38,7 @@ async function checkScaffold(browser, viewport, reducedMotion){
   const subtitle = page.locator('#promptZh');
   assert.equal(await subtitle.innerText(), '选一封信，听听居民需要什么。');
   assert(await subtitle.isVisible());
+  assert.equal(await subtitle.getAttribute('aria-live'), 'polite', 'Chinese subtitle joins the live region instead of staying silent for screen readers');
   const subtitleStyle = await subtitle.evaluate(el => {
    const css = getComputedStyle(el);
    return {fontSize: parseFloat(css.fontSize), color: css.color, display: css.display};

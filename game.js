@@ -38,7 +38,6 @@ let note = corrupted ? '上一次存档无法读取，已在本机留了备份�
 let coplayMode = false;
 let micListening = false;
 let inviteSpoken = false;
-let invitePendingStart = false;
 let peekZh = false;
 let zhCopyKey = '';
 Object.defineProperties(window, {
@@ -728,8 +727,9 @@ function renderPhaseCopy(){
  const showZh = status.zero && status.active && promptZh;
  const canPeek = status.zero && status.faded && promptZh;
  const peek = $('promptPeek');
- $('speaker').textContent = speaker; $('heading').textContent = title; $('prompt').textContent = prompt;
- $('promptZh').textContent = promptZh || '';
+ // Rewrite changed copy only: the prompt and its Chinese subtitle are polite live regions.
+ const setCopy = (el, text) => { if(el.textContent !== text) el.textContent = text; };
+ setCopy($('speaker'), speaker); setCopy($('heading'), title); setCopy($('prompt'), prompt); setCopy($('promptZh'), promptZh || '');
  $('promptZh').hidden = !(showZh || (canPeek && peekZh));
  if(peek){
   peek.hidden = !canPeek;
@@ -1117,17 +1117,17 @@ function playCurrentPhase(){
  else sayDefaultGuidance();
 }
 
+// Copy lives in data/quests.json (ui.invite / ui.previewInvite); a preview quest may override single fields.
+// check-consistency keeps those fields non-empty, so the renderer carries no copy of its own.
 function inviteCopy(){
- const neutral = preview
-  ? {title:'糖糖请你帮个忙', body:'欢迎来到月光邮局试玩！这是一段独立的送信任务，点按钮开始吧。', button:'开始试玩', buttonEn:'Play', voice:''}
-  : {title:'糖糖请你帮个忙', body:'今晚灯塔熄了，小鸭和小熊在等邮差。你愿意帮我送信吗？', button:'开始送信', buttonEn:'Play', voice:''};
- const configured = preview ? (activeQuest().ui?.invite || questData.ui?.previewInvite) : questData.ui?.invite;
- const invite = {...neutral, ...(configured || {})};
+ const ui = questData.ui || {};
+ const base = ui[preview ? 'previewInvite' : 'invite'] || {};
+ const invite = preview ? {...base, ...(activeQuest().ui?.invite || {})} : base;
  return {
-  title: invite.title || neutral.title,
-  body: invite.body || neutral.body,
-  button: invite.button || neutral.button,
-  buttonEn: invite.buttonEn || neutral.buttonEn,
+  title: invite.title || '',
+  body: invite.body || '',
+  button: invite.button || '',
+  buttonEn: invite.buttonEn || '',
   voice: invite.voice || ''
  };
 }
@@ -1137,23 +1137,15 @@ function playInviteVoice(){
  const {voice} = inviteCopy();
  if(!voice) return;
  if(GameAudio.current && GameAudio.lastKey === voice) return;
- GameAudio.play(voice, () => {
-  if(!invitePendingStart) return;
-  invitePendingStart = false;
-  playCurrentPhase();
- }, () => {
-  inviteSpoken = true;
-  if(!invitePendingStart) return;
-  invitePendingStart = false;
-  playCurrentPhase();
- });
+ GameAudio.play(voice, null, () => { inviteSpoken = true; });
 }
+// Play closes the invitation instead of repeating it: a clip already heard or still playing is cut.
+// Only a blocked autoplay gets one playback, then hands over to the phase.
 function startFromInvite(){
  const {voice} = inviteCopy();
- if(inviteSpoken || !voice){ playCurrentPhase(); return; }
- if(GameAudio.current && GameAudio.lastKey === voice){ invitePendingStart = true; return; }
- invitePendingStart = true;
- playInviteVoice();
+ const playing = Boolean(voice && GameAudio.current && GameAudio.lastKey === voice);
+ if(!voice || inviteSpoken || playing){ playCurrentPhase(); return; }
+ GameAudio.play(voice, playCurrentPhase, () => { inviteSpoken = true; playCurrentPhase(); });
 }
 function openInviteDialog(){
  const previewNote = preview ? ((preview === 'reed-cove' ? '芦苇湾试玩' : activeQuest().name) + ' · 进度保存在本标签页。') : '';
