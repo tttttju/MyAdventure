@@ -98,6 +98,22 @@ function checkCombo(quest) {
 }
 if (!questIds.has(data.startQuest)) errors.push('Unknown starting quest: ' + data.startQuest);
 if (data.ui?.invite?.voice) checkVoice(data.ui.invite.voice);
+const scaffold = data.ui?.scaffold;
+if (!scaffold) errors.push('Missing ui.scaffold configuration');
+else {
+ if (!Number.isInteger(scaffold.fadeAfter) || scaffold.fadeAfter < 1) errors.push('Invalid ui.scaffold.fadeAfter');
+ if (!scaffold.operations || typeof scaffold.operations !== 'object' || !Object.keys(scaffold.operations).length) {
+  errors.push('Missing ui.scaffold.operations');
+ }
+ for (const [key, phases] of Object.entries(scaffold.operations || {})) {
+  if (!Array.isArray(phases) || !phases.length || phases.some(phase => typeof phase !== 'string' || !phase)) {
+   errors.push('Invalid ui.scaffold.operations.' + key);
+  }
+ }
+ for (const key of Object.keys(scaffold.operations || {})) {
+  if (typeof scaffold.labels?.[key] !== 'string' || !scaffold.labels[key]) errors.push('Missing ui.scaffold.labels.' + key);
+ }
+}
 for (const quest of data.quests) {
  if (quest.nextQuest && !questIds.has(quest.nextQuest)) errors.push('Unknown next quest: ' + quest.nextQuest);
  walk(quest.art || {}, checkArt);

@@ -195,6 +195,18 @@
    hint.textContent = ' 零基础开启中文脚手架；会简单问答以英文为主。';
    levelRow.append(levelSel, hint);
    body.append(levelRow);
+   if(typeof ctx.scaffoldInfo === 'function'){
+    const info = ctx.scaffoldInfo();
+    const rows = Object.keys(info.operations).map(key =>
+     (info.labels[key] || key) + ' ' + Math.min(info.streaks[key] || 0, info.threshold) + '/' + info.threshold);
+    const line = document.createElement('p');
+    line.className = 'scaffold-status';
+    const reason = info.status.reason === 'review' ? '复习题' : info.status.reason === 'new_type' ? '首次新题型' : '';
+    line.textContent = '中文脚手架渐退：' + rows.join('，') +
+     '。连续独立完成后中文副标题改为点按显示、自动中文音停播；复习题与首次新题型自动恢复。' +
+     (reason ? '当前阶段已自动恢复（' + reason + '）。' : info.status.faded ? '当前阶段中文字幕已收起，可点按查看。' : '');
+    body.append(line);
+   }
   }
 
   const accentRow = document.createElement('p');

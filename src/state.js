@@ -138,6 +138,81 @@
   return next;
  }
 
+ // Scaffold fading is derived from observation history, like the review streaks.
+  // Keep this state pure: old saves need no new fields and migrate unchanged.
+  const DEFAULT_SCAFFOLD = {
+   fadeAfter: 2,
+   operations: {load: ['mail', 'load'], route: ['route']},
+   labels: {load: '开信装货', route: '选路表达'}
+  };
+  function scaffoldConfig(questData = DEFAULT_QUESTS){
+   const raw = questData?.ui?.scaffold || {};
+   const fadeAfter = Number.isInteger(raw.fadeAfter) && raw.fadeAfter > 0 ? raw.fadeAfter : DEFAULT_SCAFFOLD.fadeAfter;
+   const operations = {};
+   for(const [key, phases] of Object.entries(raw.operations || DEFAULT_SCAFFOLD.operations)){
+    if(!Array.isArray(phases)) continue;
+    const clean = phases.filter(phase => typeof phase === 'string' && phase);
+    if(clean.length) operations[key] = clean;
+   }
+   if(!Object.keys(operations).length){
+    for(const [key, phases] of Object.entries(DEFAULT_SCAFFOLD.operations)) operations[key] = [...phases];
+   }
+   const labels = {...DEFAULT_SCAFFOLD.labels, ...(raw.labels || {})};
+   return {fadeAfter, operations, labels};
+  }
+  function operationStreaks(state, questData = DEFAULT_QUESTS){
+   const streaks = Object.fromEntries(Object.keys(scaffoldConfig(questData).operations).map(key => [key, 0]));
+   for(const obs of state?.observations || []){
+    let operation = null;
+    if(obs.skill === 'speak') operation = 'route';
+    else if(obs.skill === 'listen'){
+     const quest = questData.quests.find(q => q.id === obs.questId);
+     if(quest?.mode === 'reed_cove') continue;
+     operation = 'load';
+    }
+    if(!operation || !(operation in streaks) || obs.level === 'paired_practice') continue;
+    streaks[operation] = obs.level === 'independent' ? streaks[operation] + 1 : 0;
+   }
+   return streaks;
+  }
+  function questionTypes(quest){
+   if(!quest) return [];
+   const types = ['mode:' + quest.mode];
+   if(quest.targetItems?.length) types.push('target-items');
+   if(quest.uniqueOrders) types.push('unique-orders');
+   if(quest.sealed) types.push('sealed');
+   return types;
+  }
+  function isNewQuestionType(state, questData = DEFAULT_QUESTS){
+   const quest = activeQuest(state, questData);
+   if(!quest) return false;
+   const seen = new Set();
+   for(const id of state.completedQuests || []){
+    const done = questData.quests.find(q => q.id === id);
+    for(const type of questionTypes(done)) seen.add(type);
+   }
+   return questionTypes(quest).some(type => !seen.has(type));
+  }
+  function isReviewRun(state, questData = DEFAULT_QUESTS){
+   const quest = activeQuest(state, questData);
+   if(quest?.mode === 'review_single') return true;
+   return Boolean(state.dailyReview?.questId && state.dailyReview.questId === state.questId);
+  }
+  function scaffoldStatus(state, questData = DEFAULT_QUESTS, phase = state?.phase){
+   const zero = state?.englishLevel !== 'basic';
+   if(!zero) return {zero:false, active:false, faded:false, forced:false, operation:null, streak:0, threshold:0, reason:null};
+   const config = scaffoldConfig(questData);
+   let operation = null;
+   for(const [key, phases] of Object.entries(config.operations)){
+    if(phases.includes(phase)){ operation = key; break; }
+   }
+   if(!operation) return {zero:true, active:true, faded:false, forced:false, operation:null, streak:0, threshold:config.fadeAfter, reason:null};
+   const streak = operationStreaks(state, questData)[operation] || 0;
+   const reason = isReviewRun(state, questData) ? 'review' : isNewQuestionType(state, questData) ? 'new_type' : null;
+   const active = streak < config.fadeAfter || Boolean(reason);
+   return {zero:true, active, faded:!active, forced:Boolean(reason), operation, streak, threshold:config.fadeAfter, reason};
+  }
+
  function newCove(quest, scene, color = drawFrom(quest.colors)){
   const target = quest.candidates.find(obj => obj.color === color && obj.item === quest.item);
   const candidates = shuffle(quest.candidates.filter(obj => obj.item === quest.item || obj.color === color));
@@ -267,7 +342,9 @@
  const api = {
   SAVE_KEY, DEFAULT_QUESTS, DEFAULT_VOCAB,
   dateKey, shuffle, drawFrom, startQuest, buildComboChoices, emptyHelp, activeQuest,
-  fresh, newTrip, startDelivery, startReplayBag, reviewPlan, startDailyReview, newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState
+  fresh, newTrip, startDelivery, startReplayBag, reviewPlan, startDailyReview,
+  scaffoldConfig, operationStreaks, scaffoldStatus,
+  newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState
  };
 
  if(typeof module !== 'undefined' && module.exports) module.exports = api;

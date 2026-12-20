@@ -1894,3 +1894,33 @@ dialog:has(.start-trip) #dialogBody p.invite-preview {
     box-shadow: 0 0 0 4px #f0c575, 0 0 22px rgba(242, 178, 75, 0.95);
   }
 }
+
+/* P2 启蒙语言脚手架：渐退后的中文副标题改为点按显示 */
+.introduction .prompt-peek {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 4px 11px;
+  border: 1px dashed #b8a171;
+  border-radius: 999px;
+  background: #fff8e8;
+  color: #66512f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.introduction .prompt-peek[hidden] {
+  display: none;
+}
+.introduction .prompt-peek:hover,
+.introduction .prompt-peek:focus-visible {
+  background: #ffefc8;
+  border-color: #8a6a32;
+  color: #4b3518;
+}
+.introduction .prompt-peek:focus-visible {
+  outline: 2px solid #8a6a32;
+  outline-offset: 2px;
+}

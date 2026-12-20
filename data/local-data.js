@@ -716,6 +716,22 @@ window.MoonlightData = {
    "patterns": {
     "Give it to ": "交给{name}",
     "Visit ": "去找{name}"
+   },
+   "scaffold": {
+    "fadeAfter": 2,
+    "operations": {
+     "load": [
+      "mail",
+      "load"
+     ],
+     "route": [
+      "route"
+     ]
+    },
+    "labels": {
+     "load": "开信装货",
+     "route": "选路表达"
+    }
    }
   },
   "quests": [

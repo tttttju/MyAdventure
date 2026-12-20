@@ -38,6 +38,8 @@ let note = corrupted ? '上一次存档无法读取，已在本机留了备份�
 let coplayMode = false;
 let micListening = false;
 let inviteSpoken = false;
+let peekZh = false;
+let zhCopyKey = '';
 Object.defineProperties(window, {
  audio:{get:() => GameAudio.current}, state:{get:() => state},
  fresh:{value:fresh}, activeQuest:{value:activeQuest}
@@ -97,6 +99,7 @@ function preloadFor(quest){
 const sfx = name => window.GameSFX?.play(name);
 const scaffoldOn = () => state.englishLevel !== 'basic';
 const guideLang = () => scaffoldOn() ? 'zh' : 'guide';
+const phaseScaffoldOn = phase => scaffoldOn() && GameState.scaffoldStatus(state, questData, phase).active;
 function firstTimeAuto(phase){
  if(!scaffoldOn()) return false;
  if(state.memories.some(row => row.type === 'auto_guide' && row.phase === phase)) return false;
@@ -135,7 +138,7 @@ function phaseVoice(language = guideLang()){
  return language + '-' + guideKey();
 }
 function sayDefaultGuidance(){
- const phase = state.phase, zero = scaffoldOn();
+ const phase = state.phase, zero = phaseScaffoldOn(phase);
  if(phase === 'route'){
   if(zero){ firstTimeAuto('route'); saySequence(['zh-route', 'where']); }
   else say('where');
@@ -159,22 +162,22 @@ function sayDefaultGuidance(){
 function sayIntroGuidance(){
  const q = activeQuest();
  const intro = q.voices.intro[state.reviewPerson];
- if(scaffoldOn() && firstTimeAuto('intro')) saySequence([q.voices.zh.approach, intro]);
+ if(phaseScaffoldOn('intro') && firstTimeAuto('intro')) saySequence([q.voices.zh.approach, intro]);
  else say(intro);
 }
 function sayCoveGuidance(){
  const q = activeQuest();
- if(!scaffoldOn()){ say(q.voices.guide.approach); return; }
+ if(!phaseScaffoldOn('cove')){ say(q.voices.guide.approach); return; }
  if(state.cove) state.cove.operationHelp = true;
  if(firstTimeAuto('cove')) saySequence([q.voices.zh.approach, q.voices.guide.approach]);
  else say(q.voices.zh.approach);
 }
 function sayCrossingGuide(key){
- if(scaffoldOn() && (key === 'shore' || key === 'under')){ say('zh-' + key); return; }
+ if(phaseScaffoldOn('bridge') && (key === 'shore' || key === 'under')){ say('zh-' + key); return; }
  say('guide-' + key);
 }
 function sayMismatchFlow(request){
- if(scaffoldOn()){
+ if(phaseScaffoldOn('mismatch')){
   if(firstTimeAuto('mismatch')) saySequence(['zh-mismatch', request]);
   else saySequence([request, 'zh-mismatch']);
   return;
@@ -183,7 +186,7 @@ function sayMismatchFlow(request){
 }
 // Resident thanks stay in English. Only Tangtang's follow-up guidance follows the level.
 function sayThanksFlow(residentVoice, followGuide = false, contentAfter = null){
- if(scaffoldOn()){
+ if(phaseScaffoldOn('thanks')){
   if(firstTimeAuto('thanks')){ saySequence(['zh-thanks', residentVoice, contentAfter]); return; }
   if(followGuide){ saySequence([residentVoice, contentAfter || 'zh-thanks']); return; }
   say(residentVoice); return;
@@ -283,7 +286,7 @@ function selectLetter(person){
  if(combo() && state.sender !== person) state.cargo = null;
  sfx('letter');
  state.phase = 'load'; state.sender = person; note = '';
- const first = scaffoldOn() && firstTimeAuto('load');
+ const first = phaseScaffoldOn('load') && firstTimeAuto('load');
  if(first) markLoadOperationHelp();
  update();
  if(first){
@@ -542,7 +545,7 @@ function confirmReturn(id){
   gesture('thanks');
   c.returned = true; event('bag_returned', {questId:state.questId, id});
   $('answerHint').hidden = true;
-  say(scaffoldOn() ? 'zh-thanks' : 'guide-thanks');
+  say(phaseScaffoldOn('cove') ? 'zh-thanks' : 'guide-thanks');
  } else {
   sfx('mismatch');
  }
@@ -581,7 +584,7 @@ function syncCove(){
     if(firstPickup && !audio){
      c.operationHelp = true;
      const q = activeQuest();
-     if(scaffoldOn()) saySequence([q.voices.zh.return, q.voices.guide.return]);
+     if(phaseScaffoldOn('cove')) saySequence([q.voices.zh.return, q.voices.guide.return]);
      else say(q.voices.guide.return);
     }
    }
@@ -718,10 +721,20 @@ function phaseCopy(){
 }
 function renderPhaseCopy(){
  const [speaker, title, prompt, promptZh] = phaseCopy();
- const showZh = scaffoldOn() && promptZh;
+ const key = state.questId + '|' + state.phase;
+ if(key !== zhCopyKey){ zhCopyKey = key; peekZh = false; }
+ const status = GameState.scaffoldStatus(state, questData, state.phase);
+ const showZh = status.zero && status.active && promptZh;
+ const canPeek = status.zero && status.faded && promptZh;
+ const peek = $('promptPeek');
  $('speaker').textContent = speaker; $('heading').textContent = title; $('prompt').textContent = prompt;
- $('promptZh').textContent = showZh || '';
- $('promptZh').hidden = !showZh;
+ $('promptZh').textContent = promptZh || '';
+ $('promptZh').hidden = !(showZh || (canPeek && peekZh));
+ if(peek){
+  peek.hidden = !canPeek;
+  peek.textContent = peekZh ? '收起中文' : '点按看中文';
+  peek.setAttribute('aria-expanded', String(Boolean(canPeek && peekZh)));
+ }
 }
 function render(){
  renderPhaseCopy();
@@ -993,6 +1006,12 @@ function openAdultPanel(){
    note = next === 'zero' ? '已切换到零基础档：中文脚手架已开启。' : '已切换到简单问答档：以英文为主。';
    update();
   },
+  scaffoldInfo: () => {
+   const config = GameState.scaffoldConfig(questData);
+   const streaks = GameState.operationStreaks(state, questData);
+   return {threshold:config.fadeAfter, operations:config.operations, labels:config.labels, streaks,
+    status:GameState.scaffoldStatus(state, questData, state.phase)};
+  },
   dateKey: GameState.dateKey,
   startDailyReview: state.phase === 'complete' ? startDailyReview : null,
   coplayMode: () => coplayMode,
@@ -1058,6 +1077,7 @@ document.addEventListener('visibilitychange', () => {
  if(document.hidden) clearIdleHint(); else noteActivity();
 });
 $('journal').onclick = journal; $('partner').onclick = hint; $('help').onclick = hint; $('adult').onclick = openAdultPanel;
+$('promptPeek').onclick = () => { peekZh = !peekZh; renderPhaseCopy(); };
 $('pause').onclick = () => {
  stopSound();
  show('Game paused', storageOK ? 'Your trip is saved on this device.' : '当前浏览器无法存档，请保留此页。', [
@@ -1088,7 +1108,7 @@ function playCurrentPhase(){
  else if(state.phase === 'route') sayDefaultGuidance();
  else if(state.phase === 'intro') sayIntroGuidance();
  else if(state.phase === 'cove'){
-  if(state.cove.returned) say(scaffoldOn() ? 'zh-thanks' : 'guide-thanks');
+  if(state.cove.returned) say(phaseScaffoldOn('cove') ? 'zh-thanks' : 'guide-thanks');
   else sayCoveGuidance();
  }
  else if(state.phase === 'strap') say(coveQuest().voices.peek);
