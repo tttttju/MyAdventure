@@ -1118,12 +1118,16 @@ function playCurrentPhase(){
 }
 
 function inviteCopy(){
- const invite = questData.ui?.invite || {};
+ const neutral = preview
+  ? {title:'糖糖请你帮个忙', body:'欢迎来到月光邮局试玩！这是一段独立的送信任务，点按钮开始吧。', button:'开始试玩', buttonEn:'Play', voice:''}
+  : {title:'糖糖请你帮个忙', body:'今晚灯塔熄了，小鸭和小熊在等邮差。你愿意帮我送信吗？', button:'开始送信', buttonEn:'Play', voice:''};
+ const configured = preview ? (activeQuest().ui?.invite || questData.ui?.previewInvite) : questData.ui?.invite;
+ const invite = {...neutral, ...(configured || {})};
  return {
-  title: invite.title || '糖糖请你帮个忙',
-  body: invite.body || '今晚灯塔熄了，小鸭和小熊在等邮差。你愿意帮我送信吗？',
-  button: invite.button || '开始送信',
-  buttonEn: invite.buttonEn || 'Play',
+  title: invite.title || neutral.title,
+  body: invite.body || neutral.body,
+  button: invite.button || neutral.button,
+  buttonEn: invite.buttonEn || neutral.buttonEn,
   voice: invite.voice || ''
  };
 }

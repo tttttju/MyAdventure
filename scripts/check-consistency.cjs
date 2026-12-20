@@ -97,7 +97,25 @@ function checkCombo(quest) {
  }
 }
 if (!questIds.has(data.startQuest)) errors.push('Unknown starting quest: ' + data.startQuest);
-if (data.ui?.invite?.voice) checkVoice(data.ui.invite.voice);
+const actionCopy = data.ui?.actions || {};
+const actionPatterns = Object.keys(data.ui?.patterns || {});
+const actionWhitelist = new Set(['Slow', 'Open mailbag']);
+for (const name of ['invite', 'previewInvite']) {
+ const copy = data.ui?.[name];
+ if (!copy || ['title', 'body', 'button', 'buttonEn'].some(field => typeof copy[field] !== 'string' || !copy[field])) {
+  errors.push('Missing ui.' + name + ' copy fields');
+ }
+ if (copy?.voice) checkVoice(copy.voice);
+}
+const gameSource = fs.readFileSync(path.join(root, 'game.js'), 'utf8');
+for (const match of gameSource.matchAll(/choose\('([^']+)'/g)) {
+ const label = match[1];
+ if (actionCopy[label] || actionPatterns.some(prefix => label.startsWith(prefix)) || actionWhitelist.has(label)) continue;
+ errors.push('Missing ui.actions Chinese label for choose(\'' + label + '\')');
+}
+for (const quest of data.quests) {
+ if (quest.entryLabel && !actionCopy[quest.entryLabel]) errors.push('Missing ui.actions entryLabel for ' + quest.id + ': ' + quest.entryLabel);
+}
 const scaffold = data.ui?.scaffold;
 if (!scaffold) errors.push('Missing ui.scaffold configuration');
 else {

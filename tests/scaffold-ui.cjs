@@ -81,14 +81,28 @@ async function checkScaffold(browser, viewport, reducedMotion){
   assert.equal(give.replace(/\s+/g, ' ').trim(), 'Give it to Duck 交给小鸭');
   assert.equal(await subtitle.innerText(), '点交付，看看居民的反应。');
 
-  // Preview keeps its own notice as a second paragraph inside the invitation.
+  // Other preview entries use the neutral preview invitation, not the first chapter's commission.
+  const previewInvite = data.ui.previewInvite;
   await page.goto(url + '?preview=reed-cove');
+  assert.equal(await page.locator('#dialogTitle').innerText(), previewInvite.title);
   const previewBody = await page.locator('#dialogBody').innerText();
-  assert(previewBody.includes(invite.body));
+  assert(previewBody.includes(previewInvite.body));
+  assert(!previewBody.includes(invite.body), 'Preview must not show the chapter-one commission');
   assert(previewBody.includes('芦苇湾试玩 · 进度保存在本标签页。'));
   assert.equal(await page.locator('#dialogBody .invite-preview').count(), 1);
+  const previewStart = page.getByRole('button', {name:'Play', exact:true});
+  const previewStartText = (await previewStart.innerText()).replace(/\s+/g, ' ').trim();
+  assert.equal(previewStartText, previewInvite.button + ' ▶ ' + previewInvite.buttonEn);
+  assert(!voicesRequested.some(src => src.includes('zh-invite')), 'Preview must not reuse the chapter-one invitation clip');
   await click('Play');
   await page.locator('#dialog').waitFor({state:'hidden'});
+
+  // A chapter preview such as the costume show also uses neutral copy and its own progress notice.
+  await page.goto(url + '?preview=voyage-6-costumes');
+  const costumeBody = await page.locator('#dialogBody').innerText();
+  assert(costumeBody.includes(previewInvite.body));
+  assert(!costumeBody.includes(invite.body));
+  assert(costumeBody.includes('Costume letters · 进度保存在本标签页。'));
 
   assert.deepEqual(errors, []);
  } finally { await page.close(); }

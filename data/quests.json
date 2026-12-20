@@ -616,6 +616,13 @@
       "buttonEn": "Play",
       "voice": "zh-invite"
     },
+    "previewInvite": {
+      "title": "糖糖请你帮个忙",
+      "body": "欢迎来到月光邮局试玩！这是一段独立的送信任务，点按钮开始吧。",
+      "button": "开始试玩",
+      "buttonEn": "Play",
+      "voice": ""
+    },
     "actions": {
       "Set sail": "开船",
       "Listen again": "再听一遍",
