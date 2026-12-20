@@ -171,6 +171,48 @@ async function checkScaffolds(browser){
  } finally { await page.close(); }
 }
 
+async function checkInvitePlayback(browser){
+ const page = await browser.newPage({viewport:{width:1060, height:760}});
+ const errors = [];
+ page.on('pageerror', e => errors.push(e.message));
+ try {
+  await page.goto(url);
+  await page.getByRole('button', {name:'Play', exact:true}).waitFor();
+  const outcome = await page.evaluate(() => {
+   const log = [];
+   const fake = {current:null, lastKey:null, finish:null};
+   GameAudio.play = function(key, failed, finished){
+    log.push(key);
+    fake.lastKey = key;
+    if(key === 'zh-invite'){
+     fake.current = {invite:true};
+     fake.finish = () => { fake.current = null; finished?.(); };
+     return;
+    }
+    finished?.();
+   };
+   Object.defineProperty(GameAudio, 'current', {configurable:true, get:() => fake.current});
+   Object.defineProperty(GameAudio, 'lastKey', {configurable:true, get:() => fake.lastKey});
+   inviteSpoken = false;
+   invitePendingStart = false;
+   playInviteVoice();
+   const afterAuto = [...log];
+   startFromInvite();
+   const afterClick = [...log];
+   fake.finish();
+   return {afterAuto, afterClick, afterFinish:log, spoken:inviteSpoken, pending:invitePendingStart};
+  });
+  assert.deepEqual(outcome.afterAuto, ['zh-invite']);
+  assert.deepEqual(outcome.afterClick, ['zh-invite'], 'Starting while the invite clip plays must not replay it');
+  assert.equal(outcome.afterFinish.filter(key => key === 'zh-invite').length, 1);
+  assert(outcome.afterFinish.length > 1, 'Phase guidance starts after the current invite clip ends');
+  assert.equal(outcome.spoken, true);
+  assert.equal(outcome.pending, false);
+  assert.deepEqual(errors, []);
+  console.log('PASS: starting during invitation playback waits for the current clip instead of replaying it');
+ } finally { await page.close(); }
+}
+
 async function checkIdleHelp(browser, viewport, reducedMotion){
  const page = await browser.newPage({viewport, hasTouch:viewport.width <= 420, reducedMotion:reducedMotion ? 'reduce' : 'no-preference'});
  const errors = [];
@@ -214,6 +256,7 @@ async function checkIdleHelp(browser, viewport, reducedMotion){
  const browser = await chromium.launch({channel:'chrome'});
  try {
   await checkScaffolds(browser);
+  await checkInvitePlayback(browser);
   await checkIdleHelp(browser, {width:1060, height:760}, false);
   await checkIdleHelp(browser, {width:320, height:650}, true);
   console.log('PASS: first-time Chinese operation audio, idle Tangtang help, English-first toggle and old-save migration');

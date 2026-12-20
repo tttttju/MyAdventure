@@ -38,6 +38,7 @@ let note = corrupted ? '上一次存档无法读取，已在本机留了备份�
 let coplayMode = false;
 let micListening = false;
 let inviteSpoken = false;
+let invitePendingStart = false;
 let peekZh = false;
 let zhCopyKey = '';
 Object.defineProperties(window, {
@@ -1127,15 +1128,28 @@ function inviteCopy(){
  };
 }
 // Text-first voice: while the clip is pending, GameAudio finishes immediately and the invitation stays readable.
-function playInviteVoice(done){
- if(!scaffoldOn()){ done?.(); return; }
+function playInviteVoice(){
+ if(!scaffoldOn()) return;
  const {voice} = inviteCopy();
- if(!voice){ done?.(); return; }
- GameAudio.play(voice, () => done?.(), () => { inviteSpoken = true; done?.(); });
+ if(!voice) return;
+ if(GameAudio.current && GameAudio.lastKey === voice) return;
+ GameAudio.play(voice, () => {
+  if(!invitePendingStart) return;
+  invitePendingStart = false;
+  playCurrentPhase();
+ }, () => {
+  inviteSpoken = true;
+  if(!invitePendingStart) return;
+  invitePendingStart = false;
+  playCurrentPhase();
+ });
 }
 function startFromInvite(){
- if(inviteSpoken){ playCurrentPhase(); return; }
- playInviteVoice(playCurrentPhase);
+ const {voice} = inviteCopy();
+ if(inviteSpoken || !voice){ playCurrentPhase(); return; }
+ if(GameAudio.current && GameAudio.lastKey === voice){ invitePendingStart = true; return; }
+ invitePendingStart = true;
+ playInviteVoice();
 }
 function openInviteDialog(){
  const previewNote = preview ? ((preview === 'reed-cove' ? '芦苇湾试玩' : activeQuest().name) + ' · 进度保存在本标签页。') : '';
