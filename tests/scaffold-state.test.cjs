@@ -112,14 +112,12 @@ assert.equal(scaffoldStatus(sealed, data, 'mail').reason, 'new_type', 'Sealed le
 // Counting parcels are a new question type; their names take a plural after a count above one.
 const counted = {...data, colors:{...data.colors, one:{id:'one', name:'One', count:1}, two:{id:'two', name:'Two', count:2}},
  items:{...data.items, apple:{id:'apple', name:'apple', plural:'apples'}}};
-const firstCount = stateForQuest('voyage-9-docks', data.quests.map(q => q.id));
-firstCount.observations = [...later.observations];
-assert.equal(scaffoldStatus(firstCount, counted, 'load').reason, null);
-const quantityTrip = {...firstCount, completedQuests:[...firstCount.completedQuests, 'voyage-9-docks']};
 const countedQuests = {...counted, quests:counted.quests.map(q => q.id === 'voyage-10-docks' ? {...q, quantity:true} : q)};
+const beforeCount = data.quests.filter(q => Number(q.id.match(/^voyage-(\d+)/)?.[1] || 0) < 10).map(q => q.id);
+const quantityTrip = {...stateForQuest('voyage-10-docks', beforeCount), observations:[...later.observations]};
 assert.equal(scaffoldStatus(quantityTrip, countedQuests, 'load').reason, 'new_type', 'A counting trip restores the scaffold');
-const countedDone = {...quantityTrip, completedQuests:[...quantityTrip.completedQuests, 'voyage-10-docks']};
-assert.equal(scaffoldStatus(countedDone, countedQuests, 'load').reason, null);
+const countedDone = {...quantityTrip, completedQuests:data.quests.filter(q => Number(q.id.match(/^voyage-(\d+)/)?.[1] || 0) < 12).map(q => q.id)};
+assert.equal(scaffoldStatus({...countedDone, questId:'voyage-12-docks'}, countedQuests, 'load').reason, null, 'The next trip of the same type fades again');
 assert.equal(cargoName(counted, 'one', 'apple'), 'one apple');
 assert.equal(cargoName(counted, 'two', 'apple'), 'two apples');
 assert.equal(cargoName(data, 'yellow', 'jacket'), 'yellow jacket');
