@@ -185,7 +185,15 @@
    if(quest.targetItems?.length) types.push('target-items');
    if(quest.uniqueOrders) types.push('unique-orders');
    if(quest.sealed) types.push('sealed');
+   if(quest.quantity) types.push('quantity');
    return types;
+  }
+  // Name of a parcel as the game shows it. A count above one takes the plural.
+  function cargoName(questData, colorId, itemId){
+   const color = questData?.colors?.[colorId], item = questData?.items?.[itemId];
+   if(!item) return (colorId || '') + ' ' + (itemId || '');
+   const noun = (Number(color?.count) > 1 ? (item.plural || item.name + 's') : item.name).toLowerCase();
+   return (color?.name || colorId || '').toLowerCase() + ' ' + noun;
   }
   function isNewQuestionType(state, questData = DEFAULT_QUESTS){
    const quest = activeQuest(state, questData);
@@ -347,7 +355,7 @@
 
  const api = {
   SAVE_KEY, DEFAULT_QUESTS, DEFAULT_VOCAB,
-  dateKey, shuffle, drawFrom, startQuest, buildComboChoices, emptyHelp, activeQuest,
+  dateKey, shuffle, drawFrom, startQuest, buildComboChoices, emptyHelp, activeQuest, cargoName,
   fresh, newTrip, startDelivery, startReplayBag, reviewPlan, startDailyReview,
   scaffoldConfig, operationStreaks, scaffoldStatus,
   newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState

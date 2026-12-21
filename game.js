@@ -635,7 +635,7 @@ function choose(label, fn, classes = '', content = null){
 const face = p => '<img class="resident" src="' + (residentsMap()[p]?.art || 'assets/art/' + p + '.webp') + '" alt="">';
 function cargoLabel(id){
  const c = combo() && candidate(id);
- return c ? c.color + ' ' + itemName(c.item) : id + ' ' + state.item;
+ return c ? GameState.cargoName(questData, c.color, c.item) : id + ' ' + state.item;
 }
 function cargoArt(color){
  if(combo()) return '<img class="cargo-art direct" src="' + candidate(color).art + '" alt="">';
@@ -679,7 +679,8 @@ function answerClue(){
  }
  if(state.phase === 'load'){
   const target = combo() ? candidate(state.requests[p]) : {color:state.requests[p], item:state.item};
-  state.exposed[p] = true; note = '糖糖说：信里要' + colorZh(target.color) + (colorsMap()[target.color]?.dimension ? '的' : '色的') + itemZh(target.item) + '。';
+  const modifier = colorsMap()[target.color];
+  state.exposed[p] = true; note = '糖糖说：信里要' + colorZh(target.color) + (modifier?.quantity || modifier?.dimension ? '' : '色') + '的' + itemZh(target.item) + '。';
   event('answer_clue', {person:p, item:target.item, questId:state.questId}); say(combo() ? activeQuest().voices.answers[target.id] : 'zh-' + state.requests[p] + '-' + state.item);
  } else if(state.phase === 'route'){
   state.speechHelp = 3; note = '糖糖示范了一个目的地。'; say(combo() ? activeQuest().voices.destinations[p] : p);
@@ -687,7 +688,9 @@ function answerClue(){
  update();
 }
 function phaseCopy(){
- const who = residentName(state.dest), item = itemName((combo() && candidate(state.cargo)?.item) || state.item);
+ const who = residentName(state.dest);
+ const carried = combo() ? candidate(state.cargo) : null;
+ const item = activeQuest().quantity && carried ? 'basket' : itemName(carried?.item || state.item);
  switch(state.phase){
  case 'strap': return ['River lights', 'Something in the reeds…', 'A strap is caught in the reeds.', '灯光照出了一截包带。可以回家了。'];
  case 'intro': return [residentName(state.reviewPerson), 'Come and meet Frog!', 'Follow your friend to Reed Cove.', '跟着戴帽子的朋友去芦苇湾找青蛙。'];
@@ -701,7 +704,8 @@ function phaseCopy(){
   return ['Tangtang', activeQuest().lightsHouses ? 'You have mail!' : 'A new letter!', 'Open a letter and listen.', '选一封信，听听居民需要什么。'];
  case 'load':
   if(activeQuest().uniqueOrders) return ['Tangtang', 'Which parcel?', 'Listen for the parcel and the animal.', '听清物品和收件的小动物。'];
-  if(combo()) return [residentName(state.sender) + '’s letter', 'Which parcel?', 'Listen for the colour and the thing.', '听听颜色和物品，点一件装船，也可以换货。'];
+  if(combo()) return [residentName(state.sender) + '’s letter', 'Which parcel?',
+   ...(activeQuest().loadCopy || ['Listen for the colour and the thing.', '听听颜色和物品，点一件装船，也可以换货。'])];
   return [residentName(state.sender) + '’s letter', 'Which ' + item + '?', 'Tap one to put it on the boat.', '点货物装船，再点另一件可以换货。'];
  case 'route': return ['Captain', 'Where to?', 'Say where you want to go, or tap a friend.', '说出目的地，由家长确认，也可以直接点头像指路。'];
  case 'bridge':
@@ -751,7 +755,7 @@ function render(){
  else if(qNow.mode === 'fixed_parcel') tallyText = (state.birdInvited ? '1' : '0') + ' / 1 letter';
  else if(qNow.mode === 'combo_delivery'){
   const doneCount = qNow.residents.filter(p => !available(p)).length;
-  tallyText = doneCount + ' / ' + qNow.residents.length + ' parcels';
+  tallyText = doneCount + ' / ' + qNow.residents.length + ' ' + (qNow.tallyUnit || 'parcels');
  }
  $('count').textContent = tallyText;
  $('choices').replaceChildren();
@@ -940,7 +944,7 @@ function journal(){
   JournalView.render({
    state, questData, show, say, sfx,
    dialogBody: $('dialogBody'),
-   residentName, itemName, itemReply, colorPigment
+   residentName, itemName, itemReply, colorPigment, cargoName: GameState.cargoName
   });
   return;
  }

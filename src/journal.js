@@ -66,7 +66,7 @@ window.JournalView = (() => {
   for(const r of [...replies].reverse()){
    const q = questData.quests.find(item => item.id === r.questId);
    const text = q?.mode === 'combo_delivery'
-    ? 'Thank you for my ' + r.color + ' ' + itemName(r.item) + '!'
+    ? 'Thank you for my ' + (ctx.cargoName ? ctx.cargoName(questData, r.color, r.item) : r.color + ' ' + itemName(r.item)) + '!'
     : itemReply(r.item);
    const art = itemArtPath(r.item, r.color, questData);
    const residentArt = questData.residents?.[r.person]?.art || ('assets/art/' + r.person + '.webp');

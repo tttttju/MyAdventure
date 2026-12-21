@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const {
- fresh, scaffoldConfig, operationStreaks, scaffoldStatus
+ fresh, scaffoldConfig, operationStreaks, scaffoldStatus, cargoName
 } = require('../src/state.js');
 const data = require('../data/quests.json');
 
@@ -108,5 +108,21 @@ assert.equal(scaffoldStatus(laterSameType, data, 'mail').forced, false, 'Repeate
 const sealed = stateForQuest('voyage-11-docks', data.quests.filter(q => Number(q.id.match(/^voyage-(\d+)/)?.[1] || 0) < 11).map(q => q.id));
 sealed.observations = [...later.observations];
 assert.equal(scaffoldStatus(sealed, data, 'mail').reason, 'new_type', 'Sealed letters are a new question type');
+
+// Counting parcels are a new question type; their names take a plural after a count above one.
+const counted = {...data, colors:{...data.colors, one:{id:'one', name:'One', count:1}, two:{id:'two', name:'Two', count:2}},
+ items:{...data.items, apple:{id:'apple', name:'apple', plural:'apples'}}};
+const firstCount = stateForQuest('voyage-9-docks', data.quests.map(q => q.id));
+firstCount.observations = [...later.observations];
+assert.equal(scaffoldStatus(firstCount, counted, 'load').reason, null);
+const quantityTrip = {...firstCount, completedQuests:[...firstCount.completedQuests, 'voyage-9-docks']};
+const countedQuests = {...counted, quests:counted.quests.map(q => q.id === 'voyage-10-docks' ? {...q, quantity:true} : q)};
+assert.equal(scaffoldStatus(quantityTrip, countedQuests, 'load').reason, 'new_type', 'A counting trip restores the scaffold');
+const countedDone = {...quantityTrip, completedQuests:[...quantityTrip.completedQuests, 'voyage-10-docks']};
+assert.equal(scaffoldStatus(countedDone, countedQuests, 'load').reason, null);
+assert.equal(cargoName(counted, 'one', 'apple'), 'one apple');
+assert.equal(cargoName(counted, 'two', 'apple'), 'two apples');
+assert.equal(cargoName(data, 'yellow', 'jacket'), 'yellow jacket');
+assert.equal(cargoName(data, 'big', 'bag'), 'big bag');
 
 console.log('PASS: scaffold fade streaks, data threshold, tap-to-show state and review/new-type restoration');

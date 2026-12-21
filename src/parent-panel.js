@@ -128,14 +128,16 @@
   for(const [key, trial] of comboTrials){
    const observed = comboObservations.find(r => r.questId === trial.questId && r.challengeId === trial.challengeId);
    const li = document.createElement('li');
-   const choices = (trial.candidates || []).map(candidate => candidate.color + ' ' + candidate.item).join('、') || '候选信息未保存';
-   const selected = trial.selected.color + ' ' + trial.selected.item;
-   const feature = questData.colors[trial.target.color]?.dimension ? '长短或大小' : '颜色';
+   const name = c => GameState.cargoName(questData, c.color, c.item);
+   const choices = (trial.candidates || []).map(name).join('、') || '候选信息未保存';
+   const selected = name(trial.selected);
+   const modifier = questData.colors[trial.target.color];
+   const feature = modifier?.quantity ? '数量' : modifier?.dimension ? '长短或大小' : '颜色';
    const mismatch = trial.selected.color !== trial.target.color && trial.selected.item !== trial.target.item
     ? feature + '和物品都不匹配'
     : trial.selected.color !== trial.target.color ? feature + '不匹配' : trial.selected.item !== trial.target.item ? '物品不匹配' : feature + '与物品匹配';
    const help = [trial.operationHelp && '操作帮助', trial.answerShown && '答案帮助', trial.repeat && '主动重听'].filter(Boolean);
-   li.textContent = (trial.person ? ctx.residentZh(trial.person) + '首次装货' : '找包首次交还') + ' · 留言目标 ' + trial.target.color + ' ' + trial.target.item + ' · 候选 ' + choices +
+   li.textContent = (trial.person ? ctx.residentZh(trial.person) + '首次装货' : '找包首次交还') + ' · 留言目标 ' + name(trial.target) + ' · 候选 ' + choices +
     ' · ' + (trial.heard ? '留言已听完' : '留言未听完') + (trial.playbackFailed ? '，播放失败' : '') +
     ' · 首次选择 ' + selected + '，' + mismatch +
     ' · ' + (help.length ? help.join('、') : '无已记录帮助') +
