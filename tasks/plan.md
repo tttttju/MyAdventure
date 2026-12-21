@@ -22,7 +22,7 @@
 1. **归档与落盘**：语言脚手架一轮归档到 [archive/language-scaffold](archive/language-scaffold/plan.md)，未完成的家庭试玩作为沿用项。
 2. **引擎**：新航程带 `quantity` 标记，[src/state.js](../src/state.js) 的 `questionTypes()` 将其识别为新题型，零基础档首次遇到时脚手架自动恢复。家长面板与手帐中的修饰词不再一律写作「颜色」。
 3. **数据与文案**：[data/quests.json](../data/quests.json) 新增两条航程，第三章最后一趟「野餐船」接向第四章；补齐来信、完成文案、按钮中文、糖糖中文答案音。同步 [data/story.json](../data/story.json) 的航程绑定与状态，运行 `node scripts/build-local-data.cjs`。
-4. **素材**：8 张果篮图进 [scripts/art-manifest.json](../scripts/art-manifest.json)，数量必须一眼可数。英美英文与普通话台词进 [scripts/voice-manifest.json](../scripts/voice-manifest.json)，录音前以 `pending` 文字上线；一并补录 `zh-invite`。
+4. **素材**：8 张果篮图进 [scripts/art-manifest.json](../scripts/art-manifest.json)，数量必须一眼可数。英美英文与普通话台词进 [scripts/voice-manifest.json](../scripts/voice-manifest.json)，录音前以 `pending` 文字上线，`zh-invite` 一并列入待录。
 5. **测试**：单元测试覆盖数量抽题、新题型恢复脚手架、数量词进入薄弱词；新增 `tests/picnic-baskets.cjs` 并加入端到端回归列表。
 6. **文档**：更新 [DESIGN.md 上游邮路与每日邮路](../DESIGN.md#上游邮路)。
 
