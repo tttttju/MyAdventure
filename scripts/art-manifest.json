@@ -584,6 +584,54 @@
       "prompt": "Felt short sock for the animal docks"
     },
     {
+      "key": "one-apple",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt picnic basket with one apple for the fruit baskets"
+    },
+    {
+      "key": "two-apple",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt picnic basket with two apples for the fruit baskets"
+    },
+    {
+      "key": "one-banana",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt picnic basket with one banana for the fruit baskets"
+    },
+    {
+      "key": "two-banana",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt picnic basket with two bananas for the fruit baskets"
+    },
+    {
+      "key": "two-orange",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt picnic basket with two oranges for the fruit baskets"
+    },
+    {
+      "key": "three-orange",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt picnic basket with three oranges for the fruit baskets"
+    },
+    {
+      "key": "two-pear",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt picnic basket with two pears for the fruit baskets"
+    },
+    {
+      "key": "three-pear",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt picnic basket with three pears for the fruit baskets"
+    },
+    {
       "key": "upriver",
       "kind": "scene",
       "source": "manual",

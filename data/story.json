@@ -154,12 +154,12 @@
           "order": 1,
           "title": "Counting Fruit",
           "zhTitle": "数一数水果篮",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-14-fruit",
           "mechanic": "listen_quantity_plus_food",
-          "newVocab": ["apple", "banana", "orange", "pear", "mango", "lemon", "watermelon", "one", "two", "three", "four", "five"],
+          "newVocab": ["apple", "banana", "orange", "pear", "one", "two", "three"],
           "reviewVocab": ["red", "yellow", "green", "monkey", "elephant"],
-          "letterExample": "Two apples and one banana, please.",
+          "letterExample": "Two apples, please.",
           "replyPreview": "Yum! Sweet fruit by the river!"
         },
         {
@@ -170,7 +170,7 @@
           "status": "planned",
           "questId": null,
           "mechanic": "listen_combo_order",
-          "newVocab": ["cake", "bread", "milk", "juice", "water", "egg", "fish", "rice", "burger"],
+          "newVocab": ["cake", "bread", "milk", "juice", "water", "egg", "fish", "rice", "burger", "mango", "lemon", "watermelon", "four", "five"],
           "reviewVocab": ["apple", "banana", "pear", "bear", "duck"],
           "letterExample": "Bread and milk, please.",
           "replyPreview": "Thank you for our lunch!"

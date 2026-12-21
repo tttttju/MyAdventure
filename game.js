@@ -703,9 +703,9 @@ function phaseCopy(){
   if(activeQuest().mailCopy && peopleList().every(available)) return ['Tangtang', ...activeQuest().mailCopy];
   return ['Tangtang', activeQuest().lightsHouses ? 'You have mail!' : 'A new letter!', 'Open a letter and listen.', '选一封信，听听居民需要什么。'];
  case 'load':
+  if(activeQuest().loadCopy) return [residentName(state.sender) + '’s letter', 'Which basket?', ...activeQuest().loadCopy];
   if(activeQuest().uniqueOrders) return ['Tangtang', 'Which parcel?', 'Listen for the parcel and the animal.', '听清物品和收件的小动物。'];
-  if(combo()) return [residentName(state.sender) + '’s letter', 'Which parcel?',
-   ...(activeQuest().loadCopy || ['Listen for the colour and the thing.', '听听颜色和物品，点一件装船，也可以换货。'])];
+  if(combo()) return [residentName(state.sender) + '’s letter', 'Which parcel?', 'Listen for the colour and the thing.', '听听颜色和物品，点一件装船，也可以换货。'];
   return [residentName(state.sender) + '’s letter', 'Which ' + item + '?', 'Tap one to put it on the boat.', '点货物装船，再点另一件可以换货。'];
  case 'route': return ['Captain', 'Where to?', 'Say where you want to go, or tap a friend.', '说出目的地，由家长确认，也可以直接点头像指路。'];
  case 'bridge':

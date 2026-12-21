@@ -570,6 +570,36 @@ window.MoonlightData = {
     "vocabWord": "short",
     "inStarters": true,
     "dimension": true
+   },
+   "one": {
+    "id": "one",
+    "name": "One",
+    "zhName": "一个",
+    "count": 1,
+    "pigment": "#d9a35a",
+    "vocabWord": "one",
+    "inStarters": true,
+    "quantity": true
+   },
+   "two": {
+    "id": "two",
+    "name": "Two",
+    "zhName": "两个",
+    "count": 2,
+    "pigment": "#d9a35a",
+    "vocabWord": "two",
+    "inStarters": true,
+    "quantity": true
+   },
+   "three": {
+    "id": "three",
+    "name": "Three",
+    "zhName": "三个",
+    "count": 3,
+    "pigment": "#d9a35a",
+    "vocabWord": "three",
+    "inStarters": true,
+    "quantity": true
    }
   },
   "items": {
@@ -673,6 +703,42 @@ window.MoonlightData = {
     "vocabWord": "tail",
     "inStarters": true,
     "reply": "Ready for the show!"
+   },
+   "apple": {
+    "id": "apple",
+    "name": "apple",
+    "plural": "apples",
+    "zhName": "苹果",
+    "art": "assets/art/one-apple.webp",
+    "vocabWord": "apple",
+    "inStarters": true
+   },
+   "banana": {
+    "id": "banana",
+    "name": "banana",
+    "plural": "bananas",
+    "zhName": "香蕉",
+    "art": "assets/art/one-banana.webp",
+    "vocabWord": "banana",
+    "inStarters": true
+   },
+   "orange": {
+    "id": "orange",
+    "name": "orange",
+    "plural": "oranges",
+    "zhName": "橙子",
+    "art": "assets/art/two-orange.webp",
+    "vocabWord": "orange",
+    "inStarters": true
+   },
+   "pear": {
+    "id": "pear",
+    "name": "pear",
+    "plural": "pears",
+    "zhName": "梨",
+    "art": "assets/art/two-pear.webp",
+    "vocabWord": "pear",
+    "inStarters": true
    }
   },
   "ui": {
@@ -718,7 +784,9 @@ window.MoonlightData = {
     "Open The costume show": "拆开演出服来信",
     "Open Meadow Bank": "拆开草地河岸来信",
     "Open Across the river": "拆开对岸来信",
-    "Open The picnic boat": "拆开野餐船来信"
+    "Open The picnic boat": "拆开野餐船来信",
+    "Open Counting Fruit": "拆开数水果来信",
+    "Open Fruit for Lunch": "拆开午餐水果来信"
    },
    "patterns": {
     "Give it to ": "交给{name}",
@@ -1807,7 +1875,240 @@ window.MoonlightData = {
      "All aboard! What shall we eat at the picnic?",
      "大家到齐啦！野餐要吃什么呢？"
     ],
-    "stamp": "Meadow Picnic"
+    "stamp": "Meadow Picnic",
+    "nextQuest": "voyage-14-fruit"
+   },
+   {
+    "id": "voyage-14-fruit",
+    "episodeId": "ep4-1-fruit-baskets",
+    "name": "Counting Fruit",
+    "entryLabel": "Open Counting Fruit",
+    "mode": "combo_delivery",
+    "region": "upriver",
+    "uniqueOrders": true,
+    "quantity": true,
+    "tallyUnit": "baskets",
+    "item": "apple",
+    "residents": [
+     "monkey",
+     "elephant",
+     "giraffe",
+     "dog"
+    ],
+    "colors": [
+     "one",
+     "two"
+    ],
+    "candidates": [
+     {
+      "id": "one-apple",
+      "color": "one",
+      "item": "apple",
+      "art": "assets/art/one-apple.webp"
+     },
+     {
+      "id": "two-apple",
+      "color": "two",
+      "item": "apple",
+      "art": "assets/art/two-apple.webp"
+     },
+     {
+      "id": "one-banana",
+      "color": "one",
+      "item": "banana",
+      "art": "assets/art/one-banana.webp"
+     },
+     {
+      "id": "two-banana",
+      "color": "two",
+      "item": "banana",
+      "art": "assets/art/two-banana.webp"
+     }
+    ],
+    "voices": {
+     "messages": {
+      "monkey": {
+       "one-apple": "monkey-one-apple",
+       "two-apple": "monkey-two-apple",
+       "one-banana": "monkey-one-banana",
+       "two-banana": "monkey-two-banana"
+      },
+      "elephant": {
+       "one-apple": "elephant-one-apple",
+       "two-apple": "elephant-two-apple",
+       "one-banana": "elephant-one-banana",
+       "two-banana": "elephant-two-banana"
+      },
+      "giraffe": {
+       "one-apple": "giraffe-one-apple",
+       "two-apple": "giraffe-two-apple",
+       "one-banana": "giraffe-one-banana",
+       "two-banana": "giraffe-two-banana"
+      },
+      "dog": {
+       "one-apple": "dog-one-apple",
+       "two-apple": "dog-two-apple",
+       "one-banana": "dog-one-banana",
+       "two-banana": "dog-two-banana"
+      }
+     },
+     "answers": {
+      "one-apple": "zh-one-apple",
+      "two-apple": "zh-two-apple",
+      "one-banana": "zh-one-banana",
+      "two-banana": "zh-two-banana"
+     },
+     "destinations": {
+      "monkey": "dock-monkey",
+      "elephant": "dock-elephant",
+      "giraffe": "dock-giraffe",
+      "dog": "dock-dog"
+     },
+     "thanks": {
+      "monkey": "fruit-thanks",
+      "elephant": "fruit-thanks",
+      "giraffe": "fruit-thanks",
+      "dog": "fruit-thanks"
+     },
+     "mail": "fruit-0-mail",
+     "zhMail": "zh-fruit-0-mail",
+     "complete": "fruit-0-done",
+     "zhComplete": "zh-fruit-0-done",
+     "load": "fruit-load",
+     "zhLoad": "zh-fruit-load"
+    },
+    "loadCopy": [
+     "Listen for the number and the food.",
+     "听听数量和食物，点一个果篮装船，也可以换货。"
+    ],
+    "mailCopy": [
+     "Counting Fruit",
+     "Bear’s kitchen is cooking! Listen for how many.",
+     "小熊的森林厨房开火啦！听听要几个水果。"
+    ],
+    "completeCopy": [
+     "Special delivery!",
+     "The fruit baskets are here. What a lovely picnic!",
+     "果篮都送到啦！好一顿丰盛的野餐。"
+    ],
+    "previewLabel": "第四章 · 数一数水果篮",
+    "nextQuest": "voyage-15-fruit"
+   },
+   {
+    "id": "voyage-15-fruit",
+    "episodeId": "ep4-1-fruit-baskets",
+    "name": "Fruit for Lunch",
+    "entryLabel": "Open Fruit for Lunch",
+    "mode": "combo_delivery",
+    "region": "upriver",
+    "uniqueOrders": true,
+    "quantity": true,
+    "tallyUnit": "baskets",
+    "item": "orange",
+    "residents": [
+     "cow",
+     "horse",
+     "sheep",
+     "goat"
+    ],
+    "colors": [
+     "two",
+     "three"
+    ],
+    "candidates": [
+     {
+      "id": "two-orange",
+      "color": "two",
+      "item": "orange",
+      "art": "assets/art/two-orange.webp"
+     },
+     {
+      "id": "three-orange",
+      "color": "three",
+      "item": "orange",
+      "art": "assets/art/three-orange.webp"
+     },
+     {
+      "id": "two-pear",
+      "color": "two",
+      "item": "pear",
+      "art": "assets/art/two-pear.webp"
+     },
+     {
+      "id": "three-pear",
+      "color": "three",
+      "item": "pear",
+      "art": "assets/art/three-pear.webp"
+     }
+    ],
+    "voices": {
+     "messages": {
+      "cow": {
+       "two-orange": "cow-two-orange",
+       "three-orange": "cow-three-orange",
+       "two-pear": "cow-two-pear",
+       "three-pear": "cow-three-pear"
+      },
+      "horse": {
+       "two-orange": "horse-two-orange",
+       "three-orange": "horse-three-orange",
+       "two-pear": "horse-two-pear",
+       "three-pear": "horse-three-pear"
+      },
+      "sheep": {
+       "two-orange": "sheep-two-orange",
+       "three-orange": "sheep-three-orange",
+       "two-pear": "sheep-two-pear",
+       "three-pear": "sheep-three-pear"
+      },
+      "goat": {
+       "two-orange": "goat-two-orange",
+       "three-orange": "goat-three-orange",
+       "two-pear": "goat-two-pear",
+       "three-pear": "goat-three-pear"
+      }
+     },
+     "answers": {
+      "two-orange": "zh-two-orange",
+      "three-orange": "zh-three-orange",
+      "two-pear": "zh-two-pear",
+      "three-pear": "zh-three-pear"
+     },
+     "destinations": {
+      "cow": "dock-cow",
+      "horse": "dock-horse",
+      "sheep": "dock-sheep",
+      "goat": "dock-goat"
+     },
+     "thanks": {
+      "cow": "fruit-thanks",
+      "horse": "fruit-thanks",
+      "sheep": "fruit-thanks",
+      "goat": "fruit-thanks"
+     },
+     "mail": "fruit-1-mail",
+     "zhMail": "zh-fruit-1-mail",
+     "complete": "fruit-1-done",
+     "zhComplete": "zh-fruit-1-done",
+     "load": "fruit-load",
+     "zhLoad": "zh-fruit-load"
+    },
+    "loadCopy": [
+     "Listen for the number and the food.",
+     "听听数量和食物，点一个果篮装船，也可以换货。"
+    ],
+    "mailCopy": [
+     "Fruit for Lunch",
+     "Everyone wants more fruit. Listen for two or three.",
+     "大家还想再吃点水果。听听是两个还是三个。"
+    ],
+    "completeCopy": [
+     "Special delivery!",
+     "What a big picnic! Thank you, little postman!",
+     "好丰盛的野餐！谢谢你，小邮差。"
+    ],
+    "previewLabel": "第四章 · 午餐前的果子",
+    "stamp": "Picnic Fruit"
    }
   ]
  },
@@ -3048,7 +3349,58 @@ window.MoonlightData = {
    "en-US"
   ],
   "pending": [
-   "zh-invite"
+   "zh-invite",
+   "fruit-0-mail",
+   "zh-fruit-0-mail",
+   "fruit-0-done",
+   "zh-fruit-0-done",
+   "fruit-1-mail",
+   "zh-fruit-1-mail",
+   "fruit-1-done",
+   "zh-fruit-1-done",
+   "fruit-load",
+   "zh-fruit-load",
+   "fruit-thanks",
+   "monkey-one-apple",
+   "monkey-two-apple",
+   "monkey-one-banana",
+   "monkey-two-banana",
+   "elephant-one-apple",
+   "elephant-two-apple",
+   "elephant-one-banana",
+   "elephant-two-banana",
+   "giraffe-one-apple",
+   "giraffe-two-apple",
+   "giraffe-one-banana",
+   "giraffe-two-banana",
+   "dog-one-apple",
+   "dog-two-apple",
+   "dog-one-banana",
+   "dog-two-banana",
+   "cow-two-orange",
+   "cow-three-orange",
+   "cow-two-pear",
+   "cow-three-pear",
+   "horse-two-orange",
+   "horse-three-orange",
+   "horse-two-pear",
+   "horse-three-pear",
+   "sheep-two-orange",
+   "sheep-three-orange",
+   "sheep-two-pear",
+   "sheep-three-pear",
+   "goat-two-orange",
+   "goat-three-orange",
+   "goat-two-pear",
+   "goat-three-pear",
+   "zh-one-apple",
+   "zh-two-apple",
+   "zh-one-banana",
+   "zh-two-banana",
+   "zh-two-orange",
+   "zh-three-orange",
+   "zh-two-pear",
+   "zh-three-pear"
   ]
  }
 };
