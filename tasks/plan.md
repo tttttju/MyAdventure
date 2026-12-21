@@ -1,39 +1,36 @@
-# 月光邮局 · 启蒙语言脚手架
+# 月光邮局 · 河岸野餐篮（第四章第一集）
 
-让零基础孩子也能独立起步：**内容保持英语、操作加中文脚手架、随水平渐进撤除**。居民留言始终是英语听力目标；中文只承担剧情引入与操作说明，不翻译答案。中文文案（`phaseCopy()` 第 4 元素、`zhName` 字段）与普通话操作音（`zh-*`）已基本齐备，本轮以渲染层与节奏改造为主。
+动物码头修好后大家都饿了，小熊在河岸开了森林厨房。邮差要听清**数量和食物**，把果篮送到上游的朋友手里。孩子第一次遇到复数：「one apple」和「two apples」只差一个音。
 
-[实时清单](todo.md) · [上一轮](archive/upriver-post/plan.md) · [设计取向](../DESIGN.md#设计取向)
+[实时清单](todo.md) · [上一轮](archive/language-scaffold/plan.md) · [剧情](../STORY.md#三八章连续主线总览覆盖-cambridge-pre-a1-starters-全部-9-大主题)
 
-## 诊断
+## 玩法
 
-零基础孩子的前五分钟要连续闯过全英文的操作关：开场 "Moonlight Post / ▶ Play"（`game.js` 末尾）、阶段标题 "You have mail!"、按钮 "Set sail / Where to? / Give it to Duck"、默认英文指引音。唯一中文通道是 "Help · 中文提示"，被动、隐藏、事后——孩子须先意识到卡住并主动求助。听不懂 "A blue lamp, please." 是正常学习挑战（有图、可重听、可求助）；看不懂 "Set sail" 是纯挫败感。验收问题「孩子能否独立起步」目前在零基础段不成立。
+沿用组合投递「听一句、三选一、送一件」。数量与大小、长短一样，作为修饰词存放在存档的 `color` 字段里；每题同时提供「同数量不同食物」和「同食物不同数量」两个干扰项。
 
-## P0 把已有的中文亮出来（渲染层为主）
+| 航程 | 收件居民 | 数量 | 食物 | 四个果篮 |
+| --- | --- | --- | --- | --- |
+| 第 1 趟 · 数一数水果篮 | 猴子、大象、长颈鹿、小狗 | one、two | apple、banana | 一个苹果、两个苹果、一根香蕉、两根香蕉 |
+| 第 2 趟 · 午餐前的果子 | 奶牛、小马、绵羊、山羊 | two、three | orange、pear | 两个橙子、三个橙子、两个梨、三个梨 |
 
-1. **开场改为糖糖的中文邀请。** 弹窗换成糖糖头像 + 中文剧情钩子（示例：「今晚灯塔熄了，小鸭和小熊在等邮差。你愿意帮我送信吗？」）+ 按钮「开始送信 ▶ Play」，同时播糖糖中文邀请音。邀请文案进 `data/quests.json`（经 `data/local-data.js` 同步），新语音条目走 `scripts/voice-manifest.json` + `python3 scripts/generate-voice.py --dry-run`，录音前先以文字上线。
-2. **中文副标题常驻。** `renderPhaseCopy()`（`game.js`）渲染 `phaseCopy()` 第 4 元素为英文 prompt 下方的小字副标题；`style.css` 新增副标题样式，窄屏与减弱动效下保持可读。英文大字保留浸润感，中文小字兜底。文案零新增。
-3. **主操作按钮双语。** 沿用页头 "Moonlight Post / 月光邮局" 主副结构：`Set sail 开船`、`Listen again 再听一遍`、`Give it to Duck 交给小鸭` 等。只改 `choose()` 的 label 拼装；中文副标签映射进 `data/quests.json` 的 ui 文案字段。次级按钮（Slow、Open mailbag）保留图标 + 英文，控制视觉噪音。
+- 复用上游码头和已有居民，不新增角色美术。厨房只出现在小熊的来信与手帐邮票里，本轮不画新地图。
+- mango、lemon、watermelon 与 four、five 留给第二集或每日邮路。全部 21 个词都在 [starters-vocab.json](../data/starters-vocab.json) 内。
+- 多件装篮（「Two apples and one banana, please.」）本轮不做，另立迭代评估。
 
-## P1 中文帮助从被动求助变主动脚手架
+## 步骤
 
-4. **首次进入阶段自动播中文操作音。** 第一次收信、装货、到桥边等，先播对应 `zh-*` 再播英文内容音。沿用「普通中英文操作音只教动作」规则，只记 `operationHelp`，不算答案提示；首次判定用 `state.memories` 或新增字段。
-5. **卡住时糖糖主动帮忙。** 某阶段 8–10 秒无操作，糖糖探头晃动（复用 `gesture()` 与 `reduceMotion`）+ Help 按钮呼吸发光；点击仍是中文说明。脚手架「随时在、不催促」。
-6. **角色语言分工统一：糖糖＝中文伙伴，居民＝英语世界。** 糖糖的默认指引改为中文优先（调整 `phaseVoice()` / `playCurrentPhase()`），居民留言与道谢始终英文。孩子形成「听不懂居民的，问糖糖」的心智模型。
-7. **家长面板加「英语基础」档位。** 零基础／会简单问答两档（`src/parent-panel.js`），控制 P0/P1 脚手架开关；state 新增字段并做旧档迁移（`GameState.loadSave`）：新存档默认零基础档，旧存档默认进阶档，家长可随时切换。
+1. **归档与落盘**：语言脚手架一轮归档到 [archive/language-scaffold](archive/language-scaffold/plan.md)，未完成的家庭试玩作为沿用项。
+2. **引擎**：新航程带 `quantity` 标记，[src/state.js](../src/state.js) 的 `questionTypes()` 将其识别为新题型，零基础档首次遇到时脚手架自动恢复。家长面板与手帐中的修饰词不再一律写作「颜色」。
+3. **数据与文案**：[data/quests.json](../data/quests.json) 新增两条航程，第三章最后一趟「野餐船」接向第四章；补齐来信、完成文案、按钮中文、糖糖中文答案音。同步 [data/story.json](../data/story.json) 的航程绑定与状态，运行 `node scripts/build-local-data.cjs`。
+4. **素材**：8 张果篮图进 [scripts/art-manifest.json](../scripts/art-manifest.json)，数量必须一眼可数。英美英文与普通话台词进 [scripts/voice-manifest.json](../scripts/voice-manifest.json)，录音前以 `pending` 文字上线；一并补录 `zh-invite`。
+5. **测试**：单元测试覆盖数量抽题、新题型恢复脚手架、数量词进入薄弱词；新增 `tests/picnic-baskets.cjs` 并加入端到端回归列表。
+6. **文档**：更新 [DESIGN.md 上游邮路与每日邮路](../DESIGN.md#上游邮路)。
 
-## P2 脚手架随水平渐退（后置，依赖观察数据）
-
-8. 某类操作连续 N 次独立完成（首答无帮助选对）后，该阶段中文副标题退为点按显示、自动中文音停播；复习题与新题型首次出现时脚手架自动回归。阈值进 data 配置，不硬编码；与间隔复习、三选一升四选一的自适应逻辑同构。
-
-## 边界（不做）
-
-- 不给居民留言配默认中文翻译音；中文答案音（`zh-red-lamp` 等）仍留在灯泡求助后，照记「经提示选对」。
-- 不做整站中文界面；双语主副结构 + 渐进撤除是中间路线。
-- 不加限时、扣分或强制箭头引导链；保持「试错无压力」。
+每一步验证通过后单独提交。
 
 ## 验收与校验
 
-- **零基础试玩**：家长只说「今天你当邮差」，按[家庭记录表](playtest-guide.md)记录第一次需要成人解释的位置——应从「开场 Play」推迟到「听信辨色」处。
-- **记录不污染**：自动中文操作音只记 `operationHelp`；答案提示仍经灯泡并记 `exposed`；家长面板帮助归因不变。
-- **回归**：`npm run check`（含 local-data 同步与语音、美术清单）、`npm run test:unit`、`npm run test:e2e`；覆盖旧档迁移、preview 入口、320px 窄屏、减弱动效下的副标题与提示。
-- 落地后更新 [DESIGN.md 语言与操作帮助](../DESIGN.md#语言与操作帮助) 对应章节。
+- **听辨**：孩子听到「Two apples, please.」后，在「一个苹果」「两个苹果」「两根香蕉」中选对；选错时能分清是数量还是食物没听出来。
+- **脚手架**：零基础档首次进入先播中文操作音；连续 2 次独立完成后按现有规则退去，新题型出现时自动恢复。
+- **兼容**：第三章已通关的旧存档直接进入第四章，学习记录与英语档位不变。
+- **回归**：`npm run check`、`npm run test:unit`、`npm run test:e2e`；覆盖 320px 窄屏与减弱动效。
