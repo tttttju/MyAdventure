@@ -6,6 +6,8 @@
 - [x] 果篮美术 8 张；英美英文与普通话台词（录音前文字上线），补录 zh-invite
 - [x] 单元测试与 picnic-baskets 端到端回归
 - [x] 更新 DESIGN.md 上游邮路与每日邮路
+- [x] 端到端回归收尾：ep2-1-jackets 并非挂起，而是四趟真实语音航程约 4 分钟，超出 Runner 180 秒上限；上限放宽到 300 秒并输出各用例耗时，13 个用例全量通过
+- [ ] 待录音：在装有 Kokoro / Qwen 的环境生成 52 条待录台词（38 条英文、13 条普通话与 zh-invite），去掉 `pending` 后运行 `node scripts/build-local-data.cjs`
 - [ ] 沿用：零基础家庭试玩，记录第一次需要成人解释的位置（独立，不阻塞开发）
 - [ ] 沿用：上游邮路家庭试玩与音色衔接试听（独立，不阻塞开发，见[归档清单](archive/upriver-post/todo.md)）
 
@@ -14,4 +16,4 @@
 - [x] 听清「Two apples, please.」并选对果篮；错答能区分数量词与食物词。
 - [x] 零基础档首次进入播中文操作音，连续独立后退去，新题型自动恢复。
 - [x] 第三章通关存档可直接进入第四章，记录与档位不变。
-- [x] npm run check / test:unit 通过；test:e2e 除 ep2-1-jackets 在改动前的提交上同样会在打印全部 PASS 后挂起超时外全部通过（待排查）。
+- [x] npm run check / test:unit 通过；npm run test:e2e 全部 13 个用例通过。

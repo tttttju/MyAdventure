@@ -21,16 +21,18 @@ try {
 
 function runCase(file, port){
  return new Promise(resolve => {
+  const started = Date.now();
   const child = spawn(process.execPath, [path.join(__dirname, file)], {
    stdio: 'inherit',
    env: {...process.env, GAME_URL: 'http://127.0.0.1:' + port + '/'}
   });
+  // ep2-1 walks four full voyages that wait on real audio clips (~50s each), so allow five minutes.
   const timer = setTimeout(() => {
    console.error('（超时，终止 ' + file + '）');
    child.kill('SIGKILL');
    resolve(124);
-  }, 180000);
-  child.on('exit', code => { clearTimeout(timer); resolve(code ?? 1); });
+  }, 300000);
+  child.on('exit', code => { clearTimeout(timer); resolve({code: code ?? 1, seconds: Math.round((Date.now() - started) / 1000)}); });
  });
 }
 
@@ -40,12 +42,12 @@ function runCase(file, port){
  const failed = [];
  for(const file of cases){
   process.stdout.write('▶ 运行 ' + file + '\n');
-  const code = await runCase(file, port);
+  const {code, seconds} = await runCase(file, port);
   if(code !== 0){
    failed.push(file);
-   process.stdout.write('✗ 未通过 ' + file + '\n');
+   process.stdout.write('✗ 未通过 ' + file + '（' + seconds + 's）\n');
   } else {
-   process.stdout.write('✓ 通过 ' + file + '\n');
+   process.stdout.write('✓ 通过 ' + file + '（' + seconds + 's）\n');
   }
  }
  server.close();
