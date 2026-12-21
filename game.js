@@ -680,7 +680,8 @@ function answerClue(){
  if(state.phase === 'load'){
   const target = combo() ? candidate(state.requests[p]) : {color:state.requests[p], item:state.item};
   const modifier = colorsMap()[target.color];
-  state.exposed[p] = true; note = '糖糖说：信里要' + colorZh(target.color) + (modifier?.quantity || modifier?.dimension ? '' : '色') + '的' + itemZh(target.item) + '。';
+  state.exposed[p] = true; note = '糖糖说：信里要' + (modifier?.quantity ? GameState.cargoZh(questData, target.color, target.item)
+   : colorZh(target.color) + (modifier?.dimension ? '的' : '色的') + itemZh(target.item)) + '。';
   event('answer_clue', {person:p, item:target.item, questId:state.questId}); say(combo() ? activeQuest().voices.answers[target.id] : 'zh-' + state.requests[p] + '-' + state.item);
  } else if(state.phase === 'route'){
   state.speechHelp = 3; note = '糖糖示范了一个目的地。'; say(combo() ? activeQuest().voices.destinations[p] : p);

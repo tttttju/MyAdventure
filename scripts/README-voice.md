@@ -14,7 +14,7 @@
 
 ## 当前配音资源
 
-英式和美式各 181 条，另有 66 条已录共用普通话提示；开场邀请音 `zh-invite` 已写入清单并标记 `pending`，录音前先以文字上线。2026-12 本地补录采用 Kokoro v1.0（英文）和 Qwen3-TTS-12Hz-0.6B-CustomVoice 的 Vivian（中文）。音色记录在构建锁中。默认服务商的输入指纹与文件摘要用于保护已验收的音频，强制生成会更换音色。修改口音索引后运行 `node scripts/build-local-data.cjs` 同步离线入口。
+英式和美式各 181 条，另有 66 条已录共用普通话提示。第四章野餐篮新增的 38 条英文、13 条普通话提示与开场邀请音 `zh-invite` 共 52 条已写入清单并标记 `pending`，录音前先以文字上线。2026-12 本地补录采用 Kokoro v1.0（英文）和 Qwen3-TTS-12Hz-0.6B-CustomVoice 的 Vivian（中文）。音色记录在构建锁中。默认服务商的输入指纹与文件摘要用于保护已验收的音频，强制生成会更换音色。修改口音索引后运行 `node scripts/build-local-data.cjs` 同步离线入口。
 
 ## 1. 横向试听对比不同付费 API
 
@@ -48,7 +48,7 @@ GOOGLE_TTS_API_KEY=... python3 scripts/generate-voice.py \
 
 ## 2. 正式生成与增量更新
 
-选定服务商后，生成默认英式英语 + 中文（当前清单共 248 条，含 1 条待录）：
+选定服务商后，生成默认英式英语 + 中文（当前清单共 299 条，含 52 条待录）：
 
 ```bash
 OPENAI_API_KEY=sk-... python3 scripts/generate-voice.py --provider openai --accent en-GB

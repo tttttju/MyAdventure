@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 const data = require('../data/quests.json');
-const {newTrip,SAVE_KEY} = require('../src/state.js');
+const {newTrip,SAVE_KEY,cargoName} = require('../src/state.js');
 const bags = data.quests.filter(q=>q.region === 'upriver');
 
 (async()=>{
@@ -38,7 +38,7 @@ const bags = data.quests.filter(q=>q.region === 'upriver');
      await page.waitForFunction(p=>state.heard[p],p,{timeout:10000});
     }
     const c = q.candidates.find(c=>c.id===start.requests[p]);
-    await click('Load '+c.color+' '+data.items[c.item].name+' at the dock');
+    await click('Load '+cargoName(data,c.color,c.item)+' at the dock');
     await click('Set sail');
     if(!index && q.sealed){
      const other = data.residents[q.residents[1]].name;
@@ -60,6 +60,6 @@ const bags = data.quests.filter(q=>q.region === 'upriver');
   await page.locator('#journal').click();
   for(const q of bags.filter(q=>q.stamp)) assert((await page.locator('#dialogBody').innerText()).includes(q.stamp));
   assert.deepEqual(errors,[]);
-  console.log('PASS: 18 deliveries, sealed letters, wrong dock, reload, two chapter stamps');
+  console.log('PASS: ' + bags.reduce((n,q)=>n+q.residents.length,0) + ' deliveries, sealed letters, wrong dock, reload, chapter stamps');
  } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

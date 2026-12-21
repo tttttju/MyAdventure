@@ -718,6 +718,7 @@ window.MoonlightData = {
     "name": "banana",
     "plural": "bananas",
     "zhName": "香蕉",
+    "measure": "根",
     "art": "assets/art/one-banana.webp",
     "vocabWord": "banana",
     "inStarters": true

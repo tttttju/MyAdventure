@@ -195,6 +195,11 @@
    const noun = (Number(color?.count) > 1 ? (item.plural || item.name + 's') : item.name).toLowerCase();
    return (color?.name || colorId || '').toLowerCase() + ' ' + noun;
   }
+  // Chinese clue for the same parcel. An item may name its own measure word, e.g. 一根香蕉.
+  function cargoZh(questData, colorId, itemId){
+   const count = questData?.colors?.[colorId]?.zhName || '', item = questData?.items?.[itemId];
+   return (item?.measure ? count.replace('个', item.measure) : count) + (item?.zhName || itemId || '');
+  }
   function isNewQuestionType(state, questData = DEFAULT_QUESTS){
    const quest = activeQuest(state, questData);
    if(!quest) return false;
@@ -355,7 +360,7 @@
 
  const api = {
   SAVE_KEY, DEFAULT_QUESTS, DEFAULT_VOCAB,
-  dateKey, shuffle, drawFrom, startQuest, buildComboChoices, emptyHelp, activeQuest, cargoName,
+  dateKey, shuffle, drawFrom, startQuest, buildComboChoices, emptyHelp, activeQuest, cargoName, cargoZh,
   fresh, newTrip, startDelivery, startReplayBag, reviewPlan, startDailyReview,
   scaffoldConfig, operationStreaks, scaffoldStatus,
   newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState

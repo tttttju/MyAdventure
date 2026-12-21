@@ -5,7 +5,7 @@
 ## 运行
 
 - **直接游玩**：双击 `index.html`，或任意静态服务器（如 `npm run serve` 后访问 <http://127.0.0.1:8793/>）。
-- **第三章试玩**可从家长面板进入「上游的新邻居」或「草地河岸的来信」。预览只使用当前标签页的进度。直接入口为 `index.html?preview=voyage-9-docks`、`index.html?preview=voyage-11-docks`。芦苇湾入口为 `index.html?preview=reed-cove`。
+- **第三章试玩**可从家长面板进入「上游的新邻居」或「草地河岸的来信」。**第四章试玩**为「数一数水果篮」或「午餐前的果子」。预览只使用当前标签页的进度。直接入口为 `index.html?preview=voyage-9-docks`、`index.html?preview=voyage-11-docks`、`index.html?preview=voyage-14-fruit`、`index.html?preview=voyage-15-fruit`。芦苇湾入口为 `index.html?preview=reed-cove`。
 - **每日邮路**在完成组合投递后开放。选择 Daily Post 复习已完成的邮袋，或继续下一趟主线。家长面板显示推荐重点与最近七个学习日的独立听辨记录。
 - 存档在浏览器 localStorage；家长面板（右下角「家长」）可回顾观察、导出 / 导入 JSON、重新开局。
 
