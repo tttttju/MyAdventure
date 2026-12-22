@@ -44,7 +44,7 @@
 - `audio_to_audio_plus` 参数：`prompt`（完整音频生成指令，用 `@音频1` 引用参考）+ `audio_reference_url_list`（1–3 条 URL）。
 - **参考音频硬约束**（违反会直接报错）：WAV 或 MP3、**时长 2–30 秒**、≤15MB、URL 可公开访问。本地文件必须先 `FileBatchUpload` 换 URL。
 - 已踩坑：`zh-dock-blue-bag.mp3` 只有 1.68s，作为参考被拒；换 ≥2s 的文件即成功。
-- 返回 WAV 的 CDN URL，**立即下载**到 `tmp/voice-regen/wav/…`（`curl -L -o`），链接可能过期。
+- 返回 WAV 的 CDN URL，**立即下载**到 `tmp/voice-regen/wav/…`，链接可能过期。⚠️ 已踩坑（2026-12-22 样音实测）：短链用默认设置 `curl -L` 会 404 或中途断流，**必须加 `--http1.1`**（`curl -sL --http1.1 -m 120 -o <wav> <url>`）；偶发失败重试 1–3 次即可成功。
 - 失败处理：按错误信息修正后**只重试一次**；仍失败则记录台账跳过，批次末尾汇总人工处理。
 - 并行度：每轮 4–6 个调用为宜，勿超 6。
 
@@ -95,9 +95,12 @@ ffmpeg -y -i assets/voice/en-US/where.mp3 -af "apad=pad_dur=1.8" tmp/voice-regen
 
 ## 6. 执行阶段
 
-### 阶段 1 · 角色样音确认（约 13 条）
+### 阶段 1 · 角色样音确认（约 13 条）——✅ 已完成（2026-12-22）
 
-narrator_en 与 tangtang_zh 已获用户确认，跳过。其余 6 个英文角色 × 英美各 1 条（captain_en 只有 1 句 "Where to?"，英美各 1 即全量），选各角色台词表中较长的一句生成样音，交用户试听确认后再批量。**未确认不进入阶段 2。**
+- 6 个英文角色 × 英美各 1 条共 12 条全部生成、下载、归一化成功；本机 ASR（Qwen3-ASR-0.6B）逐条转写核对，12/12 逐字全对（含 sail、复数尾音）。
+- 船长补静音参考验证通过：apad 至 2.58s 的参考未把尾部静音学进生成结果，成品 "Where to?" 归一后 0.75–0.84s 干净无拖尾。
+- 样音成品留存 `tmp/voice-regen/samples/{en-GB,en-US}/`，用户已试听确认（「确认通过」），进入阶段 2。
+- 经验：短链下载需 `curl --http1.1`（见 §4）。
 
 ### 阶段 2 · 批量生成（518 条）
 
@@ -122,7 +125,7 @@ ffmpeg -y -hide_banner -loglevel error -i "$SRC" \
 1. `scripts/voice-manifest.json`：删除全部 52 处 `"pending": true`（其余字段不动；roles.providers 保留供未来 API 使用）。
 2. `assets/voice/index.json`：确认 `availableAccents` 含 `["en-GB","en-US"]`（逻辑见 generate-voice.py 的 update_index：非 pending 英文 key 在两个口音目录齐全即列入）。
 3. `scripts/README-voice.md`：更新录制来源说明——2026-12 起全部台词由豆包内置 audio_to_audio_plus 参考生成（参考表见本文档 §5），替换原 Kokoro v1.0 / Qwen3-TTS Vivian 基线；待录数归零。
-4. 仓库无 `.voice-lock.json`（运行时产物，未入库），无需处理。
+4. ⚠️ `assets/voice/.voice-lock.json` **已入库（git 追踪，428 条记录）**，本文档初版称其「未入库、无需处理」系误判，特此更正。全量替换后由收尾脚本按新来源重写：每条 provider 记 `audio_to_audio_plus`，model 记 `seed-audio-reference@<参考音频相对路径>`，input_sha256 沿用原算法（对 manifest 文本计算），旧 file_sha256 因音频已变须全部按新文件重算。重写后跑 `npm run check` 确认校验不报错。
 
 ### 阶段 5 · 同步与回归
 
