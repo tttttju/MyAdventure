@@ -19,7 +19,7 @@ async function checkScaffold(browser, viewport, reducedMotion){
   await page.goto(url);
   await page.getByRole('button', {name:'Play', exact:true}).waitFor();
 
-  // P0-1: Chinese invitation from Tangtang, text-first pending voice, Play stays the accessible name.
+  // P0-1: Chinese invitation from Tangtang, recorded voice auto-plays, Play stays the accessible name.
   const invite = data.ui.invite;
   assert.equal(await page.locator('#dialog').getAttribute('lang'), 'zh-CN');
   assert.equal(await page.locator('#dialogTitle').innerText(), invite.title);
@@ -28,9 +28,9 @@ async function checkScaffold(browser, viewport, reducedMotion){
   const start = page.getByRole('button', {name:'Play', exact:true});
   const startText = (await start.innerText()).replace(/\s+/g, ' ').trim();
   assert.equal(startText, invite.button + ' ▶ ' + invite.buttonEn);
-  assert(await page.evaluate(() => GameAudio.isPending('zh-invite')));
-  assert(voiceManifest.lines.find(line => line.key === 'zh-invite')?.pending === true);
-  assert(!voicesRequested.some(src => src.includes('zh-invite')), 'Pending invitation voice must not be requested');
+  assert(!(await page.evaluate(() => GameAudio.isPending('zh-invite'))));
+  assert(voiceManifest.lines.find(line => line.key === 'zh-invite')?.pending === undefined);
+  assert(voicesRequested.some(src => src.includes('zh-invite')), 'Recorded invitation voice must be requested');
   await click('Play');
   await page.locator('#dialog').waitFor({state:'hidden'});
 
@@ -84,6 +84,7 @@ async function checkScaffold(browser, viewport, reducedMotion){
 
   // Other preview entries use the neutral preview invitation, not the first chapter's commission.
   const previewInvite = data.ui.previewInvite;
+  voicesRequested.length = 0; // only observe requests made on the preview page itself
   await page.goto(url + '?preview=reed-cove');
   assert.equal(await page.locator('#dialogTitle').innerText(), previewInvite.title);
   const previewBody = await page.locator('#dialogBody').innerText();

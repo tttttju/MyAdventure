@@ -260,7 +260,7 @@
     { "key": "guide-thanks",      "role": "narrator_en", "text": "There's a letter for you." },
     { "key": "guide-complete",    "role": "narrator_en", "text": "Both lights are on. Come back tomorrow!" },
 
-    { "key": "zh-invite",         "role": "tangtang_zh", "text": "今晚灯塔熄了，小鸭和小熊在等邮差。你愿意帮我送信吗？", "pending": true },
+    { "key": "zh-invite",         "role": "tangtang_zh", "text": "今晚灯塔熄了，小鸭和小熊在等邮差。你愿意帮我送信吗？" },
     { "key": "zh-mail",           "role": "tangtang_zh", "text": "选一封信，听听居民需要什么。" },
     { "key": "zh-load",           "role": "tangtang_zh", "text": "点货物装船，再点另一件可以换货。" },
     { "key": "zh-route",          "role": "tangtang_zh", "text": "说出目的地，由家长确认，也可以直接点头像指路。" },
@@ -967,308 +967,257 @@
     {
       "key": "fruit-0-mail",
       "role": "narrator_en",
-      "text": "Bear's kitchen is cooking! Listen for how many.",
-      "pending": true
-    },
+      "text": "Bear's kitchen is cooking! Listen for how many."
+          },
     {
       "key": "zh-fruit-0-mail",
       "role": "tangtang_zh",
-      "text": "小熊的森林厨房开火啦！听听要几个水果。",
-      "pending": true
-    },
+      "text": "小熊的森林厨房开火啦！听听要几个水果。"
+          },
     {
       "key": "fruit-0-done",
       "role": "narrator_en",
-      "text": "The fruit baskets are here. What a lovely picnic!",
-      "pending": true
-    },
+      "text": "The fruit baskets are here. What a lovely picnic!"
+          },
     {
       "key": "zh-fruit-0-done",
       "role": "tangtang_zh",
-      "text": "果篮都送到啦！好一顿丰盛的野餐。",
-      "pending": true
-    },
+      "text": "果篮都送到啦！好一顿丰盛的野餐。"
+          },
     {
       "key": "fruit-1-mail",
       "role": "narrator_en",
-      "text": "Everyone wants more fruit. Listen for two or three.",
-      "pending": true
-    },
+      "text": "Everyone wants more fruit. Listen for two or three."
+          },
     {
       "key": "zh-fruit-1-mail",
       "role": "tangtang_zh",
-      "text": "大家还想再吃点水果。听听是两个还是三个。",
-      "pending": true
-    },
+      "text": "大家还想再吃点水果。听听是两个还是三个。"
+          },
     {
       "key": "fruit-1-done",
       "role": "narrator_en",
-      "text": "What a big picnic! Thank you, little postman!",
-      "pending": true
-    },
+      "text": "What a big picnic! Thank you, little postman!"
+          },
     {
       "key": "zh-fruit-1-done",
       "role": "tangtang_zh",
-      "text": "好丰盛的野餐！谢谢你，小邮差。",
-      "pending": true
-    },
+      "text": "好丰盛的野餐！谢谢你，小邮差。"
+          },
     {
       "key": "fruit-load",
       "role": "narrator_en",
-      "text": "Listen for the number and the food. Which basket goes on the boat?",
-      "pending": true
-    },
+      "text": "Listen for the number and the food. Which basket goes on the boat?"
+          },
     {
       "key": "zh-fruit-load",
       "role": "tangtang_zh",
-      "text": "听听数量和食物。点一个果篮装船，还可以换。",
-      "pending": true
-    },
+      "text": "听听数量和食物。点一个果篮装船，还可以换。"
+          },
     {
       "key": "fruit-thanks",
       "role": "narrator_en",
-      "text": "Yum! Sweet fruit! Thank you, little postman!",
-      "pending": true
-    },
+      "text": "Yum! Sweet fruit! Thank you, little postman!"
+          },
     {
       "key": "monkey-one-apple",
       "role": "narrator_en",
-      "text": "One apple for Monkey, please.",
-      "pending": true
-    },
+      "text": "One apple for Monkey, please."
+          },
     {
       "key": "monkey-two-apple",
       "role": "narrator_en",
-      "text": "Two apples for Monkey, please.",
-      "pending": true
-    },
+      "text": "Two apples for Monkey, please."
+          },
     {
       "key": "monkey-one-banana",
       "role": "narrator_en",
-      "text": "One banana for Monkey, please.",
-      "pending": true
-    },
+      "text": "One banana for Monkey, please."
+          },
     {
       "key": "monkey-two-banana",
       "role": "narrator_en",
-      "text": "Two bananas for Monkey, please.",
-      "pending": true
-    },
+      "text": "Two bananas for Monkey, please."
+          },
     {
       "key": "elephant-one-apple",
       "role": "narrator_en",
-      "text": "One apple for Elephant, please.",
-      "pending": true
-    },
+      "text": "One apple for Elephant, please."
+          },
     {
       "key": "elephant-two-apple",
       "role": "narrator_en",
-      "text": "Two apples for Elephant, please.",
-      "pending": true
-    },
+      "text": "Two apples for Elephant, please."
+          },
     {
       "key": "elephant-one-banana",
       "role": "narrator_en",
-      "text": "One banana for Elephant, please.",
-      "pending": true
-    },
+      "text": "One banana for Elephant, please."
+          },
     {
       "key": "elephant-two-banana",
       "role": "narrator_en",
-      "text": "Two bananas for Elephant, please.",
-      "pending": true
-    },
+      "text": "Two bananas for Elephant, please."
+          },
     {
       "key": "giraffe-one-apple",
       "role": "narrator_en",
-      "text": "One apple for Giraffe, please.",
-      "pending": true
-    },
+      "text": "One apple for Giraffe, please."
+          },
     {
       "key": "giraffe-two-apple",
       "role": "narrator_en",
-      "text": "Two apples for Giraffe, please.",
-      "pending": true
-    },
+      "text": "Two apples for Giraffe, please."
+          },
     {
       "key": "giraffe-one-banana",
       "role": "narrator_en",
-      "text": "One banana for Giraffe, please.",
-      "pending": true
-    },
+      "text": "One banana for Giraffe, please."
+          },
     {
       "key": "giraffe-two-banana",
       "role": "narrator_en",
-      "text": "Two bananas for Giraffe, please.",
-      "pending": true
-    },
+      "text": "Two bananas for Giraffe, please."
+          },
     {
       "key": "dog-one-apple",
       "role": "narrator_en",
-      "text": "One apple for Dog, please.",
-      "pending": true
-    },
+      "text": "One apple for Dog, please."
+          },
     {
       "key": "dog-two-apple",
       "role": "narrator_en",
-      "text": "Two apples for Dog, please.",
-      "pending": true
-    },
+      "text": "Two apples for Dog, please."
+          },
     {
       "key": "dog-one-banana",
       "role": "narrator_en",
-      "text": "One banana for Dog, please.",
-      "pending": true
-    },
+      "text": "One banana for Dog, please."
+          },
     {
       "key": "dog-two-banana",
       "role": "narrator_en",
-      "text": "Two bananas for Dog, please.",
-      "pending": true
-    },
+      "text": "Two bananas for Dog, please."
+          },
     {
       "key": "cow-two-orange",
       "role": "narrator_en",
-      "text": "Two oranges for Cow, please.",
-      "pending": true
-    },
+      "text": "Two oranges for Cow, please."
+          },
     {
       "key": "cow-three-orange",
       "role": "narrator_en",
-      "text": "Three oranges for Cow, please.",
-      "pending": true
-    },
+      "text": "Three oranges for Cow, please."
+          },
     {
       "key": "cow-two-pear",
       "role": "narrator_en",
-      "text": "Two pears for Cow, please.",
-      "pending": true
-    },
+      "text": "Two pears for Cow, please."
+          },
     {
       "key": "cow-three-pear",
       "role": "narrator_en",
-      "text": "Three pears for Cow, please.",
-      "pending": true
-    },
+      "text": "Three pears for Cow, please."
+          },
     {
       "key": "horse-two-orange",
       "role": "narrator_en",
-      "text": "Two oranges for Horse, please.",
-      "pending": true
-    },
+      "text": "Two oranges for Horse, please."
+          },
     {
       "key": "horse-three-orange",
       "role": "narrator_en",
-      "text": "Three oranges for Horse, please.",
-      "pending": true
-    },
+      "text": "Three oranges for Horse, please."
+          },
     {
       "key": "horse-two-pear",
       "role": "narrator_en",
-      "text": "Two pears for Horse, please.",
-      "pending": true
-    },
+      "text": "Two pears for Horse, please."
+          },
     {
       "key": "horse-three-pear",
       "role": "narrator_en",
-      "text": "Three pears for Horse, please.",
-      "pending": true
-    },
+      "text": "Three pears for Horse, please."
+          },
     {
       "key": "sheep-two-orange",
       "role": "narrator_en",
-      "text": "Two oranges for Sheep, please.",
-      "pending": true
-    },
+      "text": "Two oranges for Sheep, please."
+          },
     {
       "key": "sheep-three-orange",
       "role": "narrator_en",
-      "text": "Three oranges for Sheep, please.",
-      "pending": true
-    },
+      "text": "Three oranges for Sheep, please."
+          },
     {
       "key": "sheep-two-pear",
       "role": "narrator_en",
-      "text": "Two pears for Sheep, please.",
-      "pending": true
-    },
+      "text": "Two pears for Sheep, please."
+          },
     {
       "key": "sheep-three-pear",
       "role": "narrator_en",
-      "text": "Three pears for Sheep, please.",
-      "pending": true
-    },
+      "text": "Three pears for Sheep, please."
+          },
     {
       "key": "goat-two-orange",
       "role": "narrator_en",
-      "text": "Two oranges for Goat, please.",
-      "pending": true
-    },
+      "text": "Two oranges for Goat, please."
+          },
     {
       "key": "goat-three-orange",
       "role": "narrator_en",
-      "text": "Three oranges for Goat, please.",
-      "pending": true
-    },
+      "text": "Three oranges for Goat, please."
+          },
     {
       "key": "goat-two-pear",
       "role": "narrator_en",
-      "text": "Two pears for Goat, please.",
-      "pending": true
-    },
+      "text": "Two pears for Goat, please."
+          },
     {
       "key": "goat-three-pear",
       "role": "narrator_en",
-      "text": "Three pears for Goat, please.",
-      "pending": true
-    },
+      "text": "Three pears for Goat, please."
+          },
     {
       "key": "zh-one-apple",
       "role": "tangtang_zh",
-      "text": "信里要一个苹果。",
-      "pending": true
-    },
+      "text": "信里要一个苹果。"
+          },
     {
       "key": "zh-two-apple",
       "role": "tangtang_zh",
-      "text": "信里要两个苹果。",
-      "pending": true
-    },
+      "text": "信里要两个苹果。"
+          },
     {
       "key": "zh-one-banana",
       "role": "tangtang_zh",
-      "text": "信里要一根香蕉。",
-      "pending": true
-    },
+      "text": "信里要一根香蕉。"
+          },
     {
       "key": "zh-two-banana",
       "role": "tangtang_zh",
-      "text": "信里要两根香蕉。",
-      "pending": true
-    },
+      "text": "信里要两根香蕉。"
+          },
     {
       "key": "zh-two-orange",
       "role": "tangtang_zh",
-      "text": "信里要两个橙子。",
-      "pending": true
-    },
+      "text": "信里要两个橙子。"
+          },
     {
       "key": "zh-three-orange",
       "role": "tangtang_zh",
-      "text": "信里要三个橙子。",
-      "pending": true
-    },
+      "text": "信里要三个橙子。"
+          },
     {
       "key": "zh-two-pear",
       "role": "tangtang_zh",
-      "text": "信里要两个梨。",
-      "pending": true
-    },
+      "text": "信里要两个梨。"
+          },
     {
       "key": "zh-three-pear",
       "role": "tangtang_zh",
-      "text": "信里要三个梨。",
-      "pending": true
-    }
+      "text": "信里要三个梨。"
+          }
   ]
 }

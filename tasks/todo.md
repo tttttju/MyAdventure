@@ -7,7 +7,7 @@
 - [x] 单元测试与 picnic-baskets 端到端回归
 - [x] 更新 DESIGN.md 上游邮路与每日邮路
 - [x] 端到端回归收尾：ep2-1-jackets 并非挂起，而是四趟真实语音航程约 4 分钟，超出 Runner 180 秒上限；上限放宽到 300 秒并输出各用例耗时，13 个用例全量通过
-- [ ] 配音统一替换（2026-12-22 立项，用户已确认样音品质）：按[执行方案](voice-replace-plan.md)用豆包内置音频工具全量重生成 518 个音频（299 条台词，英文双口音），在其他设备执行；完成后去 pending、重建 local-data、全量回归
+- [x] 配音统一替换（2026-12-22 立项，用户已确认样音品质）：按[执行方案](voice-replace-plan.md)用豆包内置 `audio_to_audio_plus`（Seed Audio）全量重生成 518 个音频并入库；已完成去 pending、重建 local-data、sw.js 缓存 v19、重写 voice-lock、全量回归（check/test:unit/test:e2e 13 用例全通过，脚手架测试同步更新为录制后行为）
 - [ ] 沿用：零基础家庭试玩，记录第一次需要成人解释的位置（独立，不阻塞开发）
 - [ ] 沿用：上游邮路家庭试玩与音色衔接试听（独立，不阻塞开发，见[归档清单](archive/upriver-post/todo.md)）
 

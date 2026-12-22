@@ -37,8 +37,8 @@ async function checkScaffolds(browser){
   await page.locator('#dialog').waitFor({state:'hidden'});
   assert.equal(await page.evaluate(() => state.englishLevel), 'zero');
 
-  // P1-4 / P1-6: zero level starts with Tangtang's Chinese guidance, then English content.
-  assert.deepEqual(await readLog(page), ['zh-mail', 'guide-mail']);
+  // P1-4 / P1-6: zero level starts with the invitation voice, then Tangtang's Chinese guidance, then English content.
+  assert.deepEqual(await readLog(page), ['zh-invite', 'zh-mail', 'guide-mail']);
   assert(await page.evaluate(() => state.memories.some(e => e.type === 'auto_guide' && e.phase === 'mail')));
   await page.evaluate(() => sayDefaultGuidance());
   assert.deepEqual(await readLog(page), ['zh-mail'], 'Later mail guidance stays Chinese without repeating the first-time prelude');
@@ -132,7 +132,7 @@ async function checkScaffolds(browser){
   await stubAudio(page);
   await click(page, 'Play');
   await page.locator('#dialog').waitFor({state:'hidden'});
-  assert.deepEqual(await readLog(page), ['zh-mismatch']);
+  assert.deepEqual(await readLog(page), ['zh-invite', 'zh-mismatch']);
   assert.equal(await page.evaluate(() => state.englishLevel), 'zero');
 
   // A pre-P1 save without englishLevel migrates to the English-first level.

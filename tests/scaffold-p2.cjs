@@ -49,8 +49,8 @@ async function checkFade(browser){
   await click(page, 'Play');
   await page.locator('#dialog').waitFor({state:'hidden'});
 
-  // Faded mail: English guide only, Chinese subtitle hidden behind tap-to-show.
-  assert.deepEqual(await readLog(page), [quest7.voices.mail], 'Faded mail must not auto-play Chinese');
+  // Faded mail: invitation voice once, then English guide only, Chinese subtitle hidden behind tap-to-show.
+  assert.deepEqual(await readLog(page), ['zh-invite', quest7.voices.mail], 'Faded mail must not auto-play Chinese');
   const subtitle = page.locator('#promptZh');
   const peek = page.locator('#promptPeek');
   assert.equal(await subtitle.isVisible(), false);
@@ -126,7 +126,7 @@ async function checkNewType(browser){
 
   // First appearance of combo_delivery restores Chinese subtitle and auto Chinese voice.
   assert.equal(await page.evaluate(() => GameState.scaffoldStatus(state, questData, state.phase).reason), 'new_type');
-  assert.deepEqual(await readLog(page), ['zh-mail', 'guide-mail']);
+  assert.deepEqual(await readLog(page), ['zh-invite', 'zh-mail', 'guide-mail']);
   const subtitle = page.locator('#promptZh');
   assert.equal(await subtitle.isVisible(), true);
   assert.equal(await page.locator('#promptPeek').isVisible(), false);

@@ -14,7 +14,7 @@
 
 ## 当前配音资源
 
-英式和美式各 181 条，另有 66 条已录共用普通话提示。第四章野餐篮新增的 38 条英文、13 条普通话提示与开场邀请音 `zh-invite` 共 52 条已写入清单并标记 `pending`，录音前先以文字上线。2026-12 本地补录采用 Kokoro v1.0（英文）和 Qwen3-TTS-12Hz-0.6B-CustomVoice 的 Vivian（中文）。音色记录在构建锁中。默认服务商的输入指纹与文件摘要用于保护已验收的音频，强制生成会更换音色。修改口音索引后运行 `node scripts/build-local-data.cjs` 同步离线入口。
+全量 518 条已录制完成：英式与美式各 219 条英文台词（旁白/糖糖/小鸭/小熊/小青蛙/小鸟/船长），另有 80 条糖糖中文提示（中英共用），清单中已无 `pending` 条目。2026-12 全量替换采用豆包内置 `audio_to_audio_plus`（Seed Audio 参考音频克隆）：以各角色既有样音为参考逐条克隆生成，再用 `scripts/voice-regen.cjs normalize`（ffmpeg silenceremove + loudnorm I=-16/TP=-1.5/LRA=11）归一到 24kHz/单声道/96kbps MP3。角色音色记录在构建锁 `.voice-lock.json`（provider: audio_to_audio_plus，含全部文件 SHA-256）。批量补录或重刷可运行 `node scripts/voice-regen.cjs plan --batch 6` 查看待生成清单；修改口音索引后运行 `node scripts/build-local-data.cjs` 同步离线入口。
 
 ## 1. 横向试听对比不同付费 API
 
