@@ -172,12 +172,13 @@
  register('preposition_search', {
   ...baseColorHandler,
   isComboLike: false,
+  isPrepSearch: true,
   supportsEcho: false,
   usesPrototypeEngine: 'SceneSearch',
   tally(quest, state){
    const total = quest.rounds?.length || 1;
-   const done = (state.memories || []).filter(e => e.type === 'search_found' && e.questId === quest.id).length;
-   return Math.min(done, total) + ' / ' + total + ' found';
+   const done = state.phase === 'complete' ? total : Math.min(state.searchRound || 0, total);
+   return done + ' / ' + total + ' found';
   }
  });
 

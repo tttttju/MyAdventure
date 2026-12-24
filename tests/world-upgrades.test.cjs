@@ -12,11 +12,11 @@ const wordbook = require('../src/wordbook.js');
 const voiceKeys = voiceManifest.lines.filter(l => !l.pending).map(l => l.key);
 const voiceKeySet = new Set(voiceKeys);
 
-// 1. Quest chain covers all 16 playable quests in order from voyage-1-lamps to voyage-16-lunch.
+// 1. Quest chain covers all 18 playable quests in order from voyage-1-lamps to voyage-18-cottage-search.
 const chain = engine.questChain(quests);
 assert.equal(chain.length, quests.quests.length);
 assert.equal(chain[0].id, 'voyage-1-lamps');
-assert.equal(chain.at(-1).id, 'voyage-16-lunch');
+assert.equal(chain.at(-1).id, 'voyage-18-cottage-search');
 
 // 2. Fresh state only unlocks voyage-1-lamps; later quests remain locked.
 const fresh = engine.fresh(quests);
@@ -52,12 +52,14 @@ assert.equal(backHome.revisitReturnQuest, null, 'Returning to frontier clears re
 // 4. RiverMapView summarizes all 8 chapters (4 playable + 4 planned) accurately.
 const summary = riverMap.summarizeChapters(ch4, story, quests, engine);
 assert.equal(summary.chapters.length, 8);
-assert.equal(summary.totalPlayable, 16);
+assert.equal(summary.totalPlayable, 18);
 assert.equal(summary.chapters[0].status, 'completed');
 assert.equal(summary.chapters[3].status, 'active');
-assert.equal(summary.chapters[4].status, 'planned');
+assert.equal(summary.chapters[4].status, 'locked');
+assert.equal(summary.chapters[5].status, 'planned');
 assert.equal(summary.chapters[7].status, 'planned');
 assert.equal(summary.chapters[3].totalCount, 3, 'Ch4 includes voyage-14-fruit, voyage-15-fruit and voyage-16-lunch');
+assert.equal(summary.chapters[4].totalCount, 2, 'Ch5 includes voyage-17-school and voyage-18-cottage-search');
 
 // 5. Wordbook catalog covers all active Starters words and resolves ONLY real verified voice keys.
 ch4.observations.push(

@@ -31,6 +31,15 @@
 
  function extractWords(obs, startersVocab){
   const list = [];
+  if(Array.isArray(obs?.searchWords) && obs.searchWords.length){
+   for(const w of obs.searchWords){
+    const word = String(w || '').toLowerCase().trim();
+    if(isInStarters(word, startersVocab)){
+     list.push({word, part: 'search', correct: obs.level !== 'incorrect'});
+    }
+   }
+   return list;
+  }
   if(Array.isArray(obs?.basketItems) && obs.basketItems.length){
    for(const w of obs.basketItems){
     const word = String(w || '').toLowerCase().trim();

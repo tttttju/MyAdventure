@@ -221,6 +221,8 @@
    sceneConfig = DEFAULT_PROTOTYPE_SCENE,
    questData,
    scaffoldOn = true,
+   startRoundIndex = 0,
+   isMainline = false,
    say,
    sfx,
    onRoundDone,
@@ -228,8 +230,8 @@
    onExit
   } = options || {};
 
-  let roundIndex = 0;
-  let session = createSession(sceneConfig, 0);
+  let roundIndex = Math.max(0, Math.min(Number(startRoundIndex) || 0, (sceneConfig.rounds || []).length));
+  let session = roundIndex < (sceneConfig.rounds || []).length ? createSession(sceneConfig, roundIndex) : null;
   let feedbackText = '';
   let feedbackState = '';
   const results = [];
@@ -254,7 +256,9 @@
    head.className = 'proto-head';
    const badge = document.createElement('span');
    badge.className = 'proto-pill';
-   badge.textContent = 'Ch5 Prototype · in / on / under / next to';
+   badge.textContent = isMainline
+    ? (sceneConfig.title || 'Where Is the Clock?')
+    : 'Ch5 Prototype · in / on / under / next to';
    const progress = document.createElement('span');
    progress.className = 'proto-progress';
    progress.textContent = Math.min(roundIndex + 1, total) + ' / ' + total;
@@ -376,7 +380,7 @@
     const prep = prepositionMeta(p.preposition);
     const lm = sceneConfig.landmarks[p.landmark];
     btn.setAttribute('aria-label', p.item + ' ' + prep.en + ' ' + (lm?.name || p.landmark));
-    const direct = p.art.includes('red-') || p.art.includes('yellow-');
+    const direct = !p.color || p.art.includes('red-') || p.art.includes('yellow-') || p.art.includes('green-') || p.art.includes('blue-') || /(clock|radio|flower)\.webp$/.test(p.art);
     btn.innerHTML =
      '<img class="spot-art ' + (direct ? 'direct' : (p.color || '')) + '" src="' + p.art + '" alt="">' +
      '<span class="spot-tag">' + prep.en + '</span>';

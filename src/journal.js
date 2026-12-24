@@ -7,7 +7,7 @@ window.JournalView = (() => {
    if(cand?.art) return {src: cand.art, direct: true};
   }
   const base = questData.items?.[item]?.art || ('assets/art/' + item + '.webp');
-  return {src: base, direct: item === 'invitation' || /\/(one|two|three)-/.test(base)};
+  return {src: base, direct: item === 'invitation' || /\/(one|two|three|green|blue)-/.test(base) || /\/(clock|radio|flower)\.webp$/.test(base)};
  }
 
  function voiceForDelivery(r, questData){
@@ -85,8 +85,8 @@ window.JournalView = (() => {
    grid.className = 'postcard-list';
    for(const r of [...replies].reverse()){
     const q = questData.quests.find(item => item.id === r.questId);
-    const text = q?.mode === 'multi_basket' && r.orderText
-     ? 'Thank you for my ' + r.orderText + '!'
+    const text = (q?.mode === 'multi_basket' || q?.mode === 'preposition_search') && r.orderText
+     ? (q.mode === 'preposition_search' ? 'You found my ' + r.orderText + '!' : 'Thank you for my ' + r.orderText + '!')
      : q?.mode === 'combo_delivery' || q?.mode === 'adaptive_mix'
       ? 'Thank you for my ' + (ctx.cargoName ? ctx.cargoName(questData, r.color, r.item) : r.color + ' ' + itemName(r.item)) + '!'
       : itemReply(r.item);

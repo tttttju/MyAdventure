@@ -780,6 +780,53 @@ window.MoonlightData = {
     "art": "assets/art/one-juice.webp",
     "vocabWord": "juice",
     "inStarters": true
+   },
+   "book": {
+    "id": "book",
+    "name": "book",
+    "plural": "books",
+    "zhName": "书",
+    "measure": "本",
+    "art": "assets/art/green-book.webp",
+    "vocabWord": "book",
+    "inStarters": true
+   },
+   "ruler": {
+    "id": "ruler",
+    "name": "ruler",
+    "plural": "rulers",
+    "zhName": "尺子",
+    "measure": "把",
+    "art": "assets/art/green-ruler.webp",
+    "vocabWord": "ruler",
+    "inStarters": true
+   },
+   "clock": {
+    "id": "clock",
+    "name": "clock",
+    "plural": "clocks",
+    "zhName": "时钟",
+    "art": "assets/art/clock.webp",
+    "vocabWord": "clock",
+    "inStarters": true
+   },
+   "radio": {
+    "id": "radio",
+    "name": "radio",
+    "plural": "radios",
+    "zhName": "收音机",
+    "art": "assets/art/radio.webp",
+    "vocabWord": "radio",
+    "inStarters": true
+   },
+   "flower": {
+    "id": "flower",
+    "name": "flower",
+    "plural": "flowers",
+    "zhName": "花朵",
+    "art": "assets/art/flower.webp",
+    "vocabWord": "flower",
+    "inStarters": true
    }
   },
   "ui": {
@@ -834,7 +881,9 @@ window.MoonlightData = {
     "Open The picnic boat": "拆开野餐船来信",
     "Open Counting Fruit": "拆开数水果来信",
     "Open Fruit for Lunch": "拆开午餐水果来信",
-    "Open Warm Lunch Express": "拆开午餐快递来信"
+    "Open Warm Lunch Express": "拆开午餐快递来信",
+    "Open Posters and Pencils": "拆开文具包来信",
+    "Open Where Is the Clock?": "开始小屋方位找物"
    },
    "patterns": {
     "Give it to ": "交给{name}",
@@ -2281,7 +2330,298 @@ window.MoonlightData = {
      "河岸午餐快递全部送到啦！第四章圆满点亮！"
     ],
     "previewLabel": "第四章 · 河岸午餐快递（多件装篮）",
-    "stamp": "Warm Lunch"
+    "stamp": "Warm Lunch",
+    "nextQuest": "voyage-17-school"
+   },
+   {
+    "id": "voyage-17-school",
+    "episodeId": "ep5-1-school-supplies",
+    "name": "Posters and Pencils",
+    "entryLabel": "Open Posters and Pencils",
+    "mode": "combo_delivery",
+    "region": "upriver",
+    "uniqueOrders": true,
+    "tallyUnit": "parcels",
+    "item": "book",
+    "residents": [
+     "monkey",
+     "elephant",
+     "giraffe",
+     "dog"
+    ],
+    "colors": [
+     "green",
+     "blue"
+    ],
+    "candidates": [
+     {
+      "id": "green-book",
+      "color": "green",
+      "item": "book",
+      "art": "assets/art/green-book.webp"
+     },
+     {
+      "id": "blue-book",
+      "color": "blue",
+      "item": "book",
+      "art": "assets/art/blue-book.webp"
+     },
+     {
+      "id": "green-ruler",
+      "color": "green",
+      "item": "ruler",
+      "art": "assets/art/green-ruler.webp"
+     },
+     {
+      "id": "blue-ruler",
+      "color": "blue",
+      "item": "ruler",
+      "art": "assets/art/blue-ruler.webp"
+     }
+    ],
+    "voices": {
+     "messages": {
+      "monkey": {
+       "green-book": "monkey-green-book",
+       "blue-book": "monkey-blue-book",
+       "green-ruler": "monkey-green-ruler",
+       "blue-ruler": "monkey-blue-ruler"
+      },
+      "elephant": {
+       "green-book": "elephant-green-book",
+       "blue-book": "elephant-blue-book",
+       "green-ruler": "elephant-green-ruler",
+       "blue-ruler": "elephant-blue-ruler"
+      },
+      "giraffe": {
+       "green-book": "giraffe-green-book",
+       "blue-book": "giraffe-blue-book",
+       "green-ruler": "giraffe-green-ruler",
+       "blue-ruler": "giraffe-blue-ruler"
+      },
+      "dog": {
+       "green-book": "dog-green-book",
+       "blue-book": "dog-blue-book",
+       "green-ruler": "dog-green-ruler",
+       "blue-ruler": "dog-blue-ruler"
+      }
+     },
+     "answers": {
+      "green-book": "zh-green-book",
+      "blue-book": "zh-blue-book",
+      "green-ruler": "zh-green-ruler",
+      "blue-ruler": "zh-blue-ruler"
+     },
+     "destinations": {
+      "monkey": "dock-monkey",
+      "elephant": "dock-elephant",
+      "giraffe": "dock-giraffe",
+      "dog": "dock-dog"
+     },
+     "thanks": {
+      "monkey": "dock-thanks",
+      "elephant": "dock-thanks",
+      "giraffe": "dock-thanks",
+      "dog": "dock-thanks"
+     },
+     "mail": "school-mail",
+     "zhMail": "zh-school-mail",
+     "load": "combo-load",
+     "zhLoad": "zh-combo-load",
+     "complete": "school-done",
+     "zhComplete": "zh-school-done"
+    },
+    "mailCopy": [
+     "Posters and Pencils",
+     "Forest School is making festival posters! Pack books and rulers.",
+     "森林学校要画庆典海报啦！听听大家要什么颜色的书和尺子。"
+    ],
+    "completeCopy": [
+     "School supplies delivered!",
+     "Next, help find the missing things inside the cottage!",
+     "文具都送到森林学校啦！接下来一起去小屋找找遗落的小物件吧。"
+    ],
+    "previewLabel": "第五章 · 森林学校文具包",
+    "nextQuest": "voyage-18-cottage-search"
+   },
+   {
+    "id": "voyage-18-cottage-search",
+    "episodeId": "ep5-2-find-at-home",
+    "name": "Where Is the Clock?",
+    "entryLabel": "Open Where Is the Clock?",
+    "mode": "preposition_search",
+    "tallyUnit": "found",
+    "item": "clock",
+    "residents": [
+     "duck",
+     "bear"
+    ],
+    "landmarks": {
+     "table": {
+      "id": "table",
+      "name": "table",
+      "zhName": "桌子"
+     },
+     "chair": {
+      "id": "chair",
+      "name": "chair",
+      "zhName": "椅子"
+     },
+     "box": {
+      "id": "box",
+      "name": "box",
+      "zhName": "木箱"
+     },
+     "shelf": {
+      "id": "shelf",
+      "name": "shelf",
+      "zhName": "壁架"
+     }
+    },
+    "spots": [
+     {
+      "id": "under-table",
+      "landmark": "table",
+      "preposition": "under",
+      "x": 35,
+      "y": 78,
+      "depth": "behind"
+     },
+     {
+      "id": "on-table",
+      "landmark": "table",
+      "preposition": "on",
+      "x": 35,
+      "y": 40,
+      "depth": "front"
+     },
+     {
+      "id": "on-chair",
+      "landmark": "chair",
+      "preposition": "on",
+      "x": 64,
+      "y": 54,
+      "depth": "front"
+     },
+     {
+      "id": "in-box",
+      "landmark": "box",
+      "preposition": "in",
+      "x": 84,
+      "y": 69,
+      "depth": "inside"
+     },
+     {
+      "id": "next-to-box",
+      "landmark": "box",
+      "preposition": "next_to",
+      "x": 72,
+      "y": 80,
+      "depth": "front"
+     },
+     {
+      "id": "on-shelf",
+      "landmark": "shelf",
+      "preposition": "on",
+      "x": 52,
+      "y": 20,
+      "depth": "front"
+     }
+    ],
+    "rounds": [
+     {
+      "id": "cottage-clock",
+      "targetSpotId": "under-table",
+      "voiceKey": "search-clock-under-table",
+      "placements": [
+       {
+        "spotId": "under-table",
+        "item": "clock",
+        "art": "assets/art/clock.webp"
+       },
+       {
+        "spotId": "on-table",
+        "item": "clock",
+        "art": "assets/art/clock.webp"
+       },
+       {
+        "spotId": "in-box",
+        "item": "radio",
+        "art": "assets/art/radio.webp"
+       },
+       {
+        "spotId": "on-chair",
+        "item": "flower",
+        "art": "assets/art/flower.webp"
+       }
+      ]
+     },
+     {
+      "id": "cottage-radio",
+      "targetSpotId": "in-box",
+      "voiceKey": "search-radio-in-box",
+      "placements": [
+       {
+        "spotId": "in-box",
+        "item": "radio",
+        "art": "assets/art/radio.webp"
+       },
+       {
+        "spotId": "on-chair",
+        "item": "radio",
+        "art": "assets/art/radio.webp"
+       },
+       {
+        "spotId": "next-to-box",
+        "item": "clock",
+        "art": "assets/art/clock.webp"
+       },
+       {
+        "spotId": "under-table",
+        "item": "flower",
+        "art": "assets/art/flower.webp"
+       }
+      ]
+     },
+     {
+      "id": "cottage-flower",
+      "targetSpotId": "next-to-box",
+      "voiceKey": "search-flower-next-to-box",
+      "placements": [
+       {
+        "spotId": "next-to-box",
+        "item": "flower",
+        "art": "assets/art/flower.webp"
+       },
+       {
+        "spotId": "on-shelf",
+        "item": "flower",
+        "art": "assets/art/flower.webp"
+       },
+       {
+        "spotId": "in-box",
+        "item": "clock",
+        "art": "assets/art/clock.webp"
+       },
+       {
+        "spotId": "on-table",
+        "item": "radio",
+        "art": "assets/art/radio.webp"
+       }
+      ]
+     }
+    ],
+    "voices": {
+     "complete": "cottage-done",
+     "zhComplete": "zh-cottage-done"
+    },
+    "completeCopy": [
+     "Chapter 5 Complete!",
+     "You found the clock, radio and flower! Festival posters are hanging at Forest School!",
+     "闹钟、收音机和花朵都找到啦！第五章「森林学校急件」圆满点亮！"
+    ],
+    "previewLabel": "第五章 · 小屋方位找物（in/on/under/next to）",
+    "stamp": "Forest School"
    }
   ]
  },
@@ -2719,8 +3059,8 @@ window.MoonlightData = {
       "order": 1,
       "title": "Posters and Pencils",
       "zhTitle": "海报与文具包",
-      "status": "planned",
-      "questId": null,
+      "status": "playable",
+      "questId": "voyage-17-school",
       "mechanic": "listen_color_plus_stationery",
       "newVocab": [
        "book",
@@ -2752,8 +3092,8 @@ window.MoonlightData = {
       "order": 2,
       "title": "Where Is the Clock?",
       "zhTitle": "找找屋里的小物件",
-      "status": "planned",
-      "questId": null,
+      "status": "playable",
+      "questId": "voyage-18-cottage-search",
       "mechanic": "listen_preposition_search",
       "newVocab": [
        "clock",
@@ -4264,7 +4604,38 @@ window.MoonlightData = {
    "lunch-load",
    "zh-lunch-load",
    "lunch-done",
-   "zh-lunch-done"
+   "zh-lunch-done",
+   "monkey-green-book",
+   "monkey-blue-book",
+   "monkey-green-ruler",
+   "monkey-blue-ruler",
+   "elephant-green-book",
+   "elephant-blue-book",
+   "elephant-green-ruler",
+   "elephant-blue-ruler",
+   "giraffe-green-book",
+   "giraffe-blue-book",
+   "giraffe-green-ruler",
+   "giraffe-blue-ruler",
+   "dog-green-book",
+   "dog-blue-book",
+   "dog-green-ruler",
+   "dog-blue-ruler",
+   "zh-green-book",
+   "zh-blue-book",
+   "zh-green-ruler",
+   "zh-blue-ruler",
+   "school-mail",
+   "zh-school-mail",
+   "school-done",
+   "zh-school-done",
+   "search-clock-under-table",
+   "search-radio-in-box",
+   "search-flower-next-to-box",
+   "guide-search",
+   "zh-search",
+   "cottage-done",
+   "zh-cottage-done"
   ],
   "keys": [
    "duck-blue-lamp",

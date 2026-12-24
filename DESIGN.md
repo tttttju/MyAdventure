@@ -199,3 +199,8 @@ P0–P2 均已落地；后续以家庭试玩验证与[实施计划](tasks/plan.m
 
 - 接续 `voyage-15-fruit`，正式上线第四章收官航程 `voyage-16-lunch`（`Warm Lunch Express`），采用 `mode: 'multi_basket'`，新增 4 款定格手工羊毛毡小藤篮原画（`bread`、`milk`、`cake`、`juice`）与 3 站上游组合午餐订单（Monkey `two apples and one banana` 通过 `PhraseAudio` 无缝拼接真声播报；Elephant `one bread and one milk`；Giraffe `two cakes and one juice`）。
 - 完整融入拆信 → 主工作台藤编野餐篮装取（支持纯听辨隐藏文字与刷新保留篮内食物）→ 选路 → 过月亮桥 → 交付校验（不匹配时精准提示缺/多食材并保留原篮子回港微调）→ 回声跟读 → 明信片与 `Warm Lunch` 邮票闭环，完成后正式点亮整章第四章与有声词典对应食物贴纸。
+
+### 第五章：森林学校急件（`voyage-17-school` + `voyage-18-cottage-search` 正式主线）
+
+- **ep5-1 海报与文具包（`voyage-17-school`）**：承接 `voyage-16-lunch`，4 位上游居民（Monkey / Elephant / Giraffe / Dog）组合投递绿色/蓝色故事书与尺子（4 款定格手工羊毛毡透明底 WebP 原画），延续 `uniqueOrders` 严谨对比评估。
+- **ep5-2 小屋方位找物（`voyage-18-cottage-search`）**：正式将 `mode: 'preposition_search'`（`src/scene-search.js`）接入主线状态流（`phase: 'search'`，支持刷新断点恢复 `searchRound`），围绕 `clock / radio / flower` 3 款新毛毡原画展开 `in / on / under / next to` 3 轮对比寻物，完成后自动写入三维评估观察、解锁有声词典贴纸、颁发 `Forest School` 邮票并点亮完整第 5 章（航线总图推进至 5 / 8 章可玩）。

@@ -33,6 +33,7 @@ const saveScope = protoMode || preview;
 const modeOf = (q = activeQuest()) => window.ChallengeModes ? ChallengeModes.resolve(q) : null;
 const combo = () => Boolean(modeOf()?.isComboLike);
 const multiBasket = () => activeQuest().mode === 'multi_basket';
+const prepSearch = () => activeQuest().mode === 'preposition_search';
 const basketRound = (person = state.sender || state.dest) => multiBasket() ? (activeQuest().rounds || []).find(r => r.resident === person) || null : null;
 const candidate = id => activeQuest().candidates?.find(c => c.id === id);
 function nextQuest(){
@@ -144,7 +145,7 @@ function phaseVoice(language = guideLang()){
  const q = activeQuest();
  if(state.phase === 'mail' && q.voices?.mail && q.residents.every(available)) return language === 'zh' ? q.voices.zhMail : q.voices.mail;
  if((combo() || multiBasket()) && state.phase === 'load') return language === 'zh' ? q.voices.zhLoad : q.voices.load;
- if((combo() || multiBasket()) && state.phase === 'complete') return language === 'zh' ? q.voices.zhComplete : q.voices.complete;
+ if((combo() || multiBasket() || prepSearch()) && state.phase === 'complete') return language === 'zh' ? q.voices.zhComplete : q.voices.complete;
  if(q.mode === 'fixed_parcel' && state.phase === 'thanks' && language === 'guide') return q.voices.thanks;
  return language + '-' + guideKey();
 }
@@ -859,6 +860,7 @@ function phaseCopy(){
   if(state.cove.returned) return ['Frog', 'Thank you!', 'Open the bag. Who is the letter for?', '点包口，看看信是寄给谁的。'];
   if(state.cove.scene.heldId) return ['Reed Cove', 'Back to Frog', 'Tap Frog to go back. Tap Frog again when you arrive.', '点青蛙回到它身边。站定后再点青蛙，把手里的东西递给它。'];
   return ['Reed Cove', 'Frog lost something.', 'Listen to Frog. Bring your find back to the dock.', '听青蛙的留言，靠近物件拿起，可以换，最后回码头交还。'];
+ case 'search': return ['Tangtang', activeQuest().name || 'Where Is the Clock?', 'Check in, on, under, and next to each spot!', '听线索，点点桌子下面、木箱里面、椅子上面或旁边，找出藏好的物件！'];
  case 'invitation': return ['Frog', 'A birthday invitation!', 'A bird and a cake! Our next letter is for Bird.', '邀请函上画着小鸟和蛋糕。下一趟要给小鸟送信。'];
  case 'mail':
   if(activeQuest().mailCopy && peopleList().every(available)) return ['Tangtang', ...activeQuest().mailCopy];
@@ -961,8 +963,10 @@ function syncEcho(){
 function syncProtoStage(){
  const container = $('protoStage');
  if(!container) return;
- $('world').classList.toggle('in-proto', Boolean(protoMode));
- if(!protoMode){
+ const mainSearch = !protoMode && prepSearch() && state.phase === 'search';
+ const activeKey = protoMode || (mainSearch ? 'main-search:' + state.questId + ':' + (state.bagRun?.runId || 'main') : null);
+ $('world').classList.toggle('in-proto', Boolean(activeKey));
+ if(!activeKey){
   if(mountedProto){
    window.BasketBuilder?.close?.();
    window.SceneSearch?.close?.();
@@ -972,13 +976,60 @@ function syncProtoStage(){
   return;
  }
  container.hidden = false;
- if(mountedProto === protoMode) return;
- mountedProto = protoMode;
+ if(mountedProto === activeKey) return;
+ mountedProto = activeKey;
  const exitToMain = () => {
   const url = new URL(location.href);
   url.searchParams.delete('preview');
   location.href = url.href;
  };
+ if(mainSearch && window.SceneSearch){
+  const q = activeQuest();
+  SceneSearch.mount(container, {
+   sceneConfig: q,
+   questData,
+   scaffoldOn: scaffoldOn(),
+   startRoundIndex: state.searchRound || 0,
+   isMainline: true,
+   say,
+   sfx,
+   onRoundDone: ({roundId, evaluation}) => {
+    state.searchRound = (state.searchRound || 0) + 1;
+    const item = evaluation?.target?.item || q.item;
+    const preposition = evaluation?.target?.preposition || 'on';
+    const landmark = evaluation?.target?.landmark || 'table';
+    event('search_found', {questId: state.questId, roundId, item, preposition, landmark});
+    if(evaluation && !state.bagRun){
+     state.observations.push({
+      ...evaluation,
+      questId: state.questId,
+      challengeId: roundId,
+      person: 'duck',
+      item,
+      searchWords: [item, String(preposition).replace('_', ' '), landmark].filter(Boolean)
+     });
+    }
+    const total = q.rounds?.length || 3;
+    $('count').textContent = Math.min(state.searchRound, total) + ' / ' + total + ' found';
+    store();
+   },
+   onAllDone: () => {
+    const runId = activeRunId(state.questId);
+    event('delivery', {
+     person: 'duck', questId: state.questId, item: q.item,
+     orderText: 'clock, radio and flower',
+     ...(runId ? {reviewRun: runId} : {})
+    });
+    finishQuest();
+    state.phase = 'complete';
+    state.searchRound = 0;
+    note = '';
+    update();
+    sayDefaultGuidance();
+   }
+  });
+  return;
+ }
  if(protoMode === 'basket-proto' && window.BasketBuilder){
   BasketBuilder.mount(container, {
    questData,
@@ -1261,6 +1312,9 @@ function render(){
   choose('Listen again', () => say(activeQuest().voices.intro[state.reviewPerson]));
  } else if(state.phase === 'cove'){
   choose('Back to the bank', () => { stopSound(); state.phase = 'intro'; note = ''; update(); });
+ } else if(state.phase === 'search'){
+  choose('River Map', openRiverMap);
+  choose('Journal', journal);
  } else if(state.phase === 'invitation'){
   if(nextQuest()) choose('Sail to Bird', advanceDelivery, 'primary');
   choose('Journal', journal); choose('Play again', restartDialog);

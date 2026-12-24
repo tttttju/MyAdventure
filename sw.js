@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'moonlight-post-v24';
+const CACHE_NAME = 'moonlight-post-v25';
 const CORE_ASSETS = [
  './',
  './index.html',
@@ -28,6 +28,13 @@ const CORE_ASSETS = [
  './assets/art/one-milk.webp',
  './assets/art/one-cake.webp',
  './assets/art/one-juice.webp',
+ './assets/art/green-book.webp',
+ './assets/art/blue-book.webp',
+ './assets/art/green-ruler.webp',
+ './assets/art/blue-ruler.webp',
+ './assets/art/clock.webp',
+ './assets/art/radio.webp',
+ './assets/art/flower.webp',
  './src/reed-cove.css',
  './src/reed-cove.js',
  './src/mailbag.js',

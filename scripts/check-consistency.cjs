@@ -159,6 +159,15 @@ for (const quest of data.quests) {
    if (round.zhAnswer) checkVoice(round.zhAnswer);
   }
  }
+ if (quest.mode === 'preposition_search') {
+  for (const round of quest.rounds || []) {
+   if (round.voiceKey) checkVoice(round.voiceKey);
+   for (const p of round.placements || []) {
+    if (!data.items[p.item]) errors.push('Unknown preposition_search item: ' + quest.id + '/' + p.item);
+    if (p.art) checkArt(p.art);
+   }
+  }
+ }
  if (['all_residents','review_single'].includes(quest.mode)) {
   for (const person of quest.residents) for (const color of quest.colors) {
    for (const key of [person, person + '-thanks', person + '-' + color, person + '-' + color + '-' + quest.item, 'zh-' + color + '-' + quest.item]) checkVoice(key);

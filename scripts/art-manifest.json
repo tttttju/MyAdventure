@@ -656,6 +656,48 @@
       "prompt": "Felt picnic basket with one miniature cup of orange juice for Warm Lunch Express"
     },
     {
+      "key": "green-book",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted forest-green hardcover storybook for Forest School"
+    },
+    {
+      "key": "blue-book",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted sky-blue hardcover storybook for Forest School"
+    },
+    {
+      "key": "green-ruler",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted forest-green school ruler for Forest School"
+    },
+    {
+      "key": "blue-ruler",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted sky-blue school ruler for Forest School"
+    },
+    {
+      "key": "clock",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted vintage twin-bell alarm clock for cottage preposition search"
+    },
+    {
+      "key": "radio",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted sage-green cottage radio for cottage preposition search"
+    },
+    {
+      "key": "flower",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted miniature potted sunflower for cottage preposition search"
+    },
+    {
       "key": "upriver",
       "kind": "scene",
       "source": "manual",

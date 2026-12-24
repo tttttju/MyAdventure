@@ -64,7 +64,7 @@
     if(cand) return {src: cand.art, direct: true};
    }
    const src = entry.art || ('assets/art/' + id + '.webp');
-   return {src, direct: id === 'invitation' || /\/(one|two|three|red|blue|yellow|green|pink|purple|orange|brown|black|white|big|small|long|short)-/.test(src)};
+   return {src, direct: id === 'invitation' || /\/(one|two|three|red|blue|yellow|green|pink|purple|orange|brown|black|white|big|small|long|short)-/.test(src) || /\/(clock|radio|flower)\.webp$/.test(src)};
   }
   for(const q of questData?.quests || []){
    const cand = (q.candidates || []).find(c => c.color === id && c.art);
@@ -81,6 +81,12 @@
   const spoken = new Set(progress.speakIndependent || []);
   const seen = new Set([...mastered, ...single, ...spoken, ...(progress.practiceWords || [])]);
   for(const mem of state?.memories || []){
+   if(mem.type === 'search_found'){
+    if(mem.item) seen.add(String(mem.item).toLowerCase());
+    if(mem.landmark) seen.add(String(mem.landmark).toLowerCase());
+    if(mem.preposition) seen.add(String(mem.preposition).replace('_', ' ').toLowerCase());
+    continue;
+   }
    if(mem.type !== 'delivery') continue;
    if(mem.person) seen.add(String(mem.person).toLowerCase());
    if(mem.item) seen.add(String(mem.item).toLowerCase());
