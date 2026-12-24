@@ -3,6 +3,7 @@
  const SAVE_KEY = 'moonlight-post-v1';
 
  const DEFAULT_QUESTS = global.MoonlightData?.quests || require('../data/quests.json');
+ const DEFAULT_STORY = global.MoonlightData?.story || require('../data/story.json');
  const DEFAULT_VOCAB = global.MoonlightData?.vocab || require('../data/starters-vocab.json');
 
  function dateKey(){
@@ -78,6 +79,125 @@
   const prevId = Math.max(state.bagRun?.runId || 0, state.dailyReview?.runId || 0);
   next.bagRun = {questId: quest.id, runId: Math.max(Date.now(), prevId + 1)};
   return next;
+ }
+
+ function questChain(questData = DEFAULT_QUESTS){
+  const list = [];
+  const seen = new Set();
+  const byId = new Map((questData?.quests || []).map(q => [q.id, q]));
+  let cur = startQuest(questData);
+  while(cur && !seen.has(cur.id)){
+   list.push(cur);
+   seen.add(cur.id);
+   cur = cur.nextQuest ? byId.get(cur.nextQuest) : null;
+  }
+  for(const q of questData?.quests || []){
+   if(!seen.has(q.id)){ list.push(q); seen.add(q.id); }
+  }
+  return list;
+ }
+
+ function frontierQuestId(state, questData = DEFAULT_QUESTS){
+  const chain = questChain(questData);
+  if(!chain.length) return state?.questId || null;
+  const done = new Set(state?.completedQuests || []);
+  let idx = chain.findIndex(q => !done.has(q.id));
+  if(idx < 0) idx = chain.length - 1;
+  const curIdx = chain.findIndex(q => q.id === state?.questId);
+  const retIdx = chain.findIndex(q => q.id === state?.revisitReturnQuest);
+  const bestIdx = Math.max(idx, curIdx, retIdx);
+  return chain[Math.max(0, bestIdx)].id;
+ }
+
+ function isQuestUnlocked(state, questData = DEFAULT_QUESTS, questId){
+  if(!questId) return false;
+  const chain = questChain(questData);
+  const targetIdx = chain.findIndex(q => q.id === questId);
+  if(targetIdx < 0) return false;
+  if(state?.questId === questId || (state?.completedQuests || []).includes(questId)) return true;
+  const frontierIdx = chain.findIndex(q => q.id === frontierQuestId(state, questData));
+  return targetIdx <= frontierIdx;
+ }
+
+ function jumpToQuest(state, questData = DEFAULT_QUESTS, questId, coveScene = null){
+  const quest = (questData?.quests || []).find(q => q.id === questId);
+  if(!quest || !isQuestUnlocked(state, questData, questId)) return null;
+  const frontierId = frontierQuestId(state, questData);
+  const revisiting = quest.id !== frontierId;
+  const alreadyDone = (state.completedQuests || []).includes(quest.id);
+  const prevId = Math.max(state.bagRun?.runId || 0, state.dailyReview?.runId || 0);
+  const runId = Math.max(Date.now(), prevId + 1);
+  const base = {
+   ...state,
+   revisitReturnQuest: revisiting ? frontierId : null,
+   dailyReview: null,
+   bagRun: null,
+   crossing: null,
+   sender: null,
+   dest: null,
+   cargo: null,
+   heard: {},
+   played: {},
+   help: emptyHelp(questData),
+   exposed: {},
+   corrected: {},
+   playbackFailed: {},
+   operationHelp: {},
+   speechHelp: 0
+  };
+  if(quest.mode === 'combo_delivery'){
+   const next = startDelivery(base, quest);
+   next.revisitReturnQuest = revisiting ? frontierId : null;
+   if(alreadyDone) next.bagRun = {questId: quest.id, runId};
+   return next;
+  }
+  if(quest.mode === 'fixed_parcel'){
+   const next = startDelivery(base, quest);
+   next.revisitReturnQuest = revisiting ? frontierId : null;
+   if(alreadyDone) next.bagRun = {questId: quest.id, runId};
+   return next;
+  }
+  if(quest.mode === 'reed_cove'){
+   const reviewPerson = state.reviewPerson || 'duck';
+   const hatColor = state.hatColor || 'red';
+   return {
+    ...base,
+    questId: quest.id,
+    item: quest.item,
+    phase: 'intro',
+    reviewPerson,
+    hatColor,
+    cove: newCove(quest, coveScene || {x:11, facing:1, route:null, heldId:null, discovered:[]}),
+    unlockedResidents: [...new Set([...(state.unlockedResidents || []), ...quest.residents])],
+    bagRun: alreadyDone ? {questId: quest.id, runId} : null
+   };
+  }
+  if(quest.mode === 'review_single'){
+   const p = drawFrom(quest.residents);
+   return {
+    ...base,
+    questId: quest.id,
+    item: quest.item,
+    phase: 'mail',
+    reviewPerson: p,
+    requests: {...state.requests, [p]: drawFrom(quest.colors)},
+    order: shuffle(quest.colors),
+    unlockedResidents: [...new Set([...(state.unlockedResidents || []), ...quest.residents])],
+    bagRun: alreadyDone ? {questId: quest.id, runId} : null
+   };
+  }
+  // all_residents (Chapter 1 lamps)
+  const requests = Object.fromEntries(quest.residents.map(p => [p, drawFrom(quest.colors)]));
+  return {
+   ...base,
+   questId: quest.id,
+   item: quest.item,
+   phase: 'mail',
+   requests,
+   order: shuffle(quest.colors),
+   unlockedResidents: [...new Set([...(state.unlockedResidents || []), ...quest.residents])],
+   bagRun: alreadyDone ? {questId: quest.id, runId} : null
+  };
  }
 
  // Use local calendar days so a daylight-saving change never advances a review.
@@ -359,9 +479,10 @@
  }
 
  const api = {
-  SAVE_KEY, DEFAULT_QUESTS, DEFAULT_VOCAB,
+  SAVE_KEY, DEFAULT_QUESTS, DEFAULT_STORY, DEFAULT_VOCAB,
   dateKey, shuffle, drawFrom, startQuest, buildComboChoices, emptyHelp, activeQuest, cargoName, cargoZh,
-  fresh, newTrip, startDelivery, startReplayBag, reviewPlan, startDailyReview,
+  fresh, newTrip, startDelivery, startReplayBag, questChain, frontierQuestId, isQuestUnlocked, jumpToQuest,
+  reviewPlan, startDailyReview,
   scaffoldConfig, operationStreaks, scaffoldStatus,
   newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState
  };

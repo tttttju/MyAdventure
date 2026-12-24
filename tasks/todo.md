@@ -5,12 +5,12 @@
 - [x] 落盘三阶段 10 倍提升总路线图至 `tasks/plan.md` 与 `tasks/todo.md`
 
 ## 阶段一：世界总图 + 有声集邮词典 + 活微缩场景与手感
-- [ ] 数据底座：`build-local-data.cjs` 打包 `story.json`，`GameState` 新增安全跨章重游 `jumpToQuest` 与前沿航点记录
-- [ ] 8 章「月光河航线总图」：`src/river-map.js`、顶栏 `Map` 入口、自由重游与一键回主线
-- [ ] 有声 Starters 绘本集邮词典：`src/wordbook.js` 集成至手帐双页签、9 大主题贴纸与剪影、点按真实配音校验无 404
-- [ ] 活微缩世界与手感：沿河曲线航行与水纹尾迹、全章节持久化装饰（彩旗/提灯/野餐桌）、送达萤火粒子与气泡、程序化河谷环境底噪（语音时自动避让）
-- [ ] 缓存与一致性：更新 `sw.js`（v20）、`index.html`、`data/quests.json` 双语动作表、`DESIGN.md`
-- [ ] 测试与验收：新增单元测试 `tests/world-upgrades.test.cjs` 与端到端用例 `tests/phase1-living-world.cjs`，实机截屏复核并跑通全量 `check / test:unit / test:e2e`
+- [x] 数据底座：`build-local-data.cjs` 打包 `story.json`，`GameState` 新增安全跨章重游 `jumpToQuest` 与前沿航点记录
+- [x] 8 章「月光河航线总图」：`src/river-map.js`、顶栏 `Map` 入口、自由重游与一键回主线
+- [x] 有声 Starters 绘本集邮词典：`src/wordbook.js` 集成至手帐双页签、9 大主题贴纸与剪影、点按真实配音校验无 404
+- [x] 活微缩世界与手感：沿河曲线航行与水纹尾迹、全章节持久化装饰（彩旗/提灯/野餐桌）、送达萤火粒子与气泡、程序化河谷环境底噪（语音时自动避让）
+- [x] 缓存与一致性：更新 `sw.js`（v20）、`index.html`、`data/quests.json` 双语动作表、`DESIGN.md`
+- [x] 测试与验收：新增单元测试 `tests/world-upgrades.test.cjs` 与端到端用例 `tests/phase1-living-world.cjs`，实机截屏复核并跑通全量 `check / test:unit / test:e2e`（9 组单测 + 14 组端到端全通过）
 
 ## 阶段二（待启动）：主动开口回声 + 新交互原型 + 纯听辨模式
 - [ ] 本地录音回声与波形反馈（「跟糖糖说一句」）

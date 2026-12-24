@@ -14,6 +14,7 @@ window.GameAudio = (() => {
   document.body.classList.toggle('is-speaking', active);
   if(active) document.body.dataset.speakingKey = key;
   else delete document.body.dataset.speakingKey;
+  window.GameSFX?.setDucking?.(active);
  }
 
  function accent(){ return index.availableAccents.includes(selected) ? selected : index.defaultAccent; }

@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'moonlight-post-v19';
+const CACHE_NAME = 'moonlight-post-v20';
 const CORE_ASSETS = [
  './',
  './index.html',
@@ -32,6 +32,8 @@ const CORE_ASSETS = [
  './src/sfx.js',
  './src/audio.js',
  './src/speech.js',
+ './src/wordbook.js',
+ './src/river-map.js',
  './src/journal.js',
  './src/world-view.js'
 ];

@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id);
 
 const questData = GameState.DEFAULT_QUESTS;
+const storyData = GameState.DEFAULT_STORY;
 const startersVocab = GameState.DEFAULT_VOCAB;
 
 const residentsMap = () => questData.residents;
@@ -306,6 +307,10 @@ function available(person){
  if(!q.residents.includes(person)) return false;
  const runId = activeRunId(q.id);
  if(combo()) return !state.memories.some(e => e.type === 'delivery' && e.questId === q.id && e.person === person && (!runId || e.reviewRun === runId));
+ if(runId){
+  if(q.mode === 'review_single' && person !== state.reviewPerson) return false;
+  return !state.memories.some(e => e.type === 'delivery' && e.questId === q.id && e.person === person && e.reviewRun === runId);
+ }
  if(q.mode === 'fixed_parcel') return !state.birdInvited;
  return q.mode === 'review_single' ? person === state.reviewPerson : !state.lit.includes(person);
 }
@@ -395,6 +400,7 @@ function deliver(){
  const q = activeQuest();
  sfx(q.lightsHouses ? 'lamp' : 'deliver');
  gesture('thanks');
+ WorldView.celebrate($('world'), p, q.quantity ? 'Yum! Thank you!' : 'Thank you!');
  $('world').classList.remove('just-delivered');
  void $('world').offsetWidth;
  $('world').classList.add('just-delivered');
@@ -467,9 +473,12 @@ function unlock(quest){
 }
 function home(){
  const q = activeQuest();
- if(q.mode === 'fixed_parcel' && state.birdInvited){ advanceDelivery(); return; }
- if(q.mode === 'review_single' && state.reviewDone && coveQuest()){ introduceFrog(); return; }
- const questDone = q.mode === 'combo_delivery' ? !q.residents.some(available) : state.completedQuests.includes(q.id);
+ const revisitRun = state.bagRun?.questId === q.id;
+ if(!revisitRun && q.mode === 'fixed_parcel' && state.birdInvited){ advanceDelivery(); return; }
+ if(!revisitRun && q.mode === 'review_single' && state.reviewDone && coveQuest()){ introduceFrog(); return; }
+ const questDone = revisitRun
+  ? !q.residents.some(available)
+  : q.mode === 'combo_delivery' ? !q.residents.some(available) : state.completedQuests.includes(q.id);
  state.phase = questDone ? 'complete' : 'mail';
  state.dest = null; state.sender = null; state.cargo = null; state.speechHelp = 0; note = ''; update(); sayDefaultGuidance();
 }
@@ -623,7 +632,7 @@ function choose(label, fn, classes = '', content = null){
  if(content) el = action(label, fn, classes, content);
  else {
   const symbols = {'Set sail':'boat','Listen again':'speaker','Slow':'slow','Say it':'mic','Listening…':'mic','Open mailbag':'mail','Change cargo':'parcel',
-   'Back to port':'back','Read your letter':'mail','Sail home':'boat','Journal':'book','Play again':'back','Open new mail':'mail',
+   'Back to port':'back','Read your letter':'mail','Sail home':'boat','Journal':'book','River Map':'compass','Back to main trip':'boat','Play again':'back','Open new mail':'mail',
    'Deliver this bag again':'parcel'};
   const glyph = symbols[label] || (label.startsWith('Give it') ? 'parcel' : label.startsWith('Visit') ? 'boat' : '');
   const zh = actionZh(label);
@@ -784,7 +793,7 @@ function render(){
  if(['bridge','under'].includes(state.phase)) pos = state.phase;
  if(['deliver','mismatch','thanks'].includes(state.phase)) pos = state.dest;
  const [x, y] = positions[pos] || positions.home;
- $('vessel').style.left = x + '%'; $('vessel').style.top = y + '%';
+ WorldView.sailVessel($('vessel'), x, y);
  const cargoDot = $('cargoDot');
  if(state.cargo){
   cargoDot.hidden = false;
@@ -890,11 +899,14 @@ function render(){
   if(nextQuest()) choose('Sail to Bird', advanceDelivery, 'primary');
   choose('Journal', journal); choose('Play again', restartDialog);
  } else {
-  if(nextQuest()?.entryLabel && state.completedQuests.includes(activeQuest().id)) choose(nextQuest().entryLabel, advanceDelivery, 'primary');
+  if(state.revisitReturnQuest && state.revisitReturnQuest !== state.questId){
+   choose('Back to main trip', () => sailToQuest(state.revisitReturnQuest), 'primary');
+  } else if(nextQuest()?.entryLabel && state.completedQuests.includes(activeQuest().id)) choose(nextQuest().entryLabel, advanceDelivery, 'primary');
   if(combo() && state.completedQuests.includes(activeQuest().id)) choose('Daily Post', startDailyReview, 'primary');
   if(!state.dailyReview && activeQuest().mode === 'combo_delivery' && state.completedQuests.includes(activeQuest().id)) choose('Deliver this bag again', replayBag);
   if(state.reviewDone && activeQuest().mode === 'review_single' && coveQuest()) choose('Meet Frog', introduceFrog, 'primary');
   if(activeQuest().lightsHouses && (!state.postDay || state.postDay < GameState.dateKey())) choose('Open new mail', review, 'primary');
+  choose('River Map', openRiverMap);
   choose('Journal', journal); choose('Play again', restartDialog);
  }
  noteActivity();
@@ -943,7 +955,10 @@ function show(title, body, actions = []){
 function journal(){
  if(window.JournalView){
   JournalView.render({
-   state, questData, show, say, sfx,
+   state, questData, startersVocab, assessment: Assessment,
+   voiceKeys: window.MoonlightData?.voiceIndex?.keys || null,
+   scaffoldOn: scaffoldOn(),
+   show, say, sfx,
    dialogBody: $('dialogBody'),
    residentName, itemName, itemReply, colorPigment, cargoName: GameState.cargoName
   });
@@ -951,6 +966,30 @@ function journal(){
  }
  const replies = state.memories.filter(e => e.type === 'delivery');
  show('Journal', replies.length ? 'Letters from your friends' : 'Your first letter will go here.');
+}
+function sailToQuest(questId){
+ const next = GameState.jumpToQuest(state, questData, questId, window.ReedCove?.initial());
+ if(!next) return;
+ stopSound();
+ const quest = questData.quests.find(q => q.id === next.questId);
+ preloadFor(quest);
+ state = next;
+ if(quest?.mode === 'fixed_parcel'){
+  state.crossing = Crossing.initial();
+  event('depart', {cargo: state.cargo, destination: state.dest, method: 'only_route'});
+ }
+ note = ''; update(); playCurrentPhase();
+}
+function openRiverMap(){
+ if(!window.RiverMapView) return;
+ sfx('map');
+ RiverMapView.render({
+  state, storyData, questData, engine: GameState,
+  dialogBody: $('dialogBody'),
+  show, sfx,
+  closeDialog: () => $('dialog').close(),
+  onSelectQuest: sailToQuest
+ });
 }
 function restartDialog(){
  show('Start a new trip?', 'This will start a fresh journal. 家长可先导出本轮观察。', [
@@ -1077,11 +1116,12 @@ fullscreen.onclick = async () => {
  }
 };
 document.addEventListener('fullscreenchange', syncFullscreen);
-document.addEventListener('pointerdown', noteActivity, true);
-document.addEventListener('keydown', noteActivity, true);
+document.addEventListener('pointerdown', () => { noteActivity(); window.GameSFX?.startAmbience?.(); }, true);
+document.addEventListener('keydown', () => { noteActivity(); window.GameSFX?.startAmbience?.(); }, true);
 document.addEventListener('visibilitychange', () => {
  if(document.hidden) clearIdleHint(); else noteActivity();
 });
+$('riverMap').onclick = openRiverMap;
 $('journal').onclick = journal; $('partner').onclick = hint; $('help').onclick = hint; $('adult').onclick = openAdultPanel;
 $('promptPeek').onclick = () => { peekZh = !peekZh; renderPhaseCopy(); };
 $('pause').onclick = () => {

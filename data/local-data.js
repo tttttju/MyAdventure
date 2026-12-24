@@ -773,6 +773,8 @@ window.MoonlightData = {
     "Back to the bank": "回岸边",
     "Sail to Bird": "去给小鸟送信",
     "Journal": "手帐",
+    "River Map": "航线总图",
+    "Back to main trip": "回到主线",
     "Play again": "重新开始",
     "Daily Post": "每日邮路",
     "Deliver this bag again": "再送一遍这袋",
@@ -2113,6 +2115,739 @@ window.MoonlightData = {
    }
   ]
  },
+ "story": {
+  "version": 1,
+  "title": "Moonlight Post: Lighting Up the River",
+  "zhTitle": "月光邮局：把月光河重新连起来",
+  "curriculum": "Cambridge Pre A1 Starters Wordlist Picture Book (2025)",
+  "storyArc": {
+   "incitingIncident": "An evening breeze blew out the river lights and scattered festival items across Moonlight Forest.",
+   "goal": "Deliver letters and parcels chapter by chapter to reconnect the river docks and celebrate the Moonlight Birthday Festival.",
+   "protagonists": [
+    {
+     "id": "postie",
+     "name": "Little Postman",
+     "zhName": "小小邮差（孩子）",
+     "role": "player"
+    },
+    {
+     "id": "tangtang",
+     "name": "Tangtang",
+     "zhName": "糖糖",
+     "role": "companion_helper"
+    },
+    {
+     "id": "captain",
+     "name": "Captain",
+     "zhName": "船长",
+     "role": "helm_speech_prompt"
+    }
+   ]
+  },
+  "chapters": [
+   {
+    "id": "ch1-river-lights",
+    "order": 1,
+    "title": "Lights on the River",
+    "zhTitle": "点亮月光河",
+    "startersThemes": [
+     "At home",
+     "At the clothes shop",
+     "At the zoo"
+    ],
+    "previousHook": "Dusk falls and both river docks are dark after the wind.",
+    "worldChange": "Duck's House and Bear's Tower stay lit; a little boat sails through their light. A strap shows between the reeds on the way home.",
+    "unlocks": [
+     "moon-bridge",
+     "journal",
+     "ch2-windy-wardrobe"
+    ],
+    "episodes": [
+     {
+      "id": "ep1-1-lamps",
+      "order": 1,
+      "title": "First Post: River Lamps",
+      "zhTitle": "第一趟邮路：河岸的灯",
+      "status": "playable",
+      "questId": "voyage-1-lamps",
+      "mechanic": "listen_color_2choice_and_route",
+      "newVocab": [
+       "duck",
+       "bear",
+       "lamp",
+       "blue",
+       "red"
+      ],
+      "reviewVocab": [],
+      "letterExample": "A blue lamp, please.",
+      "replyPreview": "I can see your boat from my window!"
+     },
+     {
+      "id": "ep1-2-hats",
+      "order": 2,
+      "title": "Next Day: Warm Hats",
+      "zhTitle": "次日委托：保暖帽子",
+      "status": "playable",
+      "questId": "voyage-2-hats",
+      "mechanic": "cross_object_review",
+      "newVocab": [
+       "hat"
+      ],
+      "reviewVocab": [
+       "blue",
+       "red",
+       "duck",
+       "bear"
+      ],
+      "letterExample": "A red hat, please.",
+      "replyPreview": "My new hat is so warm. See you soon!"
+     }
+    ]
+   },
+   {
+    "id": "ch2-windy-wardrobe",
+    "order": 2,
+    "title": "The Windy Wardrobe",
+    "zhTitle": "风里的衣箱",
+    "startersThemes": [
+     "At the clothes shop",
+     "At the zoo"
+    ],
+    "previousHook": "The friend who received the hat meets the post boat wearing it and introduces Frog, who has lost his bag.",
+    "worldChange": "Bird receives the invitation. Once the bags, jackets and six festival clothing parcels arrive, Bird and Frog are ready to dance. Friends wave from upriver.",
+    "unlocks": [
+     "dock-frog",
+     "dock-bird",
+     "ch3-animal-docks"
+    ],
+    "episodes": [
+     {
+      "id": "ep2-1-bags-and-jackets",
+      "order": 1,
+      "title": "Bags and Jackets",
+      "zhTitle": "书包与外套",
+      "status": "playable",
+      "questId": "voyage-3-frog-bag",
+      "segments": [
+       {
+        "id": "frog-bag",
+        "status": "playable",
+        "questId": "voyage-3-frog-bag",
+        "endsAt": "bird-invitation"
+       },
+       {
+        "id": "bird-delivery",
+        "status": "playable",
+        "questId": "voyage-4-bird-invitation"
+       },
+       {
+        "id": "jackets",
+        "status": "playable",
+        "questId": "voyage-5-jackets",
+        "newVocab": [
+         "jacket",
+         "yellow",
+         "green"
+        ],
+        "reviewVocab": [
+         "bag",
+         "bird",
+         "frog"
+        ]
+       }
+      ],
+      "mechanic": "listen_color_plus_item",
+      "newVocab": [
+       "frog",
+       "bird",
+       "bag",
+       "jacket",
+       "yellow",
+       "green"
+      ],
+      "reviewVocab": [
+       "blue",
+       "red",
+       "hat"
+      ],
+      "letterExample": "My red bag!",
+      "replyPreview": "A birthday letter for Bird!"
+     },
+     {
+      "id": "ep2-2-festival-outfits",
+      "order": 2,
+      "title": "Shoes, Socks and Dresses",
+      "zhTitle": "鞋子、袜子与礼服",
+      "status": "playable",
+      "questId": "voyage-6-costumes",
+      "segments": [
+       {
+        "id": "costume-letters",
+        "status": "playable",
+        "questId": "voyage-6-costumes",
+        "newVocab": [
+         "dress",
+         "shirt",
+         "pink",
+         "purple"
+        ]
+       },
+       {
+        "id": "dance-letters",
+        "status": "playable",
+        "questId": "voyage-7-dance-shoes",
+        "newVocab": [
+         "shoe",
+         "sock",
+         "orange",
+         "brown"
+        ]
+       },
+       {
+        "id": "last-mailbag",
+        "status": "playable",
+        "questId": "voyage-8-festival-finale",
+        "newVocab": [
+         "skirt",
+         "glasses",
+         "black",
+         "white"
+        ]
+       }
+      ],
+      "mechanic": "listen_color_plus_item",
+      "newVocab": [
+       "shirt",
+       "shoe",
+       "sock",
+       "dress",
+       "skirt",
+       "glasses",
+       "pink",
+       "purple",
+       "orange",
+       "brown",
+       "black",
+       "white"
+      ],
+      "reviewVocab": [
+       "yellow",
+       "green",
+       "frog",
+       "bird"
+      ],
+      "letterExample": "A pink dress, please.",
+      "replyPreview": "Now we are ready for the festival!"
+     }
+    ]
+   },
+   {
+    "id": "ch3-animal-docks",
+    "order": 3,
+    "title": "Busy Animal Docks",
+    "zhTitle": "热闹的新码头",
+    "startersThemes": [
+     "At the zoo"
+    ],
+    "previousHook": "Word of the post boat spreads upriver; zoo-bank animals open new wooden docks.",
+    "worldChange": "Upriver bends open 3-4 active docks at once, making spoken destination choice essential.",
+    "unlocks": [
+     "upriver-map",
+     "ch4-picnic-baskets"
+    ],
+    "episodes": [
+     {
+      "id": "ep3-1-tall-and-small",
+      "order": 1,
+      "title": "New Neighbours Upriver",
+      "zhTitle": "上游的新邻居",
+      "status": "playable",
+      "questId": "voyage-9-docks",
+      "segments": [
+       {
+        "id": "voyage-9-docks",
+        "questId": "voyage-9-docks",
+        "status": "playable",
+        "title": "Busy Animal Docks"
+       },
+       {
+        "id": "voyage-10-docks",
+        "questId": "voyage-10-docks",
+        "status": "playable",
+        "title": "The costume show"
+       }
+      ],
+      "mechanic": "multi_dock_route_and_size",
+      "newVocab": [
+       "monkey",
+       "elephant",
+       "giraffe",
+       "dog",
+       "big",
+       "small",
+       "long",
+       "short",
+       "tail"
+      ],
+      "reviewVocab": [
+       "duck",
+       "bear",
+       "frog",
+       "bird"
+      ],
+      "letterExample": "A big bag for Elephant, please.",
+      "replyPreview": "Come visit our dock anytime!"
+     },
+     {
+      "id": "ep3-2-meadow-bank",
+      "order": 2,
+      "title": "Meadow Bank Post",
+      "zhTitle": "草地河岸的来信",
+      "status": "playable",
+      "questId": "voyage-11-docks",
+      "segments": [
+       {
+        "id": "voyage-11-docks",
+        "questId": "voyage-11-docks",
+        "status": "playable",
+        "title": "Meadow Bank"
+       },
+       {
+        "id": "voyage-12-docks",
+        "questId": "voyage-12-docks",
+        "status": "playable",
+        "title": "Across the river"
+       },
+       {
+        "id": "voyage-13-docks",
+        "questId": "voyage-13-docks",
+        "status": "playable",
+        "title": "The picnic boat"
+       }
+      ],
+      "mechanic": "multi_dock_route",
+      "newVocab": [
+       "cow",
+       "horse",
+       "sheep",
+       "goat",
+       "tiger",
+       "hippo",
+       "mouse",
+       "snake",
+       "crocodile",
+       "chicken"
+      ],
+      "reviewVocab": [
+       "monkey",
+       "elephant",
+       "giraffe",
+       "big",
+       "small"
+      ],
+      "letterExample": "A red hat for Horse, please.",
+      "replyPreview": "All our neighbours got their mail!"
+     }
+    ]
+   },
+   {
+    "id": "ch4-picnic-baskets",
+    "order": 4,
+    "title": "River Picnic Baskets",
+    "zhTitle": "河岸野餐篮",
+    "startersThemes": [
+     "My favourite food"
+    ],
+    "previousHook": "Everyone is hungry after building the new docks; Bear opens the river kitchen.",
+    "worldChange": "Picnic tables appear on each dock with the exact fruits and drinks delivered.",
+    "unlocks": [
+     "kitchen-dock",
+     "ch5-forest-school"
+    ],
+    "episodes": [
+     {
+      "id": "ep4-1-fruit-baskets",
+      "order": 1,
+      "title": "Counting Fruit",
+      "zhTitle": "数一数水果篮",
+      "status": "playable",
+      "questId": "voyage-14-fruit",
+      "mechanic": "listen_quantity_plus_food",
+      "newVocab": [
+       "apple",
+       "banana",
+       "orange",
+       "pear",
+       "one",
+       "two",
+       "three"
+      ],
+      "reviewVocab": [
+       "red",
+       "yellow",
+       "green",
+       "monkey",
+       "elephant"
+      ],
+      "letterExample": "Two apples, please.",
+      "replyPreview": "Yum! Sweet fruit by the river!"
+     },
+     {
+      "id": "ep4-2-lunch-boxes",
+      "order": 2,
+      "title": "Warm Lunch Express",
+      "zhTitle": "河岸午餐快递",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "listen_combo_order",
+      "newVocab": [
+       "cake",
+       "bread",
+       "milk",
+       "juice",
+       "water",
+       "egg",
+       "fish",
+       "rice",
+       "burger",
+       "mango",
+       "lemon",
+       "watermelon",
+       "four",
+       "five"
+      ],
+      "reviewVocab": [
+       "apple",
+       "banana",
+       "pear",
+       "bear",
+       "duck"
+      ],
+      "letterExample": "Bread and milk, please.",
+      "replyPreview": "Thank you for our lunch!"
+     }
+    ]
+   },
+   {
+    "id": "ch5-forest-school",
+    "order": 5,
+    "title": "Post for Forest School",
+    "zhTitle": "森林学校急件",
+    "startersThemes": [
+     "At school",
+     "At home"
+    ],
+    "previousHook": "Forest School needs stationery to draw festival posters, and misplaced home items need finding.",
+    "worldChange": "Hand-drawn festival posters hang at the school dock and bridges.",
+    "unlocks": [
+     "school-dock",
+     "ch6-sunny-beach"
+    ],
+    "episodes": [
+     {
+      "id": "ep5-1-school-supplies",
+      "order": 1,
+      "title": "Posters and Pencils",
+      "zhTitle": "海报与文具包",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "listen_color_plus_stationery",
+      "newVocab": [
+       "book",
+       "pen",
+       "pencil",
+       "ruler",
+       "rubber",
+       "crayon",
+       "paper",
+       "desk",
+       "board",
+       "computer",
+       "teacher"
+      ],
+      "reviewVocab": [
+       "blue",
+       "red",
+       "yellow",
+       "green",
+       "one",
+       "two",
+       "three"
+      ],
+      "letterExample": "A green ruler and a rubber, please.",
+      "replyPreview": "Our festival posters look wonderful!"
+     },
+     {
+      "id": "ep5-2-find-at-home",
+      "order": 2,
+      "title": "Where Is the Clock?",
+      "zhTitle": "找找屋里的小物件",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "listen_preposition_search",
+      "newVocab": [
+       "clock",
+       "box",
+       "mirror",
+       "phone",
+       "radio",
+       "flower",
+       "chair",
+       "table",
+       "in",
+       "on",
+       "under",
+       "next to"
+      ],
+      "reviewVocab": [
+       "lamp",
+       "book",
+       "bag"
+      ],
+      "letterExample": "The clock is under the table!",
+      "replyPreview": "You found my clock just in time!"
+     }
+    ]
+   },
+   {
+    "id": "ch6-sunny-beach",
+    "order": 6,
+    "title": "Down to Sunny Beach",
+    "zhTitle": "阳光下游海滩",
+    "startersThemes": [
+     "At the beach"
+    ],
+    "previousHook": "The river meets the sea! Friends on Sunny Beach need their instruments and kites brought to the festival.",
+    "worldChange": "The beach cove unlocks; music instruments arrive at the festival stage.",
+    "unlocks": [
+     "beach-cove",
+     "ch7-town-street"
+    ],
+    "episodes": [
+     {
+      "id": "ep6-1-beach-parcels",
+      "order": 1,
+      "title": "Kites and Guitars",
+      "zhTitle": "风筝与吉他",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "listen_item_beach",
+      "newVocab": [
+       "ball",
+       "kite",
+       "camera",
+       "guitar",
+       "piano",
+       "shell",
+       "sand",
+       "sea",
+       "sun"
+      ],
+      "reviewVocab": [
+       "blue",
+       "yellow",
+       "orange",
+       "boat"
+      ],
+      "letterExample": "A blue kite and a camera, please.",
+      "replyPreview": "See you on the music stage!"
+     },
+     {
+      "id": "ep6-2-action-delivery",
+      "order": 2,
+      "title": "Who Is Jumping?",
+      "zhTitle": "海滩上的小伙伴们",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "listen_action_recipient",
+      "newVocab": [
+       "swim",
+       "jump",
+       "run",
+       "walk",
+       "throw",
+       "catch",
+       "kick",
+       "sing",
+       "paint"
+      ],
+      "reviewVocab": [
+       "ball",
+       "kite",
+       "monkey",
+       "duck",
+       "frog"
+      ],
+      "letterExample": "Give the ball to the dog who is running!",
+      "replyPreview": "What a fun game on the sand!"
+     }
+    ]
+   },
+   {
+    "id": "ch7-town-street",
+    "order": 7,
+    "title": "Connecting the Street",
+    "zhTitle": "接通森林小镇",
+    "startersThemes": [
+     "My street"
+    ],
+    "previousHook": "Guests are arriving by road at the riverside town pier; parcels must reach the right vehicles and shops.",
+    "worldChange": "Town Pier connects buses and trains to Moonlight River; festival lanterns line the street.",
+    "unlocks": [
+     "town-pier",
+     "ch8-birthday-festival"
+    ],
+    "episodes": [
+     {
+      "id": "ep7-1-vehicles-pier",
+      "order": 1,
+      "title": "Parcels at Town Pier",
+      "zhTitle": "镇口码头的接驳",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "listen_vehicle_and_color",
+      "newVocab": [
+       "bus",
+       "car",
+       "bike",
+       "train",
+       "plane",
+       "lorry",
+       "motorbike",
+       "helicopter"
+      ],
+      "reviewVocab": [
+       "red",
+       "blue",
+       "yellow",
+       "green",
+       "big",
+       "small"
+      ],
+      "letterExample": "Take the box to the red bus, please.",
+      "replyPreview": "All aboard for the forest festival!"
+     },
+     {
+      "id": "ep7-2-street-errands",
+      "order": 2,
+      "title": "Morning to Evening",
+      "zhTitle": "从清晨到傍晚的街巷",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "listen_place_and_time",
+      "newVocab": [
+       "shop",
+       "park",
+       "house",
+       "tree",
+       "street",
+       "morning",
+       "afternoon",
+       "evening"
+      ],
+      "reviewVocab": [
+       "book",
+       "cake",
+       "flower",
+       "bus",
+       "bike"
+      ],
+      "letterExample": "Bring the cake from the shop in the afternoon.",
+      "replyPreview": "The street is glowing for tonight!"
+     }
+    ]
+   },
+   {
+    "id": "ch8-birthday-festival",
+    "order": 8,
+    "title": "Moonlight Birthday Festival",
+    "zhTitle": "星光生日庆典",
+    "startersThemes": [
+     "My friend's birthday",
+     "My body"
+    ],
+    "previousHook": "The full moon rises! Every dock is lit and friends gather on Moonlight Island for the big birthday party.",
+    "worldChange": "All river lights shimmer together, balloons float over the island, and the full story journal is complete.",
+    "unlocks": [
+     "festival-ending"
+    ],
+    "episodes": [
+     {
+      "id": "ep8-1-family-gifts",
+      "order": 1,
+      "title": "Birthday Gifts for Family",
+      "zhTitle": "给家人的生日礼物",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "listen_family_and_toy",
+      "newVocab": [
+       "balloon",
+       "robot",
+       "teddy",
+       "doll",
+       "toy",
+       "mum",
+       "dad",
+       "grandma",
+       "grandpa",
+       "sister",
+       "brother",
+       "baby",
+       "friend",
+       "happy"
+      ],
+      "reviewVocab": [
+       "cake",
+       "ball",
+       "book",
+       "red",
+       "blue",
+       "pink",
+       "yellow"
+      ],
+      "letterExample": "A blue balloon for Grandma, please.",
+      "replyPreview": "Happy birthday! Thank you, little postman!"
+     },
+     {
+      "id": "ep8-2-funny-guests",
+      "order": 2,
+      "title": "Guess the Funny Guest",
+      "zhTitle": "按外貌找奇幻来宾",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "listen_body_description_and_comprehensive_review",
+      "newVocab": [
+       "monster",
+       "alien",
+       "eye",
+       "ear",
+       "nose",
+       "mouth",
+       "hair",
+       "hand",
+       "arm",
+       "leg",
+       "foot",
+       "head"
+      ],
+      "reviewVocab": [
+       "one",
+       "two",
+       "three",
+       "big",
+       "small",
+       "long",
+       "short",
+       "green",
+       "purple"
+      ],
+      "letterExample": "Give the robot to the monster with three eyes!",
+      "replyPreview": "Best Moonlight Festival ever!"
+     }
+    ]
+   }
+  ]
+ },
  "vocab": {
   "totalWords": 482,
   "themes": [
@@ -3349,6 +4084,307 @@ window.MoonlightData = {
    "en-GB",
    "en-US"
   ],
-  "pending": []
+  "pending": [],
+  "keys": [
+   "duck-blue-lamp",
+   "duck-red-lamp",
+   "duck-blue-hat",
+   "duck-red-hat",
+   "duck-blue",
+   "duck-red",
+   "duck-thanks",
+   "bear-blue-lamp",
+   "bear-red-lamp",
+   "bear-blue-hat",
+   "bear-red-hat",
+   "bear-blue",
+   "bear-red",
+   "bear-thanks",
+   "where",
+   "duck",
+   "bear",
+   "guide-mail",
+   "guide-load",
+   "guide-route",
+   "guide-bridge",
+   "guide-shore",
+   "guide-under",
+   "guide-near",
+   "guide-deliver",
+   "guide-mismatch",
+   "guide-thanks",
+   "guide-complete",
+   "zh-invite",
+   "zh-mail",
+   "zh-load",
+   "zh-route",
+   "zh-bridge",
+   "zh-shore",
+   "zh-under",
+   "zh-deliver",
+   "zh-mismatch",
+   "zh-thanks",
+   "zh-complete",
+   "zh-blue-lamp",
+   "zh-red-lamp",
+   "zh-blue-hat",
+   "zh-red-hat",
+   "river-night",
+   "reed-peek",
+   "duck-intro-frog",
+   "bear-intro-frog",
+   "frog-red-bag",
+   "frog-blue-bag",
+   "cove-approach",
+   "cove-pickup",
+   "cove-return",
+   "zh-cove-approach",
+   "zh-cove-pickup",
+   "zh-cove-return",
+   "zh-red-bag",
+   "zh-blue-bag",
+   "bird-letter",
+   "bird-yellow-jacket",
+   "bird-green-jacket",
+   "bird-yellow-bag",
+   "bird-green-bag",
+   "frog-yellow-jacket",
+   "frog-green-jacket",
+   "frog-yellow-bag",
+   "frog-green-bag",
+   "zh-yellow-jacket",
+   "zh-green-jacket",
+   "zh-yellow-bag",
+   "zh-green-bag",
+   "bird",
+   "frog",
+   "bird-invited",
+   "bird-thanks",
+   "frog-thanks",
+   "combo-load",
+   "zh-combo-load",
+   "jackets-complete",
+   "zh-jackets-complete",
+   "bird-pink-dress",
+   "frog-pink-dress",
+   "zh-pink-dress",
+   "bird-pink-shirt",
+   "frog-pink-shirt",
+   "zh-pink-shirt",
+   "bird-purple-dress",
+   "frog-purple-dress",
+   "zh-purple-dress",
+   "bird-purple-shirt",
+   "frog-purple-shirt",
+   "zh-purple-shirt",
+   "costumes-mail",
+   "zh-costumes-mail",
+   "costumes-complete",
+   "zh-costumes-complete",
+   "bird-orange-shoe",
+   "frog-orange-shoe",
+   "zh-orange-shoe",
+   "bird-orange-sock",
+   "frog-orange-sock",
+   "zh-orange-sock",
+   "bird-brown-shoe",
+   "frog-brown-shoe",
+   "zh-brown-shoe",
+   "bird-brown-sock",
+   "frog-brown-sock",
+   "zh-brown-sock",
+   "dance-shoes-mail",
+   "zh-dance-shoes-mail",
+   "dance-shoes-complete",
+   "zh-dance-shoes-complete",
+   "bird-black-skirt",
+   "frog-black-skirt",
+   "zh-black-skirt",
+   "bird-black-glasses",
+   "frog-black-glasses",
+   "zh-black-glasses",
+   "bird-white-skirt",
+   "frog-white-skirt",
+   "zh-white-skirt",
+   "bird-white-glasses",
+   "frog-white-glasses",
+   "zh-white-glasses",
+   "festival-finale-mail",
+   "zh-festival-finale-mail",
+   "festival-finale-complete",
+   "zh-festival-finale-complete",
+   "dock-0-mail",
+   "zh-dock-0-mail",
+   "dock-0-done",
+   "zh-dock-0-done",
+   "dock-load",
+   "zh-dock-load",
+   "dock-monkey",
+   "dock-thanks",
+   "monkey-big-bag",
+   "zh-dock-big-bag",
+   "monkey-big-hat",
+   "zh-dock-big-hat",
+   "monkey-small-bag",
+   "zh-dock-small-bag",
+   "monkey-small-hat",
+   "zh-dock-small-hat",
+   "dock-elephant",
+   "elephant-big-bag",
+   "elephant-big-hat",
+   "elephant-small-bag",
+   "elephant-small-hat",
+   "dock-giraffe",
+   "giraffe-big-bag",
+   "giraffe-big-hat",
+   "giraffe-small-bag",
+   "giraffe-small-hat",
+   "dock-dog",
+   "dog-big-bag",
+   "dog-big-hat",
+   "dog-small-bag",
+   "dog-small-hat",
+   "dock-1-mail",
+   "zh-dock-1-mail",
+   "dock-1-done",
+   "zh-dock-1-done",
+   "monkey-long-tail",
+   "zh-dock-long-tail",
+   "monkey-long-sock",
+   "zh-dock-long-sock",
+   "monkey-short-tail",
+   "zh-dock-short-tail",
+   "monkey-short-sock",
+   "zh-dock-short-sock",
+   "elephant-long-tail",
+   "elephant-long-sock",
+   "elephant-short-tail",
+   "elephant-short-sock",
+   "giraffe-long-tail",
+   "giraffe-long-sock",
+   "giraffe-short-tail",
+   "giraffe-short-sock",
+   "dog-long-tail",
+   "dog-long-sock",
+   "dog-short-tail",
+   "dog-short-sock",
+   "dock-2-mail",
+   "zh-dock-2-mail",
+   "dock-2-done",
+   "zh-dock-2-done",
+   "dock-cow",
+   "cow-red-hat",
+   "zh-dock-red-hat",
+   "cow-red-bag",
+   "zh-dock-red-bag",
+   "cow-blue-hat",
+   "zh-dock-blue-hat",
+   "cow-blue-bag",
+   "zh-dock-blue-bag",
+   "dock-horse",
+   "horse-red-hat",
+   "horse-red-bag",
+   "horse-blue-hat",
+   "horse-blue-bag",
+   "dock-sheep",
+   "sheep-red-hat",
+   "sheep-red-bag",
+   "sheep-blue-hat",
+   "sheep-blue-bag",
+   "dock-goat",
+   "goat-red-hat",
+   "goat-red-bag",
+   "goat-blue-hat",
+   "goat-blue-bag",
+   "dock-3-mail",
+   "zh-dock-3-mail",
+   "dock-3-done",
+   "zh-dock-3-done",
+   "dock-tiger",
+   "tiger-big-hat",
+   "tiger-big-bag",
+   "tiger-small-hat",
+   "tiger-small-bag",
+   "dock-hippo",
+   "hippo-big-hat",
+   "hippo-big-bag",
+   "hippo-small-hat",
+   "hippo-small-bag",
+   "dock-mouse",
+   "mouse-big-hat",
+   "mouse-big-bag",
+   "mouse-small-hat",
+   "mouse-small-bag",
+   "dock-4-mail",
+   "zh-dock-4-mail",
+   "dock-4-done",
+   "zh-dock-4-done",
+   "dock-snake",
+   "snake-red-bag",
+   "snake-red-hat",
+   "snake-blue-bag",
+   "snake-blue-hat",
+   "dock-crocodile",
+   "crocodile-red-bag",
+   "crocodile-red-hat",
+   "crocodile-blue-bag",
+   "crocodile-blue-hat",
+   "dock-chicken",
+   "chicken-red-bag",
+   "chicken-red-hat",
+   "chicken-blue-bag",
+   "chicken-blue-hat",
+   "fruit-0-mail",
+   "zh-fruit-0-mail",
+   "fruit-0-done",
+   "zh-fruit-0-done",
+   "fruit-1-mail",
+   "zh-fruit-1-mail",
+   "fruit-1-done",
+   "zh-fruit-1-done",
+   "fruit-load",
+   "zh-fruit-load",
+   "fruit-thanks",
+   "monkey-one-apple",
+   "monkey-two-apple",
+   "monkey-one-banana",
+   "monkey-two-banana",
+   "elephant-one-apple",
+   "elephant-two-apple",
+   "elephant-one-banana",
+   "elephant-two-banana",
+   "giraffe-one-apple",
+   "giraffe-two-apple",
+   "giraffe-one-banana",
+   "giraffe-two-banana",
+   "dog-one-apple",
+   "dog-two-apple",
+   "dog-one-banana",
+   "dog-two-banana",
+   "cow-two-orange",
+   "cow-three-orange",
+   "cow-two-pear",
+   "cow-three-pear",
+   "horse-two-orange",
+   "horse-three-orange",
+   "horse-two-pear",
+   "horse-three-pear",
+   "sheep-two-orange",
+   "sheep-three-orange",
+   "sheep-two-pear",
+   "sheep-three-pear",
+   "goat-two-orange",
+   "goat-three-orange",
+   "goat-two-pear",
+   "goat-three-pear",
+   "zh-one-apple",
+   "zh-two-apple",
+   "zh-one-banana",
+   "zh-two-banana",
+   "zh-two-orange",
+   "zh-three-orange",
+   "zh-two-pear",
+   "zh-three-pear"
+  ]
  }
 };

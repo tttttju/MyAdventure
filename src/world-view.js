@@ -98,10 +98,51 @@ window.WorldView = (() => {
   const base = questData?.items?.[delivery.item]?.art || ('assets/art/' + delivery.item + '.webp');
   return {src: base, direct: delivery.item === 'invitation'};
  }
+ function mountAtmosphere(world){
+  const layer = document.createElement('div');
+  layer.className = 'atmosphere-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  // Soft drifting twilight fireflies
+  const specks = [[16,24,0],[34,18,1.2],[55,28,2.4],[72,20,.7],[86,32,1.9],[44,44,3.1]];
+  for(const [x,y,delay] of specks){
+   const dot = document.createElement('span');
+   dot.className = 'firefly';
+   dot.style.left = x + '%';
+   dot.style.top = y + '%';
+   dot.style.animationDelay = delay + 's';
+   layer.append(dot);
+  }
+  // Handmade felt bunting garland for Ch2 festival progress
+  const garland = document.createElement('div');
+  garland.className = 'festival-garland';
+  garland.hidden = true;
+  garland.innerHTML =
+   '<svg viewBox="0 0 800 90" preserveAspectRatio="none">' +
+    '<path d="M 30 10 Q 400 78 770 12" fill="none" stroke="#8a6238" stroke-width="2.5"/>' +
+    '<polygon points="110,27 132,33 116,52" fill="#e87461"/>' +
+    '<polygon points="195,43 218,47 202,67" fill="#f3c15b"/>' +
+    '<polygon points="285,53 308,55 294,76" fill="#5fb49c"/>' +
+    '<polygon points="385,56 410,56 398,79" fill="#d97aa6"/>' +
+    '<polygon points="485,53 508,51 499,73" fill="#6aa8d6"/>' +
+    '<polygon points="575,44 598,39 592,62" fill="#f3c15b"/>' +
+    '<polygon points="665,29 687,23 684,46" fill="#e87461"/>' +
+    '<circle cx="158" cy="39" r="5" fill="#ffe799"/>' +
+    '<circle cx="348" cy="56" r="5.5" fill="#ffe799"/>' +
+    '<circle cx="538" cy="49" r="5" fill="#ffe799"/>' +
+    '<circle cx="718" cy="21" r="4.5" fill="#ffe799"/>' +
+   '</svg>';
+  layer.append(garland);
+  world.querySelector('.scene-art').after(layer);
+  return {
+   setGarland(show){ garland.hidden = !show; }
+  };
+ }
+
  function mount(world, residents, questData){
   const anchor = world.querySelector('.place.home');
   const places = [];
   const syncNight = mountNight(world);
+  const atmosphere = mountAtmosphere(world);
   for(const r of Object.values(residents)){
    const button = document.createElement('button');
    button.className = 'place resident-place ' + r.id;
@@ -129,9 +170,12 @@ window.WorldView = (() => {
   return (state, activeResidents, availableFn) => {
    syncNight(Boolean(GameState.activeQuest(state, questData).lightsHouses), state.lit);
    const deliveries = (state.memories || []).filter(e => e.type === 'delivery');
+   const festivalQuests = new Set(['voyage-5-jackets','voyage-6-costumes','voyage-7-dance-shoes','voyage-8-festival-finale']);
    const festivalDone = (state.completedQuests || []).includes('voyage-8-festival-finale');
+   const hasFestivalDelivery = deliveries.some(d => festivalQuests.has(d.questId));
    const region = GameState.activeQuest(state, questData).region;
    world.classList.toggle('festival-ready', festivalDone && !region);
+   atmosphere.setGarland(!region && (festivalDone || hasFestivalDelivery));
    for(const item of places){
     const {id, button, trophies} = item;
     const lit = state.lit.includes(id);
@@ -142,6 +186,7 @@ window.WorldView = (() => {
     const waiting = ['mail','route'].includes(state.phase) && activeResidents.includes(id) && (!availableFn || availableFn(id));
     button.classList.toggle('waiting', waiting);
     const mine = deliveries.filter(d => d.person === id && d.item !== 'lamp').slice(-3);
+    button.classList.toggle('has-delivery', mine.length > 0);
     const key = mine.map(d => (d.color || '') + '-' + d.item).join('|');
     if(key !== item.lastKey){
      item.lastKey = key;
@@ -168,5 +213,72 @@ window.WorldView = (() => {
    container.append(button);
   }
  }
- return {mount, dock};
+ function sailVessel(vessel, toX, toY){
+  if(!vessel) return;
+  const fromX = parseFloat(vessel.dataset.vx);
+  const fromY = parseFloat(vessel.dataset.vy);
+  vessel.dataset.vx = String(toX);
+  vessel.dataset.vy = String(toY);
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+  const moved = Number.isFinite(fromX) && Number.isFinite(fromY) && (Math.abs(fromX - toX) > 1 || Math.abs(fromY - toY) > 1);
+  vessel.style.left = toX + '%';
+  vessel.style.top = toY + '%';
+  if(!moved || reduced) return;
+  // Pull control point toward river channel centerline so the boat follows the water arc.
+  const midX = (fromX + toX) / 2;
+  const riverCenterY = 66;
+  const midY = Math.max(46, Math.min(82, (fromY + toY) / 2 + (riverCenterY - (fromY + toY) / 2) * 0.55));
+  const facing = toX < fromX ? -1 : 1;
+  vessel.classList.add('sailing');
+  for(const anim of vessel.getAnimations()){
+   if(anim.id === 'sail-arc') anim.cancel();
+  }
+  const steps = 10;
+  const frames = [];
+  for(let i = 0; i <= steps; i++){
+   const t = i / steps;
+   const inv = 1 - t;
+   const x = inv * inv * fromX + 2 * inv * t * midX + t * t * toX;
+   const y = inv * inv * fromY + 2 * inv * t * midY + t * t * toY;
+   const bob = Math.sin(t * Math.PI * 3) * 2.5;
+   const tilt = Math.sin(t * Math.PI) * 3.5 * facing;
+   frames.push({
+    left: x.toFixed(2) + '%',
+    top: y.toFixed(2) + '%',
+    transform: 'translate(-50%, calc(-75% + ' + bob.toFixed(1) + 'px)) rotate(' + tilt.toFixed(1) + 'deg)'
+   });
+  }
+  const anim = vessel.animate(frames, {id: 'sail-arc', duration: 920, easing: 'ease-in-out'});
+  anim.onfinish = anim.oncancel = () => vessel.classList.remove('sailing');
+ }
+
+ function celebrate(world, person, text = 'Thank you!'){
+  if(!world || !person) return;
+  const anchor = world.querySelector('.place[data-place="' + person + '"]');
+  if(!anchor) return;
+  world.querySelectorAll('.delivery-toast, .spark-burst').forEach(n => n.remove());
+  const toast = document.createElement('div');
+  toast.className = 'delivery-toast';
+  toast.setAttribute('aria-hidden', 'true');
+  toast.textContent = text;
+  anchor.append(toast);
+  setTimeout(() => toast.remove(), 2500);
+  if(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
+  const burst = document.createElement('div');
+  burst.className = 'spark-burst';
+  burst.setAttribute('aria-hidden', 'true');
+  const angles = [0, 45, 90, 135, 180, 225, 270, 315];
+  for(const deg of angles){
+   const spark = document.createElement('span');
+   spark.textContent = deg % 90 === 0 ? '✦' : '•';
+   const rad = deg * Math.PI / 180;
+   spark.style.setProperty('--dx', Math.round(Math.cos(rad) * 36) + 'px');
+   spark.style.setProperty('--dy', Math.round(Math.sin(rad) * 30 - 10) + 'px');
+   burst.append(spark);
+  }
+  anchor.append(burst);
+  setTimeout(() => burst.remove(), 1100);
+ }
+
+ return {mount, dock, sailVessel, celebrate};
 })();

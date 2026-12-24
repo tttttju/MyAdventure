@@ -648,12 +648,38 @@ button .emoji {
   }
 }
 
-@media (max-width: 420px) {
-  #journal .tool-label {
+@media (max-width: 520px) {
+  nav .tool-label {
     display: none;
   }
   header {
     gap: 4px;
+  }
+  nav {
+    gap: 5px;
+  }
+  nav button {
+    padding: 8px 9px;
+  }
+}
+@media (max-width: 360px) {
+  nav {
+    gap: 3px;
+  }
+  nav button {
+    padding: 6px 7px;
+    min-height: 36px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .crest {
+    width: 34px;
+    height: 34px;
+  }
+  h1 {
+    font-size: 16px;
+    letter-spacing: 1px;
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {
@@ -1923,4 +1949,668 @@ dialog:has(.start-trip) #dialogBody p.invite-preview {
 .introduction .prompt-peek:focus-visible {
   outline: 2px solid #8a6a32;
   outline-offset: 2px;
+}
+
+/* ============================================================
+   Phase 1 Living World: Atmosphere, River Map, Sound Wordbook
+   ============================================================ */
+
+/* Drifting twilight fireflies & Ch2 festival garland */
+.atmosphere-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.firefly {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8cc 0%, #ffd26a 55%, transparent 100%);
+  box-shadow: 0 0 10px 3px rgba(255, 214, 108, 0.55);
+  opacity: 0.25;
+  animation: fireflyDrift 6.5s ease-in-out infinite;
+}
+@keyframes fireflyDrift {
+  0%, 100% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0.2;
+  }
+  40% {
+    transform: translate(12px, -14px) scale(1.2);
+    opacity: 0.9;
+  }
+  75% {
+    transform: translate(-8px, -6px) scale(0.95);
+    opacity: 0.5;
+  }
+}
+.festival-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22%;
+  opacity: 0.92;
+  filter: drop-shadow(0 3px 4px rgba(17, 36, 30, 0.42));
+}
+.festival-garland svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Curved river sailing wake & upriver dock world payoffs */
+.vessel.sailing::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 82%;
+  height: 18%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 2px solid rgba(255, 244, 198, 0.55);
+  box-shadow: 0 2px 8px rgba(255, 240, 186, 0.35);
+  animation: wakeRipple 0.7s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes wakeRipple {
+  0% {
+    transform: translateX(-50%) scale(0.75);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(-50%) scale(1.45);
+    opacity: 0;
+  }
+}
+.upriver .resident-place.has-delivery {
+  box-shadow:
+    inset 0 1px #fff5d6,
+    0 3px #815632,
+    0 0 18px 4px rgba(255, 214, 118, 0.52);
+}
+.upriver .resident-place.has-delivery .dock-trophies {
+  background: rgba(255, 247, 224, 0.94);
+  border: 2px solid #cfa365;
+  border-radius: 999px;
+  padding: 2px 6px;
+  box-shadow: 0 3px 6px rgba(22, 42, 34, 0.38);
+}
+.upriver .resident-place.has-delivery .trophy-art {
+  width: 26px;
+  height: 26px;
+}
+
+/* Warm delivery toast & golden star burst */
+.delivery-toast {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff9e6;
+  color: #20483d;
+  border: 2px solid #d4a65e;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(23, 48, 38, 0.35);
+  animation: toastFloat 2.4s ease-out forwards;
+  pointer-events: none;
+  z-index: 8;
+}
+@keyframes toastFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.86);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -6px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -14px);
+  }
+}
+.spark-burst {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  pointer-events: none;
+  z-index: 9;
+}
+.spark-burst span {
+  position: absolute;
+  color: #ffd46a;
+  font-size: 15px;
+  text-shadow: 0 0 8px rgba(255, 200, 74, 0.9);
+  animation: sparkFly 0.95s ease-out forwards;
+}
+@keyframes sparkFly {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* 8-Chapter Moonlight River Journey Map */
+.river-map-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 76dvh;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.rm-hero {
+  background: linear-gradient(135deg, #173e36, #245a4f);
+  color: #fff5d8;
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 2px solid #c9a466;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rm-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rm-hero-top strong {
+  display: block;
+  font-size: 16px;
+}
+.rm-hero-top small {
+  display: block;
+  font-size: 12px;
+  color: #e6d7ad;
+  margin-top: 2px;
+}
+.rm-moon-badge {
+  background: rgba(255, 232, 162, 0.18);
+  border: 1px solid #f0cb7e;
+  color: #ffe8a3;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.rm-progress-track {
+  height: 10px;
+  background: rgba(12, 32, 28, 0.55);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.rm-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f0b857, #ffe599);
+  border-radius: 999px;
+}
+.rm-return-btn {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.rm-river-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.rm-chapter {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid #cfba90;
+  background: #fff9e9;
+  color: #263f34;
+  text-align: left;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.rm-chapter.rm-completed {
+  background: linear-gradient(135deg, #fffdf4, #f7e9c6);
+  border-color: #d6a958;
+}
+.rm-chapter.rm-active {
+  background: linear-gradient(135deg, #fff8de, #f3dca2);
+  border-color: #c8892b;
+  box-shadow: 0 0 0 2px rgba(234, 179, 85, 0.35);
+}
+.rm-chapter.rm-locked,
+.rm-chapter.rm-planned {
+  background: #f2ece0;
+  border-style: dashed;
+  border-color: #bfb5a1;
+  color: #5e665c;
+}
+.rm-chapter.selected {
+  outline: 3px solid #23594a;
+  outline-offset: 1px;
+}
+.rm-num {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #7d6844;
+}
+.rm-emblem {
+  font-size: 24px;
+  line-height: 1;
+}
+.rm-meta {
+  min-width: 0;
+}
+.rm-meta strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.rm-meta em {
+  display: block;
+  font-style: normal;
+  font-size: 11px;
+  color: #6a6756;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rm-state {
+  grid-column: 1 / -1;
+  justify-self: start;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.rm-state.done {
+  background: #dff0e2;
+  color: #1f5c3a;
+}
+.rm-state.active {
+  background: #ffe3a8;
+  color: #784210;
+}
+.rm-state.locked,
+.rm-state.planned {
+  background: #e5dfd1;
+  color: #635c4e;
+}
+.rm-boat-pin {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #d49b3b;
+  background: #fff5d6;
+  object-fit: contain;
+}
+.rm-detail {
+  background: #fffdf5;
+  border: 2px solid #d5c095;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.rm-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.rm-detail-head h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #1d443a;
+}
+.rm-detail-head small {
+  color: #75684d;
+  font-size: 12px;
+  font-weight: 700;
+}
+.rm-themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.rm-themes span {
+  font-size: 11px;
+  font-weight: 700;
+  background: #efe5cc;
+  color: #465445;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.rm-teaser {
+  font-size: 13px;
+  color: #5a6354;
+  line-height: 1.6;
+}
+.rm-voyages {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.rm-voyage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #cfba90;
+  background: #fff7e2;
+  color: #20453a;
+  text-align: left;
+}
+.rm-voyage.is-current {
+  border-color: #c8892b;
+  background: #ffefc7;
+}
+.rm-voyage-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.rm-stamp-chip {
+  font-size: 11px;
+  font-weight: 800;
+  color: #8a4c1d;
+  background: #fde5b4;
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+.rm-voyage-tag {
+  font-size: 12px;
+  font-weight: 800;
+  color: #2b6251;
+  white-space: nowrap;
+}
+
+/* Journal Tabs & Starters Sound Sticker Wordbook */
+.journal-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.journal-tab {
+  flex: 1 1 140px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 2px solid #cbb78c;
+  background: #f8eed6;
+  color: #3d5245;
+  font-weight: 800;
+  font-size: 13px;
+}
+.journal-tab.active {
+  background: #1d4a3f;
+  border-color: #1d4a3f;
+  color: #fff5d8;
+}
+.wb-banner {
+  background: linear-gradient(135deg, #fff8e2, #f5e4bc);
+  border: 1.5px solid #d5b67a;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.wb-banner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wb-banner strong {
+  display: block;
+  font-size: 14px;
+  color: #1d443a;
+}
+.wb-banner small {
+  display: block;
+  font-size: 12px;
+  color: #5b6352;
+  margin-top: 2px;
+}
+.wb-pct {
+  background: #1d4a3f;
+  color: #ffe69f;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.wb-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.wb-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbb78c;
+  background: #fffaf0;
+  color: #46584b;
+  font-size: 12px;
+  font-weight: 700;
+}
+.wb-pill.active {
+  background: #275e4e;
+  border-color: #275e4e;
+  color: #fff5d9;
+}
+.wb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+  max-height: 46dvh;
+  overflow-y: auto;
+  padding: 2px;
+}
+.wb-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px 8px;
+  border-radius: 12px;
+  border: 2px solid #d6bf92;
+  background: #fffdf5;
+  color: #20453a;
+  text-align: center;
+}
+.wb-card.wb-mastered {
+  border-color: #d69c38;
+  background: linear-gradient(180deg, #fffdf4, #fcecc5);
+}
+.wb-card.wb-learned {
+  border-color: #6ea88b;
+}
+.wb-card.wb-locked {
+  background: #f0eadc;
+  border-style: dashed;
+  border-color: #c2b8a3;
+  color: #7c7565;
+  opacity: 0.78;
+}
+.wb-card.wb-locked .wb-art {
+  filter: brightness(0) opacity(0.24);
+}
+.wb-art {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.wb-card strong {
+  font-size: 13px;
+  line-height: 1.2;
+}
+.wb-card small {
+  font-size: 11px;
+  color: #656e5c;
+}
+.wb-tier {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #c78622;
+}
+.wb-swatch {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(32, 69, 58, 0.35);
+}
+.wb-bounce {
+  animation: wbPop 0.32s ease-out;
+}
+@keyframes wbPop {
+  45% {
+    transform: scale(1.08);
+  }
+}
+.wb-empty {
+  text-align: center;
+  color: #6b6a58;
+  padding: 18px 8px;
+  font-size: 13px;
+}
+.wb-upcoming {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f5eedc;
+  font-size: 12px;
+  color: #5b6252;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.wb-upcoming span {
+  background: #fff9ec;
+  border: 1px dashed #c8b68e;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+@media (max-width: 560px) {
+  .rm-river-grid {
+    grid-template-columns: 1fr;
+  }
+  .rm-voyage {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .wb-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  header {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .brand {
+    min-width: 0;
+    gap: 7px;
+  }
+  nav {
+    flex: none;
+    gap: 4px;
+  }
+  nav .tool-label {
+    display: none;
+  }
+  nav button {
+    padding: 7px 8px;
+    min-height: 36px;
+  }
+}
+@media (max-width: 390px) {
+  header {
+    padding: 5px 6px;
+    gap: 4px;
+  }
+  .crest {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+  }
+  .crest svg {
+    width: 18px;
+  }
+  h1 {
+    font-size: 14px;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+  .brand small {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+  nav {
+    gap: 3px;
+  }
+  nav button {
+    padding: 6px 7px;
+    min-height: 34px;
+  }
+  nav button i svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .firefly,
+  .vessel.sailing::after,
+  .spark-burst,
+  .wb-bounce {
+    animation: none !important;
+  }
+  .firefly,
+  .spark-burst {
+    display: none;
+  }
+  .delivery-toast {
+    animation: none;
+  }
 }
