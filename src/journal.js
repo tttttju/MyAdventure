@@ -25,10 +25,10 @@ window.JournalView = (() => {
    if(q.stamp && state.completedQuests.includes(q.id)) stamps.push({icon:'★', label:q.stamp, voice:q.voices.complete});
   }
   if(state.stamp) stamps.push({icon: '✦', label: 'Moon Bridge', voice: 'guide-under'});
-  if(state.strapSeen) stamps.push({icon: '🌙', label: 'Reed Strap', voice: 'reed-peek'});
-  if(state.invitationOpened) stamps.push({icon: '🎂', label: 'Bird’s Birthday Card', voice: 'bird-letter'});
+  if(state.strapSeen) stamps.push({icon: '☾', label: 'Reed Strap', voice: 'reed-peek'});
+  if(state.invitationOpened) stamps.push({icon: '✦', label: 'Bird’s Birthday Card', voice: 'bird-letter'});
 
-  show('Stamp Album & Letters', '');
+  show('Stamp Album · 邮差手帐', '');
   const body = ctx.dialogBody;
   body.classList.add('journal-body');
 
@@ -43,15 +43,26 @@ window.JournalView = (() => {
    pane.replaceChildren();
    const summary = document.createElement('div');
    summary.className = 'journal-summary';
-   summary.innerHTML = '<span>✉ ' + replies.length + ' ' + (replies.length === 1 ? 'letter' : 'letters') + '</span>' +
-    '<span>✦ ' + (replies.length + stamps.length) + ' stamps</span>';
+   summary.innerHTML =
+    '<span class="js-metric"><b>' + replies.length + '</b> ' + (replies.length === 1 ? 'postcard' : 'postcards') + '</span>' +
+    '<span class="js-divider" aria-hidden="true">·</span>' +
+    '<span class="js-metric"><b>' + (replies.length + stamps.length) + '</b> wax stamps</span>';
    pane.append(summary);
 
    if(!replies.length && !stamps.length){
     const empty = document.createElement('div');
     empty.className = 'journal-empty';
-    empty.innerHTML = '<div class="stamp-ghost">✉</div><div class="stamp-ghost">✦</div><div class="stamp-ghost">🌙</div>' +
-     '<p>Your first postcard &amp; stamp will glow here!</p>';
+    empty.innerHTML =
+     '<div class="empty-envelope" aria-hidden="true">' +
+      '<svg viewBox="0 0 120 82" fill="none">' +
+       '<rect x="6" y="10" width="108" height="64" rx="7" fill="#fffaf0" stroke="#c3a46e" stroke-width="2"/>' +
+       '<path d="M10 14 L60 48 L110 14" stroke="#c3a46e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+       '<circle cx="60" cy="46" r="11" fill="#9a4530"/>' +
+       '<text x="60" y="51" text-anchor="middle" fill="#ffe7a8" font-size="13" font-family="Georgia,serif">☾</text>' +
+      '</svg>' +
+     '</div>' +
+     '<p class="empty-title">Your first postcard &amp; wax stamp will glow here</p>' +
+     '<p class="empty-zh" lang="zh-CN">每送出一份包裹，朋友的回信与邮戳就会收藏进这本手帐里。</p>';
     pane.append(empty);
     return;
    }
@@ -86,7 +97,7 @@ window.JournalView = (() => {
     const edgeColor = r.color && r.color !== 'white' && colorPigment ? colorPigment(r.color) : '';
     const stampStyle = edgeColor ? ' style="--stamp-edge:' + edgeColor + '"' : '';
     card.innerHTML =
-     '<img class="postcard-face" src="' + residentArt + '" alt="">' +
+     '<span class="postcard-portrait"><img class="postcard-face" src="' + residentArt + '" alt=""></span>' +
      '<div class="postcard-copy"><strong>' + residentName(r.person) + '</strong><span>' + text + '</span></div>' +
      '<span class="postcard-stamp"' + stampStyle + '><img class="cargo-art ' + (art.direct ? 'direct' : (r.color || '')) + '" src="' + art.src + '" alt=""></span>';
     card.onclick = () => {
@@ -101,8 +112,8 @@ window.JournalView = (() => {
   function paintTabs(){
    tabs.replaceChildren();
    const defs = [
-    {id: 'letters', label: '✉ Letters · 信件与邮票'},
-    ...(window.WordbookView && ctx.startersVocab && ctx.assessment ? [{id: 'words', label: '★ Word Book · 有声词典'}] : [])
+    {id: 'letters', label: 'Letters & Stamps · 信件与邮票'},
+    ...(window.WordbookView && ctx.startersVocab && ctx.assessment ? [{id: 'words', label: 'Sticker Word Book · 有声词典'}] : [])
    ];
    for(const def of defs){
     const btn = document.createElement('button');

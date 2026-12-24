@@ -3,12 +3,12 @@ window.WorldView = (() => {
  // Positions use the two map illustrations, scaled with the same stretch as .scene-art.
  const nightMaps = {
   landscape: {
-   size: [800, 400], post: [162, 242],
+   size: [800, 400], post: [162, 242], moonbeam: [525, 255, 86, 118],
    duck: {windows: [[355,146,4,7],[370,146,6,8],[412,141,7,8],[438,146,4,8]], shore: [403,187], water: [395,229,48]},
    bear: {windows: [[684,81,4,7],[670,102,2,7],[684,124,4,7]], shore: [680,157], water: [673,217,29]}
   },
   portrait: {
-   size: [400, 600], post: [86,382],
+   size: [400, 600], post: [86,382], moonbeam: [215, 390, 68, 130],
    duck: {windows: [[134,198,5,8],[168,198,5,6],[194,197,4,8]], shore: [166,237], water: [166,286,40]},
    bear: {windows: [[351,133,15,9],[358,172,4,7],[358,199,4,7]], shore: [330,250], water: [287,337,29]}
   }
@@ -32,16 +32,37 @@ window.WorldView = (() => {
    ctx.fillRect(-1,-1,2,2);
    ctx.restore();
   }
-  ctx.fillStyle = '#10204d99';
-  ctx.fillRect(0,0,width,height);
-  glow(...map.post,29,33,'#ffb438ba');
-  glow(...map.post,7,11,'#fff6ac');
+  // Layered Miyazaki twilight veil: deeper starry indigo above, translucent misty teal over water.
+  const sky = ctx.createLinearGradient(0, 0, 0, height);
+  sky.addColorStop(0, 'rgba(13, 27, 62, 0.68)');
+  sky.addColorStop(0.45, 'rgba(15, 34, 66, 0.54)');
+  sky.addColorStop(1, 'rgba(12, 31, 52, 0.58)');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, width, height);
+
+  // Soft golden twilight horizon kiss & gentle silver moonbeam resting on the water.
+  glow(width * 0.42, height * 0.14, width * 0.36, height * 0.18, 'rgba(242, 186, 128, 0.14)');
+  const [mx, my, mw, mh] = map.moonbeam;
+  glow(mx, my, mw, mh, 'rgba(196, 224, 246, 0.16)');
+  for(let i = 0; i < 16; i++){
+   const sy = my - mh * 0.45 + i * (mh * 0.065);
+   const sx = mx + Math.sin(i * 2.7) * mw * 0.24;
+   const sw = 12 + 10 * Math.cos(i * 1.9);
+   ctx.fillStyle = i % 3 === 0 ? 'rgba(232, 244, 255, 0.26)' : 'rgba(194, 222, 242, 0.14)';
+   ctx.fillRect(sx - sw / 2, sy, sw, 1.1);
+  }
+
+  // Warm welcoming amber porch lantern at the Post Office.
+  glow(...map.post, 46, 48, 'rgba(255, 186, 72, 0.42)');
+  glow(...map.post, 22, 26, 'rgba(255, 198, 92, 0.72)');
+  glow(...map.post, 7, 11, '#fff8c4');
+
   for(const id of ['duck','bear']){
    const on = lit.includes(id);
    const {windows,shore,water} = map[id];
    for(const [x,y,w,h] of windows){
-    glow(x,y,w*4,h*3,on ? '#ffab23cc' : '#122138bb');
-    ctx.fillStyle = on ? '#fff2a5' : '#182943';
+    glow(x,y,w*5.2,h*4,on ? 'rgba(255, 180, 56, 0.72)' : 'rgba(16, 30, 54, 0.72)');
+    ctx.fillStyle = on ? '#fff3b0' : '#182943';
     ctx.beginPath();
     ctx.roundRect(x-w,y-h,w*2,h*2,[w,w,1,1]);
     ctx.fill();
@@ -50,13 +71,13 @@ window.WorldView = (() => {
     ctx.fillRect(x-w,y,w*2,1);
    }
    if(!on) continue;
-   glow(...shore,55,19,'#ffb64866');
+   glow(...shore, 68, 24, 'rgba(255, 190, 82, 0.46)');
    const [x,y,r] = water;
-   glow(x,y,r,40,'#ffa12f73');
-   for(let i=0;i<26;i++){
-    const spread = Math.sin(i*7)*r*.45;
-    ctx.fillStyle = i%3 ? '#ffba4f80' : '#fff4b8cc';
-    ctx.fillRect(x+spread-5,y-24+i*2,8+6*Math.cos(i*3),1);
+   glow(x, y, r * 1.15, 46, 'rgba(255, 172, 58, 0.46)');
+   for(let i = 0; i < 28; i++){
+    const spread = Math.sin(i * 7) * r * 0.46;
+    ctx.fillStyle = i % 3 ? 'rgba(255, 194, 92, 0.56)' : 'rgba(255, 246, 194, 0.84)';
+    ctx.fillRect(x + spread - 6, y - 26 + i * 2, 9 + 7 * Math.cos(i * 3), 1.15);
    }
   }
  }
@@ -78,6 +99,7 @@ window.WorldView = (() => {
   portrait.addEventListener('change', draw);
   return (night, lit) => {
    canvas.hidden = !night;
+   world.classList.toggle('is-night', Boolean(night));
    lights = lit;
    draw();
   };
@@ -102,34 +124,61 @@ window.WorldView = (() => {
   const layer = document.createElement('div');
   layer.className = 'atmosphere-layer';
   layer.setAttribute('aria-hidden', 'true');
-  // Soft drifting twilight fireflies
-  const specks = [[16,24,0],[34,18,1.2],[55,28,2.4],[72,20,.7],[86,32,1.9],[44,44,3.1]];
-  for(const [x,y,delay] of specks){
+
+  // Subtle drifting valley mist across distant hills
+  const mist = document.createElement('div');
+  mist.className = 'valley-mist';
+  layer.append(mist);
+
+  // Soft twinkling water glints along the moonlight river surface
+  const glints = [
+   [33, 66, 38, 0.2], [49, 73, 52, 1.4], [61, 61, 34, 2.3],
+   [74, 71, 46, 0.9], [42, 84, 42, 2.8], [58, 82, 36, 1.9]
+  ];
+  for(const [x, y, w, delay] of glints){
+   const glint = document.createElement('span');
+   glint.className = 'water-glint';
+   glint.style.left = x + '%';
+   glint.style.top = y + '%';
+   glint.style.width = w + 'px';
+   glint.style.animationDelay = delay + 's';
+   layer.append(glint);
+  }
+
+  // Layered depth-of-field warm fireflies
+  const specks = [
+   [14, 24, 0, 'sm'], [28, 34, 1.5, 'bokeh'], [37, 19, 0.9, 'sm'],
+   [52, 26, 2.4, 'md'], [66, 21, 0.6, 'bokeh'], [79, 28, 1.8, 'sm'],
+   [88, 36, 2.9, 'md'], [45, 45, 3.2, 'sm'], [22, 46, 2.1, 'sm']
+  ];
+  for(const [x, y, delay, size] of specks){
    const dot = document.createElement('span');
-   dot.className = 'firefly';
+   dot.className = 'firefly firefly-' + size;
    dot.style.left = x + '%';
    dot.style.top = y + '%';
    dot.style.animationDelay = delay + 's';
    layer.append(dot);
   }
-  // Handmade felt bunting garland for Ch2 festival progress
+
+  // Handmade wool-felt bunting garland & warm fairy lights for Ch2 festival progress
   const garland = document.createElement('div');
   garland.className = 'festival-garland';
   garland.hidden = true;
   garland.innerHTML =
-   '<svg viewBox="0 0 800 90" preserveAspectRatio="none">' +
-    '<path d="M 30 10 Q 400 78 770 12" fill="none" stroke="#8a6238" stroke-width="2.5"/>' +
-    '<polygon points="110,27 132,33 116,52" fill="#e87461"/>' +
-    '<polygon points="195,43 218,47 202,67" fill="#f3c15b"/>' +
-    '<polygon points="285,53 308,55 294,76" fill="#5fb49c"/>' +
-    '<polygon points="385,56 410,56 398,79" fill="#d97aa6"/>' +
-    '<polygon points="485,53 508,51 499,73" fill="#6aa8d6"/>' +
-    '<polygon points="575,44 598,39 592,62" fill="#f3c15b"/>' +
-    '<polygon points="665,29 687,23 684,46" fill="#e87461"/>' +
-    '<circle cx="158" cy="39" r="5" fill="#ffe799"/>' +
-    '<circle cx="348" cy="56" r="5.5" fill="#ffe799"/>' +
-    '<circle cx="538" cy="49" r="5" fill="#ffe799"/>' +
-    '<circle cx="718" cy="21" r="4.5" fill="#ffe799"/>' +
+   '<svg viewBox="0 0 800 96" preserveAspectRatio="none">' +
+    '<defs><radialGradient id="bulbGlow"><stop offset="0%" stop-color="#fff8cc"/><stop offset="55%" stop-color="#ffd26a" stop-opacity="0.85"/><stop offset="100%" stop-color="#ffb845" stop-opacity="0"/></radialGradient></defs>' +
+    '<path d="M 18 14 Q 400 84 782 14" fill="none" stroke="#7d5833" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<polygon points="105,29 128,35 112,55" fill="#d96b59"/>' +
+    '<polygon points="190,44 214,49 198,69" fill="#ebb954"/>' +
+    '<polygon points="282,55 306,57 292,78" fill="#5aa891"/>' +
+    '<polygon points="384,59 409,59 396,82" fill="#cf769d"/>' +
+    '<polygon points="486,55 510,53 500,75" fill="#689ec9"/>' +
+    '<polygon points="578,45 602,40 595,63" fill="#ebb954"/>' +
+    '<polygon points="668,30 691,24 687,47" fill="#d96b59"/>' +
+    '<circle cx="156" cy="40" r="11" fill="url(#bulbGlow)"/><circle cx="156" cy="40" r="4" fill="#fff6c8"/>' +
+    '<circle cx="348" cy="58" r="12" fill="url(#bulbGlow)"/><circle cx="348" cy="58" r="4.5" fill="#fff6c8"/>' +
+    '<circle cx="540" cy="50" r="11" fill="url(#bulbGlow)"/><circle cx="540" cy="50" r="4" fill="#fff6c8"/>' +
+    '<circle cx="722" cy="23" r="10" fill="url(#bulbGlow)"/><circle cx="722" cy="23" r="3.8" fill="#fff6c8"/>' +
    '</svg>';
   layer.append(garland);
   world.querySelector('.scene-art').after(layer);

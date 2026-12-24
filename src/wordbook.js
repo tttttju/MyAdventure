@@ -91,7 +91,6 @@
    if(!raw?.inStarters) return;
    const word = String(raw.vocabWord || id).toLowerCase();
    const prev = byWord.get(word);
-   // Prefer concrete items/residents over duplicate color names (e.g. orange fruit vs orange colour).
    if(prev && prev.kind !== 'color') return;
    const themes = wordThemes(word, startersVocab);
    const primaryTheme = themes[0] || 'At home';
@@ -151,9 +150,9 @@
    const pct = catalog.activeTotal ? Math.round((catalog.collectedCount / catalog.activeTotal) * 100) : 0;
    banner.innerHTML =
     '<div class="wb-banner-row">' +
-     '<div><strong>Starters Sticker Dictionary · 有声绘本词典</strong>' +
-     '<small lang="zh-CN">已点亮 ' + catalog.collectedCount + ' / ' + catalog.activeTotal + ' 张现役贴纸（独立听懂/说出 ' + catalog.masteredCount + ' 词 · 剑桥词表共 ' + catalog.totalStarters + ' 词）</small></div>' +
-     '<span class="wb-pct">★ ' + pct + '%</span>' +
+     '<div><strong>Starters Sticker Album · 绘本有声集邮册</strong>' +
+     '<small lang="zh-CN">已揭封 ' + catalog.collectedCount + ' / ' + catalog.activeTotal + ' 枚邮票贴纸 · 独立听懂/说出 ' + catalog.masteredCount + ' 词（剑桥词表共 ' + catalog.totalStarters + ' 词）</small></div>' +
+     '<span class="wb-pct">✦ ' + pct + '%</span>' +
     '</div>';
    container.append(banner);
 
@@ -161,7 +160,7 @@
    filters.className = 'wb-filters';
    const pillDefs = [
     {id: 'all', label: 'All · 全部 (' + catalog.activeTotal + ')'},
-    {id: 'collected', label: 'Collected · 已收集 (' + catalog.collectedCount + ')'},
+    {id: 'collected', label: 'Collected · 已揭封 (' + catalog.collectedCount + ')'},
     ...catalog.themeSummaries.filter(t => t.totalActive > 0).map(t => ({
      id: t.theme,
      label: t.zh + ' ' + t.collected + '/' + t.totalActive
@@ -188,7 +187,7 @@
     const empty = document.createElement('p');
     empty.className = 'wb-empty';
     empty.lang = 'zh-CN';
-    empty.textContent = '这一分类里还没有点亮的贴纸，开船去送信就能收集到它们！';
+    empty.textContent = '这一分类里的邮票还封在信袋里，开船去送信就能把它们一枚枚揭封！';
     container.append(empty);
    } else {
     const grid = document.createElement('div');
@@ -200,15 +199,15 @@
      btn.dataset.word = card.word;
      btn.disabled = !card.collected;
      btn.setAttribute('aria-label', card.collected ? ('Hear ' + card.word) : ('Locked word ' + card.word));
-     const stars = card.tier === 'mastered' ? '★★' : card.tier === 'learned' ? '★' : card.tier === 'seen' ? '●' : '?';
+     const stars = card.tier === 'mastered' ? '★★' : card.tier === 'learned' ? '★' : card.tier === 'seen' ? '●' : '☾';
      const swatch = card.collected && card.pigment ? '<span class="wb-swatch" style="background:' + card.pigment + '" aria-hidden="true"></span>' : '';
      const artCls = 'wb-art ' + (card.art.direct ? 'direct' : (card.art.tint || ''));
      const zh = scaffoldOn && card.collected && card.zhName ? '<small lang="zh-CN">' + card.zhName + '</small>' : '';
-     const wordText = card.collected ? card.word : '???';
+     const wordText = card.collected ? card.word : '· · ·';
      btn.innerHTML =
       '<span class="wb-tier" aria-hidden="true">' + stars + '</span>' +
       swatch +
-      '<img class="' + artCls + '" src="' + card.art.src + '" alt="">' +
+      '<span class="wb-frame"><img class="' + artCls + '" src="' + card.art.src + '" alt=""></span>' +
       '<strong>' + wordText + '</strong>' + zh;
      if(card.collected){
       btn.onclick = () => {
@@ -228,8 +227,8 @@
    if(upcoming.length && filter === 'all'){
     const soon = document.createElement('div');
     soon.className = 'wb-upcoming';
-    soon.innerHTML = '<strong lang="zh-CN">即将开放的 Starters 主题贴纸：</strong>' +
-     upcoming.map(t => '<span>' + t.zh + ' (' + t.theme + ')</span>').join('');
+    soon.innerHTML = '<strong lang="zh-CN">即将开放的 Starters 主题邮票：</strong>' +
+     upcoming.map(t => '<span>' + t.zh + ' · ' + t.theme + '</span>').join('');
     container.append(soon);
    }
   }

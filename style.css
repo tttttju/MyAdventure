@@ -2601,16 +2601,1324 @@ dialog:has(.start-trip) #dialogBody p.invite-preview {
 
 @media (prefers-reduced-motion: reduce) {
   .firefly,
+  .water-glint,
+  .valley-mist,
   .vessel.sailing::after,
   .spark-burst,
   .wb-bounce {
     animation: none !important;
   }
   .firefly,
+  .water-glint,
+  .valley-mist,
   .spark-burst {
     display: none;
   }
   .delivery-toast {
     animation: none;
+  }
+}
+
+/* ==========================================================================
+   MIYAZAKI x HANDCRAFTED STOP-MOTION STORYBOOK AESTHETIC SYSTEM
+   Cohesive full-bleed diorama stage, cotton-paper stationery, unified night
+   lighting, unobstructed upriver medallions, illustrated parchment River Map,
+   and open hardcover Postie's Scrapbook.
+   ========================================================================== */
+:root {
+  --display-font: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  --pine-deep: #14362e;
+  --pine-mid: #215145;
+  --brass: #c99d55;
+  --brass-light: #ebd094;
+  --wax: #9b432e;
+  --cream: #fbf4e3;
+  --cream-warm: #f3e4c3;
+  --ink-deep: #1e382f;
+  --ink-muted: #556152;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+body {
+  position: relative;
+  background: var(--pine-deep);
+  color: var(--ink-deep);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- 1. Floating Translucent Storybook Top HUD (replaces heavy web navbar) --- */
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 30, 27, 0.72) 0%,
+    rgba(13, 30, 27, 0.34) 62%,
+    rgba(13, 30, 27, 0) 100%
+  );
+  border-bottom: 0;
+  padding: 11px 22px 20px;
+  pointer-events: none;
+}
+header .brand,
+header nav {
+  pointer-events: auto;
+}
+.brand {
+  gap: 11px;
+}
+.crest {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: radial-gradient(circle at 32% 28%, #f8df9f, #c79546);
+  border: 1.5px solid rgba(255, 245, 212, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 4px 12px rgba(8, 22, 18, 0.45);
+  color: #1f4236;
+  transform: rotate(-4deg);
+}
+.crest svg {
+  width: 21px;
+  height: 21px;
+}
+h1 {
+  font-family: var(--display-font);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+  color: #fff6dd;
+  text-shadow: 0 2px 10px rgba(7, 20, 17, 0.78);
+}
+.brand small {
+  color: rgba(246, 228, 182, 0.88);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-shadow: 0 1px 6px rgba(7, 20, 17, 0.75);
+}
+nav {
+  gap: 7px;
+}
+nav button {
+  background: rgba(17, 43, 37, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(235, 204, 142, 0.48);
+  border-radius: 999px;
+  color: #fff6dc;
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 210, 0.16),
+    0 3px 12px rgba(7, 20, 17, 0.36);
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+nav button:hover:not(:disabled) {
+  background: rgba(25, 62, 53, 0.82);
+  border-color: rgba(246, 217, 152, 0.82);
+  transform: translateY(-1px);
+  filter: none;
+}
+nav button i {
+  color: var(--brass-light);
+}
+
+/* --- 2. Full-Bleed Diorama World, Filmic Vignette & Living Atmosphere --- */
+.world {
+  min-height: 240px;
+}
+.world::before {
+  background:
+    radial-gradient(ellipse 88% 82% at 50% 52%, transparent 56%, rgba(10, 26, 25, 0.38) 100%),
+    linear-gradient(180deg, rgba(11, 27, 28, 0.32) 0%, transparent 18%),
+    linear-gradient(0deg, rgba(13, 30, 28, 0.46) 0%, transparent 16%);
+}
+.map-title {
+  left: 22px;
+  top: 70px;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.world[data-phase="load"] .map-title {
+  visibility: visible;
+  opacity: 0.72;
+}
+.map-title span {
+  color: rgba(253, 227, 166, 0.92);
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(9, 23, 22, 0.8);
+}
+.map-title h2 {
+  font-family: var(--display-font);
+  font-weight: 700;
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.2;
+  letter-spacing: 0.4px;
+  color: #fff8e6;
+  text-shadow:
+    0 2px 16px rgba(9, 23, 22, 0.72),
+    0 1px 3px rgba(9, 23, 22, 0.88);
+}
+.tally {
+  top: 64px;
+  right: 22px;
+  background: rgba(16, 40, 34, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(235, 204, 142, 0.52);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: #fff6dc;
+  box-shadow: 0 4px 14px rgba(8, 22, 18, 0.38);
+}
+.crossing-title {
+  top: 62px;
+  left: 22px;
+  font-family: var(--display-font);
+  font-weight: 700;
+  font-size: clamp(22px, 2.8vw, 34px);
+  text-shadow: 0 2px 14px rgba(10, 26, 22, 0.78);
+}
+.mapfoot {
+  bottom: 10px;
+  left: 18px;
+  right: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: rgba(255, 245, 218, 0.88);
+  text-shadow: 0 1px 6px rgba(9, 24, 21, 0.85);
+}
+
+/* Living atmosphere: mist ribbon, shimmering moonlit water glints & depth fireflies */
+.valley-mist {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 24%;
+  height: 22%;
+  background: radial-gradient(
+    ellipse 55% 48% at 48% 55%,
+    rgba(232, 242, 236, 0.14) 0%,
+    rgba(220, 236, 234, 0.05) 55%,
+    transparent 80%
+  );
+  animation: mistGlide 16s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes mistGlide {
+  from { transform: translateX(-3%); opacity: 0.55; }
+  to { transform: translateX(3.5%); opacity: 0.9; }
+}
+.water-glint {
+  position: absolute;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 245, 206, 0.72) 50%,
+    transparent 100%
+  );
+  opacity: 0.14;
+  animation: glintShimmer 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.world.is-night .water-glint {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(218, 238, 255, 0.65) 50%,
+    transparent 100%
+  );
+}
+@keyframes glintShimmer {
+  0%, 100% { opacity: 0.1; transform: scaleX(0.8); }
+  50% { opacity: 0.56; transform: scaleX(1.18); }
+}
+.firefly-sm {
+  width: 4px;
+  height: 4px;
+}
+.firefly-md {
+  width: 6px;
+  height: 6px;
+}
+.firefly-bokeh {
+  width: 12px;
+  height: 12px;
+  filter: blur(2.5px);
+  opacity: 0.3;
+}
+
+/* --- 3. Scene Lighting Harmony & Compositing Bug Fixes --- */
+/* Harmonize sprites with twilight night overlay so nothing glows noon-yellow */
+.world.is-night .bridge img {
+  filter: brightness(0.68) saturate(0.84) hue-rotate(-11deg) contrast(1.06)
+    drop-shadow(0 3px 4px rgba(8, 22, 30, 0.62));
+}
+.world.is-night .vessel .hull {
+  filter: brightness(0.80) saturate(0.90) hue-rotate(-9deg) contrast(1.06)
+    drop-shadow(0 2px 3px rgba(8, 24, 32, 0.6));
+}
+.world.is-night #postie {
+  filter: brightness(0.83) saturate(0.92) hue-rotate(-7deg)
+    drop-shadow(0 2px 2px rgba(9, 20, 26, 0.65));
+}
+.world.is-night .onboard-cat {
+  filter: brightness(0.86) saturate(0.95) contrast(1.08)
+    drop-shadow(0 1px 2px rgba(10, 20, 24, 0.72));
+}
+.world.is-night #cargoDot:not(.direct) {
+  filter: drop-shadow(0 0 10px var(--lamp, #ffcb66))
+    drop-shadow(0 2px 2px rgba(10, 24, 24, 0.68));
+}
+.world.is-night #cargoDot.blue {
+  filter: hue-rotate(202deg) saturate(1.25)
+    drop-shadow(0 0 11px #7ec8ff)
+    drop-shadow(0 2px 2px rgba(10, 24, 24, 0.68));
+}
+
+/* Ground footbridge cleanly across the channel between Duck's island and Bear's bank */
+.bridge {
+  z-index: 1;
+  left: 65.8%;
+  top: 41.2%;
+  width: 11.4%;
+  transform: rotate(-6deg);
+}
+.bridge::before {
+  left: -12%;
+  right: -12%;
+  bottom: -16%;
+  height: 52%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 48% 36% at 50% 56%,
+    rgba(11, 34, 34, 0.56) 0%,
+    rgba(13, 42, 40, 0.24) 48%,
+    transparent 72%
+  );
+}
+.bridge::after {
+  display: none;
+}
+
+/* Fix boat waterline shadow so it NEVER clips into a visible rectangle */
+.vessel::before {
+  left: -24%;
+  right: -24%;
+  bottom: -16%;
+  height: 36%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse 44% 34% at 50% 48%,
+      rgba(9, 31, 30, 0.62) 0%,
+      rgba(12, 38, 36, 0.26) 44%,
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse 34% 16% at 50% 62%,
+      rgba(232, 224, 186, 0.28) 0%,
+      transparent 56%
+    );
+}
+
+/* Keep dock cargo tray anchored right by the Post Office pier (NOT floating in the sky) */
+#dockGoods {
+  left: 19%;
+  top: 58%;
+  z-index: 3;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 16px;
+  background: rgba(255, 249, 234, 0.90);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(198, 159, 96, 0.85);
+  border-bottom: 3px solid rgba(146, 108, 56, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 8px 20px rgba(10, 28, 24, 0.38);
+}
+#dockGoods::before {
+  color: #7c5b2e;
+  font-size: 14px;
+}
+#dockGoods button {
+  border-radius: 11px;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+#dockGoods button:hover {
+  background: rgba(235, 206, 148, 0.38);
+  transform: translateY(-2px);
+}
+
+/* Refined handmade parchment-and-brass map tags for Moonlight Forest */
+.place {
+  color: #2c2418;
+  background: linear-gradient(180deg, rgba(255, 251, 240, 0.94), rgba(246, 232, 198, 0.94));
+  border: 1.5px solid rgba(196, 158, 95, 0.85);
+  border-radius: 999px;
+  padding: 5px 13px 5px 9px;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 4px 12px rgba(12, 30, 26, 0.38);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.place:hover:not(:disabled) {
+  transform: translate(-50%, calc(-50% - 2px));
+  filter: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 16px rgba(12, 30, 26, 0.44);
+}
+.place.waiting {
+  box-shadow:
+    0 0 0 3px rgba(255, 224, 142, 0.72),
+    0 5px 14px rgba(15, 34, 28, 0.42);
+}
+.place.home {
+  padding: 5px 12px;
+  gap: 5px;
+}
+
+/* Upriver (Ch3-4): Unobstructed wooden piers with dainty circular portrait medallions */
+.upriver .resident-place:not([hidden]) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  gap: 4px;
+  border-radius: 16px;
+}
+.upriver .resident-place .map-face {
+  width: clamp(38px, 4.8vw, 54px);
+  height: clamp(38px, 4.8vw, 54px);
+  padding: 4px;
+  margin: -34px 0 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #fffdf6, #edd8ac);
+  border: 2px solid #d4a85e;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 14px rgba(12, 28, 28, 0.48);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.upriver .resident-place .place-name {
+  background: rgba(18, 44, 37, 0.88);
+  color: #fff6dc;
+  border: 1px solid rgba(232, 198, 134, 0.65);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: 0 3px 8px rgba(9, 24, 22, 0.45);
+}
+.upriver .resident-place.waiting {
+  box-shadow: none;
+  animation: none;
+}
+.upriver .resident-place.waiting .map-face {
+  box-shadow:
+    0 0 0 4px rgba(255, 226, 144, 0.62),
+    0 6px 16px rgba(12, 28, 28, 0.48);
+  animation: pinGlow 2.2s ease-in-out infinite;
+}
+.upriver .resident-place.has-delivery {
+  box-shadow: none;
+}
+.upriver .resident-place.has-delivery .map-face {
+  border-color: #f3c66a;
+  box-shadow:
+    0 0 18px 4px rgba(255, 212, 112, 0.58),
+    0 6px 14px rgba(12, 28, 28, 0.48);
+}
+.world.upriver[data-phase="mail"] .resident-place:not(.lit)::before {
+  position: absolute;
+  top: -40px;
+  right: -2px;
+  z-index: 3;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  border-radius: 50%;
+  background: #fff6de;
+  border: 1.5px solid #c99a4d;
+  color: var(--wax);
+  font-size: 11px;
+  box-shadow: 0 2px 5px rgba(14, 30, 26, 0.4);
+  margin: 0;
+}
+
+/* Framed storybook keepsake portrait for story closeups (Red-Hat Duck, Bird Card) */
+.story-closeup > .scene-art {
+  filter: brightness(0.56) blur(3.5px) saturate(1.06);
+  transform: scale(1.04);
+}
+#storyPicture {
+  inset: auto;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  width: clamp(180px, 36vh, 290px);
+  height: clamp(180px, 36vh, 290px);
+  padding: 18px;
+  border-radius: 38px;
+  background:
+    var(--paper-grain),
+    radial-gradient(circle at 36% 24%, rgba(255, 252, 240, 0.97), rgba(243, 224, 180, 0.93));
+  border: 3px solid #d6ae68;
+  box-shadow:
+    inset 0 0 0 5px rgba(255, 250, 234, 0.78),
+    0 0 0 10px rgba(255, 236, 182, 0.16),
+    0 22px 48px rgba(8, 22, 20, 0.56);
+  object-fit: contain;
+  filter: none;
+}
+
+/* --- 4. Handcrafted Cotton-Paper Stationery Desk --- */
+.desk {
+  position: relative;
+  z-index: 4;
+  background:
+    var(--paper-grain),
+    linear-gradient(165deg, #fdf7e8 0%, #f7ebd0 100%);
+  border-top: 2px solid var(--brass);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 -10px 28px rgba(10, 26, 23, 0.28);
+  padding: 16px 26px 0;
+  gap: 14px 24px;
+}
+.portrait {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 24%, #fff7db, #d8b57c);
+  border: 2.5px solid var(--brass);
+  box-shadow:
+    inset 0 0 0 3px #fff8e4,
+    0 5px 14px rgba(72, 48, 20, 0.2);
+}
+.kicker {
+  color: #8b6230;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.introduction h2 {
+  font-family: var(--display-font);
+  font-weight: 700;
+  font-size: clamp(20px, 2.1vw, 28px);
+  line-height: 1.3;
+  color: var(--ink-deep);
+}
+.introduction p {
+  font-size: 15px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.introduction .prompt-zh {
+  color: #486452;
+  font-size: 13px;
+}
+
+/* Tactile envelope, cargo & primary CTA buttons */
+.action {
+  border-radius: 12px;
+  border: 1.5px solid #cbb181;
+  border-bottom: 3px solid #ae905c;
+  background: linear-gradient(180deg, #fffdf7, #f8edd4);
+  color: var(--ink-deep);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 3px 8px rgba(72, 52, 24, 0.1);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+.action:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  border-color: #b8914f;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 6px 14px rgba(72, 52, 24, 0.15);
+  filter: none;
+}
+.action.primary {
+  background: linear-gradient(180deg, #275b4d, #194237);
+  color: #fff6dc;
+  border: 1.5px solid #15372e;
+  border-bottom: 3px solid #0e2821;
+  box-shadow:
+    inset 0 1px 0 rgba(245, 218, 156, 0.32),
+    0 5px 14px rgba(17, 46, 38, 0.3);
+}
+.action.primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2e6959, #1f4f42);
+  border-color: #15372e;
+}
+.action.letter {
+  border-radius: 12px;
+  border: 1.5px solid #c9ab78;
+  border-bottom: 3px solid #ad8b55;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, transparent 48%),
+    linear-gradient(180deg, #fffcf2, #f5e6c4);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 251, 240, 0.82),
+    0 4px 10px rgba(84, 58, 26, 0.12);
+  padding: 9px 15px;
+}
+.choices:has(.cargo-art) .action:has(.cargo-art) {
+  background:
+    var(--paper-grain),
+    linear-gradient(180deg, #fffdf6, #f7ead0);
+  border: 1.5px solid #cfb687;
+  border-bottom: 3px solid #b39562;
+  border-radius: 14px;
+  padding: 8px 12px;
+}
+.choices:has(.cargo-art) .action:not(.primary, :has(img)) {
+  background: rgba(255, 250, 238, 0.65);
+  border: 1.5px dashed #c4ab7c;
+  border-bottom-style: dashed;
+  box-shadow: none;
+  color: #4d5d4e;
+  font-weight: 700;
+}
+.choices .selected {
+  outline: 0;
+  border-color: #c88e30 !important;
+  box-shadow:
+    0 0 0 3px rgba(235, 187, 94, 0.52),
+    0 6px 16px rgba(96, 62, 18, 0.18) !important;
+}
+.choices .selected::before {
+  background: var(--wax);
+  right: 8px;
+  top: -4px;
+  font-size: 12px;
+  padding: 3px 5px 7px;
+  box-shadow: 0 2px 5px rgba(84, 30, 18, 0.35);
+}
+
+/* Quiet refined desk footer */
+.desk-foot {
+  border-top: 1px solid rgba(196, 168, 118, 0.45);
+  padding: 4px 0;
+  min-height: 44px;
+}
+.desk-foot button {
+  color: #46584a;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.desk-foot button:hover:not(:disabled) {
+  background: rgba(201, 157, 85, 0.16);
+  color: var(--ink-deep);
+  filter: none;
+}
+#status:not(:empty) {
+  background: rgba(255, 248, 228, 0.82);
+  border: 1px solid rgba(201, 165, 102, 0.45);
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 12px;
+  color: #6a5634;
+}
+#status:empty {
+  display: none;
+}
+
+/* --- 5. Storybook Dialogs, Custom Scrollbars & Dusk Opening Card --- */
+dialog {
+  background:
+    var(--paper-grain),
+    linear-gradient(170deg, #fdf7e7 0%, #f4e4c2 100%);
+  border: 2px solid var(--brass);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 250, 236, 0.7),
+    0 24px 68px rgba(8, 22, 20, 0.62);
+  color: var(--ink-deep);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(182, 142, 82, 0.55) transparent;
+}
+dialog::-webkit-scrollbar,
+.river-map-body::-webkit-scrollbar,
+.wb-grid::-webkit-scrollbar,
+.postcard-list::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+dialog::-webkit-scrollbar-thumb,
+.river-map-body::-webkit-scrollbar-thumb,
+.wb-grid::-webkit-scrollbar-thumb,
+.postcard-list::-webkit-scrollbar-thumb {
+  background: rgba(182, 142, 82, 0.55);
+  border-radius: 999px;
+}
+dialog::backdrop {
+  background: rgba(11, 26, 26, 0.58);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+dialog h2 {
+  font-family: var(--display-font);
+  font-weight: 700;
+  color: var(--pine-deep);
+}
+dialog .close {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  color: #4f5f52;
+  background: rgba(255, 250, 238, 0.85);
+  border: 1px solid rgba(196, 162, 104, 0.55);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+dialog .close:hover {
+  background: #fff8e6;
+  color: var(--pine-deep);
+  filter: none;
+}
+
+/* Opening Invitation Card: dusk-harmonized window, wax seal clear of chin, balanced copy */
+dialog:has(.start-trip) {
+  width: min(450px, 92vw);
+  border: 2px solid var(--brass);
+  border-radius: 26px;
+  background:
+    var(--paper-grain),
+    radial-gradient(ellipse at 50% 0%, #fffaf0, #f4e4c1);
+}
+dialog:has(.start-trip) article {
+  padding: 0 30px 30px;
+}
+dialog:has(.start-trip) article::before {
+  margin: 0 -30px 18px;
+  height: clamp(164px, 26vh, 212px);
+  background:
+    url(assets/art/tangtang.webp) center bottom 2px / auto 80% no-repeat,
+    radial-gradient(circle at 50% 62%, rgba(255, 210, 122, 0.45) 0%, transparent 56%),
+    linear-gradient(180deg, rgba(16, 36, 62, 0.56) 0%, rgba(22, 46, 64, 0.24) 58%, #fbf3e0 100%),
+    url(assets/art/forest-route.webp) 24% 62% / cover no-repeat;
+  border-bottom: 2px solid var(--brass);
+  box-shadow: inset 0 -16px 28px rgba(18, 36, 48, 0.22);
+}
+dialog:has(.start-trip) h2 {
+  font-family: var(--display-font);
+  font-size: clamp(25px, 3.6vw, 33px);
+  color: var(--pine-deep);
+  margin-bottom: 10px;
+}
+dialog:has(.start-trip) h2::before {
+  content: "☾";
+  display: grid;
+  place-items: center;
+  margin: -34px auto 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #b8533b, #8b3622);
+  border: 2px solid #f4d694;
+  color: #ffeab3;
+  font-size: 16px;
+  font-family: var(--display-font);
+  transform: none;
+  box-shadow: 0 4px 10px rgba(72, 28, 16, 0.35);
+}
+dialog:has(.start-trip) #dialogBody p {
+  max-width: 21em;
+  text-wrap: balance;
+  font-size: clamp(15px, 2vw, 17px);
+  font-weight: 600;
+  line-height: 1.75;
+  color: #344c40;
+}
+#dialogBody .start-trip {
+  margin-top: 14px;
+  padding: 12px 34px;
+  border-radius: 999px;
+  font-size: 19px;
+  letter-spacing: 0.4px;
+  border: 1.5px solid #d4ae66;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 196, 0.35),
+    0 8px 20px rgba(15, 42, 34, 0.34);
+}
+
+/* --- 6. Wide Illustrated Parchment River Map (Zero System Emojis, Winding River) --- */
+dialog:has(.river-map-body) {
+  width: min(860px, 94vw);
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 22px 26px 24px;
+}
+.river-map-body {
+  max-height: none;
+  overflow: visible;
+  gap: 16px;
+}
+.rm-hero {
+  background: linear-gradient(135deg, #163d34 0%, #24574c 62%, #1d4940 100%);
+  border: 1.5px solid var(--brass);
+  border-radius: 16px;
+  padding: 14px 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 241, 196, 0.2),
+    0 6px 18px rgba(14, 38, 32, 0.24);
+}
+.rm-hero-top strong {
+  font-family: var(--display-font);
+  font-size: 18px;
+  letter-spacing: 0.3px;
+}
+.rm-scroll-stage {
+  position: relative;
+  border-radius: 18px;
+  padding: 18px 16px;
+  background:
+    var(--paper-grain),
+    radial-gradient(ellipse at 50% 45%, #fffbf0 0%, #f3e4c3 100%);
+  border: 1.5px solid #cfb27b;
+  box-shadow: inset 0 0 0 4px rgba(255, 250, 236, 0.72);
+  overflow: hidden;
+}
+.rm-river-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.rm-river-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+.rm-chapter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 14px 10px 11px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(196, 160, 98, 0.78);
+  background: rgba(255, 252, 242, 0.92);
+  box-shadow: 0 4px 12px rgba(56, 42, 22, 0.1);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.rm-chapter:hover {
+  transform: translateY(-2px);
+  border-color: #b78534;
+  box-shadow: 0 8px 18px rgba(56, 42, 22, 0.15);
+  filter: none;
+}
+.rm-chapter.rm-active {
+  background: linear-gradient(180deg, #fffdf4, #f8e5b6);
+  border-color: #c88e32;
+  box-shadow:
+    0 0 0 3px rgba(235, 187, 94, 0.36),
+    0 6px 16px rgba(72, 48, 16, 0.16);
+}
+.rm-chapter.rm-locked,
+.rm-chapter.rm-planned {
+  background: rgba(246, 238, 220, 0.84);
+  border-style: dashed;
+  border-color: #c4b391;
+  color: #656a5d;
+}
+.rm-chapter.selected {
+  outline: 2.5px solid var(--pine-mid);
+  outline-offset: 2px;
+}
+.rm-num {
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  right: auto;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #8c6d3e;
+  text-transform: uppercase;
+}
+.rm-medallion {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 28%, #fffdf5, #eedbb2);
+  border: 1.5px solid rgba(198, 158, 92, 0.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+.rm-chapter.rm-locked .rm-medallion,
+.rm-chapter.rm-planned .rm-medallion {
+  background: radial-gradient(circle at 35% 28%, #f8f2e4, #e5dac1);
+  border-color: #c4b596;
+}
+.rm-emblem-img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+.rm-chapter.rm-locked .rm-emblem-img {
+  filter: sepia(0.55) saturate(0.55) opacity(0.62);
+}
+.rm-emblem-svg {
+  width: 28px;
+  height: 28px;
+  color: #7d6744;
+  display: grid;
+  place-items: center;
+}
+.rm-meta strong {
+  font-family: var(--display-font);
+  font-size: 14px;
+  color: var(--ink-deep);
+}
+.rm-meta em {
+  font-size: 11px;
+  color: #6b6755;
+  white-space: normal;
+  line-height: 1.25;
+}
+.rm-state {
+  justify-self: center;
+  margin-top: 2px;
+}
+.rm-boat-pin {
+  top: 6px;
+  right: 7px;
+  bottom: auto;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #c98c2e;
+  box-shadow: 0 2px 6px rgba(64, 40, 12, 0.25);
+}
+.rm-detail {
+  background: rgba(255, 252, 244, 0.94);
+  border: 1.5px solid #d2b682;
+  border-radius: 16px;
+  padding: 14px 18px;
+}
+.rm-detail-head {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.rm-detail-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f8ebd0;
+  border: 1.5px solid #cfa968;
+  flex: none;
+}
+.rm-detail-emblem .rm-emblem-img {
+  width: 30px;
+  height: 30px;
+}
+.rm-detail-head h3 {
+  font-family: var(--display-font);
+  font-size: 17px;
+  color: var(--pine-deep);
+}
+.rm-voyage {
+  border-radius: 12px;
+  border: 1.5px solid #d1b582;
+  background: linear-gradient(180deg, #fffdf5, #f7e9c7);
+  padding: 10px 14px;
+}
+.rm-voyage:hover:not(:disabled) {
+  border-color: #b78534;
+  transform: translateY(-1px);
+  filter: none;
+}
+
+/* --- 7. Open Hardcover Scrapbook Journal & Perforated Stamp Word Book --- */
+dialog:has(.journal-body) {
+  width: min(760px, 94vw);
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 22px 26px 26px;
+  border-top: 6px solid var(--pine-deep);
+}
+.journal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.journal-tabs {
+  gap: 8px;
+  margin-bottom: 2px;
+  border-bottom: 1.5px solid rgba(196, 162, 104, 0.45);
+  padding-bottom: 10px;
+}
+.journal-tab {
+  border-radius: 999px;
+  border: 1.5px solid #cbb182;
+  background: rgba(255, 250, 238, 0.8);
+  color: #3d5246;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+.journal-tab.active {
+  background: var(--pine-deep);
+  border-color: var(--pine-deep);
+  color: #fff6dc;
+  box-shadow: 0 4px 10px rgba(17, 46, 38, 0.24);
+}
+.journal-summary {
+  justify-content: center;
+  gap: 14px;
+  background: rgba(246, 232, 198, 0.65);
+  border: 1px solid #d5ba88;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 14px;
+  color: var(--pine-deep);
+}
+.journal-summary b {
+  color: var(--wax);
+}
+.journal-empty {
+  padding: 24px 12px 18px;
+}
+.empty-envelope {
+  width: 118px;
+  margin: 0 auto 10px;
+  filter: drop-shadow(0 6px 12px rgba(82, 56, 24, 0.14));
+}
+.empty-title {
+  font-family: var(--display-font);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--pine-deep);
+  margin-bottom: 4px;
+}
+.empty-zh {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+/* Eliminate double scrollbars inside Journal & Wordbook */
+.postcard-list,
+.wb-grid {
+  max-height: none;
+  overflow: visible;
+}
+.postcard-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+.postcard {
+  border-radius: 14px;
+  border: 1.5px solid #cca971;
+  background:
+    var(--paper-grain),
+    linear-gradient(125deg, #fffdf5, #f6e7c4);
+  padding: 11px 13px;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 251, 240, 0.85),
+    0 5px 12px rgba(72, 50, 22, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.postcard:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 251, 240, 0.9),
+    0 8px 18px rgba(72, 50, 22, 0.18);
+  filter: none;
+}
+.postcard-portrait {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #fffcf2, #ebd6a9);
+  border: 1.5px solid #cfab6c;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.postcard-face {
+  width: 40px;
+  height: 40px;
+}
+
+/* Word Book: vintage perforated stamp cards + warm sealed mystery cards */
+.wb-banner {
+  background: linear-gradient(135deg, #173f36, #24574c);
+  border: 1.5px solid var(--brass);
+  border-radius: 14px;
+  padding: 12px 16px;
+  color: #fff6dc;
+}
+.wb-banner strong {
+  font-family: var(--display-font);
+  font-size: 16px;
+  color: #fff6dc;
+}
+.wb-banner small {
+  color: rgba(242, 228, 192, 0.88);
+}
+.wb-pct {
+  background: rgba(255, 232, 162, 0.18);
+  border: 1px solid #ecc67b;
+  color: #ffeaab;
+}
+.wb-filters {
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.wb-pill {
+  border-color: #cfb687;
+  background: rgba(255, 251, 240, 0.85);
+  color: #46584b;
+  padding: 5px 11px;
+}
+.wb-pill.active {
+  background: var(--pine-deep);
+  border-color: var(--pine-deep);
+  color: #fff6dc;
+}
+.wb-grid {
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+}
+.wb-card {
+  border-radius: 12px;
+  border: 2px dashed #cdb07b;
+  background:
+    var(--paper-grain),
+    linear-gradient(180deg, #fffdf7, #f8ecd0);
+  padding: 12px 8px 10px;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 252, 244, 0.88),
+    0 3px 8px rgba(72, 50, 20, 0.09);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.wb-card:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 252, 244, 0.95),
+    0 7px 14px rgba(72, 50, 20, 0.15);
+  filter: none;
+}
+.wb-card.wb-mastered {
+  border: 2px solid #d49b39;
+  background:
+    var(--paper-grain),
+    linear-gradient(180deg, #fffdf4, #fae7b8);
+}
+.wb-card.wb-locked {
+  background:
+    var(--paper-grain),
+    linear-gradient(165deg, #f9f1de, #efe1c1);
+  border: 1.5px dashed #cab387;
+  color: #8c7853;
+  opacity: 0.92;
+  box-shadow: inset 0 0 0 3px rgba(255, 250, 238, 0.55);
+}
+.wb-frame {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 252, 244, 0.72);
+}
+.wb-card.wb-locked .wb-frame {
+  background: rgba(212, 187, 140, 0.2);
+}
+.wb-card.wb-locked .wb-art {
+  filter: sepia(1) hue-rotate(-14deg) saturate(0.75) brightness(0.68) opacity(0.3);
+}
+.wb-card.wb-locked .wb-tier {
+  color: #b48e52;
+  font-size: 12px;
+}
+.wb-upcoming {
+  background: rgba(246, 235, 208, 0.72);
+  border: 1px dashed #cdb484;
+}
+
+/* --- 8. Responsive Precision (Tablet, Mobile 390px, Narrow 320px, Short Landscape) --- */
+@media (max-width: 720px) {
+  .rm-river-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .rm-river-svg {
+    opacity: 0.45;
+  }
+}
+@media (orientation: portrait) {
+  .bridge {
+    left: 59%;
+    top: 38.2%;
+    width: 15.6%;
+    transform: rotate(7deg);
+  }
+  #dockGoods {
+    left: 3%;
+    top: 52%;
+  }
+  .map-title {
+    left: 14px;
+    top: 56px;
+  }
+  .tally {
+    right: 12px;
+    top: 58px;
+  }
+}
+@media (max-width: 520px) {
+  header {
+    padding: 8px 10px 14px;
+  }
+  .crest {
+    width: 32px;
+    height: 32px;
+  }
+  .crest svg {
+    width: 17px;
+    height: 17px;
+  }
+  h1 {
+    font-size: 16px;
+  }
+  nav button {
+    min-height: 34px;
+    padding: 6px 8px;
+  }
+  .desk {
+    padding: 12px 14px 0;
+  }
+  .portrait {
+    width: 52px;
+    height: 52px;
+  }
+  .upriver .resident-place .map-face {
+    width: 40px;
+    height: 40px;
+    margin-top: -28px;
+  }
+  .upriver .resident-place .place-name {
+    font-size: 11px;
+    padding: 1px 7px;
+  }
+  dialog:has(.river-map-body),
+  dialog:has(.journal-body) {
+    padding: 16px 14px 18px;
+  }
+  .rm-scroll-stage {
+    padding: 12px 10px;
+  }
+  .postcard-list {
+    grid-template-columns: 1fr;
+  }
+  .wb-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .wb-card {
+    padding: 9px 4px 8px;
+  }
+  .wb-frame {
+    width: 46px;
+    height: 46px;
+  }
+  .wb-art {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (max-width: 360px) {
+  h1 {
+    font-size: 14px;
+  }
+  .brand small {
+    font-size: 10px;
+    letter-spacing: 0.6px;
+  }
+  .rm-river-grid {
+    grid-template-columns: 1fr;
+  }
+  .rm-chapter {
+    flex-direction: row;
+    text-align: left;
+    padding: 10px 12px;
+  }
+  .rm-num {
+    left: auto;
+    right: 10px;
+    top: 6px;
+  }
+  .rm-medallion {
+    width: 42px;
+    height: 42px;
+    flex: none;
+  }
+  .rm-emblem-img {
+    width: 30px;
+    height: 30px;
+  }
+  .rm-boat-pin {
+    top: auto;
+    bottom: 6px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  header {
+    padding: 5px 14px 10px;
+  }
+  .map-title {
+    top: 44px;
+  }
+  .tally {
+    top: 44px;
+  }
+  .bridge {
+    left: 64%;
+    top: 40%;
+    width: 10%;
+    transform: rotate(-5deg);
+  }
+  #storyPicture {
+    width: 160px;
+    height: 160px;
+    padding: 10px;
   }
 }
