@@ -1,30 +1,28 @@
-# 阶段三：482 词规模化引擎与今日定制急件 2.0 进度清单
+# 第 4.2 章「河岸午餐快递（Warm Lunch Express）」进度清单
 
-## 计划归档与落盘
-- [x] 归档已完成里程碑（阶段二：学习闭环与玩法跃迁）至 `tasks/archive/phase2-learning-loop/`
-- [x] 落盘阶段三详细技术实施方案至 `tasks/plan.md` 与 `tasks/todo.md`
+## 归档与方案落盘
+- [x] 归档已完成里程碑（阶段三：482 词规模化引擎与今日定制急件 2.0）至 `tasks/archive/phase3-scale-engine/`
+- [x] 落盘第 4.2 章主线正式落地计划至 `tasks/plan.md` 与 `tasks/todo.md`
 
-## 模块 3A：插件化关卡引擎 `ChallengeModes`
-- [x] 新建 `src/challenge-modes.js`：统一注册/分发机制与全部既有/新增模式实现
-- [x] 重构 `game.js` 核心分发（`tally`、`available`、`requestVoice`、`cargoLabel`、`cargoArt`、`cargoChoices`）委托至 `ChallengeModes`
+## 美术原画制作（定格手工羊毛毡统一画风）
+- [x] 生成并抠透明底转 WebP：`assets/art/one-bread.webp`、`one-milk.webp`、`one-cake.webp`、`one-juice.webp`
+- [x] 同步登记至 `scripts/art-manifest.json`（`source: "manual"`），通过 `generate-art.py --check`
 
-## 模块 3B：声明式关卡编译器 v2
-- [x] 升级 `scripts/compile-episode.cjs` 支持 `region`、`quantity`（复数+量词）、`dimension`、`uniqueOrders`、`sealed`、`multi_basket` 与 `preposition_search`
-- [x] 新增标准蓝图模板 `data/episodes/ch4-ep2-lunch-blueprint.json` 与 `data/episodes/ch5-ep2-cottage-blueprint.json`
+## `multi_basket` 主线完整闭环
+- [x] `src/state.js` 与 `src/challenge-modes.js` 完整支持 `multi_basket` 订单发牌、篮子状态持久化与跨章重游
+- [x] `game.js` 与 `style.css` 将多件藤编野餐篮工作台、精准缺/多反馈、`PhraseAudio` 无缝拼接与回声跟读无缝嵌入主线流程
+- [x] `src/journal.js`、`src/wordbook.js`、`src/world-view.js`、`src/assessment.js` 适配多件午餐明信片、新食材词典与学习观察记录
 
-## 模块 3C：WebAudio 组合式短语音频引擎
-- [x] 新建 `src/phrase-audio.js`：短语计划器、静音边界自动裁切算法、WebAudio 无缝拼接缓存播放与 `<audio>` 降级路径
-- [x] 接入 `game.js` / `BasketBuilder` 优先使用 `PhraseAudio` 播放多件组合订单
+## 剧情、数据与音频清单同步
+- [x] `data/quests.json` 新增 `bread / milk / cake / juice` 与正式航程 `voyage-16-lunch`，串联 `voyage-15-fruit.nextQuest`
+- [x] `data/story.json` 将 `ep4-2-lunch-boxes` 升级为 `playable` 并绑定 `voyage-16-lunch`
+- [x] `scripts/voice-manifest.json` 追加 Ch4.2 原子短语与中文提示（`pending: true` 零 404），重建 `data/local-data.js`
+- [x] 同步更新 `scripts/check-consistency.cjs`（支持 `multi_basket` 校验）、`sw.js`（v24）与 `DESIGN.md`
 
-## 模块 3D：跨章节动态混编「今日定制急件 2.0」
-- [x] 新建 `src/adaptive-post.js`：词优先级排序（薄弱词 + 遗忘曲线 + 掌握度）与跨章虚拟混编邮路生成器
-- [x] 接入 `src/state.js`（`activeQuest` 识别 `adaptiveQuest`）、`src/world-view.js`（跨区码头兼容）、`game.js` 与 `src/parent-panel.js`
-
-## 一致性、缓存与全量验证
-- [x] 同步 `index.html`、`data/quests.json`、`data/local-data.js`、`sw.js`（升级至 `v23`）、`style.css` 与 `DESIGN.md`
-- [x] 新增单元测试 `tests/phase3-scale-engine.test.cjs` 并注册进 `package.json`
-- [x] 新增端到端测试 `tests/phase3-adaptive-post.cjs` 并注册进 `tests/run-e2e.cjs`
-- [x] 实机截屏复核并跑通全量 `check / test:unit / test:e2e`，本地 git commit
+## 测试、截屏复核与提交
+- [x] 新增单元测试 `tests/ch4-lunch-express.test.cjs` 并注册进 `package.json`
+- [x] 新增端到端回归测试 `tests/ch4-lunch-express.cjs` 并注册进 `tests/run-e2e.cjs`
+- [x] 实机截屏复核（桌面 1280×800 + 手机 390×844 / 320×680）并跑通 `check / test:unit / test:e2e`，本地提交
 
 ## 沿用家庭试玩项（独立，不阻塞开发）
 - [ ] 零基础家庭试玩，记录第一次需要成人解释的位置
