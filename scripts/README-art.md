@@ -41,11 +41,10 @@ FAL_KEY=... python3 scripts/generate-art.py \
   python3 scripts/generate-art.py --check
   ```
 
-## 2.1 本地程序化分层素材（芦苇湾样板）
+## 2.1 芦苇湾分层前景素材
 
-- 无需绘图 API：`scripts/render-cove-art.py` 使用 Pillow + numpy 以固定随机种子渲染透明 WebP。当前产出 `cove-shore.webp`（含左侧 11% 处长苔石台）、`cove-boardwalk.webp`、`cove-reeds.webp`（后景芦苇窝）与 `cove-reeds-front.webp`（前景草叶唇）。
-- 重新生成：`python3 scripts/render-cove-art.py`（默认写入 `assets/art/`；试画可传入 `tmp/audition/...` 目录）。脚本会打印每张图的尺寸与透明边界，便于核对。
-- 成品在 `scripts/art-manifest.json` 中以 `"source": "manual"`、`origin`、`dimensions`、`alpha_bbox` 登记，`generate-art.py` 不会覆盖。
+- 当前线上的 `cove-shore.webp`、`cove-boardwalk.webp`、`cove-reeds.webp` 与 `cove-reeds-front.webp` 已升级为与远景油画和毛毡道具统一的水彩/定格微缩手绘透明 WebP（含闭合栏杆孔洞透明与白边去溢色），在 `scripts/art-manifest.json` 中以 `"source": "manual"`、`dimensions`、`alpha_bbox` 登记，`generate-art.py` 不会覆盖。
+- 早期用于离线快速打样的程序化脚本仍保留在 `scripts/render-cove-art.py`（默认不再作为正式美术输出；如需实验可传入 `tmp/audition/...` 目录）。
 - 运行时由 `data/quests.json` 对应航程的 `art` 键（`shore`、`boardwalk`、`reeds`、`reeds-front`）经 `src/reed-cove.js` 写入 `--cove-*` CSS 变量，装饰层不接收点击事件；修改布局时保持 `src/reed-cove.js` 的百分位点位为基准。
 
 ## 3. 接入新绘图接口
