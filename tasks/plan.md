@@ -1,36 +1,28 @@
-# 第 4.2 章「河岸午餐快递（Warm Lunch Express）」主线正式落地计划
+# 第 5 章「森林学校急件（Post for Forest School）」主线正式落地计划
 
-在完成三阶段 10 倍提升引擎底座（`ChallengeModes` 插件架构、编译器 v2、`PhraseAudio` WebAudio 无缝拼接与 `AdaptivePost 2.0`）后，正式将 **第 4.2 章 `ep4-2-lunch-boxes`（`voyage-16-lunch`）** 落地为可玩主线航程，首次把 `multi_basket` 多件装篮玩法与 `PhraseAudio` 组合短语引擎投入正式剧情、航线总图、有声词典与手帐闭环。
+在完成第 4.2 章「河岸午餐快递」并点亮完整第 4 章后，正式推进 **第 5 章「森林学校急件」** 全部两节主线内容，让 8 章航线总图推进至 5 / 8 章可玩与完整点亮，同时将阶段二构建的 `SceneSearch` 方位介词引擎正式接入主线剧情与学习评估闭环。
 
-[实时清单](todo.md) · [阶段三归档](archive/phase3-scale-engine/plan.md) · [剧情圣经](../STORY.md) · [游戏设计](../DESIGN.md)
+[实时清单](todo.md) · [Ch4.2 归档](archive/ch4-lunch-express/plan.md) · [剧情圣经](../STORY.md) · [游戏设计](../DESIGN.md)
 
 ---
 
 ## 核心交付目标
 
-1. **4 款定格手工羊毛毡午餐美食原画（透明底 WebP）**
-   - 对齐 `assets/art/one-apple.webp` 与 `assets/art/one-banana.webp` 的“小藤编篮 + 手工羊毛毡实物 + 温暖绘本柔光”统一风格，生成并抠透明底转 WebP：
-     - `assets/art/one-bread.webp`（面包 `bread`）
-     - `assets/art/one-milk.webp`（牛奶 `milk`）
-     - `assets/art/one-cake.webp`（蛋糕 `cake`）
-     - `assets/art/one-juice.webp`（果汁 `juice`）
-   - 同步登记至 `scripts/art-manifest.json`（标记 `"source": "manual"`），通过 `python3 scripts/generate-art.py --check`。
+### 1. ep5-1「海报与文具包（Posters and Pencils · `voyage-17-school`）」
+- 衔接：`voyage-16-lunch.nextQuest = "voyage-17-school"`，`voyage-17-school.nextQuest = "voyage-18-cottage-search"`。
+- 玩法与结构：`mode: 'combo_delivery'`，`region: 'upriver'`，`uniqueOrders: true`，居民为上游 4 座栈桥老朋友（`monkey`、`elephant`、`giraffe`、`dog`），目标词汇聚焦 `book`、`ruler` × `green`、`blue`（4 候选严格满足同色异物 + 同物异色对比）。
+- 4 款定格手工羊毛毡透明底 WebP 原画：`green-book.webp`、`blue-book.webp`、`green-ruler.webp`、`blue-ruler.webp`。
 
-2. **`multi_basket` 主线完整闭环（`src/state.js` / `src/challenge-modes.js` / `game.js` / `src/basket-builder.js` / `style.css`）**
-   - 将 `multi_basket` 无缝接入月光邮局标准主线流程：`mail`（选居民来信）→ `load`（主工作台内嵌精巧藤编野餐篮，点击食物装入/取出，支持纯听辨模式与 `PhraseAudio` 无缝拼接听单）→ `route`（选路）→ `bridge`（过月亮桥）→ `deliver`（送达校验多件数量）→ `mismatch`（精准缺/多提示，可回港改篮）→ `thanks`（居民欢呼 + 回声跟读 + 码头野餐陈列）→ `complete`（颁发 `Warm Lunch` 邮票，点亮完整第 4 章）。
-   - `GameState.startDelivery` / `jumpToQuest` / `migrateSaved` 支持 `multi_basket` 的 `basket`（当前篮内物品数组）与 `orders`（各居民组合订单）持久化，刷新零丢失、旧存档 100% 兼容。
-   - 首次送达/装篮提交接入 `Assessment` 学习观察记录，将覆盖的新 Starters 食物词（`bread`、`milk`、`cake`、`juice`）计入家长面板与有声集邮词典。
+### 2. ep5-2「找找屋里的小物件（Where Is the Clock? · `voyage-18-cottage-search`）」
+- 玩法与结构：正式将 `mode: 'preposition_search'`（[src/scene-search.js](../src/scene-search.js)）接入主线状态流（`phase: 'search'`）与评估闭环！
+- 3 轮循序渐进的方位介词寻物（覆盖 `under`、`in`、`next to`、`on` 全部 4 个 Starters 方位词，每轮内置同物不同方位 + 同方位不同物双重对比干扰项）：
+  1. `Find the clock under the table!`
+  2. `Find the radio in the box!`
+  3. `Find the flower next to the box!`
+- 3 款定格手工羊毛毡透明底 WebP 原画：`clock.webp`、`radio.webp`、`flower.webp`。
+- 完成 3 轮寻物后自动进入 `complete`、记录 `search_found` 观察与明信片、颁发 `Forest School` 邮票，并在航线总图正式点亮完整第 5 章！
 
-3. **正式主线航程 `voyage-16-lunch` 与数据同步**
-   - `data/quests.json`：
-     - 新增 `bread`、`milk`、`cake`、`juice` 四个 Starters 物品定义（含 `plural` 与 `measure` 量词）；
-     - 串联 `voyage-15-fruit.nextQuest = "voyage-16-lunch"`；
-     - 正式上线 `voyage-16-lunch`（3 站上游午餐快递：`Monkey` 点 `Two apples and one banana` 复用真声无缝拼接、`Elephant` 点 `One bread and one milk`、`Cow` 点 `Two cakes and one juice`），配置 `previewLabel`、`stamp: "Warm Lunch"` 与双语文案；
-     - 同步 `ui.actions` 双语动作表。
-   - `data/story.json`：将 `ep4-2-lunch-boxes` 更新为 `"status": "playable", "questId": "voyage-16-lunch"`，第 4 章航线总图自动展示全部 3 趟航程并支持完成整章点亮。
-   - `scripts/voice-manifest.json`：规范追加 Ch4.2 原子短语与中文提示（采用项目标准 `"pending": true` 文字先上线机制，零 404，待后续统一 Seed Audio 克隆补录）。
-   - `src/journal.js`、`src/wordbook.js`、`src/world-view.js`、`sw.js`（升级至 `moonlight-post-v24`）同步适配多件野餐篮明信片、有声词典新美食词与缓存。
-
-4. **全量校验与回归**
-   - 新增单元测试 `tests/ch4-lunch-express.test.cjs` 与端到端回归测试 `tests/ch4-lunch-express.cjs`。
-   - 跑通 `node --check game.js`、`npm run check`、`npm run test:unit`（12 组全绿）、`npm run test:e2e`（含新增共 17 组）及实机截屏复核。
+### 3. 全链路同步与回归验收
+- **数据与清单**：同步 [data/quests.json](../data/quests.json)、[data/story.json](../data/story.json)（第 5 章两节均升级为 `playable`）、[scripts/art-manifest.json](../scripts/art-manifest.json)（97 项美术）、[scripts/voice-manifest.json](../scripts/voice-manifest.json)（新增台词规范标 `pending: true` 零 404）、[data/local-data.js](../data/local-data.js) 与 [sw.js](../sw.js)（升级至 `moonlight-post-v25`）。
+- **一致性门禁**：扩展 `scripts/check-consistency.cjs` 支持 `preposition_search` 航程校验。
+- **测试与复核**：新增单元测试 `tests/ch5-forest-school.test.cjs` 与端到端回归测试 `tests/ch5-forest-school.cjs`，实机截屏复核桌面 `1280×800` 与手机 `390×844` / `320×680`，跑通全量 `check / test:unit / test:e2e`。
