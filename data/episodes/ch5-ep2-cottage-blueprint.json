@@ -1,0 +1,34 @@
+{
+  "questId": "voyage-18-cottage-search",
+  "episodeId": "ep5-2-find-at-home",
+  "name": "Where Is the Clock?",
+  "entryLabel": "Open Cottage Search",
+  "mode": "preposition_search",
+  "prepositions": ["in", "on", "under", "next_to"],
+  "residents": [
+    {"id": "duck", "name": "Duck", "zhName": "小鸭", "place": "Duck’s House"},
+    {"id": "bear", "name": "Bear", "zhName": "小熊", "place": "Bear’s Tower"}
+  ],
+  "landmarks": [
+    {"id": "table", "name": "table", "zhName": "桌子", "vocabWord": "table"},
+    {"id": "chair", "name": "chair", "zhName": "椅子", "vocabWord": "chair"},
+    {"id": "box", "name": "box", "zhName": "木箱", "vocabWord": "box"}
+  ],
+  "targetItems": [
+    {"id": "clock", "name": "clock", "zhName": "时钟", "vocabWord": "clock"},
+    {"id": "radio", "name": "radio", "zhName": "收音机", "vocabWord": "radio"},
+    {"id": "flower", "name": "flower", "zhName": "花朵", "vocabWord": "flower"}
+  ],
+  "spots": [
+    {"id": "under-table", "landmark": "table", "preposition": "under", "x": 35, "y": 78},
+    {"id": "on-table", "landmark": "table", "preposition": "on", "x": 35, "y": 40},
+    {"id": "on-chair", "landmark": "chair", "preposition": "on", "x": 64, "y": 54},
+    {"id": "in-box", "landmark": "box", "preposition": "in", "x": 84, "y": 69},
+    {"id": "next-to-box", "landmark": "box", "preposition": "next_to", "x": 72, "y": 80}
+  ],
+  "rounds": [
+    {"id": "prep-1", "item": "clock", "landmark": "table", "preposition": "under", "targetSpotId": "under-table"},
+    {"id": "prep-2", "item": "radio", "landmark": "box", "preposition": "in", "targetSpotId": "in-box"},
+    {"id": "prep-3", "item": "flower", "landmark": "chair", "preposition": "on", "targetSpotId": "on-chair"}
+  ]
+}

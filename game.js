@@ -30,7 +30,8 @@ const previewId = new URLSearchParams(location.search).get('preview');
 const protoMode = ['basket-proto', 'preposition-proto'].includes(previewId) ? previewId : null;
 const preview = protoMode ? false : (previewId === 'reed-cove' || questData.quests.some(q => q.previewLabel && q.id === previewId) ? previewId : false);
 const saveScope = protoMode || preview;
-const combo = () => activeQuest().mode === 'combo_delivery';
+const modeOf = (q = activeQuest()) => window.ChallengeModes ? ChallengeModes.resolve(q) : null;
+const combo = () => Boolean(modeOf()?.isComboLike);
 const candidate = id => activeQuest().candidates?.find(c => c.id === id);
 function nextQuest(){
  const origin = questData.quests.find(q => q.id === state.dailyReview?.returnQuest);
@@ -71,7 +72,7 @@ function observe(skill, word, level, person){
   questId: state.questId || activeQuest().id, startersVocab
  }));
 }
-const stopSound = GameAudio.stop;
+const stopSound = () => { GameAudio.stop(); window.PhraseAudio?.stop?.(); };
 // Phase and destination voices that every trip shares, verified against the manifest.
 const genericVoices = ['where','guide-mail','guide-load','guide-complete','guide-route','guide-deliver',
  'guide-mismatch','guide-thanks','guide-bridge','guide-shore','guide-under','guide-near',
@@ -131,6 +132,8 @@ function say(key, failed, finished, rate = 1){
  }, finished, {rate});
 }
 function requestVoice(person, mismatch = false){
+ const handler = modeOf();
+ if(handler?.requestVoice) return handler.requestVoice(activeQuest(), state, person, mismatch);
  const request = state.requests[person];
  if(combo()) return activeQuest().voices.messages[person][request];
  return person + '-' + request + (mismatch ? '' : '-' + state.item);
@@ -311,6 +314,8 @@ function available(person){
  const q = activeQuest();
  if(!q.residents.includes(person)) return false;
  const runId = activeRunId(q.id);
+ const handler = modeOf(q);
+ if(handler?.isResidentAvailable) return handler.isResidentAvailable(q, state, person, runId);
  if(combo()) return !state.memories.some(e => e.type === 'delivery' && e.questId === q.id && e.person === person && (!runId || e.reviewRun === runId));
  if(runId){
   if(q.mode === 'review_single' && person !== state.reviewPerson) return false;
@@ -354,7 +359,7 @@ function commitCargo(person){
 }
 function loadCargo(id){
  if(state.phase !== 'load') return;
- const choices = combo() ? state.comboChoices[state.sender].map(c => c.id) : state.order;
+ const choices = modeOf()?.cargoChoices?.(activeQuest(), state) || (combo() ? state.comboChoices[state.sender].map(c => c.id) : state.order);
  if(!choices.includes(id)) return;
  sfx('load');
  state.cargo = id; note = 'On board: ' + cargoLabel(id); update();
@@ -415,7 +420,7 @@ function deliver(){
  }
  if(combo()){
   if(!q.residents.some(available)) finishQuest();
-  update(); sayThanksFlow(q.voices.thanks[p]); return;
+  update(); sayThanksFlow(modeOf(q)?.thanksVoice?.(q, p) || q.voices.thanks[p]); return;
  }
  if(q.lightsHouses){
   if(!state.lit.includes(p)) state.lit.push(p);
@@ -471,7 +476,25 @@ function replayBag(){
  state = next;
  note = ''; update(); sayDefaultGuidance();
 }
+function startAdaptiveExpress(){
+ if(!window.AdaptivePost) return;
+ const diag = Assessment.diagnoseErrors(state.observations);
+ const next = AdaptivePost.startAdaptiveExpress(state, questData, {
+  diag,
+  shuffle: GameState.shuffle,
+  draw: GameState.drawFrom
+ });
+ if(!next) return;
+ stopSound();
+ preloadFor(next.adaptiveQuest);
+ state = next;
+ const focus = state.dailyReview?.focusWords || [];
+ note = focus.length ? 'Daily Express 2.0 focus: ' + focus.join(', ') : 'Daily Express 2.0 is ready!';
+ update();
+ sayDefaultGuidance();
+}
 function finishQuest(){
+ if(activeQuest().mode === 'adaptive_mix') return;
  if(!state.completedQuests.includes(state.questId)) state.completedQuests.push(state.questId);
 }
 function unlock(quest){
@@ -484,7 +507,7 @@ function home(){
  if(!revisitRun && q.mode === 'review_single' && state.reviewDone && coveQuest()){ introduceFrog(); return; }
  const questDone = revisitRun
   ? !q.residents.some(available)
-  : q.mode === 'combo_delivery' ? !q.residents.some(available) : state.completedQuests.includes(q.id);
+  : combo() ? !q.residents.some(available) : state.completedQuests.includes(q.id);
  state.phase = questDone ? 'complete' : 'mail';
  state.dest = null; state.sender = null; state.cargo = null; state.speechHelp = 0; note = ''; update(); sayDefaultGuidance();
 }
@@ -639,7 +662,7 @@ function choose(label, fn, classes = '', content = null){
  else {
   const symbols = {'Set sail':'boat','Listen again':'speaker','Slow':'slow','Say it':'mic','Listening…':'mic','Echo with Tangtang':'mic','Hide echo':'mic','Open mailbag':'mail','Change cargo':'parcel',
    'Back to port':'back','Read your letter':'mail','Sail home':'boat','Journal':'book','River Map':'compass','Back to main trip':'boat','Play again':'back','Open new mail':'mail',
-   'Deliver this bag again':'parcel'};
+   'Daily Express 2.0':'compass','Deliver this bag again':'parcel'};
   const glyph = symbols[label] || (label.startsWith('Give it') ? 'parcel' : label.startsWith('Visit') ? 'boat' : '');
   const zh = actionZh(label);
   const body = '<span class="action-label">' + label + (zh ? ' <small class="action-zh" lang="zh-CN">' + zh + '</small>' : '') + '</span>';
@@ -649,10 +672,14 @@ function choose(label, fn, classes = '', content = null){
 }
 const face = p => '<img class="resident" src="' + (residentsMap()[p]?.art || 'assets/art/' + p + '.webp') + '" alt="">';
 function cargoLabel(id){
+ const handler = modeOf();
+ if(handler?.cargoLabel) return handler.cargoLabel(activeQuest(), questData, id, state);
  const c = combo() && candidate(id);
  return c ? GameState.cargoName(questData, c.color, c.item) : id + ' ' + state.item;
 }
 function cargoArt(color){
+ const handler = modeOf();
+ if(handler?.cargoArt) return handler.cargoArt(activeQuest(), questData, color, state);
  if(combo()) return '<img class="cargo-art direct" src="' + candidate(color).art + '" alt="">';
  const art = itemsMap()[state.item]?.art || ('assets/art/' + state.item + '.webp');
  return '<img class="cargo-art ' + color + '" src="' + art + '" alt="">';
@@ -837,7 +864,10 @@ function syncProtoStage(){
    questData,
    scaffoldOn: scaffoldOn(),
    listenOnly: Boolean(state.listenOnly),
-   saySequence,
+   saySequence: keys => {
+    if(window.PhraseAudio) PhraseAudio.playKeys(keys);
+    else saySequence(keys);
+   },
    sfx,
    onRoundDone: ({roundId, resident}) => { event('proto_basket_round', {roundId, resident}); store(); },
    onAllDone: () => { note = '多件野餐篮原型已完成！'; $('status').textContent = note; },
@@ -867,16 +897,9 @@ function render(){
   : protoMode === 'preposition-proto'
    ? 'Cottage Search Lab'
    : (upriver ? qNow.name : 'Moonlight Forest');
- let tallyText = state.lit.length + ' / ' + totalHouses + ' lit';
+ let tallyText = modeOf(qNow)?.tally?.(qNow, state, {available, firstQuestResidents: firstQuest.residents}) || (state.lit.length + ' / ' + totalHouses + ' lit');
  if(protoMode === 'basket-proto') tallyText = 'Ch4.2 Lab';
  else if(protoMode === 'preposition-proto') tallyText = 'Ch5 Lab';
- else if(qNow.mode === 'review_single') tallyText = (state.reviewDone ? '1' : '0') + ' / 1 hat';
- else if(qNow.mode === 'reed_cove') tallyText = (state.cove?.returned ? '1' : '0') + ' / 1 bag';
- else if(qNow.mode === 'fixed_parcel') tallyText = (state.birdInvited ? '1' : '0') + ' / 1 letter';
- else if(qNow.mode === 'combo_delivery'){
-  const doneCount = qNow.residents.filter(p => !available(p)).length;
-  tallyText = doneCount + ' / ' + qNow.residents.length + ' ' + (qNow.tallyUnit || 'parcels');
- }
  $('count').textContent = tallyText;
  $('choices').replaceChildren();
  $('answerHint').hidden = Boolean(protoMode) || (!['load','route'].includes(state.phase) && !(state.phase === 'cove' && !state.cove.returned));
@@ -928,6 +951,9 @@ function render(){
  } else Crossing.close();
  const positions = {home:[38,83], bridge:[44,60], under:[52,56]};
  for(const [id, r] of Object.entries(residentsMap())) positions[id] = r.mapPos;
+ if(qNow.dockSlots){
+  for(const [id, slot] of Object.entries(qNow.dockSlots)) if(slot?.mapPos) positions[id] = slot.mapPos;
+ }
  let pos = 'home';
  if(['bridge','under'].includes(state.phase)) pos = state.phase;
  if(['deliver','mismatch','thanks'].includes(state.phase)) pos = state.dest;
@@ -1046,10 +1072,14 @@ function render(){
   if(nextQuest()) choose('Sail to Bird', advanceDelivery, 'primary');
   choose('Journal', journal); choose('Play again', restartDialog);
  } else {
-  if(state.revisitReturnQuest && state.revisitReturnQuest !== state.questId){
+  const adaptiveReturn = activeQuest().mode === 'adaptive_mix' ? state.dailyReview?.returnQuest : null;
+  if(adaptiveReturn){
+   choose('Back to main trip', () => sailToQuest(adaptiveReturn), 'primary');
+  } else if(state.revisitReturnQuest && state.revisitReturnQuest !== state.questId){
    choose('Back to main trip', () => sailToQuest(state.revisitReturnQuest), 'primary');
   } else if(nextQuest()?.entryLabel && state.completedQuests.includes(activeQuest().id)) choose(nextQuest().entryLabel, advanceDelivery, 'primary');
-  if(combo() && state.completedQuests.includes(activeQuest().id)) choose('Daily Post', startDailyReview, 'primary');
+  if(activeQuest().mode === 'combo_delivery' && state.completedQuests.includes(activeQuest().id)) choose('Daily Post', startDailyReview, 'primary');
+  if(window.AdaptivePost?.buildMixedExpress?.(state, questData)) choose('Daily Express 2.0', startAdaptiveExpress);
   if(!state.dailyReview && activeQuest().mode === 'combo_delivery' && state.completedQuests.includes(activeQuest().id)) choose('Deliver this bag again', replayBag);
   if(state.reviewDone && activeQuest().mode === 'review_single' && coveQuest()) choose('Meet Frog', introduceFrog, 'primary');
   if(activeQuest().lightsHouses && (!state.postDay || state.postDay < GameState.dateKey())) choose('Open new mail', review, 'primary');
@@ -1206,6 +1236,7 @@ function openAdultPanel(){
   },
   dateKey: GameState.dateKey,
   startDailyReview: state.phase === 'complete' ? startDailyReview : null,
+  startAdaptiveExpress: state.phase === 'complete' ? startAdaptiveExpress : null,
   coplayMode: () => coplayMode,
   setCoplayMode: enabled => { coplayMode = Boolean(enabled); render(); },
   listenOnly: () => Boolean(state.listenOnly),

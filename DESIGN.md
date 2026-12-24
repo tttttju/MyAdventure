@@ -187,3 +187,10 @@ P0–P2 均已落地；后续以家庭试玩验证与[实施计划](tasks/plan.m
 - **新交互玩法原型引擎（`src/basket-builder.js` / `src/scene-search.js`）**：
   - **多件装篮引擎（`?preview=basket-proto`）**：支持第 4.2 章多件组合野餐篮订单（如 `Two apples and one banana, please.`），提供增删装篮、英文复数/中文量词自动格式化、精准缺/多反馈与纯听辨模式联动。
   - **通用方位找物引擎（`?preview=preposition-proto`）**：泛化芦苇湾寻物为数据驱动的 `in / on / under / next to` 方位介词小屋舞台，每轮内置同物异方位与同方位异物双重对比干扰项，并输出 `item / preposition / landmark` 三维归因评估，直接支撑第 5–6 章内容扩展。
+
+### 阶段三：482 词规模化引擎与今日定制急件 2.0
+
+- **插件化关卡注册中心（`src/challenge-modes.js`）**：解耦 `game.js` 散落的模式标志位判断，以统一契约（`tally`、`isResidentAvailable`、`cargoChoices`、`cargoLabel`、`cargoArt`、`requestVoice`、`thanksVoice`）承载 `all_residents`、`review_single`、`reed_cove`、`fixed_parcel`、`combo_delivery`、`adaptive_mix`、`multi_basket` 与 `preposition_search`。
+- **声明式关卡编译器 v2（`scripts/compile-episode.cjs`）**：向下兼容既有蓝图，新增 `region`、`quantity`（自动复数与量词）、`dimension`、`multi_basket`（原子短语音频，避免组合录音爆炸）与 `preposition_search`（家具地标 + 方位介词）编译，全部词条强制校验 `data/starters-vocab.json`；沉淀 [ch4-ep2-lunch-blueprint.json](data/episodes/ch4-ep2-lunch-blueprint.json) 与 [ch5-ep2-cottage-blueprint.json](data/episodes/ch5-ep2-cottage-blueprint.json) 标准蓝图模板。
+- **WebAudio 组合式短语音频引擎（`src/phrase-audio.js`）**：按清单严格过滤音频键杜绝 404，对本地原子音频执行静音边界裁切（保留 20ms 自然呼吸边）与微淡入淡出无缝拼接，并带内存 LRU 缓存；在 `file://` 协议下自动优雅降级为 `<audio>` 串行播放。
+- **跨章节动态混编「今日定制急件 2.0」（`src/adaptive-post.js`）**：综合错误归因、间隔复习逾期天数与单情境巩固度为全词表优先级打分，跨所有已完成组合邮路动态抽取 2–3 位不同居民与对比干扰项组成 `adaptive_mix` 虚拟邮路（复用原声零 404、刷新无缝断点恢复、动态分配不重叠栈桥槽位），同时保持原有单邮路 `Daily Post` 100% 兼容。

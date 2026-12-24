@@ -217,19 +217,34 @@ window.WorldView = (() => {
    places.push({id:r.id, button, trophies, lastKey:''});
   }
   return (state, activeResidents, availableFn) => {
-   syncNight(Boolean(GameState.activeQuest(state, questData).lightsHouses), state.lit);
+   const currentQuest = GameState.activeQuest(state, questData);
+   syncNight(Boolean(currentQuest.lightsHouses), state.lit);
    const deliveries = (state.memories || []).filter(e => e.type === 'delivery');
    const festivalQuests = new Set(['voyage-5-jackets','voyage-6-costumes','voyage-7-dance-shoes','voyage-8-festival-finale']);
    const festivalDone = (state.completedQuests || []).includes('voyage-8-festival-finale');
    const hasFestivalDelivery = deliveries.some(d => festivalQuests.has(d.questId));
-   const region = GameState.activeQuest(state, questData).region;
+   const region = currentQuest.region;
+   const adaptive = currentQuest.mode === 'adaptive_mix';
    world.classList.toggle('festival-ready', festivalDone && !region);
    atmosphere.setGarland(!region && (festivalDone || hasFestivalDelivery));
    for(const item of places){
     const {id, button, trophies} = item;
     const lit = state.lit.includes(id);
-    button.hidden = region !== residents[id].region ||
-     (!activeResidents.includes(id) && (Boolean(region) || !state.unlockedResidents.includes(id)));
+    if(adaptive){
+     const inExpress = activeResidents.includes(id);
+     button.hidden = !inExpress;
+     if(inExpress && currentQuest.dockSlots?.[id]?.pin){
+      position(button, currentQuest.dockSlots[id].pin);
+      button.classList.add('adaptive-slot');
+     }
+    } else {
+     if(button.classList.contains('adaptive-slot')){
+      position(button, residents[id].pin);
+      button.classList.remove('adaptive-slot');
+     }
+     button.hidden = region !== residents[id].region ||
+      (!activeResidents.includes(id) && (Boolean(region) || !state.unlockedResidents.includes(id)));
+    }
     button.classList.toggle('active', state.dest === id);
     button.classList.toggle('lit', lit);
     const waiting = ['mail','route'].includes(state.phase) && activeResidents.includes(id) && (!availableFn || availableFn(id));

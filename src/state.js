@@ -33,6 +33,7 @@
  const buildComboChoices = (quest, target) => mailbag.choices(quest, target, shuffle, drawFrom);
 
  function activeQuest(state, questData){
+  if(state?.adaptiveQuest && state.questId === state.adaptiveQuest.id) return state.adaptiveQuest;
   const quests = questData.quests;
   const item = migrateItem(state.item);
   const legacyId = {lamp:'voyage-1-lamps', hat:'voyage-2-hats'}[item];
@@ -66,7 +67,7 @@
  function startDelivery(state, quest){
   const parcel = quest.mode === 'fixed_parcel';
   const {requests, comboChoices} = mailbag.deal(quest, shuffle, drawFrom);
-  return {...state, questId:quest.id, item:quest.item, requests, comboChoices,
+  return {...state, questId:quest.id, adaptiveQuest:null, item:quest.item, requests, comboChoices,
    letterOrder:quest.sealed ? shuffle(quest.residents) : null, routeAttempts:{},
    unlockedResidents:[...new Set([...state.unlockedResidents, ...quest.residents])],
    sender:null, dest:parcel ? quest.residents[0] : null, cargo:parcel ? quest.item : null,
@@ -131,6 +132,7 @@
   const base = {
    ...state,
    revisitReturnQuest: revisiting ? frontierId : null,
+   adaptiveQuest: null,
    dailyReview: null,
    bagRun: null,
    crossing: null,

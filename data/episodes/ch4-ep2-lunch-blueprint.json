@@ -1,0 +1,26 @@
+{
+  "questId": "voyage-16-lunch",
+  "episodeId": "ep4-2-lunch-boxes",
+  "name": "Warm Lunch Express",
+  "entryLabel": "Open Warm Lunch Express",
+  "mode": "multi_basket",
+  "region": "upriver",
+  "tallyUnit": "baskets",
+  "counts": [1, 2],
+  "residents": [
+    {"id": "monkey", "name": "Monkey", "zhName": "猴子", "place": "Monkey"},
+    {"id": "elephant", "name": "Elephant", "zhName": "大象", "place": "Elephant"},
+    {"id": "bear", "name": "Bear", "zhName": "小熊", "place": "Bear’s Tower"}
+  ],
+  "targetItems": [
+    {"id": "bread", "name": "bread", "plural": "bread", "zhName": "面包", "measure": "块", "vocabWord": "bread"},
+    {"id": "milk", "name": "milk", "plural": "milk", "zhName": "牛奶", "measure": "杯", "vocabWord": "milk"},
+    {"id": "cake", "name": "cake", "plural": "cakes", "zhName": "蛋糕", "measure": "块", "vocabWord": "cake"},
+    {"id": "juice", "name": "juice", "plural": "juice", "zhName": "果汁", "measure": "杯", "vocabWord": "juice"}
+  ],
+  "rounds": [
+    {"id": "lunch-1", "resident": "monkey", "order": [{"item": "bread", "count": 1}, {"item": "milk", "count": 1}]},
+    {"id": "lunch-2", "resident": "elephant", "order": [{"item": "cake", "count": 2}, {"item": "juice", "count": 1}]},
+    {"id": "lunch-3", "resident": "bear", "order": [{"item": "bread", "count": 2}, {"item": "milk", "count": 1}]}
+  ]
+}

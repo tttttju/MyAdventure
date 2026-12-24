@@ -304,6 +304,18 @@
     ctx.startDailyReview();
    }, 'primary'));
   }
+  const mixedPreview = global.AdaptivePost?.buildMixedExpress?.(state, questData, {diag});
+  if(mixedPreview && typeof ctx.startAdaptiveExpress === 'function'){
+   const mixSummary = document.createElement('p');
+   mixSummary.className = 'adaptive-summary';
+   mixSummary.textContent = '今日定制急件 2.0：可跨 ' + mixedPreview.sourceQuests.length + ' 趟已完成邮路混编 ' +
+    mixedPreview.adaptiveQuest.residents.length + ' 站' +
+    (mixedPreview.focusWords.length ? '（重点巩固：' + mixedPreview.focusWords.join('、') + '）' : '') + '。';
+   body.append(mixSummary, ctx.action('开启今日定制急件 2.0（跨章混编）', () => {
+    ctx.closeDialog();
+    ctx.startAdaptiveExpress();
+   }, 'primary'));
+  }
 
   body.append(ctx.action('导出本轮 JSON', () => {
    const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], {type:'application/json'}));
