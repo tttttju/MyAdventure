@@ -88,10 +88,10 @@ window.WorldView = (() => {
   world.querySelector('.scene-art').append(canvas);
   const portrait = window.matchMedia('(orientation: portrait)');
   let lastFrame;
-  let lights;
+  let lights = [];
   function draw(){
    if(canvas.hidden) return;
-   const frame = portrait.matches + ':' + lights.join(',');
+   const frame = portrait.matches + ':' + (lights || []).join(',');
    if(frame === lastFrame) return;
    paintNight(canvas, portrait.matches, lights);
    lastFrame = frame;

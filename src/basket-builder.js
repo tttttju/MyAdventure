@@ -1,0 +1,409 @@
+'use strict';
+(function(global){
+ const NUMBER_WORDS = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five'};
+ const NUMBER_ZH = {1: '一', 2: '两', 3: '三', 4: '四', 5: '五'};
+
+ const DEFAULT_PROTOTYPE_ROUNDS = [
+  {
+   id: 'lunch-1',
+   resident: 'monkey',
+   shelf: ['apple', 'banana', 'orange', 'pear'],
+   order: [{item: 'apple', count: 2}, {item: 'banana', count: 1}],
+   voices: ['monkey-two-apple', 'monkey-one-banana']
+  },
+  {
+   id: 'lunch-2',
+   resident: 'elephant',
+   shelf: ['apple', 'banana', 'orange', 'pear'],
+   order: [{item: 'apple', count: 1}, {item: 'banana', count: 2}],
+   voices: ['elephant-one-apple', 'elephant-two-banana']
+  },
+  {
+   id: 'lunch-3',
+   resident: 'cow',
+   shelf: ['apple', 'banana', 'orange', 'pear'],
+   order: [{item: 'orange', count: 2}, {item: 'pear', count: 2}],
+   voices: ['cow-two-orange', 'cow-two-pear']
+  }
+ ];
+
+ const SINGLE_ART = {
+  apple: 'assets/art/one-apple.webp',
+  banana: 'assets/art/one-banana.webp',
+  orange: 'assets/art/two-orange.webp',
+  pear: 'assets/art/two-pear.webp'
+ };
+
+ function createOrder(spec){
+  const merged = new Map();
+  for(const entry of spec || []){
+   const item = String(entry?.item || '').trim();
+   const count = Math.max(0, Math.floor(Number(entry?.count) || 0));
+   if(!item || !count) continue;
+   merged.set(item, (merged.get(item) || 0) + count);
+  }
+  return [...merged.entries()].map(([item, count]) => ({item, count}));
+ }
+
+ function addItem(basket, itemId, maxSlots = 5){
+  const list = Array.isArray(basket) ? [...basket] : [];
+  if(!itemId || list.length >= maxSlots) return list;
+  list.push(itemId);
+  return list;
+ }
+
+ function removeAt(basket, index){
+  const list = Array.isArray(basket) ? [...basket] : [];
+  if(index < 0 || index >= list.length) return list;
+  list.splice(index, 1);
+  return list;
+ }
+
+ function removeItem(basket, itemId){
+  const list = Array.isArray(basket) ? [...basket] : [];
+  const idx = list.lastIndexOf(itemId);
+  return idx < 0 ? list : removeAt(list, idx);
+ }
+
+ function clearBasket(){ return []; }
+
+ function countByItem(basket){
+  const counts = {};
+  for(const id of basket || []) counts[id] = (counts[id] || 0) + 1;
+  return counts;
+ }
+
+ function itemEn(itemId, count, questData){
+  const meta = questData?.items?.[itemId];
+  const singular = (meta?.name || itemId || '').toLowerCase();
+  const plural = (meta?.plural || singular + 's').toLowerCase();
+  const numWord = NUMBER_WORDS[count] || String(count);
+  return numWord + ' ' + (count > 1 ? plural : singular);
+ }
+
+ function itemZh(itemId, count, questData){
+  const meta = questData?.items?.[itemId];
+  const measure = meta?.measure || '个';
+  const zhNum = count === 2 ? '两' : (NUMBER_ZH[count] || String(count));
+  return zhNum + measure + (meta?.zhName || itemId);
+ }
+
+ function formatOrderEn(order, questData){
+  const parts = createOrder(order).map(e => itemEn(e.item, e.count, questData));
+  if(!parts.length) return '';
+  if(parts.length === 1) return parts[0][0].toUpperCase() + parts[0].slice(1) + ', please.';
+  const joined = parts.slice(0, -1).join(', ') + ' and ' + parts.at(-1);
+  return joined[0].toUpperCase() + joined.slice(1) + ', please.';
+ }
+
+ function formatOrderZh(order, questData){
+  const parts = createOrder(order).map(e => itemZh(e.item, e.count, questData));
+  return parts.join('和');
+ }
+
+ function evaluateBasket(basket, order, questData){
+  const target = createOrder(order);
+  const have = countByItem(basket);
+  const needMap = Object.fromEntries(target.map(e => [e.item, e.count]));
+  const allItems = new Set([...Object.keys(needMap), ...Object.keys(have)]);
+  const missing = [];
+  const extra = [];
+
+  for(const item of allItems){
+   const n = needMap[item] || 0;
+   const h = have[item] || 0;
+   if(h < n) missing.push({item, need: n, have: h, diff: n - h});
+   else if(h > n) extra.push({item, need: n, have: h, diff: h - n});
+  }
+
+  const exact = missing.length === 0 && extra.length === 0;
+  let zhHint = '刚刚好！野餐篮装得完美无缺！';
+  let enHint = 'Perfect basket! Ready to serve!';
+
+  if(!exact){
+   const zhParts = [];
+   const enParts = [];
+   if(missing.length){
+    zhParts.push('还差 ' + missing.map(m => itemZh(m.item, m.diff, questData)).join('、'));
+    enParts.push('Need ' + missing.map(m => itemEn(m.item, m.diff, questData)).join(' and '));
+   }
+   if(extra.length){
+    zhParts.push('多放了 ' + extra.map(e => itemZh(e.item, e.diff, questData)).join('、'));
+    enParts.push('Too many: ' + extra.map(e => itemEn(e.item, e.diff, questData)).join(' and '));
+   }
+   zhHint = zhParts.join('，') + '。点篮子里的水果可以拿出来哦。';
+   enHint = enParts.join('. ') + '. Tap any item in the basket to remove it.';
+  }
+
+  return {exact, missing, extra, zhHint, enHint};
+ }
+
+ function artFor(itemId, questData){
+  return SINGLE_ART[itemId] || questData?.items?.[itemId]?.art || ('assets/art/' + itemId + '.webp');
+ }
+
+ let activeMount = null;
+ function close(){
+  if(!activeMount) return;
+  activeMount.remove();
+  activeMount = null;
+ }
+
+ function mount(container, options){
+  close();
+  if(!container) return null;
+  const {
+   questData,
+   rounds = DEFAULT_PROTOTYPE_ROUNDS,
+   scaffoldOn = true,
+   listenOnly = false,
+   saySequence,
+   sfx,
+   onRoundDone,
+   onAllDone,
+   onExit
+  } = options || {};
+
+  let roundIndex = 0;
+  let basket = [];
+  let completedRounds = 0;
+  let revealedItems = new Set();
+  let feedbackText = '';
+  let feedbackState = '';
+  let isListenOnly = Boolean(listenOnly);
+  const maxSlots = 5;
+
+  const stage = document.createElement('section');
+  stage.className = 'proto-stage basket-stage';
+  stage.setAttribute('aria-label', 'Multi-item Picnic Basket');
+  container.append(stage);
+  activeMount = stage;
+
+  function playRoundVoices(round){
+   if(!round?.voices?.length || !saySequence) return;
+   saySequence(round.voices);
+  }
+
+  function render(){
+   stage.replaceChildren();
+   const doneAll = roundIndex >= rounds.length;
+   const head = document.createElement('div');
+   head.className = 'proto-head';
+   const badge = document.createElement('span');
+   badge.className = 'proto-pill';
+   badge.textContent = 'Ch4.2 Prototype · Multi-Item Basket';
+   const progress = document.createElement('span');
+   progress.className = 'proto-progress';
+   progress.textContent = Math.min(roundIndex + 1, rounds.length) + ' / ' + rounds.length;
+   const modeBtn = document.createElement('button');
+   modeBtn.type = 'button';
+   modeBtn.className = 'proto-chip' + (isListenOnly ? ' is-on' : '');
+   modeBtn.innerHTML = (typeof global.icon === 'function' ? global.icon('ear') : '') + '<span>' + (isListenOnly ? 'Audio-only ON' : 'Audio-only') + '</span>';
+   modeBtn.setAttribute('aria-pressed', String(isListenOnly));
+   modeBtn.onclick = () => { isListenOnly = !isListenOnly; sfx?.('tap'); render(); };
+   head.append(badge, progress, modeBtn);
+   stage.append(head);
+
+   if(doneAll){
+    const finish = document.createElement('div');
+    finish.className = 'proto-complete';
+    finish.innerHTML =
+     '<h3>Picnic Baskets Packed!</h3>' +
+     '<p>' + (scaffoldOn ? '3 份多件组合野餐篮全部打包完成！已就绪接入第 4.2 章午餐快递。' : 'All 3 multi-item picnic baskets are ready for the river feast!') + '</p>';
+    const actions = document.createElement('div');
+    actions.className = 'proto-actions';
+    const again = document.createElement('button');
+    again.type = 'button';
+    again.className = 'action primary';
+    again.textContent = scaffoldOn ? 'Play again · 再玩一轮' : 'Play again';
+    again.onclick = () => {
+     roundIndex = 0; basket = []; completedRounds = 0; revealedItems.clear(); feedbackText = ''; feedbackState = '';
+     render();
+     playRoundVoices(rounds[0]);
+    };
+    actions.append(again);
+    if(onExit){
+     const back = document.createElement('button');
+     back.type = 'button';
+     back.className = 'action';
+     back.textContent = scaffoldOn ? 'Back to post · 返回邮局' : 'Back to post';
+     back.onclick = onExit;
+     actions.append(back);
+    }
+    finish.append(actions);
+    stage.append(finish);
+    return;
+   }
+
+   const round = rounds[roundIndex];
+   const resident = questData?.residents?.[round.resident] || {name: round.resident, zhName: round.resident, art: 'assets/art/' + round.resident + '.webp'};
+   const orderEn = formatOrderEn(round.order, questData);
+   const orderZh = formatOrderZh(round.order, questData);
+
+   const orderCard = document.createElement('div');
+   orderCard.className = 'basket-order-card';
+   const avatar = document.createElement('img');
+   avatar.className = 'basket-avatar';
+   avatar.src = resident.art;
+   avatar.alt = resident.name;
+   const orderText = document.createElement('div');
+   orderText.className = 'basket-order-copy';
+   const who = document.createElement('span');
+   who.className = 'basket-who';
+   who.textContent = resident.name + (scaffoldOn ? ' · ' + resident.zhName : '');
+   const line = document.createElement('strong');
+   line.className = 'basket-line';
+   line.textContent = isListenOnly && feedbackState !== 'ok' ? 'Listen to the order…' : '“' + orderEn + '”';
+   const sub = document.createElement('small');
+   sub.className = 'basket-zh';
+   sub.lang = 'zh-CN';
+   sub.hidden = !scaffoldOn || (isListenOnly && feedbackState !== 'ok');
+   sub.textContent = '需要：' + orderZh;
+   orderText.append(who, line, sub);
+   const hearBtn = document.createElement('button');
+   hearBtn.type = 'button';
+   hearBtn.className = 'proto-hear';
+   hearBtn.setAttribute('aria-label', 'Hear order');
+   hearBtn.innerHTML = (typeof global.icon === 'function' ? global.icon('speaker') : '') + '<span>Listen</span>';
+   hearBtn.onclick = () => playRoundVoices(round);
+   orderCard.append(avatar, orderText, hearBtn);
+   stage.append(orderCard);
+
+   // Woven picnic basket display
+   const basketBox = document.createElement('div');
+   basketBox.className = 'woven-basket';
+   basketBox.setAttribute('aria-label', 'Picnic basket slots');
+   const basketLabel = document.createElement('div');
+   basketLabel.className = 'basket-meta';
+   const basketIcon = typeof global.icon === 'function' ? global.icon('basket') : '';
+   basketLabel.innerHTML = '<span class="basket-meta-title">' + basketIcon + 'Basket (' + basket.length + '/' + maxSlots + ')</span>' + (scaffoldOn ? '<small lang="zh-CN">点篮中水果可取出</small>' : '');
+   const slots = document.createElement('div');
+   slots.className = 'basket-slots';
+   for(let i = 0; i < maxSlots; i++){
+    const id = basket[i];
+    if(id){
+     const slotBtn = document.createElement('button');
+     slotBtn.type = 'button';
+     slotBtn.className = 'basket-slot filled';
+     slotBtn.dataset.item = id;
+     slotBtn.setAttribute('aria-label', 'Remove ' + id + ' from basket');
+     slotBtn.innerHTML = '<img src="' + artFor(id, questData) + '" alt=""><span>' + (questData?.items?.[id]?.name || id) + '</span>';
+     slotBtn.onclick = () => {
+      basket = removeAt(basket, i);
+      feedbackText = ''; feedbackState = '';
+      sfx?.('tap');
+      render();
+     };
+     slots.append(slotBtn);
+    } else {
+     const empty = document.createElement('span');
+     empty.className = 'basket-slot empty';
+     empty.setAttribute('aria-hidden', 'true');
+     slots.append(empty);
+    }
+   }
+   basketBox.append(basketLabel, slots);
+   stage.append(basketBox);
+
+   // Shelf of clickable items
+   const shelf = document.createElement('div');
+   shelf.className = 'basket-shelf';
+   for(const itemId of round.shelf){
+    const meta = questData?.items?.[itemId] || {name: itemId, zhName: itemId};
+    const showText = !isListenOnly || revealedItems.has(itemId) || basket.includes(itemId);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'shelf-item' + (showText ? '' : ' is-masked');
+    btn.dataset.shelfItem = itemId;
+    btn.disabled = basket.length >= maxSlots;
+    btn.setAttribute('aria-label', 'Add ' + meta.name);
+    btn.innerHTML =
+     '<img src="' + artFor(itemId, questData) + '" alt="">' +
+     (showText
+      ? '<span class="shelf-name">' + meta.name + (scaffoldOn ? ' <small lang="zh-CN">' + meta.zhName + '</small>' : '') + '</span>'
+      : '<span class="shelf-mask" aria-hidden="true">?</span>');
+    btn.onclick = () => {
+     basket = addItem(basket, itemId, maxSlots);
+     revealedItems.add(itemId);
+     feedbackText = ''; feedbackState = '';
+     sfx?.('load');
+     render();
+    };
+    shelf.append(btn);
+   }
+   stage.append(shelf);
+
+   if(feedbackText){
+    const fb = document.createElement('p');
+    fb.className = 'proto-feedback ' + (feedbackState || '');
+    fb.setAttribute('role', 'status');
+    fb.textContent = feedbackText;
+    stage.append(fb);
+   }
+
+   const actions = document.createElement('div');
+   actions.className = 'proto-actions';
+   const packBtn = document.createElement('button');
+   packBtn.type = 'button';
+   packBtn.className = 'action primary';
+   packBtn.disabled = basket.length === 0;
+   packBtn.textContent = scaffoldOn ? 'Serve basket · 装好送出' : 'Serve basket';
+   packBtn.onclick = () => {
+    const res = evaluateBasket(basket, round.order, questData);
+    if(res.exact){
+     sfx?.('deliver');
+     feedbackState = 'ok';
+     feedbackText = scaffoldOn ? res.zhHint : res.enHint;
+     completedRounds++;
+     onRoundDone?.({roundId: round.id, resident: round.resident, order: round.order, result: res});
+     roundIndex++;
+     basket = [];
+     revealedItems.clear();
+     render();
+     if(roundIndex < rounds.length){
+      setTimeout(() => { if(activeMount === stage) playRoundVoices(rounds[roundIndex]); }, 350);
+     } else {
+      onAllDone?.({completedRounds});
+     }
+    } else {
+     sfx?.('mismatch');
+     feedbackState = 'retry';
+     feedbackText = scaffoldOn ? res.zhHint : res.enHint;
+     render();
+    }
+   };
+
+   const clearBtn = document.createElement('button');
+   clearBtn.type = 'button';
+   clearBtn.className = 'action';
+   clearBtn.disabled = basket.length === 0;
+   clearBtn.textContent = scaffoldOn ? 'Clear · 清空篮子' : 'Clear';
+   clearBtn.onclick = () => { basket = clearBasket(); feedbackText = ''; feedbackState = ''; sfx?.('tap'); render(); };
+
+   actions.append(packBtn, clearBtn);
+   stage.append(actions);
+  }
+
+  render();
+  playRoundVoices(rounds[0]);
+  return stage;
+ }
+
+ const api = {
+  DEFAULT_PROTOTYPE_ROUNDS,
+  createOrder,
+  addItem,
+  removeAt,
+  removeItem,
+  clearBasket,
+  countByItem,
+  formatOrderEn,
+  formatOrderZh,
+  evaluateBasket,
+  mount,
+  close
+ };
+
+ if(typeof module !== 'undefined' && module.exports) module.exports = api;
+ global.BasketBuilder = api;
+})(typeof window !== 'undefined' ? window : globalThis);

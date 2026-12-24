@@ -27,26 +27,31 @@ const drawColor = () => GameState.drawFrom(colorList());
 const fresh = () => GameState.fresh(questData);
 
 const previewId = new URLSearchParams(location.search).get('preview');
-const preview = previewId === 'reed-cove' || questData.quests.some(q => q.previewLabel && q.id === previewId) ? previewId : false;
+const protoMode = ['basket-proto', 'preposition-proto'].includes(previewId) ? previewId : null;
+const preview = protoMode ? false : (previewId === 'reed-cove' || questData.quests.some(q => q.previewLabel && q.id === previewId) ? previewId : false);
+const saveScope = protoMode || preview;
 const combo = () => activeQuest().mode === 'combo_delivery';
 const candidate = id => activeQuest().candidates?.find(c => c.id === id);
 function nextQuest(){
  const origin = questData.quests.find(q => q.id === state.dailyReview?.returnQuest);
  return questData.quests.find(q => q.id === (origin || activeQuest()).nextQuest);
 }
-let {state, storageOK, corrupted} = GameState.loadSave(questData, preview);
+let {state, storageOK, corrupted} = GameState.loadSave(questData, saveScope);
 let note = corrupted ? '上一次存档无法读取，已在本机留了备份；这一轮从新旅程开始。' : '';
 let coplayMode = false;
 let micListening = false;
 let inviteSpoken = false;
 let peekZh = false;
 let zhCopyKey = '';
+let echoOpen = false;
+let mountedEchoKey = '';
+let mountedProto = null;
 Object.defineProperties(window, {
  audio:{get:() => GameAudio.current}, state:{get:() => state},
  fresh:{value:fresh}, activeQuest:{value:activeQuest}
 });
 
-function store(){ storageOK = GameState.saveState(state, preview); }
+function store(){ storageOK = GameState.saveState(state, saveScope); }
 // Walking in Reed Cove publishes a scene change every 65ms; batch those saves.
 let storeTimer = 0;
 function storeSoon(){
@@ -323,7 +328,7 @@ function commitComboCargo(){
   target:candidate(state.requests[person]),
   selected:candidate(state.cargo), candidates:state.comboChoices[person], heard:!!state.heard[person],
   repeat:!!state.help[person], operationHelp:!!state.operationHelp[person], playbackFailed:!!state.playbackFailed[person],
-  answerShown:!!(state.exposed[person] || state.corrected[person]), time:new Date().toISOString()
+  answerShown:!!(state.exposed[person] || state.corrected[person]), listenOnly:Boolean(state.listenOnly), time:new Date().toISOString()
  };
  if(activeQuest().targetItems){
   trial.pairedContext = peopleList().some(p => p !== person &&
@@ -339,6 +344,7 @@ function commitCargo(person){
   person, item: state.item, color: state.cargo, requested: state.requests[person],
   heard: !!state.heard[person], repeat: (state.help[person] || 0) > 0,
   answerShown: !!(state.corrected[person] || state.exposed[person]),
+  listenOnly: Boolean(state.listenOnly),
   time: new Date().toISOString()
  };
  state.commitments[key] = trial;
@@ -631,7 +637,7 @@ function choose(label, fn, classes = '', content = null){
  let el;
  if(content) el = action(label, fn, classes, content);
  else {
-  const symbols = {'Set sail':'boat','Listen again':'speaker','Slow':'slow','Say it':'mic','Listening…':'mic','Open mailbag':'mail','Change cargo':'parcel',
+  const symbols = {'Set sail':'boat','Listen again':'speaker','Slow':'slow','Say it':'mic','Listening…':'mic','Echo with Tangtang':'mic','Hide echo':'mic','Open mailbag':'mail','Change cargo':'parcel',
    'Back to port':'back','Read your letter':'mail','Sail home':'boat','Journal':'book','River Map':'compass','Back to main trip':'boat','Play again':'back','Open new mail':'mail',
    'Deliver this bag again':'parcel'};
   const glyph = symbols[label] || (label.startsWith('Give it') ? 'parcel' : label.startsWith('Visit') ? 'boat' : '');
@@ -751,6 +757,104 @@ function renderPhaseCopy(){
   peek.setAttribute('aria-expanded', String(Boolean(canPeek && peekZh)));
  }
 }
+function toggleEcho(){
+ echoOpen = !echoOpen;
+ sfx('tap');
+ render();
+}
+function syncEcho(){
+ const host = $('echoHost');
+ if(!host || !window.EchoSpeak) return;
+ const allowed = !protoMode && (state.phase === 'thanks' || (state.phase === 'load' && Boolean(state.cargo)));
+ const key = allowed ? [state.questId, state.phase, state.dest || state.sender || '', state.cargo || ''].join('|') : '';
+ if(!allowed){
+  echoOpen = false;
+  mountedEchoKey = '';
+  EchoSpeak.dispose();
+  host.hidden = true;
+  return;
+ }
+ if(!echoOpen){
+  mountedEchoKey = '';
+  EchoSpeak.dispose();
+  host.hidden = true;
+  return;
+ }
+ host.hidden = false;
+ if(mountedEchoKey === key) return;
+ mountedEchoKey = key;
+ const prompt = EchoSpeak.buildPrompt({
+  quest: activeQuest(),
+  state,
+  questData,
+  voiceKeys: window.MoonlightData?.voiceIndex?.keys || null
+ });
+ if(!prompt){ host.hidden = true; return; }
+ EchoSpeak.mount(host, {
+  prompt,
+  scaffoldOn: scaffoldOn(),
+  say,
+  sfx,
+  onCheer: () => gesture('thanks'),
+  onComplete: result => {
+   event('echo_speak', {
+    questId: state.questId,
+    phase: state.phase,
+    method: result.method,
+    phrase: result.phrase,
+    person: result.person,
+    item: result.item,
+    color: result.color,
+    matched: result.matched
+   });
+   store();
+  }
+ });
+}
+function syncProtoStage(){
+ const container = $('protoStage');
+ if(!container) return;
+ $('world').classList.toggle('in-proto', Boolean(protoMode));
+ if(!protoMode){
+  if(mountedProto){
+   window.BasketBuilder?.close?.();
+   window.SceneSearch?.close?.();
+   mountedProto = null;
+  }
+  container.hidden = true;
+  return;
+ }
+ container.hidden = false;
+ if(mountedProto === protoMode) return;
+ mountedProto = protoMode;
+ const exitToMain = () => {
+  const url = new URL(location.href);
+  url.searchParams.delete('preview');
+  location.href = url.href;
+ };
+ if(protoMode === 'basket-proto' && window.BasketBuilder){
+  BasketBuilder.mount(container, {
+   questData,
+   scaffoldOn: scaffoldOn(),
+   listenOnly: Boolean(state.listenOnly),
+   saySequence,
+   sfx,
+   onRoundDone: ({roundId, resident}) => { event('proto_basket_round', {roundId, resident}); store(); },
+   onAllDone: () => { note = '多件野餐篮原型已完成！'; $('status').textContent = note; },
+   onExit: exitToMain
+  });
+ } else if(protoMode === 'preposition-proto' && window.SceneSearch){
+  SceneSearch.mount(container, {
+   questData,
+   scaffoldOn: scaffoldOn(),
+   say,
+   sfx,
+   onRoundDone: ({roundId, evaluation}) => { event('proto_search_round', {roundId, level: evaluation?.level}); store(); },
+   onAllDone: () => { note = '方位找物小屋原型已完成！'; $('status').textContent = note; },
+   onExit: exitToMain
+  });
+ }
+}
 function render(){
  renderPhaseCopy();
  $('status').textContent = storageOK ? note : '浏览器无法保存，当前进度仅在本页有效。';
@@ -758,9 +862,15 @@ function render(){
  const qNow = activeQuest();
  const upriver = qNow.region === 'upriver';
  $('world').classList.toggle('upriver', upriver);
- document.querySelector('.map-title h2').textContent = upriver ? qNow.name : 'Moonlight Forest';
+ document.querySelector('.map-title h2').textContent = protoMode === 'basket-proto'
+  ? 'Picnic Basket Lab'
+  : protoMode === 'preposition-proto'
+   ? 'Cottage Search Lab'
+   : (upriver ? qNow.name : 'Moonlight Forest');
  let tallyText = state.lit.length + ' / ' + totalHouses + ' lit';
- if(qNow.mode === 'review_single') tallyText = (state.reviewDone ? '1' : '0') + ' / 1 hat';
+ if(protoMode === 'basket-proto') tallyText = 'Ch4.2 Lab';
+ else if(protoMode === 'preposition-proto') tallyText = 'Ch5 Lab';
+ else if(qNow.mode === 'review_single') tallyText = (state.reviewDone ? '1' : '0') + ' / 1 hat';
  else if(qNow.mode === 'reed_cove') tallyText = (state.cove?.returned ? '1' : '0') + ' / 1 bag';
  else if(qNow.mode === 'fixed_parcel') tallyText = (state.birdInvited ? '1' : '0') + ' / 1 letter';
  else if(qNow.mode === 'combo_delivery'){
@@ -769,12 +879,41 @@ function render(){
  }
  $('count').textContent = tallyText;
  $('choices').replaceChildren();
- $('answerHint').hidden = !['load','route'].includes(state.phase) && !(state.phase === 'cove' && !state.cove.returned);
+ $('answerHint').hidden = Boolean(protoMode) || (!['load','route'].includes(state.phase) && !(state.phase === 'cove' && !state.cove.returned));
  $('answerHint').setAttribute('aria-label', state.phase === 'route' ? 'Hear an example' : 'Hear an answer clue');
- $('choices').classList.toggle('mail-ready', state.phase === 'mail');
- $('dockGoods').hidden = state.phase !== 'load';
- $('world').dataset.phase = state.phase;
+ const listenBtn = $('listenToggle');
+ if(listenBtn){
+  listenBtn.hidden = Boolean(protoMode) || state.phase !== 'load';
+  listenBtn.classList.toggle('is-on', Boolean(state.listenOnly));
+  listenBtn.setAttribute('aria-pressed', String(Boolean(state.listenOnly)));
+  const span = listenBtn.querySelector('span');
+  if(span) span.textContent = state.listenOnly ? '纯听辨·开' : '纯听辨';
+ }
+ $('choices').classList.toggle('mail-ready', !protoMode && state.phase === 'mail');
+ $('dockGoods').hidden = Boolean(protoMode) || state.phase !== 'load';
+ $('world').dataset.phase = protoMode ? 'proto' : state.phase;
+ syncProtoStage();
  syncCove();
+ syncEcho();
+ if(protoMode){
+  const label = protoMode === 'basket-proto' ? 'Multi-Item Picnic Basket (Ch4.2)' : 'Preposition Search Cottage (Ch5)';
+  $('speaker').textContent = 'Tangtang · Lab';
+  $('heading').textContent = label;
+  $('prompt').textContent = protoMode === 'basket-proto'
+   ? 'Listen and pack every item into the basket.'
+   : 'Check in, on, under, and next to each spot to find the parcel.';
+  $('promptZh').textContent = protoMode === 'basket-proto'
+   ? '听听需要几份食物，点击下方水果装进藤编野餐篮，再送出校验。'
+   : '听线索，点点桌子下面、木箱里面、椅子上面或旁边，找出藏好的物件交给糖糖。';
+  $('promptZh').hidden = !scaffoldOn();
+  choose('Back to main trip', () => {
+   const url = new URL(location.href);
+   url.searchParams.delete('preview');
+   location.href = url.href;
+  });
+  noteActivity();
+  return;
+ }
  renderStoryArt();
  const crossing = state.phase === 'bridge';
  $('world').classList.toggle('in-crossing', crossing);
@@ -829,13 +968,20 @@ function render(){
   WorldView.dock($('dockGoods'), goods, loadCargo);
   for(const {id:c, label:name, art, revealed} of goods){
    const label = name[0].toUpperCase() + name.slice(1);
-   const el = choose(label, () => loadCargo(c), state.cargo === c ? 'selected' : '', art + label + (revealed ? ' ☜' : ''));
-   el.setAttribute("aria-pressed", String(state.cargo === c));
+   const selected = state.cargo === c;
+   const masked = Boolean(state.listenOnly) && !selected && !revealed;
+   const cls = [selected && 'selected', masked && 'listen-masked', Boolean(state.listenOnly) && !masked && 'cargo-revealed'].filter(Boolean).join(' ');
+   const textHtml = masked
+    ? '<span class="cargo-masked-badge" aria-hidden="true">♪</span><span class="cargo-word is-masked">' + label + '</span>'
+    : '<span class="cargo-word">' + label + (revealed ? ' ☜' : '') + '</span>';
+   const el = choose(label, () => loadCargo(c), cls, art + textHtml);
+   el.setAttribute("aria-pressed", String(selected));
    el.draggable = true; el.ondragstart = e => e.dataTransfer.setData('text/plain', c);
   }
   choose('Set sail', sail, 'primary').disabled = !state.cargo;
   choose('Listen again', listenAgain);
   choose('Slow', listenSlow);
+  if(state.cargo) choose(echoOpen ? 'Hide echo' : 'Echo with Tangtang', toggleEcho, 'echo-trigger' + (echoOpen ? ' is-open' : ''));
   choose('Open mailbag', () => { state.phase = 'mail'; note = ''; update(); });
  } else if(state.phase === 'route'){
   const pending = peopleList().filter(available);
@@ -883,6 +1029,7 @@ function render(){
   choose('Slow', () => say(requestVoice(activeQuest().uniqueOrders ? state.sender : state.dest, true), null, null, 0.8));
  } else if(state.phase === 'thanks'){
   choose('Read your letter', journal);
+  choose(echoOpen ? 'Hide echo' : 'Echo with Tangtang', toggleEcho, 'echo-trigger' + (echoOpen ? ' is-open' : ''));
   if(activeQuest().lightsHouses && coveQuest() && state.lit.length === totalHouses && !state.strapSeen){
    choose('Look in the reeds', inspectStrap);
   }
@@ -1061,6 +1208,12 @@ function openAdultPanel(){
   startDailyReview: state.phase === 'complete' ? startDailyReview : null,
   coplayMode: () => coplayMode,
   setCoplayMode: enabled => { coplayMode = Boolean(enabled); render(); },
+  listenOnly: () => Boolean(state.listenOnly),
+  setListenOnly: enabled => {
+   state.listenOnly = Boolean(enabled);
+   note = state.listenOnly ? '已开启纯听辨模式：装货时先隐藏英文词，选中后揭示。' : '已关闭纯听辨模式：显示完整英文标签。';
+   update();
+  },
   importState: parsed => {
    const migrated = GameState.migrateSaved(parsed, questData);
    if(!migrated) return false;
@@ -1086,6 +1239,15 @@ $('reedStrap').onclick = inspectStrap;
 $('bridge').onclick = () => instructions('zh');
 $('narrate').onclick = () => instructions('guide');
 $('answerHint').onclick = answerClue;
+const listenToggle = $('listenToggle');
+if(listenToggle){
+ listenToggle.onclick = () => {
+  state.listenOnly = !state.listenOnly;
+  sfx('tap');
+  note = state.listenOnly ? '已开启纯听辨模式：选中货物后揭示英文词。' : '已关闭纯听辨模式：显示完整英文标签。';
+  update();
+ };
+}
 const sfxToggle = $('sfxToggle');
 function syncSfxButton(){
  if(!sfxToggle || !window.GameSFX) return;
@@ -1193,6 +1355,17 @@ function startFromInvite(){
  GameAudio.play(voice, playCurrentPhase, () => { inviteSpoken = true; playCurrentPhase(); });
 }
 function openInviteDialog(){
+ if(protoMode){
+  const title = protoMode === 'basket-proto' ? '野餐篮拼装工坊（Ch4.2 原型）' : '小屋方位找物（Ch5 原型）';
+  const body = protoMode === 'basket-proto'
+   ? '听听动物们点了几份水果，点按下方水果装进野餐篮，装满后送出校验吧！'
+   : '听听线索，点按桌子下面、木箱里面、椅子上面或旁边，找出藏好的物件交给糖糖！';
+  show(title, [body, {text: '阶段二互动原型 · 进度不影响主线存档。', className: 'invite-preview'}], [
+   action('Play', () => { $('dialog').close(); render(); }, 'primary start-trip', '<span class="start-zh">开始体验</span><span aria-hidden="true">▶</span><span class="start-en">Play</span>')
+  ]);
+  $('dialogBody').querySelector('.start-trip')?.focus();
+  return;
+ }
  const previewNote = preview ? ((preview === 'reed-cove' ? '芦苇湾试玩' : activeQuest().name) + ' · 进度保存在本标签页。') : '';
  if(!scaffoldOn()){
   show('Moonlight Post', previewNote, [action('Play', () => {

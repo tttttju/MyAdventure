@@ -121,6 +121,14 @@
    line.textContent = '家长听到的自发表达：' + words.map(e => e.person).join('、');
    body.append(line);
   }
+  const echoes = state.memories.filter(e => e.type === 'echo_speak');
+  if(echoes.length){
+   const line = document.createElement('p');
+   line.className = 'parent-echo-summary';
+   const recentPhrases = [...new Set(echoes.slice(-4).map(e => e.phrase).filter(Boolean))].join(' / ');
+   line.textContent = '主动开口回声：累计 ' + echoes.length + ' 次' + (recentPhrases ? '（最近：' + recentPhrases + '）' : '');
+   body.append(line);
+  }
 
   const list = document.createElement('ul');
   const comboObservations = (state.observations || []).filter(r => r.challengeId && r.target && r.selected);
@@ -182,6 +190,19 @@
    toggle.append(cb, ' 开启陪伴 1-Tap 口语速记（无需反复解算术题，选航线时在底栏轻点确认）');
    coplayRow.append(toggle);
    body.append(coplayRow);
+  }
+
+  if(typeof ctx.listenOnly === 'function' && typeof ctx.setListenOnly === 'function'){
+   const listenRow = document.createElement('p');
+   const toggle = document.createElement('label');
+   toggle.className = 'listen-only-toggle';
+   const cb = document.createElement('input');
+   cb.type = 'checkbox';
+   cb.checked = ctx.listenOnly();
+   cb.onchange = () => ctx.setListenOnly(cb.checked);
+   toggle.append(cb, ' 开启纯听辨模式（装货时先隐藏货物英文文字，选中或提示后再揭示）');
+   listenRow.append(toggle);
+   body.append(listenRow);
   }
 
   if(typeof ctx.englishLevel === 'function' && typeof ctx.setEnglishLevel === 'function'){
@@ -325,6 +346,16 @@
    body.append(ctx.action(quest.previewLabel, () => {
     const url = new URL(location.href);
     url.searchParams.set('preview', quest.id);
+    window.open(url.href, '_blank', 'noopener');
+   }));
+  }
+  for(const [id, label] of [
+   ['basket-proto', '阶段二原型 · 多件拼装野餐篮（Ch4.2）'],
+   ['preposition-proto', '阶段二原型 · 方位找物小屋（Ch5）']
+  ]){
+   body.append(ctx.action(label, () => {
+    const url = new URL(location.href);
+    url.searchParams.set('preview', id);
     window.open(url.href, '_blank', 'noopener');
    }));
   }

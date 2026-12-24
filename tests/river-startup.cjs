@@ -31,10 +31,10 @@ async function checkStartup(browser, url, seed){
    await document.fonts.ready;
    return {
     loaded: [...document.fonts].some(face => face.family === 'Nunito' && face.status === 'loaded'),
-    title: getComputedStyle(document.querySelector('h1')).fontFamily.split(',')[0]
+    body: getComputedStyle(document.body).fontFamily.split(',')[0].replace(/^"|"$/g, '')
    };
   });
-  assert.deepEqual(typography, {loaded:true, title:'Nunito'}, url);
+  assert.deepEqual(typography, {loaded:true, body:'Nunito'}, url);
   const writes = await page.evaluate(() => window.writes);
   assert.equal(writes.length,1);
   assert.equal(writes[0].questId,seed.questId);

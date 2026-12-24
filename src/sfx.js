@@ -160,6 +160,9 @@ window.GameSFX = (() => {
     tone(ac, 880, now + 0.05, 0.2, 'sine', 0.055);
     tone(ac, 1174.66, now + 0.12, 0.28, 'sine', 0.05);
     break;
+   case 'echo':
+    [587.33, 739.99, 880, 1174.66].forEach((f, i) => tone(ac, f, now + i * 0.055, 0.24, 'triangle', 0.052));
+    break;
    default:
     tone(ac, 520, now, 0.07, 'sine', 0.04);
   }

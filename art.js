@@ -17,6 +17,9 @@ const icons = {
  sfxOff:'<path d="M9 18V5l12-2v13M3 3l18 18"/><circle cx="6" cy="18" r="3"/>',
  slow:'<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 1.5M9 3h6"/>',
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
+ ear:'<path d="M6.5 10a5.5 5.5 0 1 1 11 0c0 3.2-2.2 4.3-3.1 5.9-.6 1.1-.9 2.6-2.4 2.6-1.4 0-2.1-.9-2.1-2.1"/><path d="M10 10a2 2 0 1 1 4 0c0 1.3-1 1.9-1.5 2.8"/>',
+ play:'<polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none"/>',
+ basket:'<path d="M4 11h16l-1.8 8.2a2 2 0 0 1-2 1.6H7.8a2 2 0 0 1-2-1.6L4 11Z"/><path d="m7.5 11 3.2-6M16.5 11l-3.2-6M9 15v2.5M12 15v2.5M15 15v2.5"/>',
  star:'<path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9z"/>'
 };
 function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>'}
