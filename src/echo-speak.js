@@ -91,6 +91,26 @@
   const residentName = resident?.name || person || 'friend';
   const residentZh = resident?.zhName || residentName;
 
+  if(quest.mode === 'multi_basket'){
+   const round = (quest.rounds || []).find(r => r.resident === person);
+   if(round){
+    const orderText = global.BasketBuilder?.formatOrderEn
+     ? global.BasketBuilder.formatOrderEn(round.order, questData)
+     : (round.order || []).map(o => o.count + ' ' + o.item).join(' and ') + ', please.';
+    const validVoice = resolveVoice([...(round.voices || []), quest.voices?.thanks?.[person], person + '-thanks', person], voiceKeys);
+    const expectedWords = (round.order || []).map(o => o.item).filter(Boolean);
+    return {
+     phrase: orderText,
+     voiceKey: validVoice,
+     expectedWords,
+     zhTip: '试着大声念出这份野餐篮点单吧！',
+     person: person || null,
+     color: null,
+     item: round.order?.[0]?.item || quest.item
+    };
+   }
+  }
+
   let colorId = null;
   let itemId = quest.item;
   let cargoId = null;

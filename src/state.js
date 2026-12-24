@@ -55,6 +55,7 @@
    version: 3, questId: firstQuest.id, phase: 'mail', requests, order,
    englishLevel: levelOr(englishLevel),
    listenOnly: false,
+   basket: [],
    sender: null, dest: null, cargo: null, help: emptyHelp(questData),
    heard: {}, exposed: {}, corrected: {}, speechHelp: 0,
    item: firstQuest.item, lit: [], stamp: false, memories: [], observations: [], commitments: {},
@@ -66,8 +67,17 @@
 
  function startDelivery(state, quest){
   const parcel = quest.mode === 'fixed_parcel';
-  const {requests, comboChoices} = mailbag.deal(quest, shuffle, drawFrom);
+  const multiBasket = quest.mode === 'multi_basket';
+  let requests = {}, comboChoices = {};
+  if(multiBasket){
+   for(const round of quest.rounds || []){
+    if(round.resident) requests[round.resident] = round.id;
+   }
+  } else {
+   ({requests, comboChoices} = mailbag.deal(quest, shuffle, drawFrom));
+  }
   return {...state, questId:quest.id, adaptiveQuest:null, item:quest.item, requests, comboChoices,
+   basket: [], basketFeedback: null,
    letterOrder:quest.sealed ? shuffle(quest.residents) : null, routeAttempts:{},
    unlockedResidents:[...new Set([...state.unlockedResidents, ...quest.residents])],
    sender:null, dest:parcel ? quest.residents[0] : null, cargo:parcel ? quest.item : null,
@@ -148,7 +158,7 @@
    operationHelp: {},
    speechHelp: 0
   };
-  if(quest.mode === 'combo_delivery'){
+  if(quest.mode === 'combo_delivery' || quest.mode === 'multi_basket'){
    const next = startDelivery(base, quest);
    next.revisitReturnQuest = revisiting ? frontierId : null;
    if(alreadyDone) next.bagRun = {questId: quest.id, runId};
@@ -379,7 +389,8 @@
   // Saves from before the scaffold setting default to the English-first level.
   const englishLevel = levelOr(saved.englishLevel, 'basic');
   const listenOnly = Boolean(saved.listenOnly);
-  if(saved.version === 3) return {...base, ...saved, englishLevel, listenOnly, questId:quest.id, item:quest.item};
+  const basket = Array.isArray(saved.basket) ? saved.basket : [];
+  if(saved.version === 3) return {...base, ...saved, englishLevel, listenOnly, basket, questId:quest.id, item:quest.item};
   const firstQuest = startQuest(questData);
   const mappedRequests = {};
   for(const [k, v] of Object.entries(saved.requests)) mappedRequests[migrateResident(k)] = v;

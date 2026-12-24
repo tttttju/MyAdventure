@@ -147,6 +147,18 @@ for (const quest of data.quests) {
  for (const candidate of quest.candidates || []) checkArt(candidate.art);
  walk(quest.voices || {}, checkVoice);
  if (quest.mode === 'combo_delivery') checkCombo(quest);
+ if (quest.mode === 'multi_basket') {
+  for (const round of quest.rounds || []) {
+   for (const part of round.order || []) {
+    if (!data.items[part.item]) errors.push('Unknown multi_basket item: ' + quest.id + '/' + part.item);
+   }
+   for (const shelfItem of round.shelf || []) {
+    if (!data.items[shelfItem]) errors.push('Unknown multi_basket shelf item: ' + quest.id + '/' + shelfItem);
+   }
+   for (const v of round.voices || []) checkVoice(v);
+   if (round.zhAnswer) checkVoice(round.zhAnswer);
+  }
+ }
  if (['all_residents','review_single'].includes(quest.mode)) {
   for (const person of quest.residents) for (const color of quest.colors) {
    for (const key of [person, person + '-thanks', person + '-' + color, person + '-' + color + '-' + quest.item, 'zh-' + color + '-' + quest.item]) checkVoice(key);

@@ -632,6 +632,30 @@
       "prompt": "Felt picnic basket with three pears for the fruit baskets"
     },
     {
+      "key": "one-bread",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt picnic basket with one warm golden bread roll for Warm Lunch Express"
+    },
+    {
+      "key": "one-milk",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt picnic basket with one miniature glass milk bottle for Warm Lunch Express"
+    },
+    {
+      "key": "one-cake",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt picnic basket with one miniature strawberry cream cake for Warm Lunch Express"
+    },
+    {
+      "key": "one-juice",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Felt picnic basket with one miniature cup of orange juice for Warm Lunch Express"
+    },
+    {
       "key": "upriver",
       "kind": "scene",
       "source": "manual",

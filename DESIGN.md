@@ -194,3 +194,8 @@ P0–P2 均已落地；后续以家庭试玩验证与[实施计划](tasks/plan.m
 - **声明式关卡编译器 v2（`scripts/compile-episode.cjs`）**：向下兼容既有蓝图，新增 `region`、`quantity`（自动复数与量词）、`dimension`、`multi_basket`（原子短语音频，避免组合录音爆炸）与 `preposition_search`（家具地标 + 方位介词）编译，全部词条强制校验 `data/starters-vocab.json`；沉淀 [ch4-ep2-lunch-blueprint.json](data/episodes/ch4-ep2-lunch-blueprint.json) 与 [ch5-ep2-cottage-blueprint.json](data/episodes/ch5-ep2-cottage-blueprint.json) 标准蓝图模板。
 - **WebAudio 组合式短语音频引擎（`src/phrase-audio.js`）**：按清单严格过滤音频键杜绝 404，对本地原子音频执行静音边界裁切（保留 20ms 自然呼吸边）与微淡入淡出无缝拼接，并带内存 LRU 缓存；在 `file://` 协议下自动优雅降级为 `<audio>` 串行播放。
 - **跨章节动态混编「今日定制急件 2.0」（`src/adaptive-post.js`）**：综合错误归因、间隔复习逾期天数与单情境巩固度为全词表优先级打分，跨所有已完成组合邮路动态抽取 2–3 位不同居民与对比干扰项组成 `adaptive_mix` 虚拟邮路（复用原声零 404、刷新无缝断点恢复、动态分配不重叠栈桥槽位），同时保持原有单邮路 `Daily Post` 100% 兼容。
+
+### 第四章后半段：河岸午餐快递（`voyage-16-lunch` · `multi_basket` 正式主线）
+
+- 接续 `voyage-15-fruit`，正式上线第四章收官航程 `voyage-16-lunch`（`Warm Lunch Express`），采用 `mode: 'multi_basket'`，新增 4 款定格手工羊毛毡小藤篮原画（`bread`、`milk`、`cake`、`juice`）与 3 站上游组合午餐订单（Monkey `two apples and one banana` 通过 `PhraseAudio` 无缝拼接真声播报；Elephant `one bread and one milk`；Giraffe `two cakes and one juice`）。
+- 完整融入拆信 → 主工作台藤编野餐篮装取（支持纯听辨隐藏文字与刷新保留篮内食物）→ 选路 → 过月亮桥 → 交付校验（不匹配时精准提示缺/多食材并保留原篮子回港微调）→ 回声跟读 → 明信片与 `Warm Lunch` 邮票闭环，完成后正式点亮整章第四章与有声词典对应食物贴纸。

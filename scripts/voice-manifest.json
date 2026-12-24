@@ -1218,6 +1218,66 @@
       "key": "zh-three-pear",
       "role": "tangtang_zh",
       "text": "信里要三个梨。"
-          }
+          },
+    {
+      "key": "atom-one-bread",
+      "role": "narrator_en",
+      "text": "One bread, please.",
+      "pending": true
+    },
+    {
+      "key": "atom-one-milk",
+      "role": "narrator_en",
+      "text": "And one milk, please.",
+      "pending": true
+    },
+    {
+      "key": "atom-two-cake",
+      "role": "narrator_en",
+      "text": "Two cakes, please.",
+      "pending": true
+    },
+    {
+      "key": "atom-one-juice",
+      "role": "narrator_en",
+      "text": "And one juice, please.",
+      "pending": true
+    },
+    {
+      "key": "lunch-mail",
+      "role": "tangtang_en",
+      "text": "Lunch baskets are ready! Listen for two things in one basket.",
+      "pending": true
+    },
+    {
+      "key": "zh-lunch-mail",
+      "role": "tangtang_zh",
+      "text": "河岸午餐快递发车啦！这次每封信要装两种美食进同一个野餐篮哦。",
+      "pending": true
+    },
+    {
+      "key": "lunch-load",
+      "role": "tangtang_en",
+      "text": "Tap each food to put it in the basket.",
+      "pending": true
+    },
+    {
+      "key": "zh-lunch-load",
+      "role": "tangtang_zh",
+      "text": "点按货架上的食物放进野餐篮，点篮里的食物可以拿出来。",
+      "pending": true
+    },
+    {
+      "key": "lunch-done",
+      "role": "tangtang_en",
+      "text": "Warm lunch delivered! Every friend on the river is smiling!",
+      "pending": true
+    },
+    {
+      "key": "zh-lunch-done",
+      "role": "tangtang_zh",
+      "text": "河岸午餐快递全部送到啦！第四章圆满完成！",
+      "pending": true
+    }
   ]
 }

@@ -32,6 +32,8 @@ const preview = protoMode ? false : (previewId === 'reed-cove' || questData.ques
 const saveScope = protoMode || preview;
 const modeOf = (q = activeQuest()) => window.ChallengeModes ? ChallengeModes.resolve(q) : null;
 const combo = () => Boolean(modeOf()?.isComboLike);
+const multiBasket = () => activeQuest().mode === 'multi_basket';
+const basketRound = (person = state.sender || state.dest) => multiBasket() ? (activeQuest().rounds || []).find(r => r.resident === person) || null : null;
 const candidate = id => activeQuest().candidates?.find(c => c.id === id);
 function nextQuest(){
  const origin = questData.quests.find(q => q.id === state.dailyReview?.returnQuest);
@@ -141,8 +143,8 @@ function requestVoice(person, mismatch = false){
 function phaseVoice(language = guideLang()){
  const q = activeQuest();
  if(state.phase === 'mail' && q.voices?.mail && q.residents.every(available)) return language === 'zh' ? q.voices.zhMail : q.voices.mail;
- if(combo() && state.phase === 'load') return language === 'zh' ? q.voices.zhLoad : q.voices.load;
- if(combo() && state.phase === 'complete') return language === 'zh' ? q.voices.zhComplete : q.voices.complete;
+ if((combo() || multiBasket()) && state.phase === 'load') return language === 'zh' ? q.voices.zhLoad : q.voices.load;
+ if((combo() || multiBasket()) && state.phase === 'complete') return language === 'zh' ? q.voices.zhComplete : q.voices.complete;
  if(q.mode === 'fixed_parcel' && state.phase === 'thanks' && language === 'guide') return q.voices.thanks;
  return language + '-' + guideKey();
 }
@@ -212,6 +214,22 @@ function playLetter(person, repeat = false, resume = false, rate = 1, skipGuide 
  const request = state.requests[person], quest = state.questId;
  state.playbackFailed ??= {};
  state.playbackFailed[person] = false;
+ if(multiBasket()){
+  const round = basketRound(person);
+  const voices = round?.voices || [];
+  const finish = () => {
+   if(state.questId === quest && state.sender === person){
+    state.heard[person] = true; store();
+    if(state.phase === 'load' && !skipGuide) sayDefaultGuidance();
+   }
+  };
+  if(window.PhraseAudio && voices.length){
+   PhraseAudio.playKeys(voices, {rate, onDone: finish});
+  } else {
+   saySequence(voices, finish);
+  }
+  return;
+ }
  say(requestVoice(person), () => { state.playbackFailed[person] = true; }, () => {
   if(state.questId === quest && state.requests[person] === request){
    state.heard[person] = true; store();
@@ -293,6 +311,7 @@ function noteActivity(){
 function selectLetter(person){
  if(!available(person)) return;
  if(combo() && state.sender !== person) state.cargo = null;
+ if(multiBasket() && state.sender !== person){ state.basket = []; state.cargo = null; state.basketFeedback = null; }
  sfx('letter');
  state.phase = 'load'; state.sender = person; note = '';
  const first = phaseScaffoldOn('load') && firstTimeAuto('load');
@@ -357,6 +376,54 @@ function commitCargo(person){
  const level = Assessment.evaluateListeningTrial(trial, isLegacy);
  if(level) observe('listen', trial.requested, level, person);
 }
+function addBasketItem(itemId){
+ if(state.phase !== 'load' || !multiBasket()) return;
+ state.basket = BasketBuilder.addItem(state.basket || [], itemId, 5);
+ state.cargo = state.basket[0] || null;
+ state.basketFeedback = null;
+ sfx('load');
+ note = 'Basket: ' + state.basket.length + ' / 5';
+ update();
+ gesture('cargo');
+}
+function removeBasketItem(index){
+ if(state.phase !== 'load' || !multiBasket()) return;
+ state.basket = BasketBuilder.removeAt(state.basket || [], index);
+ state.cargo = state.basket[0] || null;
+ state.basketFeedback = null;
+ sfx('tap');
+ note = state.basket.length ? 'Basket: ' + state.basket.length + ' / 5' : '';
+ update();
+}
+function clearMainBasket(){
+ if(!multiBasket()) return;
+ state.basket = [];
+ state.cargo = null;
+ state.basketFeedback = null;
+ sfx('tap');
+ note = '';
+ update();
+}
+function commitBasketCargo(person, result){
+ const round = basketRound(person);
+ if(!round) return;
+ const key = state.questId + ':' + person;
+ if(state.commitments[key]) return;
+ const orderText = BasketBuilder.formatOrderEn(round.order, questData).replace(/, please\.$/i, '').toLowerCase();
+ const trial = {
+  person, questId: state.questId, challengeId: round.id,
+  order: round.order, orderText, basket: [...(state.basket || [])],
+  exact: Boolean(result?.exact), missing: result?.missing || [], extra: result?.extra || [],
+  heard: !!state.heard[person], repeat: !!state.help[person],
+  answerShown: !!(state.exposed[person] || state.corrected[person]),
+  playbackFailed: !!state.playbackFailed[person],
+  listenOnly: Boolean(state.listenOnly),
+  time: new Date().toISOString()
+ };
+ const obs = Assessment.evaluateBasketTrial(trial, state.commitments[key]);
+ state.commitments[key] = trial;
+ if(obs) state.observations.push(obs);
+}
 function loadCargo(id){
  if(state.phase !== 'load') return;
  const choices = modeOf()?.cargoChoices?.(activeQuest(), state) || (combo() ? state.comboChoices[state.sender].map(c => c.id) : state.order);
@@ -398,6 +465,45 @@ function arrive(){ state.phase = 'deliver'; state.crossing = null; note = ''; up
 function deliver(){
  if(state.phase !== 'deliver') return;
  const p = state.dest;
+ if(multiBasket()){
+  const round = basketRound(p);
+  const res = round ? BasketBuilder.evaluateBasket(state.basket || [], round.order, questData) : {exact: false, zhHint: '这篮食物是另一位朋友点的哦。', enHint: 'This basket belongs to another friend.'};
+  if(p === state.sender) commitBasketCargo(p, res);
+  if(!round || p !== state.sender || !res.exact){
+   sfx('mismatch');
+   state.phase = 'mismatch';
+   state.corrected[state.sender || p] = true;
+   state.basketFeedback = p !== state.sender
+    ? (scaffoldOn() ? '这篮是 ' + residentZh(state.sender) + ' 点的餐，改送过去看看吧！' : 'That order is for ' + residentName(state.sender) + '!')
+    : (scaffoldOn() ? res.zhHint : res.enHint);
+   event('wrong_delivery', {person: p});
+   sayMismatchFlow(round?.voices?.[0] || 'guide-mismatch');
+   update();
+   return;
+  }
+  const orderText = BasketBuilder.formatOrderEn(round.order, questData).replace(/, please\.$/i, '').toLowerCase();
+  const runId = activeRunId(state.questId);
+  event('delivery', {
+   person: p, questId: state.questId, item: round.order[0].item,
+   orderText, basketItems: round.order.map(o => o.item),
+   ...(runId ? {reviewRun: runId} : {})
+  });
+  state.phase = 'thanks';
+  state.cargo = null;
+  state.basket = [];
+  state.basketFeedback = null;
+  const q = activeQuest();
+  sfx('deliver');
+  gesture('thanks');
+  WorldView.celebrate($('world'), p, 'Yum! Thank you!');
+  $('world').classList.remove('just-delivered');
+  void $('world').offsetWidth;
+  $('world').classList.add('just-delivered');
+  if(!q.residents.some(available)) finishQuest();
+  update();
+  sayThanksFlow(modeOf(q)?.thanksVoice?.(q, p) || 'fruit-thanks');
+  return;
+ }
  if(state.requests[p] !== state.cargo || (activeQuest().uniqueOrders && p !== state.sender)){
   sfx('mismatch');
   state.phase = 'mismatch'; state.corrected[activeQuest().uniqueOrders ? state.sender : p] = true; event('wrong_delivery', {person: p});
@@ -502,14 +608,17 @@ function unlock(quest){
 }
 function home(){
  const q = activeQuest();
+ if(multiBasket() && state.phase === 'mismatch' && state.sender){
+  state.phase = 'load'; state.dest = null; note = ''; update(); return;
+ }
  const revisitRun = state.bagRun?.questId === q.id;
  if(!revisitRun && q.mode === 'fixed_parcel' && state.birdInvited){ advanceDelivery(); return; }
  if(!revisitRun && q.mode === 'review_single' && state.reviewDone && coveQuest()){ introduceFrog(); return; }
  const questDone = revisitRun
   ? !q.residents.some(available)
-  : combo() ? !q.residents.some(available) : state.completedQuests.includes(q.id);
+  : (combo() || multiBasket()) ? !q.residents.some(available) : state.completedQuests.includes(q.id);
  state.phase = questDone ? 'complete' : 'mail';
- state.dest = null; state.sender = null; state.cargo = null; state.speechHelp = 0; note = ''; update(); sayDefaultGuidance();
+ state.dest = null; state.sender = null; state.cargo = null; state.basket = []; state.basketFeedback = null; state.speechHelp = 0; note = ''; update(); sayDefaultGuidance();
 }
 function review(){
  const reviewQuest = questByMode('review_single');
@@ -660,7 +769,7 @@ function choose(label, fn, classes = '', content = null){
  let el;
  if(content) el = action(label, fn, classes, content);
  else {
-  const symbols = {'Set sail':'boat','Listen again':'speaker','Slow':'slow','Say it':'mic','Listening…':'mic','Echo with Tangtang':'mic','Hide echo':'mic','Open mailbag':'mail','Change cargo':'parcel',
+  const symbols = {'Set sail':'boat','Listen again':'speaker','Slow':'slow','Say it':'mic','Listening…':'mic','Echo with Tangtang':'mic','Hide echo':'mic','Open mailbag':'mail','Change cargo':'parcel','Clear basket':'back',
    'Back to port':'back','Read your letter':'mail','Sail home':'boat','Journal':'book','River Map':'compass','Back to main trip':'boat','Play again':'back','Open new mail':'mail',
    'Daily Express 2.0':'compass','Deliver this bag again':'parcel'};
   const glyph = symbols[label] || (label.startsWith('Give it') ? 'parcel' : label.startsWith('Visit') ? 'boat' : '');
@@ -720,6 +829,15 @@ function answerClue(){
   event('answer_clue', {questId:state.questId}); update(); say(activeQuest().voices.answers[state.cove.target.color]); return;
  }
  if(state.phase === 'load'){
+  if(multiBasket()){
+   const round = basketRound(p);
+   state.exposed[p] = true;
+   note = round ? '糖糖说：需要 ' + BasketBuilder.formatOrderZh(round.order, questData) + '。' : '';
+   event('answer_clue', {person: p, questId: state.questId});
+   update();
+   if(round?.voices?.length && window.PhraseAudio) PhraseAudio.playKeys(round.voices);
+   return;
+  }
   const target = combo() ? candidate(state.requests[p]) : {color:state.requests[p], item:state.item};
   const modifier = colorsMap()[target.color];
   state.exposed[p] = true; note = '糖糖说：信里要' + (modifier?.quantity ? GameState.cargoZh(questData, target.color, target.item)
@@ -757,7 +875,9 @@ function phaseCopy(){
   return ['Moon Bridge', 'The bridge is down!', 'Tap a place to walk there.', '点岸边或甲板让邮差走过去，靠近机关再点一下。'];
  case 'under': return ['Under the bridge', 'Look! A moon stamp!', 'Pick it up or sail on.', '可以取印章，也可以直接靠岸。'];
  case 'deliver': return [who + '’s dock', 'Hello, ' + who + '!', 'Give ' + who + ' the ' + item + '.', '点交付，看看居民的反应。'];
- case 'mismatch': return [who, 'Listen again.', 'Go back or try another dock.', '可以返回换货，也可以把货送去另一家。'];
+ case 'mismatch':
+  if(multiBasket() && state.basketFeedback) return [who, 'Check the basket!', state.basketFeedback, state.basketFeedback];
+  return [who, 'Listen again.', 'Go back or try another dock.', '可以返回换货，也可以把货送去另一家。'];
  case 'thanks': if(activeQuest().mode === 'fixed_parcel') return [who, 'A birthday invitation!', 'Thank you! The wind blew our jackets and bags away!', '小鸟收到了邀请函。拆开来信，帮朋友们找回包和外套。'];
   return [who, 'Thank you, little postman!', 'There’s a letter for you.', '居民给你寄了一封回信。'];
  default:
@@ -913,7 +1033,7 @@ function render(){
   if(span) span.textContent = state.listenOnly ? '纯听辨·开' : '纯听辨';
  }
  $('choices').classList.toggle('mail-ready', !protoMode && state.phase === 'mail');
- $('dockGoods').hidden = Boolean(protoMode) || state.phase !== 'load';
+ $('dockGoods').hidden = Boolean(protoMode) || state.phase !== 'load' || multiBasket();
  $('world').dataset.phase = protoMode ? 'proto' : state.phase;
  syncProtoStage();
  syncCove();
@@ -962,8 +1082,8 @@ function render(){
  const cargoDot = $('cargoDot');
  if(state.cargo){
   cargoDot.hidden = false;
-  cargoDot.src = combo() ? candidate(state.cargo).art : itemsMap()[state.item].art;
-  cargoDot.className = combo() || activeQuest().mode === 'fixed_parcel' ? 'direct' : state.cargo;
+  cargoDot.src = combo() ? candidate(state.cargo).art : (multiBasket() ? (itemsMap()[state.cargo]?.art || itemsMap()[state.item].art) : itemsMap()[state.item].art);
+  cargoDot.className = combo() || multiBasket() || activeQuest().mode === 'fixed_parcel' ? 'direct' : state.cargo;
   cargoDot.style.cssText = '--lamp:' + colorPigment(state.cargo) + ';display:block';
  } else {
   cargoDot.hidden = true;
@@ -987,6 +1107,78 @@ function render(){
    choose(residentName(p) + '’s letter', () => selectLetter(p), 'letter', face(p) + icon('mail') + '<span>' + residentName(p) + '’s letter</span>');
   }
  } else if(state.phase === 'load'){
+  if(multiBasket() && window.BasketBuilder){
+   const round = basketRound(state.sender);
+   const basket = state.basket || [];
+   const maskedOrder = Boolean(state.listenOnly) && !state.exposed[state.sender];
+   const panel = document.createElement('div');
+   panel.className = 'main-basket-panel';
+   if(round){
+    const orderBar = document.createElement('div');
+    orderBar.className = 'mb-order';
+    const orderEn = BasketBuilder.formatOrderEn(round.order, questData);
+    const orderZh = BasketBuilder.formatOrderZh(round.order, questData);
+    orderBar.innerHTML =
+     '<strong class="mb-order-en">' + (maskedOrder ? 'Listen to the lunch order…' : '“' + orderEn + '”') + '</strong>' +
+     (scaffoldOn() && !maskedOrder ? '<small class="mb-order-zh" lang="zh-CN">需要：' + orderZh + '</small>' : '');
+    panel.append(orderBar);
+
+    const basketRow = document.createElement('div');
+    basketRow.className = 'woven-basket main-woven-basket';
+    basketRow.innerHTML = '<div class="basket-meta"><span class="basket-meta-title">' + icon('basket') + 'Basket (' + basket.length + '/5)</span>' + (scaffoldOn() ? '<small lang="zh-CN">点篮中食物可取出</small>' : '') + '</div>';
+    const slots = document.createElement('div');
+    slots.className = 'basket-slots';
+    for(let i = 0; i < 5; i++){
+     const id = basket[i];
+     if(id){
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'basket-slot filled';
+      b.dataset.basketIndex = String(i);
+      b.dataset.item = id;
+      b.setAttribute('aria-label', 'Remove ' + itemName(id) + ' from basket');
+      b.innerHTML = '<img src="' + (itemsMap()[id]?.art || 'assets/art/' + id + '.webp') + '" alt=""><span>' + itemName(id) + '</span>';
+      b.onclick = () => removeBasketItem(i);
+      slots.append(b);
+     } else {
+      const empty = document.createElement('span');
+      empty.className = 'basket-slot empty';
+      empty.setAttribute('aria-hidden', 'true');
+      slots.append(empty);
+     }
+    }
+    basketRow.append(slots);
+    panel.append(basketRow);
+
+    const shelf = document.createElement('div');
+    shelf.className = 'basket-shelf main-basket-shelf';
+    for(const itemId of round.shelf || []){
+     const meta = itemsMap()[itemId] || {name: itemId, zhName: itemId};
+     const masked = Boolean(state.listenOnly) && !basket.includes(itemId) && !state.exposed[state.sender];
+     const btn = document.createElement('button');
+     btn.type = 'button';
+     btn.className = 'shelf-item' + (masked ? ' is-masked' : '');
+     btn.dataset.shelfItem = itemId;
+     btn.disabled = basket.length >= 5;
+     btn.setAttribute('aria-label', 'Add ' + meta.name);
+     btn.innerHTML =
+      '<img src="' + (meta.art || 'assets/art/' + itemId + '.webp') + '" alt="">' +
+      (masked
+       ? '<span class="shelf-mask" aria-hidden="true">♪</span>'
+       : '<span class="shelf-name">' + meta.name + (scaffoldOn() ? ' <small lang="zh-CN">' + meta.zhName + '</small>' : '') + '</span>');
+     btn.onclick = () => addBasketItem(itemId);
+     shelf.append(btn);
+    }
+    panel.append(shelf);
+   }
+   $('choices').append(panel);
+   choose('Set sail', sail, 'primary').disabled = !basket.length;
+   choose('Listen again', listenAgain);
+   choose('Slow', listenSlow);
+   if(basket.length) choose('Clear basket', clearMainBasket);
+   if(basket.length) choose(echoOpen ? 'Hide echo' : 'Echo with Tangtang', toggleEcho, 'echo-trigger' + (echoOpen ? ' is-open' : ''));
+   choose('Open mailbag', () => { state.phase = 'mail'; note = ''; update(); });
+  } else {
   const order = combo() ? state.comboChoices[state.sender].map(c => c.id) : state.order;
   const goods = order.map(c => ({
    id:c, label:cargoLabel(c), art:cargoArt(c), revealed:state.exposed[state.sender] && state.requests[state.sender] === c
@@ -1009,6 +1201,7 @@ function render(){
   choose('Slow', listenSlow);
   if(state.cargo) choose(echoOpen ? 'Hide echo' : 'Echo with Tangtang', toggleEcho, 'echo-trigger' + (echoOpen ? ' is-open' : ''));
   choose('Open mailbag', () => { state.phase = 'mail'; note = ''; update(); });
+  }
  } else if(state.phase === 'route'){
   const pending = peopleList().filter(available);
   if(window.CaptainSpeech?.isSupported()){

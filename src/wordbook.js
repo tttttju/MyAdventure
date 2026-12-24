@@ -63,7 +63,8 @@
     const cand = (q.candidates || []).find(c => c.item === id && c.art);
     if(cand) return {src: cand.art, direct: true};
    }
-   return {src: entry.art || ('assets/art/' + id + '.webp'), direct: id === 'invitation'};
+   const src = entry.art || ('assets/art/' + id + '.webp');
+   return {src, direct: id === 'invitation' || /\/(one|two|three|red|blue|yellow|green|pink|purple|orange|brown|black|white|big|small|long|short)-/.test(src)};
   }
   for(const q of questData?.quests || []){
    const cand = (q.candidates || []).find(c => c.color === id && c.art);
@@ -84,6 +85,7 @@
    if(mem.person) seen.add(String(mem.person).toLowerCase());
    if(mem.item) seen.add(String(mem.item).toLowerCase());
    if(mem.color) seen.add(String(mem.color).toLowerCase());
+   for(const bi of mem.basketItems || []) seen.add(String(bi).toLowerCase());
   }
 
   const byWord = new Map();

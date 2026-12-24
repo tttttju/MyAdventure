@@ -31,7 +31,11 @@
   apple: 'assets/art/one-apple.webp',
   banana: 'assets/art/one-banana.webp',
   orange: 'assets/art/two-orange.webp',
-  pear: 'assets/art/two-pear.webp'
+  pear: 'assets/art/two-pear.webp',
+  bread: 'assets/art/one-bread.webp',
+  milk: 'assets/art/one-milk.webp',
+  cake: 'assets/art/one-cake.webp',
+  juice: 'assets/art/one-juice.webp'
  };
 
  function createOrder(spec){

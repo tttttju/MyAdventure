@@ -143,11 +143,29 @@
  register('multi_basket', {
   ...comboHandler,
   isComboLike: false,
+  isMultiBasket: true,
   supportsEcho: true,
   usesPrototypeEngine: 'BasketBuilder',
-  tally(quest, state){
-   const total = quest.rounds?.length || quest.residents?.length || 1;
-   const done = (state.memories || []).filter(e => e.type === 'delivery' && e.questId === quest.id).length;
+  roundFor(quest, person){
+   return (quest.rounds || []).find(r => r.resident === person) || null;
+  },
+  isResidentAvailable(quest, state, person, runId){
+   return !deliveredInRun(state, quest.id, person, runId);
+  },
+  requestVoices(quest, state, person){
+   const round = (quest.rounds || []).find(r => r.resident === person);
+   return round?.voices || [];
+  },
+  requestVoice(quest, state, person){
+   const round = (quest.rounds || []).find(r => r.resident === person);
+   return round?.voices?.[0] || null;
+  },
+  thanksVoice(quest, person){
+   return quest.voices?.thanks?.[person] || 'fruit-thanks';
+  },
+  tally(quest, state, helpers){
+   const total = (quest.residents || []).length || (quest.rounds || []).length || 1;
+   const done = (quest.residents || []).filter(p => !helpers.available(p)).length;
    return Math.min(done, total) + ' / ' + total + ' ' + (quest.tallyUnit || 'baskets');
   }
  });

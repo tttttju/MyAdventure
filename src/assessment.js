@@ -31,6 +31,15 @@
 
  function extractWords(obs, startersVocab){
   const list = [];
+  if(Array.isArray(obs?.basketItems) && obs.basketItems.length){
+   for(const w of obs.basketItems){
+    const word = String(w || '').toLowerCase().trim();
+    if(isInStarters(word, startersVocab)){
+     list.push({word, part: 'item', correct: obs.level !== 'incorrect'});
+    }
+   }
+   return list;
+  }
   if(obs?.target && obs?.selected){
    if(obs.target.color) list.push({word: String(obs.target.color).toLowerCase(), part: 'color', correct: obs.selected.color === obs.target.color});
    if(obs.target.item) list.push({word: String(obs.target.item).toLowerCase(), part: 'item', correct: obs.selected.item === obs.target.item});
@@ -74,6 +83,32 @@
    heard:trial.heard === true, repeat:trial.repeat === true,
    answerShown:trial.answerShown === true, operationHelp:trial.operationHelp === true,
    playbackFailed:trial.playbackFailed === true, time:trial.time || new Date().toISOString()
+  };
+ }
+
+ function evaluateBasketTrial(trial, priorCommitment){
+  if(!trial?.questId || !trial?.challengeId || priorCommitment) return null;
+  if(!trial.heard || trial.playbackFailed) return null;
+  let level = 'independent';
+  if(!trial.exact) level = 'incorrect';
+  else if(trial.answerShown) level = 'after_hint';
+  else if(trial.repeat) level = 'after_repeat';
+  const items = [...new Set((trial.order || []).map(o => String(o.item || '').toLowerCase()).filter(Boolean))];
+  return {
+   skill: 'listen',
+   mode: 'multi_basket',
+   level,
+   word: trial.orderText || items.join(' '),
+   basketItems: items,
+   questId: trial.questId,
+   challengeId: trial.challengeId,
+   item: items[0] || '',
+   person: trial.person || '',
+   heard: true,
+   repeat: trial.repeat === true,
+   answerShown: trial.answerShown === true,
+   listenOnly: trial.listenOnly === true,
+   time: trial.time || new Date().toISOString()
   };
  }
 
@@ -247,6 +282,7 @@
   extractWords,
   evaluateListeningTrial,
   evaluateComboTrial, evaluateCoveTrial:evaluateComboTrial,
+  evaluateBasketTrial,
   createObservation,
   summarizeStartersProgress,
   diagnoseErrors,

@@ -5,7 +5,7 @@
   "description": "月光邮局 · 糖糖的月光森林 — 儿童英语邮路游戏（静态 HTML，双击即玩）",
   "scripts": {
     "check": "node scripts/check-consistency.cjs && python3 scripts/generate-voice.py --check && python3 scripts/generate-art.py --check",
-    "test:unit": "node tests/river-state.test.cjs && node tests/assessment.test.cjs && node tests/festival-outfits.test.cjs && node tests/speech.test.cjs && node tests/compile-episode.test.cjs && node tests/review.test.cjs && node tests/scaffold-state.test.cjs && node tests/picnic-fruit.test.cjs && node tests/world-upgrades.test.cjs && node tests/phase2-learning-loop.test.cjs && node tests/phase3-scale-engine.test.cjs",
+    "test:unit": "node tests/river-state.test.cjs && node tests/assessment.test.cjs && node tests/festival-outfits.test.cjs && node tests/speech.test.cjs && node tests/compile-episode.test.cjs && node tests/review.test.cjs && node tests/scaffold-state.test.cjs && node tests/picnic-fruit.test.cjs && node tests/world-upgrades.test.cjs && node tests/phase2-learning-loop.test.cjs && node tests/phase3-scale-engine.test.cjs && node tests/ch4-lunch-express.test.cjs",
     "test:e2e": "node tests/run-e2e.cjs",
     "format:css": "npx prettier --write style.css",
     "serve": "node tests/helpers.cjs"

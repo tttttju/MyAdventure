@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 const data = require('../data/quests.json');
 const {newTrip,SAVE_KEY,cargoName} = require('../src/state.js');
-const bags = data.quests.filter(q=>q.quantity);
+const bags = data.quests.filter(q=>q.quantity && q.mode==='combo_delivery');
 const label = c => { const name = cargoName(data,c.color,c.item); return name[0].toUpperCase() + name.slice(1); };
 
 (async()=>{

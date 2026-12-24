@@ -7,7 +7,7 @@ window.JournalView = (() => {
    if(cand?.art) return {src: cand.art, direct: true};
   }
   const base = questData.items?.[item]?.art || ('assets/art/' + item + '.webp');
-  return {src: base, direct: item === 'invitation'};
+  return {src: base, direct: item === 'invitation' || /\/(one|two|three)-/.test(base)};
  }
 
  function voiceForDelivery(r, questData){
@@ -85,9 +85,11 @@ window.JournalView = (() => {
    grid.className = 'postcard-list';
    for(const r of [...replies].reverse()){
     const q = questData.quests.find(item => item.id === r.questId);
-    const text = q?.mode === 'combo_delivery'
-     ? 'Thank you for my ' + (ctx.cargoName ? ctx.cargoName(questData, r.color, r.item) : r.color + ' ' + itemName(r.item)) + '!'
-     : itemReply(r.item);
+    const text = q?.mode === 'multi_basket' && r.orderText
+     ? 'Thank you for my ' + r.orderText + '!'
+     : q?.mode === 'combo_delivery' || q?.mode === 'adaptive_mix'
+      ? 'Thank you for my ' + (ctx.cargoName ? ctx.cargoName(questData, r.color, r.item) : r.color + ' ' + itemName(r.item)) + '!'
+      : itemReply(r.item);
     const art = itemArtPath(r.item, r.color, questData);
     const residentArt = questData.residents?.[r.person]?.art || ('assets/art/' + r.person + '.webp');
     const card = document.createElement('button');

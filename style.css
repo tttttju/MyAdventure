@@ -4522,3 +4522,58 @@ dialog:has(.journal-body) {
     transition: none;
   }
 }
+
+/* =========================================================
+   Chapter 4.2 Mainline Multi-Item Lunch Basket (.main-basket-panel)
+   ========================================================= */
+.world.upriver .map-title {
+  top: 56px;
+}
+.world.upriver .map-title h2 {
+  font-size: clamp(19px, 2.1vw, 25px);
+}
+.main-basket-panel {
+  grid-column: 1 / -1;
+  width: 100%;
+  display: grid;
+  gap: 8px;
+}
+.mb-order {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(255, 250, 238, 0.92);
+  border: 1.5px solid rgba(182, 138, 72, 0.48);
+}
+.mb-order-en {
+  font-size: 15.5px;
+  color: #193b32;
+}
+.mb-order-zh {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #635138;
+}
+.main-woven-basket {
+  padding: 8px 10px;
+}
+.main-woven-basket .basket-slot {
+  width: 58px;
+  height: 58px;
+}
+.main-woven-basket .basket-slot img {
+  width: 34px;
+  height: 34px;
+}
+.main-basket-shelf .shelf-item {
+  padding: 8px 6px;
+  gap: 4px;
+}
+.main-basket-shelf .shelf-item img {
+  width: 44px;
+  height: 44px;
+}

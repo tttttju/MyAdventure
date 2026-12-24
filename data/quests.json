@@ -673,6 +673,46 @@
       "art": "assets/art/two-pear.webp",
       "vocabWord": "pear",
       "inStarters": true
+    },
+    "bread": {
+      "id": "bread",
+      "name": "bread",
+      "plural": "bread",
+      "zhName": "面包",
+      "measure": "块",
+      "art": "assets/art/one-bread.webp",
+      "vocabWord": "bread",
+      "inStarters": true
+    },
+    "milk": {
+      "id": "milk",
+      "name": "milk",
+      "plural": "milk",
+      "zhName": "牛奶",
+      "measure": "瓶",
+      "art": "assets/art/one-milk.webp",
+      "vocabWord": "milk",
+      "inStarters": true
+    },
+    "cake": {
+      "id": "cake",
+      "name": "cake",
+      "plural": "cakes",
+      "zhName": "蛋糕",
+      "measure": "块",
+      "art": "assets/art/one-cake.webp",
+      "vocabWord": "cake",
+      "inStarters": true
+    },
+    "juice": {
+      "id": "juice",
+      "name": "juice",
+      "plural": "juice",
+      "zhName": "果汁",
+      "measure": "杯",
+      "art": "assets/art/one-juice.webp",
+      "vocabWord": "juice",
+      "inStarters": true
     }
   },
   "ui": {
@@ -698,6 +738,7 @@
       "Echo with Tangtang": "跟糖糖说一句",
       "Hide echo": "收起跟读",
       "Change cargo": "换货",
+      "Clear basket": "清空篮子",
       "Quick sail": "直接靠岸",
       "Back to port": "回港换货",
       "Read your letter": "看回信",
@@ -725,7 +766,8 @@
       "Open Across the river": "拆开对岸来信",
       "Open The picnic boat": "拆开野餐船来信",
       "Open Counting Fruit": "拆开数水果来信",
-      "Open Fruit for Lunch": "拆开午餐水果来信"
+      "Open Fruit for Lunch": "拆开午餐水果来信",
+      "Open Warm Lunch Express": "拆开午餐快递来信"
     },
     "patterns": {
       "Give it to ": "交给{name}",
@@ -1897,7 +1939,86 @@
       "mailCopy": ["Fruit for Lunch", "Everyone wants more fruit. Listen for two or three.", "大家还想再吃点水果。听听是两个还是三个。"],
       "completeCopy": ["Special delivery!", "What a big picnic! Thank you, little postman!", "好丰盛的野餐！谢谢你，小邮差。"],
       "previewLabel": "第四章 · 午餐前的果子",
-      "stamp": "Picnic Fruit"
+      "stamp": "Picnic Fruit",
+      "nextQuest": "voyage-16-lunch"
+    },
+    {
+      "id": "voyage-16-lunch",
+      "episodeId": "ep4-2-lunch-boxes",
+      "name": "Warm Lunch Express",
+      "entryLabel": "Open Warm Lunch Express",
+      "mode": "multi_basket",
+      "region": "upriver",
+      "quantity": true,
+      "tallyUnit": "baskets",
+      "item": "bread",
+      "residents": ["monkey", "elephant", "giraffe"],
+      "rounds": [
+        {
+          "id": "lunch-monkey",
+          "resident": "monkey",
+          "shelf": ["apple", "banana", "bread", "milk"],
+          "order": [
+            { "item": "apple", "count": 2 },
+            { "item": "banana", "count": 1 }
+          ],
+          "voices": ["monkey-two-apple", "monkey-one-banana"]
+        },
+        {
+          "id": "lunch-elephant",
+          "resident": "elephant",
+          "shelf": ["bread", "milk", "cake", "juice"],
+          "order": [
+            { "item": "bread", "count": 1 },
+            { "item": "milk", "count": 1 }
+          ],
+          "voices": ["atom-one-bread", "atom-one-milk"]
+        },
+        {
+          "id": "lunch-giraffe",
+          "resident": "giraffe",
+          "shelf": ["cake", "juice", "bread", "apple"],
+          "order": [
+            { "item": "cake", "count": 2 },
+            { "item": "juice", "count": 1 }
+          ],
+          "voices": ["atom-two-cake", "atom-one-juice"]
+        }
+      ],
+      "voices": {
+        "destinations": {
+          "monkey": "dock-monkey",
+          "elephant": "dock-elephant",
+          "giraffe": "dock-giraffe"
+        },
+        "thanks": {
+          "monkey": "fruit-thanks",
+          "elephant": "fruit-thanks",
+          "giraffe": "fruit-thanks"
+        },
+        "mail": "lunch-mail",
+        "zhMail": "zh-lunch-mail",
+        "load": "lunch-load",
+        "zhLoad": "zh-lunch-load",
+        "complete": "lunch-done",
+        "zhComplete": "zh-lunch-done"
+      },
+      "loadCopy": [
+        "Tap foods to pack the lunch basket. Tap items in the basket to remove them.",
+        "点按食物装进野餐篮，点篮中食物可以取出，装好后开船送去。"
+      ],
+      "mailCopy": [
+        "Warm Lunch Express",
+        "Bear’s kitchen packed warm lunch orders! Each friend wants two kinds of food.",
+        "河岸午餐快递发车啦！每位朋友都要两种美食装进同一个野餐篮。"
+      ],
+      "completeCopy": [
+        "Chapter 4 Complete!",
+        "Everyone on the river enjoyed their warm picnic lunch!",
+        "河岸午餐快递全部送到啦！第四章圆满点亮！"
+      ],
+      "previewLabel": "第四章 · 河岸午餐快递（多件装篮）",
+      "stamp": "Warm Lunch"
     }
   ]
 }
