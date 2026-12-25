@@ -872,6 +872,60 @@ window.MoonlightData = {
     "art": "assets/art/shell.webp",
     "vocabWord": "shell",
     "inStarters": true
+   },
+   "bus": {
+    "id": "bus",
+    "name": "bus",
+    "plural": "buses",
+    "zhName": "巴士",
+    "art": "assets/art/red-bus.webp",
+    "vocabWord": "bus",
+    "inStarters": true
+   },
+   "train": {
+    "id": "train",
+    "name": "train",
+    "plural": "trains",
+    "zhName": "火车",
+    "art": "assets/art/red-train.webp",
+    "vocabWord": "train",
+    "inStarters": true
+   },
+   "balloon": {
+    "id": "balloon",
+    "name": "balloon",
+    "plural": "balloons",
+    "zhName": "气球",
+    "art": "assets/art/red-balloon.webp",
+    "vocabWord": "balloon",
+    "inStarters": true
+   },
+   "robot": {
+    "id": "robot",
+    "name": "robot",
+    "plural": "robots",
+    "zhName": "机器人",
+    "art": "assets/art/red-robot.webp",
+    "vocabWord": "robot",
+    "inStarters": true
+   },
+   "monster": {
+    "id": "monster",
+    "name": "monster",
+    "plural": "monsters",
+    "zhName": "小怪兽",
+    "art": "assets/art/monster.webp",
+    "vocabWord": "monster",
+    "inStarters": true
+   },
+   "alien": {
+    "id": "alien",
+    "name": "alien",
+    "plural": "aliens",
+    "zhName": "小外星人",
+    "art": "assets/art/alien.webp",
+    "vocabWord": "alien",
+    "inStarters": true
    }
   },
   "ui": {
@@ -930,7 +984,11 @@ window.MoonlightData = {
     "Open Posters and Pencils": "拆开文具包来信",
     "Open Where Is the Clock?": "开始小屋方位找物",
     "Open Kites and Guitars": "拆开海滩包裹来信",
-    "Open Who Is Jumping?": "去海滩找小伙伴"
+    "Open Who Is Jumping?": "去海滩找小伙伴",
+    "Open Parcels at Town Pier": "拆开镇口码头来信",
+    "Open Morning to Evening": "走一趟小镇街巷",
+    "Open Birthday Gifts for Family": "拆开生日礼物来信",
+    "Open Guess the Funny Guest": "参加星光生日庆典"
    },
    "patterns": {
     "Give it to ": "交给{name}",
@@ -2948,7 +3006,563 @@ window.MoonlightData = {
      "海滩上的小伙伴们都收到礼物啦！第六章「阳光下游海滩」圆满点亮！"
     ],
     "previewLabel": "第六章 · 阳光海滩动作找人",
-    "stamp": "Sunny Beach"
+    "stamp": "Sunny Beach",
+    "nextQuest": "voyage-21-town-vehicles"
+   },
+   {
+    "id": "voyage-21-town-vehicles",
+    "episodeId": "ep7-1-vehicles-pier",
+    "name": "Parcels at Town Pier",
+    "entryLabel": "Open Parcels at Town Pier",
+    "mode": "combo_delivery",
+    "region": "upriver",
+    "uniqueOrders": true,
+    "tallyUnit": "parcels",
+    "item": "bus",
+    "residents": [
+     "monkey",
+     "elephant",
+     "giraffe",
+     "dog"
+    ],
+    "colors": [
+     "red",
+     "blue"
+    ],
+    "candidates": [
+     {
+      "id": "red-bus",
+      "color": "red",
+      "item": "bus",
+      "art": "assets/art/red-bus.webp"
+     },
+     {
+      "id": "blue-bus",
+      "color": "blue",
+      "item": "bus",
+      "art": "assets/art/blue-bus.webp"
+     },
+     {
+      "id": "red-train",
+      "color": "red",
+      "item": "train",
+      "art": "assets/art/red-train.webp"
+     },
+     {
+      "id": "blue-train",
+      "color": "blue",
+      "item": "train",
+      "art": "assets/art/blue-train.webp"
+     }
+    ],
+    "voices": {
+     "messages": {
+      "monkey": {
+       "red-bus": "monkey-red-bus",
+       "blue-bus": "monkey-blue-bus",
+       "red-train": "monkey-red-train",
+       "blue-train": "monkey-blue-train"
+      },
+      "elephant": {
+       "red-bus": "elephant-red-bus",
+       "blue-bus": "elephant-blue-bus",
+       "red-train": "elephant-red-train",
+       "blue-train": "elephant-blue-train"
+      },
+      "giraffe": {
+       "red-bus": "giraffe-red-bus",
+       "blue-bus": "giraffe-blue-bus",
+       "red-train": "giraffe-red-train",
+       "blue-train": "giraffe-blue-train"
+      },
+      "dog": {
+       "red-bus": "dog-red-bus",
+       "blue-bus": "dog-blue-bus",
+       "red-train": "dog-red-train",
+       "blue-train": "dog-blue-train"
+      }
+     },
+     "answers": {
+      "red-bus": "zh-red-bus",
+      "blue-bus": "zh-blue-bus",
+      "red-train": "zh-red-train",
+      "blue-train": "zh-blue-train"
+     },
+     "destinations": {
+      "monkey": "dock-monkey",
+      "elephant": "dock-elephant",
+      "giraffe": "dock-giraffe",
+      "dog": "dock-dog"
+     },
+     "thanks": {
+      "monkey": "dock-thanks",
+      "elephant": "dock-thanks",
+      "giraffe": "dock-thanks",
+      "dog": "dock-thanks"
+     },
+     "mail": "town-mail",
+     "zhMail": "zh-town-mail",
+     "load": "combo-load",
+     "zhLoad": "zh-combo-load",
+     "complete": "town-vehicles-done",
+     "zhComplete": "zh-town-vehicles-done"
+    },
+    "mailCopy": [
+     "Parcels at Town Pier",
+     "Guests arrive by bus and train at Town Pier! Listen for red or blue.",
+     "森林小镇的镇口码头通车啦！听听大家要红色还是蓝色的巴士和火车。"
+    ],
+    "completeCopy": [
+     "All aboard for the festival!",
+     "Next, run three errands down the town street from morning to evening!",
+     "镇口码头接驳完成！接下来从清晨到傍晚，走一趟森林小镇街巷吧。"
+    ],
+    "previewLabel": "第七章 · 镇口码头的接驳",
+    "nextQuest": "voyage-22-street-errands"
+   },
+   {
+    "id": "voyage-22-street-errands",
+    "episodeId": "ep7-2-street-errands",
+    "name": "Morning to Evening",
+    "entryLabel": "Open Morning to Evening",
+    "mode": "preposition_search",
+    "sceneTheme": "street",
+    "clueKind": "place_time",
+    "completeItemsLabel": "cake, book and flower",
+    "tallyUnit": "found",
+    "item": "cake",
+    "residents": [
+     "duck",
+     "bear"
+    ],
+    "spots": [
+     {
+      "id": "shop-morning",
+      "x": 20,
+      "y": 46,
+      "depth": "front"
+     },
+     {
+      "id": "shop-evening",
+      "x": 20,
+      "y": 80,
+      "depth": "front"
+     },
+     {
+      "id": "park-afternoon",
+      "x": 50,
+      "y": 48,
+      "depth": "front"
+     },
+     {
+      "id": "park-morning",
+      "x": 50,
+      "y": 80,
+      "depth": "front"
+     },
+     {
+      "id": "house-evening",
+      "x": 80,
+      "y": 46,
+      "depth": "front"
+     },
+     {
+      "id": "house-afternoon",
+      "x": 80,
+      "y": 80,
+      "depth": "front"
+     }
+    ],
+    "rounds": [
+     {
+      "id": "street-shop-morning",
+      "targetSpotId": "shop-morning",
+      "voiceKey": "street-cake-shop-morning",
+      "placements": [
+       {
+        "spotId": "shop-morning",
+        "item": "cake",
+        "place": "shop",
+        "timeSlot": "morning",
+        "art": "assets/art/one-cake.webp"
+       },
+       {
+        "spotId": "shop-evening",
+        "item": "cake",
+        "place": "shop",
+        "timeSlot": "evening",
+        "art": "assets/art/one-cake.webp"
+       },
+       {
+        "spotId": "park-afternoon",
+        "item": "cake",
+        "place": "park",
+        "timeSlot": "afternoon",
+        "art": "assets/art/one-cake.webp"
+       },
+       {
+        "spotId": "house-evening",
+        "item": "cake",
+        "place": "house",
+        "timeSlot": "evening",
+        "art": "assets/art/one-cake.webp"
+       }
+      ]
+     },
+     {
+      "id": "street-park-afternoon",
+      "targetSpotId": "park-afternoon",
+      "voiceKey": "street-book-park-afternoon",
+      "placements": [
+       {
+        "spotId": "park-afternoon",
+        "item": "book",
+        "place": "park",
+        "timeSlot": "afternoon",
+        "art": "assets/art/green-book.webp"
+       },
+       {
+        "spotId": "park-morning",
+        "item": "book",
+        "place": "park",
+        "timeSlot": "morning",
+        "art": "assets/art/green-book.webp"
+       },
+       {
+        "spotId": "shop-morning",
+        "item": "book",
+        "place": "shop",
+        "timeSlot": "morning",
+        "art": "assets/art/green-book.webp"
+       },
+       {
+        "spotId": "house-afternoon",
+        "item": "book",
+        "place": "house",
+        "timeSlot": "afternoon",
+        "art": "assets/art/green-book.webp"
+       }
+      ]
+     },
+     {
+      "id": "street-house-evening",
+      "targetSpotId": "house-evening",
+      "voiceKey": "street-flower-house-evening",
+      "placements": [
+       {
+        "spotId": "house-evening",
+        "item": "flower",
+        "place": "house",
+        "timeSlot": "evening",
+        "art": "assets/art/flower.webp"
+       },
+       {
+        "spotId": "house-afternoon",
+        "item": "flower",
+        "place": "house",
+        "timeSlot": "afternoon",
+        "art": "assets/art/flower.webp"
+       },
+       {
+        "spotId": "shop-evening",
+        "item": "flower",
+        "place": "shop",
+        "timeSlot": "evening",
+        "art": "assets/art/flower.webp"
+       },
+       {
+        "spotId": "park-afternoon",
+        "item": "flower",
+        "place": "park",
+        "timeSlot": "afternoon",
+        "art": "assets/art/flower.webp"
+       }
+      ]
+     }
+    ],
+    "voices": {
+     "complete": "street-errands-done",
+     "zhComplete": "zh-street-errands-done"
+    },
+    "completeCopy": [
+     "Chapter 7 Complete!",
+     "The whole street is glowing! Now sail to Moonlight Island for the Birthday Festival!",
+     "森林小镇的街灯全部点亮！准备进入终章——星光生日庆典！"
+    ],
+    "previewLabel": "第七章 · 从清晨到傍晚的街巷",
+    "stamp": "Town Pier",
+    "nextQuest": "voyage-23-birthday-gifts"
+   },
+   {
+    "id": "voyage-23-birthday-gifts",
+    "episodeId": "ep8-1-family-gifts",
+    "name": "Birthday Gifts for Family",
+    "entryLabel": "Open Birthday Gifts for Family",
+    "mode": "combo_delivery",
+    "region": "upriver",
+    "uniqueOrders": true,
+    "tallyUnit": "gifts",
+    "item": "balloon",
+    "residents": [
+     "cow",
+     "horse",
+     "sheep",
+     "goat"
+    ],
+    "colors": [
+     "red",
+     "blue"
+    ],
+    "candidates": [
+     {
+      "id": "red-balloon",
+      "color": "red",
+      "item": "balloon",
+      "art": "assets/art/red-balloon.webp"
+     },
+     {
+      "id": "blue-balloon",
+      "color": "blue",
+      "item": "balloon",
+      "art": "assets/art/blue-balloon.webp"
+     },
+     {
+      "id": "red-robot",
+      "color": "red",
+      "item": "robot",
+      "art": "assets/art/red-robot.webp"
+     },
+     {
+      "id": "blue-robot",
+      "color": "blue",
+      "item": "robot",
+      "art": "assets/art/blue-robot.webp"
+     }
+    ],
+    "voices": {
+     "messages": {
+      "cow": {
+       "red-balloon": "cow-red-balloon",
+       "blue-balloon": "cow-blue-balloon",
+       "red-robot": "cow-red-robot",
+       "blue-robot": "cow-blue-robot"
+      },
+      "horse": {
+       "red-balloon": "horse-red-balloon",
+       "blue-balloon": "horse-blue-balloon",
+       "red-robot": "horse-red-robot",
+       "blue-robot": "horse-blue-robot"
+      },
+      "sheep": {
+       "red-balloon": "sheep-red-balloon",
+       "blue-balloon": "sheep-blue-balloon",
+       "red-robot": "sheep-red-robot",
+       "blue-robot": "sheep-blue-robot"
+      },
+      "goat": {
+       "red-balloon": "goat-red-balloon",
+       "blue-balloon": "goat-blue-balloon",
+       "red-robot": "goat-red-robot",
+       "blue-robot": "goat-blue-robot"
+      }
+     },
+     "answers": {
+      "red-balloon": "zh-red-balloon",
+      "blue-balloon": "zh-blue-balloon",
+      "red-robot": "zh-red-robot",
+      "blue-robot": "zh-blue-robot"
+     },
+     "destinations": {
+      "cow": "dock-cow",
+      "horse": "dock-horse",
+      "sheep": "dock-sheep",
+      "goat": "dock-goat"
+     },
+     "thanks": {
+      "cow": "dock-thanks",
+      "horse": "dock-thanks",
+      "sheep": "dock-thanks",
+      "goat": "dock-thanks"
+     },
+     "mail": "birthday-mail",
+     "zhMail": "zh-birthday-mail",
+     "load": "combo-load",
+     "zhLoad": "zh-combo-load",
+     "complete": "birthday-gifts-done",
+     "zhComplete": "zh-birthday-gifts-done"
+    },
+    "mailCopy": [
+     "Birthday Gifts for Family",
+     "The full moon rises! Deliver red and blue balloons and robots for the party.",
+     "满月升起啦！把红色和蓝色的气球与机器人送到生日庆典现场。"
+    ],
+    "completeCopy": [
+     "Party gifts ready!",
+     "One final surprise: welcome the funny birthday guests on Moonlight Island!",
+     "生日礼物全都送到啦！最后一站——去月光岛迎接奇幻来宾吧！"
+    ],
+    "previewLabel": "第八章 · 给家人的生日礼物",
+    "nextQuest": "voyage-24-festival-finale"
+   },
+   {
+    "id": "voyage-24-festival-finale",
+    "episodeId": "ep8-2-funny-guests",
+    "name": "Guess the Funny Guest",
+    "entryLabel": "Open Guess the Funny Guest",
+    "mode": "preposition_search",
+    "sceneTheme": "festival",
+    "clueKind": "guest",
+    "completeItemsLabel": "robot, balloon and birthday cake",
+    "tallyUnit": "found",
+    "item": "monster",
+    "residents": [
+     "duck",
+     "bear"
+    ],
+    "spots": [
+     {
+      "id": "guest-left",
+      "x": 20,
+      "y": 68,
+      "depth": "front"
+     },
+     {
+      "id": "guest-mid-left",
+      "x": 40,
+      "y": 72,
+      "depth": "front"
+     },
+     {
+      "id": "guest-mid-right",
+      "x": 60,
+      "y": 72,
+      "depth": "front"
+     },
+     {
+      "id": "guest-right",
+      "x": 80,
+      "y": 68,
+      "depth": "front"
+     }
+    ],
+    "rounds": [
+     {
+      "id": "finale-monster-eyes",
+      "targetSpotId": "guest-left",
+      "voiceKey": "finale-robot-monster-eyes",
+      "placements": [
+       {
+        "spotId": "guest-left",
+        "item": "robot",
+        "guest": "monster",
+        "trait": "three_eyes",
+        "art": "assets/art/monster.webp"
+       },
+       {
+        "spotId": "guest-mid-left",
+        "item": "robot",
+        "guest": "monster",
+        "trait": "long_hair",
+        "art": "assets/art/monster.webp"
+       },
+       {
+        "spotId": "guest-mid-right",
+        "item": "robot",
+        "guest": "alien",
+        "trait": "three_eyes",
+        "art": "assets/art/alien.webp"
+       },
+       {
+        "spotId": "guest-right",
+        "item": "robot",
+        "guest": "alien",
+        "trait": "big_ears",
+        "art": "assets/art/alien.webp"
+       }
+      ]
+     },
+     {
+      "id": "finale-alien-ears",
+      "targetSpotId": "guest-right",
+      "voiceKey": "finale-balloon-alien-ears",
+      "placements": [
+       {
+        "spotId": "guest-right",
+        "item": "balloon",
+        "guest": "alien",
+        "trait": "big_ears",
+        "art": "assets/art/alien.webp"
+       },
+       {
+        "spotId": "guest-mid-right",
+        "item": "balloon",
+        "guest": "alien",
+        "trait": "big_nose",
+        "art": "assets/art/alien.webp"
+       },
+       {
+        "spotId": "guest-left",
+        "item": "balloon",
+        "guest": "monster",
+        "trait": "big_ears",
+        "art": "assets/art/monster.webp"
+       },
+       {
+        "spotId": "guest-mid-left",
+        "item": "balloon",
+        "guest": "monster",
+        "trait": "three_eyes",
+        "art": "assets/art/monster.webp"
+       }
+      ]
+     },
+     {
+      "id": "finale-monster-hair",
+      "targetSpotId": "guest-mid-left",
+      "voiceKey": "finale-cake-monster-hair",
+      "placements": [
+       {
+        "spotId": "guest-mid-left",
+        "item": "cake",
+        "guest": "monster",
+        "trait": "long_hair",
+        "art": "assets/art/monster.webp"
+       },
+       {
+        "spotId": "guest-left",
+        "item": "cake",
+        "guest": "monster",
+        "trait": "big_nose",
+        "art": "assets/art/monster.webp"
+       },
+       {
+        "spotId": "guest-mid-right",
+        "item": "cake",
+        "guest": "alien",
+        "trait": "long_hair",
+        "art": "assets/art/alien.webp"
+       },
+       {
+        "spotId": "guest-right",
+        "item": "cake",
+        "guest": "alien",
+        "trait": "big_ears",
+        "art": "assets/art/alien.webp"
+       }
+      ]
+     }
+    ],
+    "voices": {
+     "complete": "festival-finale-done",
+     "zhComplete": "zh-festival-finale-done"
+    },
+    "completeCopy": [
+     "Happy Moonlight Birthday!",
+     "All 8 chapters are lit up along Moonlight River! You are the greatest little postman!",
+     "星光生日庆典大圆满！整条月光河 8 大章节全部点亮！你是最棒的小小邮差！"
+    ],
+    "previewLabel": "第八章 · 星光生日庆典大结局",
+    "stamp": "Moonlight Birthday"
    }
   ]
  },
@@ -3540,8 +4154,8 @@ window.MoonlightData = {
       "order": 1,
       "title": "Parcels at Town Pier",
       "zhTitle": "镇口码头的接驳",
-      "status": "planned",
-      "questId": null,
+      "status": "playable",
+      "questId": "voyage-21-town-vehicles",
       "mechanic": "listen_vehicle_and_color",
       "newVocab": [
        "bus",
@@ -3569,8 +4183,8 @@ window.MoonlightData = {
       "order": 2,
       "title": "Morning to Evening",
       "zhTitle": "从清晨到傍晚的街巷",
-      "status": "planned",
-      "questId": null,
+      "status": "playable",
+      "questId": "voyage-22-street-errands",
       "mechanic": "listen_place_and_time",
       "newVocab": [
        "shop",
@@ -3614,8 +4228,8 @@ window.MoonlightData = {
       "order": 1,
       "title": "Birthday Gifts for Family",
       "zhTitle": "给家人的生日礼物",
-      "status": "planned",
-      "questId": null,
+      "status": "playable",
+      "questId": "voyage-23-birthday-gifts",
       "mechanic": "listen_family_and_toy",
       "newVocab": [
        "balloon",
@@ -3650,8 +4264,8 @@ window.MoonlightData = {
       "order": 2,
       "title": "Guess the Funny Guest",
       "zhTitle": "按外貌找奇幻来宾",
-      "status": "planned",
-      "questId": null,
+      "status": "playable",
+      "questId": "voyage-24-festival-finale",
       "mechanic": "listen_body_description_and_comprehensive_review",
       "newVocab": [
        "monster",
@@ -4991,7 +5605,65 @@ window.MoonlightData = {
    "beach-give-camera-duck-swim",
    "beach-give-shell-frog-jump",
    "beach-actions-done",
-   "zh-beach-actions-done"
+   "zh-beach-actions-done",
+   "monkey-red-bus",
+   "monkey-blue-bus",
+   "monkey-red-train",
+   "monkey-blue-train",
+   "elephant-red-bus",
+   "elephant-blue-bus",
+   "elephant-red-train",
+   "elephant-blue-train",
+   "giraffe-red-bus",
+   "giraffe-blue-bus",
+   "giraffe-red-train",
+   "giraffe-blue-train",
+   "dog-red-bus",
+   "dog-blue-bus",
+   "dog-red-train",
+   "dog-blue-train",
+   "zh-red-bus",
+   "zh-blue-bus",
+   "zh-red-train",
+   "zh-blue-train",
+   "town-mail",
+   "zh-town-mail",
+   "town-vehicles-done",
+   "zh-town-vehicles-done",
+   "street-cake-shop-morning",
+   "street-book-park-afternoon",
+   "street-flower-house-evening",
+   "street-errands-done",
+   "zh-street-errands-done",
+   "cow-red-balloon",
+   "cow-blue-balloon",
+   "cow-red-robot",
+   "cow-blue-robot",
+   "horse-red-balloon",
+   "horse-blue-balloon",
+   "horse-red-robot",
+   "horse-blue-robot",
+   "sheep-red-balloon",
+   "sheep-blue-balloon",
+   "sheep-red-robot",
+   "sheep-blue-robot",
+   "goat-red-balloon",
+   "goat-blue-balloon",
+   "goat-red-robot",
+   "goat-blue-robot",
+   "zh-red-balloon",
+   "zh-blue-balloon",
+   "zh-red-robot",
+   "zh-blue-robot",
+   "birthday-mail",
+   "zh-birthday-mail",
+   "birthday-gifts-done",
+   "zh-birthday-gifts-done",
+   "finale-robot-monster-eyes",
+   "finale-balloon-alien-ears",
+   "finale-cake-monster-hair",
+   "festival-finale-done",
+   "zh-festival-finale-done"
   ],
   "keys": [
    "duck-blue-lamp",

@@ -7,14 +7,8 @@
   {type: 'img', src: 'assets/art/two-apple.webp'},
   {type: 'img', src: 'assets/art/green-book.webp'},
   {type: 'img', src: 'assets/art/ball.webp'},
-  {
-   type: 'svg',
-   svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="11" width="24" height="14" rx="4"/><path d="M6 18h24M12 11v7m12-7v7"/><circle cx="12" cy="26" r="2.5"/><circle cx="24" cy="26" r="2.5"/></svg>'
-  },
-  {
-   type: 'svg',
-   svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6c2 3 2 5 0 7-2-2-2-4 0-7Z"/><path d="M11 16h14l2 12H9l2-12Z"/><path d="M9 21c3 2 6 2 9 0s6-2 9 0"/><path d="M7 28h22"/></svg>'
-  }
+  {type: 'img', src: 'assets/art/red-bus.webp'},
+  {type: 'img', src: 'assets/art/red-balloon.webp'}
  ];
 
  function emblemHtml(index){

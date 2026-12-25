@@ -209,3 +209,12 @@ P0–P2 均已落地；后续以家庭试玩验证与[实施计划](tasks/plan.m
 
 - **ep6-1 风筝与吉他（`voyage-19-beach-parcels`）**：承接 `voyage-18-cottage-search`，由草地河岸 4 位朋友（Cow / Horse / Sheep / Goat）组合投递蓝色/黄色风筝与吉他（4 款定格手工羊毛毡透明底 WebP 原画）。
 - **ep6-2 海滩上的小伙伴们（`voyage-20-beach-actions`）**：扩展 `src/scene-search.js` 支持阳光海滩场景（`sceneTheme: 'beach'`）与剑桥 Starters 动作线索寻人（`clueKind: 'action'`：`running / swimming / jumping / singing`），每轮内置同动物异动作与同动作异动物双重对比干扰项；新增 `ball / camera / shell` 3 款毛毡海滩道具原画，通关后颁发 `Sunny Beach` 火漆邮票并点亮完整第 6 章（全 8 章航线总图推进至 6 / 8 章、20 趟航程可玩）。
+
+### 第七至八章：接通森林小镇与星光生日庆典大结局（`voyage-21` 至 `voyage-24` · 全 8 章圆满点亮）
+
+- **第七章「接通森林小镇」**：
+  - `voyage-21-town-vehicles`：红/蓝双层巴士与蒸汽小火车（4 款定格羊毛毡原画）镇口码头接驳。
+  - `voyage-22-street-errands`：`SceneSearch` 新增 `sceneTheme: 'street'` 森林小镇街巷舞台与 `clueKind: 'place_time'`（`shop / park / house` × `morning / afternoon / evening` 双重对比），通关颁发 `Town Pier` 火漆邮票。
+- **第八章终章「星光生日庆典」**：
+  - `voyage-23-birthday-gifts`：红/蓝庆典气球与复古小机器人（4 款毛毡原画）派送。
+  - `voyage-24-festival-finale`：`SceneSearch` 新增 `sceneTheme: 'festival'` 满月星光生日岛舞台与 `clueKind: 'guest'`（`monster / alien` 毛毡奇幻来宾 × `three eyes / big ears / long hair / big nose` 外貌对比），通关颁发终章火漆邮票 `Moonlight Birthday`，全 8 章（24 趟正式航程、8 枚真实毛毡章节徽标）圆满点亮！

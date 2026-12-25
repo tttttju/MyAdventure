@@ -740,6 +740,66 @@
       "prompt": "Handmade needle-felted peach-cream sea scallop shell for Sunny Beach"
     },
     {
+      "key": "red-bus",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted cherry-red double-decker toy bus for Town Pier"
+    },
+    {
+      "key": "blue-bus",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted sky-blue double-decker toy bus for Town Pier"
+    },
+    {
+      "key": "red-train",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted cherry-red steam toy train for Town Pier"
+    },
+    {
+      "key": "blue-train",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted sky-blue steam toy train for Town Pier"
+    },
+    {
+      "key": "red-balloon",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted cherry-red party balloon for Moonlight Birthday Festival"
+    },
+    {
+      "key": "blue-balloon",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted sky-blue party balloon for Moonlight Birthday Festival"
+    },
+    {
+      "key": "red-robot",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted cherry-red friendly toy robot for Moonlight Birthday Festival"
+    },
+    {
+      "key": "blue-robot",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted sky-blue friendly toy robot for Moonlight Birthday Festival"
+    },
+    {
+      "key": "monster",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted cute friendly smiling forest birthday monster guest"
+    },
+    {
+      "key": "alien",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted cute friendly smiling starlight birthday alien guest"
+    },
+    {
       "key": "upriver",
       "kind": "scene",
       "source": "manual",

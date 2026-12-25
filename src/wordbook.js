@@ -64,7 +64,7 @@
     if(cand) return {src: cand.art, direct: true};
    }
    const src = entry.art || ('assets/art/' + id + '.webp');
-   return {src, direct: id === 'invitation' || /\/(one|two|three|red|blue|yellow|green|pink|purple|orange|brown|black|white|big|small|long|short)-/.test(src) || /\/(clock|radio|flower|ball|camera|shell)\.webp$/.test(src)};
+   return {src, direct: id === 'invitation' || /\/(one|two|three|red|blue|yellow|green|pink|purple|orange|brown|black|white|big|small|long|short)-/.test(src) || /\/(clock|radio|flower|ball|camera|shell|monster|alien)\.webp$/.test(src)};
   }
   for(const q of questData?.quests || []){
    const cand = (q.candidates || []).find(c => c.color === id && c.art);
@@ -87,6 +87,9 @@
     if(mem.preposition) seen.add(String(mem.preposition).replace('_', ' ').toLowerCase());
     if(mem.action) seen.add(String(mem.action).toLowerCase());
     if(mem.resident) seen.add(String(mem.resident).toLowerCase());
+    if(mem.place) seen.add(String(mem.place).toLowerCase());
+    if(mem.timeSlot) seen.add(String(mem.timeSlot).toLowerCase());
+    if(mem.guest) seen.add(String(mem.guest).toLowerCase());
     continue;
    }
    if(mem.type !== 'delivery') continue;

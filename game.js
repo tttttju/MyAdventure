@@ -861,6 +861,12 @@ function phaseCopy(){
   if(state.cove.scene.heldId) return ['Reed Cove', 'Back to Frog', 'Tap Frog to go back. Tap Frog again when you arrive.', '点青蛙回到它身边。站定后再点青蛙，把手里的东西递给它。'];
   return ['Reed Cove', 'Frog lost something.', 'Listen to Frog. Bring your find back to the dock.', '听青蛙的留言，靠近物件拿起，可以换，最后回码头交还。'];
  case 'search':
+  if(activeQuest().clueKind === 'place_time'){
+   return ['Tangtang', activeQuest().name || 'Morning to Evening', 'Pick the right place and time of day along the street!', '听线索，在小镇街巷找到正确地点与时间（清晨/下午/傍晚）的包裹！'];
+  }
+  if(activeQuest().clueKind === 'guest'){
+   return ['Tangtang', activeQuest().name || 'Guess the Funny Guest', 'Find the birthday guest who matches the description!', '满月生日庆典开始啦！按外貌特征找到奇幻来宾，把礼物交给他！'];
+  }
   if(activeQuest().clueKind === 'action'){
    return ['Tangtang', activeQuest().name || 'Who Is Jumping?', 'Find the friend doing the right action on Sunny Beach!', '听线索，在阳光海滩上找到正在做对应动作的小伙伴，把礼物交给他！'];
   }
@@ -1004,11 +1010,26 @@ function syncProtoStage(){
     const landmark = evaluation?.target?.landmark || null;
     const action = evaluation?.target?.action || null;
     const resident = evaluation?.target?.resident || null;
-    event('search_found', {questId: state.questId, roundId, item, ...(preposition ? {preposition, landmark} : {}), ...(action ? {action, resident} : {})});
+    const place = evaluation?.target?.place || null;
+    const timeSlot = evaluation?.target?.timeSlot || null;
+    const guest = evaluation?.target?.guest || null;
+    const trait = evaluation?.target?.trait || null;
+    event('search_found', {
+     questId: state.questId, roundId, item,
+     ...(preposition ? {preposition, landmark} : {}),
+     ...(action ? {action, resident} : {}),
+     ...(timeSlot ? {place, timeSlot} : {}),
+     ...(guest ? {guest, trait} : {})
+    });
     if(evaluation && !state.bagRun){
-     const searchWords = action
-      ? [item, action, resident].filter(Boolean)
-      : [item, String(preposition || '').replace('_', ' '), landmark].filter(Boolean);
+     const traitWords = trait && window.SceneSearch?.traitMeta ? SceneSearch.traitMeta(trait).words : [];
+     const searchWords = timeSlot
+      ? [item, place, timeSlot].filter(Boolean)
+      : guest
+       ? [item, guest, ...traitWords].filter(Boolean)
+       : action
+        ? [item, action, resident].filter(Boolean)
+        : [item, String(preposition || '').replace('_', ' '), landmark].filter(Boolean);
      state.observations.push({
       ...evaluation,
       questId: state.questId,

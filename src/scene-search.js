@@ -17,6 +17,31 @@
   paint: {id: 'paint', base: 'paint', ing: 'painting', zh: '正在画画'}
  };
 
+ const TIMES = {
+  morning: {id: 'morning', en: 'morning', zh: '清晨'},
+  afternoon: {id: 'afternoon', en: 'afternoon', zh: '下午'},
+  evening: {id: 'evening', en: 'evening', zh: '傍晚'}
+ };
+
+ const PLACES = {
+  shop: {id: 'shop', en: 'shop', zh: '小店'},
+  park: {id: 'park', en: 'park', zh: '公园'},
+  house: {id: 'house', en: 'house', zh: '小屋'},
+  tree: {id: 'tree', en: 'tree', zh: '大树'}
+ };
+
+ const TRAITS = {
+  three_eyes: {id: 'three_eyes', en: 'three eyes', zh: '三只眼睛', words: ['three', 'eye']},
+  big_ears: {id: 'big_ears', en: 'big ears', zh: '大耳朵', words: ['big', 'ear']},
+  long_hair: {id: 'long_hair', en: 'long hair', zh: '长头发', words: ['long', 'hair']},
+  big_nose: {id: 'big_nose', en: 'big nose', zh: '大鼻子', words: ['big', 'nose']}
+ };
+
+ const GUESTS = {
+  monster: {id: 'monster', en: 'monster', zh: '小怪兽'},
+  alien: {id: 'alien', en: 'alien', zh: '小外星人'}
+ };
+
  const DEFAULT_PROTOTYPE_SCENE = {
   id: 'post-cottage-search',
   title: 'Find It in the Cottage',
@@ -80,10 +105,25 @@
   return ACTIONS[id] || ACTIONS.run;
  }
 
+ function timeMeta(id){ return TIMES[id] || TIMES.morning; }
+ function placeMeta(id){ return PLACES[id] || PLACES.shop; }
+ function traitMeta(id){ return TRAITS[id] || TRAITS.three_eyes; }
+ function guestMeta(id){ return GUESTS[id] || GUESTS.monster; }
+
  function formatClueEn(placement, scene, questData){
   if(!placement) return '';
   const itemMeta = questData?.items?.[placement.item];
   const itemLabel = (itemMeta?.name || placement.item || 'item').toLowerCase();
+  if(scene?.clueKind === 'place_time' || placement.timeSlot){
+   const pl = placeMeta(placement.place);
+   const tm = timeMeta(placement.timeSlot);
+   return 'Bring the ' + itemLabel + ' from the ' + pl.en + ' in the ' + tm.en + '!';
+  }
+  if(scene?.clueKind === 'guest' || placement.guest){
+   const g = guestMeta(placement.guest);
+   const tr = traitMeta(placement.trait);
+   return 'Give the ' + itemLabel + ' to the ' + g.en + ' with ' + tr.en + '!';
+  }
   if(scene?.clueKind === 'action' || placement.action){
    const res = questData?.residents?.[placement.resident];
    const who = (res?.name || placement.resident || 'friend').toLowerCase();
@@ -100,6 +140,16 @@
   if(!placement) return '';
   const itemMeta = questData?.items?.[placement.item];
   const itemZh = itemMeta?.zhName || placement.item;
+  if(scene?.clueKind === 'place_time' || placement.timeSlot){
+   const pl = placeMeta(placement.place);
+   const tm = timeMeta(placement.timeSlot);
+   return '在' + tm.zh + '从' + pl.zh + '带回' + itemZh + '！';
+  }
+  if(scene?.clueKind === 'guest' || placement.guest){
+   const g = guestMeta(placement.guest);
+   const tr = traitMeta(placement.trait);
+   return '把' + itemZh + '交给长着' + tr.zh + '的' + g.zh + '！';
+  }
   if(scene?.clueKind === 'action' || placement.action){
    const res = questData?.residents?.[placement.resident];
    const whoZh = res?.zhName || placement.resident || '小伙伴';
@@ -127,13 +177,23 @@
    };
   });
   const target = placements.find(p => p.spotId === round.targetSpotId) || placements[0];
+  const isPlaceTime = sceneConfig.clueKind === 'place_time' || Boolean(target?.timeSlot);
+  const isGuest = sceneConfig.clueKind === 'guest' || Boolean(target?.guest);
   const isAction = sceneConfig.clueKind === 'action' || Boolean(target?.action);
-  const hasSameItemDiffSpot = isAction
-   ? placements.some(p => p.spotId !== target.spotId && p.resident === target.resident && p.action !== target.action)
-   : placements.some(p => p.spotId !== target.spotId && p.item === target.item);
-  const hasDiffItemOtherSpot = isAction
-   ? placements.some(p => p.spotId !== target.spotId && p.resident !== target.resident)
-   : placements.some(p => p.spotId !== target.spotId && p.item !== target.item);
+  const hasSameItemDiffSpot = isPlaceTime
+   ? placements.some(p => p.spotId !== target.spotId && p.place === target.place && p.timeSlot !== target.timeSlot)
+   : isGuest
+    ? placements.some(p => p.spotId !== target.spotId && p.guest === target.guest && p.trait !== target.trait)
+    : isAction
+     ? placements.some(p => p.spotId !== target.spotId && p.resident === target.resident && p.action !== target.action)
+     : placements.some(p => p.spotId !== target.spotId && p.item === target.item);
+  const hasDiffItemOtherSpot = isPlaceTime
+   ? placements.some(p => p.spotId !== target.spotId && p.place !== target.place)
+   : isGuest
+    ? placements.some(p => p.spotId !== target.spotId && p.guest !== target.guest)
+    : isAction
+     ? placements.some(p => p.spotId !== target.spotId && p.resident !== target.resident)
+     : placements.some(p => p.spotId !== target.spotId && p.item !== target.item);
 
   return {
    sceneId: sceneConfig.id,
@@ -173,6 +233,42 @@
   if(!exact) level = 'incorrect';
   else if(trial.answerShown) level = 'after_hint';
   else if(trial.repeat) level = 'after_repeat';
+
+  if(trial.target.timeSlot){
+   const placeMatched = trial.selected.place === trial.target.place;
+   const timeMatched = trial.selected.timeSlot === trial.target.timeSlot;
+   let errorType = 'none';
+   if(!exact){
+    if(placeMatched && !timeMatched) errorType = 'time';
+    else if(!placeMatched && timeMatched) errorType = 'place';
+    else errorType = 'both';
+   }
+   return {
+    skill: 'listen', mode: 'place_time_search', level, exact,
+    placeMatched, timeMatched, errorType,
+    word: trial.target.place + ' ' + trial.target.timeSlot,
+    target: {...trial.target}, selected: {...trial.selected},
+    time: trial.time || new Date().toISOString()
+   };
+  }
+
+  if(trial.target.guest){
+   const guestMatched = trial.selected.guest === trial.target.guest;
+   const traitMatched = trial.selected.trait === trial.target.trait;
+   let errorType = 'none';
+   if(!exact){
+    if(guestMatched && !traitMatched) errorType = 'trait';
+    else if(!guestMatched && traitMatched) errorType = 'guest';
+    else errorType = 'both';
+   }
+   return {
+    skill: 'listen', mode: 'guest_search', level, exact,
+    guestMatched, traitMatched, errorType,
+    word: trial.target.guest + ' ' + trial.target.trait.replace('_', ' '),
+    target: {...trial.target}, selected: {...trial.selected},
+    time: trial.time || new Date().toISOString()
+   };
+  }
 
   if(isAction){
    const residentMatched = trial.selected.resident === trial.target.resident;
@@ -249,7 +345,27 @@
   let zhFeedback = '找到啦！真细心！';
   let enFeedback = 'You found it! Well done!';
   if(!ok){
-   if(session.target.action){
+   if(session.target.timeSlot){
+    const tm = timeMeta(session.target.timeSlot);
+    const pl = placeMeta(session.target.place);
+    if(evaluation.errorType === 'time'){
+     zhFeedback = '地点选对啦，再看看时间：要选' + tm.zh + '的' + pl.zh + '哦！';
+     enFeedback = 'Right place, different time! Check the ' + pl.en + ' in the ' + tm.en + '.';
+    } else {
+     zhFeedback = '差一点点，再看看是在' + pl.zh + '还是别的地方！';
+     enFeedback = 'Not quite that spot — check the ' + pl.en + ' in the ' + tm.en + '!';
+    }
+   } else if(session.target.guest){
+    const tr = traitMeta(session.target.trait);
+    const g = guestMeta(session.target.guest);
+    if(evaluation.errorType === 'trait'){
+     zhFeedback = '来宾种类对啦，再看看外貌特征：要找长着' + tr.zh + '的' + g.zh + '哦！';
+     enFeedback = 'Right guest, different look! Find the ' + g.en + ' with ' + tr.en + '.';
+    } else {
+     zhFeedback = '差一点点，再看看哪位来宾长着' + tr.zh + '！';
+     enFeedback = 'Not quite that guest — find the ' + g.en + ' with ' + tr.en + '!';
+    }
+   } else if(session.target.action){
     const act = actionMeta(session.target.action);
     const res = questData?.residents?.[session.target.resident];
     if(evaluation.errorType === 'action'){
@@ -368,7 +484,7 @@
 
    const clueBar = document.createElement('div');
    clueBar.className = 'search-clue-bar';
-   if(session.target?.action && session.target?.item){
+   if((session.target?.action || session.target?.timeSlot || session.target?.guest) && session.target?.item){
     const giftImg = document.createElement('img');
     giftImg.className = 'basket-avatar';
     giftImg.src = questData?.items?.[session.target.item]?.art || ('assets/art/' + session.target.item + '.webp');
@@ -406,11 +522,11 @@
    clueBar.append(clueCopy, clueBtns);
    stage.append(clueBar);
 
-   // Handmade miniature room or sunny beach SVG + interactive felt spots
-   const isBeach = sceneConfig.sceneTheme === 'beach';
+   // Handmade miniature room, beach, street, or moonlight festival SVG + interactive felt spots
+   const theme = sceneConfig.sceneTheme || 'cottage';
    const room = document.createElement('div');
-   room.className = 'cottage-room' + (isBeach ? ' beach-scene' : '');
-   room.innerHTML = isBeach
+   room.className = 'cottage-room ' + (theme === 'beach' ? 'beach-scene' : theme === 'street' ? 'street-scene' : theme === 'festival' ? 'festival-scene' : '');
+   room.innerHTML = theme === 'beach'
     ? '<svg class="cottage-bg" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">' +
        '<defs>' +
         '<linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#98d4e8"/><stop offset="100%" stop-color="#e9f4e2"/></linearGradient>' +
@@ -423,40 +539,71 @@
        '<rect y="160" width="800" height="105" fill="url(#seaB)"/>' +
        '<path d="M0 245 Q120 225 250 245 T520 242 T800 248 L800 420 L0 420 Z" fill="url(#sandB)"/>' +
        '<path d="M0 245 Q120 225 250 245 T520 242 T800 248" fill="none" stroke="#fff8e8" stroke-width="6" opacity="0.72"/>' +
-       // Beach umbrella
        '<line x1="142" y1="156" x2="152" y2="292" stroke="#8a5c30" stroke-width="6" stroke-linecap="round"/>' +
        '<path d="M72 182 Q142 108 212 182 Z" fill="#e16a54" stroke="#9e4332" stroke-width="3"/>' +
        '<path d="M108 182 Q142 118 176 182 Z" fill="#fff4d8"/>' +
-       // Little clouds
        '<ellipse cx="220" cy="66" rx="44" ry="18" fill="#fffaf0" opacity="0.88"/>' +
        '<ellipse cx="470" cy="54" rx="52" ry="20" fill="#fffaf0" opacity="0.82"/>' +
       '</svg>'
-    : '<svg class="cottage-bg" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">' +
-       '<defs>' +
-        '<linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5e7ca"/><stop offset="100%" stop-color="#e8d2a9"/></linearGradient>' +
-        '<linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c89b67"/><stop offset="100%" stop-color="#9c7042"/></linearGradient>' +
-        '<radialGradient id="winGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#fff8d6" stop-opacity="0.9"/><stop offset="100%" stop-color="#6fa2be" stop-opacity="0.25"/></radialGradient>' +
-       '</defs>' +
-       '<rect width="800" height="295" fill="url(#wallG)"/>' +
-       '<rect y="295" width="800" height="125" fill="url(#floorG)"/>' +
-       '<line x1="0" y1="295" x2="800" y2="295" stroke="#855a30" stroke-width="4"/>' +
-       '<rect x="64" y="54" width="122" height="132" rx="18" fill="#23415a" stroke="#7d5630" stroke-width="8"/>' +
-       '<circle cx="112" cy="100" r="24" fill="url(#winGlow)"/>' +
-       '<line x1="125" y1="54" x2="125" y2="186" stroke="#7d5630" stroke-width="5"/>' +
-       '<line x1="64" y1="120" x2="186" y2="120" stroke="#7d5630" stroke-width="5"/>' +
-       '<rect x="330" y="114" width="175" height="16" rx="6" fill="#9a6b3e" stroke="#6d4623" stroke-width="3"/>' +
-       '<path d="M352 130v24M482 130v24" stroke="#6d4623" stroke-width="6" stroke-linecap="round"/>' +
-       '<rect x="195" y="218" width="170" height="20" rx="7" fill="#a87442" stroke="#6e4621" stroke-width="3.5"/>' +
-       '<rect x="212" y="238" width="15" height="106" rx="4" fill="#8d5d31"/>' +
-       '<rect x="334" y="238" width="15" height="106" rx="4" fill="#8d5d31"/>' +
-       '<ellipse cx="280" cy="342" rx="82" ry="12" fill="rgba(45,26,11,0.22)"/>' +
-       '<rect x="468" y="176" width="16" height="164" rx="5" fill="#9a6838" stroke="#6a431f" stroke-width="2.5"/>' +
-       '<rect x="472" y="256" width="84" height="16" rx="6" fill="#b37f4a" stroke="#6a431f" stroke-width="2.5"/>' +
-       '<rect x="536" y="272" width="14" height="70" rx="4" fill="#8f5f32"/>' +
-       '<rect x="618" y="274" width="102" height="72" rx="10" fill="#a97542" stroke="#65401e" stroke-width="3.5"/>' +
-       '<line x1="618" y1="296" x2="720" y2="296" stroke="#65401e" stroke-width="3"/>' +
-       '<circle cx="669" cy="316" r="6" fill="#e8c373" stroke="#65401e" stroke-width="2"/>' +
-      '</svg>';
+    : theme === 'street'
+     ? '<svg class="cottage-bg" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">' +
+        '<defs>' +
+         '<linearGradient id="skyS" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f7dfb3"/><stop offset="50%" stop-color="#d8e5da"/><stop offset="100%" stop-color="#2c4469"/></linearGradient>' +
+         '<linearGradient id="roadS" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b89872"/><stop offset="100%" stop-color="#8b6d4e"/></linearGradient>' +
+        '</defs>' +
+        '<rect width="800" height="270" fill="url(#skyS)"/>' +
+        '<circle cx="110" cy="64" r="24" fill="#ffd977"/>' +
+        '<circle cx="695" cy="64" r="22" fill="#fff4c4"/>' +
+        '<rect y="270" width="800" height="150" fill="url(#roadS)"/>' +
+        '<line x1="0" y1="270" x2="800" y2="270" stroke="#755537" stroke-width="4"/>' +
+        '<rect x="75" y="140" width="165" height="130" rx="10" fill="#f2d7a9" stroke="#855a30" stroke-width="3"/>' +
+        '<polygon points="62,144 157,86 252,144" fill="#c95d47" stroke="#823424" stroke-width="3"/>' +
+        '<rect x="315" y="195" width="170" height="75" rx="14" fill="#6ca376" stroke="#3c6d48" stroke-width="3"/>' +
+        '<circle cx="400" cy="148" r="50" fill="#4f8b5e"/>' +
+        '<rect x="558" y="136" width="175" height="134" rx="10" fill="#e6cfa5" stroke="#6c4d2e" stroke-width="3"/>' +
+        '<polygon points="545,140 645,82 746,140" fill="#4b6884" stroke="#2d4154" stroke-width="3"/>' +
+        '<rect x="595" y="178" width="44" height="44" rx="6" fill="#ffe799"/>' +
+       '</svg>'
+     : theme === 'festival'
+      ? '<svg class="cottage-bg" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">' +
+         '<defs>' +
+          '<linearGradient id="skyF" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#14294a"/><stop offset="100%" stop-color="#27506b"/></linearGradient>' +
+          '<linearGradient id="islF" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#538b6b"/><stop offset="100%" stop-color="#2f5d49"/></linearGradient>' +
+         '</defs>' +
+         '<rect width="800" height="420" fill="url(#skyF)"/>' +
+         '<circle cx="400" cy="86" r="50" fill="#fff3be"/>' +
+         '<circle cx="400" cy="86" r="76" fill="#ffeaa2" opacity="0.24"/>' +
+         '<circle cx="120" cy="54" r="3" fill="#fff5cc"/><circle cx="240" cy="36" r="2.5" fill="#fff5cc"/><circle cx="575" cy="48" r="3" fill="#fff5cc"/><circle cx="695" cy="70" r="2.5" fill="#fff5cc"/>' +
+         '<path d="M20 96 Q400 170 780 96" fill="none" stroke="#e2ba69" stroke-width="2.5"/>' +
+         '<polygon points="120,118 148,125 130,150" fill="#e06d58"/><polygon points="260,136 288,140 272,166" fill="#f0c45c"/><polygon points="512,140 540,136 528,166" fill="#5fb49c"/><polygon points="652,125 680,118 670,150" fill="#d97ca3"/>' +
+         '<ellipse cx="400" cy="350" rx="430" ry="118" fill="url(#islF)"/>' +
+        '</svg>'
+      : '<svg class="cottage-bg" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">' +
+         '<defs>' +
+          '<linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5e7ca"/><stop offset="100%" stop-color="#e8d2a9"/></linearGradient>' +
+          '<linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c89b67"/><stop offset="100%" stop-color="#9c7042"/></linearGradient>' +
+          '<radialGradient id="winGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#fff8d6" stop-opacity="0.9"/><stop offset="100%" stop-color="#6fa2be" stop-opacity="0.25"/></radialGradient>' +
+         '</defs>' +
+         '<rect width="800" height="295" fill="url(#wallG)"/>' +
+         '<rect y="295" width="800" height="125" fill="url(#floorG)"/>' +
+         '<line x1="0" y1="295" x2="800" y2="295" stroke="#855a30" stroke-width="4"/>' +
+         '<rect x="64" y="54" width="122" height="132" rx="18" fill="#23415a" stroke="#7d5630" stroke-width="8"/>' +
+         '<circle cx="112" cy="100" r="24" fill="url(#winGlow)"/>' +
+         '<line x1="125" y1="54" x2="125" y2="186" stroke="#7d5630" stroke-width="5"/>' +
+         '<line x1="64" y1="120" x2="186" y2="120" stroke="#7d5630" stroke-width="5"/>' +
+         '<rect x="330" y="114" width="175" height="16" rx="6" fill="#9a6b3e" stroke="#6d4623" stroke-width="3"/>' +
+         '<path d="M352 130v24M482 130v24" stroke="#6d4623" stroke-width="6" stroke-linecap="round"/>' +
+         '<rect x="195" y="218" width="170" height="20" rx="7" fill="#a87442" stroke="#6e4621" stroke-width="3.5"/>' +
+         '<rect x="212" y="238" width="15" height="106" rx="4" fill="#8d5d31"/>' +
+         '<rect x="334" y="238" width="15" height="106" rx="4" fill="#8d5d31"/>' +
+         '<ellipse cx="280" cy="342" rx="82" ry="12" fill="rgba(45,26,11,0.22)"/>' +
+         '<rect x="468" y="176" width="16" height="164" rx="5" fill="#9a6838" stroke="#6a431f" stroke-width="2.5"/>' +
+         '<rect x="472" y="256" width="84" height="16" rx="6" fill="#b37f4a" stroke="#6a431f" stroke-width="2.5"/>' +
+         '<rect x="536" y="272" width="14" height="70" rx="4" fill="#8f5f32"/>' +
+         '<rect x="618" y="274" width="102" height="72" rx="10" fill="#a97542" stroke="#65401e" stroke-width="3.5"/>' +
+         '<line x1="618" y1="296" x2="720" y2="296" stroke="#65401e" stroke-width="3"/>' +
+         '<circle cx="669" cy="316" r="6" fill="#e8c373" stroke="#65401e" stroke-width="2"/>' +
+        '</svg>';
 
    for(const p of session.placements){
     const btn = document.createElement('button');
@@ -468,7 +615,17 @@
     btn.style.left = p.x + '%';
     btn.style.top = p.y + '%';
     let badgeText;
-    if(p.action){
+    if(p.timeSlot){
+     const pl = placeMeta(p.place);
+     const tm = timeMeta(p.timeSlot);
+     badgeText = pl.en + ' · ' + tm.en;
+     btn.setAttribute('aria-label', pl.en + ' in the ' + tm.en);
+    } else if(p.guest){
+     const g = guestMeta(p.guest);
+     const tr = traitMeta(p.trait);
+     badgeText = tr.en;
+     btn.setAttribute('aria-label', g.en + ' with ' + tr.en);
+    } else if(p.action){
      const act = actionMeta(p.action);
      const res = questData?.residents?.[p.resident];
      badgeText = act.ing;
@@ -479,7 +636,7 @@
      badgeText = prep.en;
      btn.setAttribute('aria-label', p.item + ' ' + prep.en + ' ' + (lm?.name || p.landmark));
     }
-    const direct = !p.color || p.art.includes('red-') || p.art.includes('yellow-') || p.art.includes('green-') || p.art.includes('blue-') || /(clock|radio|flower|ball|camera|shell|dog|duck|frog|monkey)\.webp$/.test(p.art);
+    const direct = !p.color || p.art.includes('red-') || p.art.includes('yellow-') || p.art.includes('green-') || p.art.includes('blue-') || p.art.includes('one-') || /(clock|radio|flower|ball|camera|shell|dog|duck|frog|monkey|monster|alien)\.webp$/.test(p.art);
     btn.innerHTML =
      '<img class="spot-art ' + (direct ? 'direct' : (p.color || '')) + '" src="' + p.art + '" alt="">' +
      '<span class="spot-tag">' + badgeText + '</span>';
@@ -543,9 +700,17 @@
  const api = {
   PREPOSITIONS,
   ACTIONS,
+  TIMES,
+  PLACES,
+  TRAITS,
+  GUESTS,
   DEFAULT_PROTOTYPE_SCENE,
   prepositionMeta,
   actionMeta,
+  timeMeta,
+  placeMeta,
+  traitMeta,
+  guestMeta,
   formatClueEn,
   formatClueZh,
   createSession,
