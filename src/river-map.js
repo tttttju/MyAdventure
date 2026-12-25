@@ -6,10 +6,7 @@
   {type: 'img', src: 'assets/art/giraffe.webp'},
   {type: 'img', src: 'assets/art/two-apple.webp'},
   {type: 'img', src: 'assets/art/green-book.webp'},
-  {
-   type: 'svg',
-   svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 25c3-2 6-2 9 0s6 2 9 0 4-2 6 0"/><path d="M10 21a8 8 0 1 1 16 0"/><path d="M18 7v3m-8 3 2 2m14-2-2 2"/></svg>'
-  },
+  {type: 'img', src: 'assets/art/ball.webp'},
   {
    type: 'svg',
    svg: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="11" width="24" height="14" rx="4"/><path d="M6 18h24M12 11v7m12-7v7"/><circle cx="12" cy="26" r="2.5"/><circle cx="24" cy="26" r="2.5"/></svg>'

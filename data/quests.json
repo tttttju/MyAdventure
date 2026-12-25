@@ -760,6 +760,51 @@
       "art": "assets/art/flower.webp",
       "vocabWord": "flower",
       "inStarters": true
+    },
+    "kite": {
+      "id": "kite",
+      "name": "kite",
+      "plural": "kites",
+      "zhName": "风筝",
+      "art": "assets/art/blue-kite.webp",
+      "vocabWord": "kite",
+      "inStarters": true
+    },
+    "guitar": {
+      "id": "guitar",
+      "name": "guitar",
+      "plural": "guitars",
+      "zhName": "吉他",
+      "art": "assets/art/blue-guitar.webp",
+      "vocabWord": "guitar",
+      "inStarters": true
+    },
+    "ball": {
+      "id": "ball",
+      "name": "ball",
+      "plural": "balls",
+      "zhName": "沙滩球",
+      "art": "assets/art/ball.webp",
+      "vocabWord": "ball",
+      "inStarters": true
+    },
+    "camera": {
+      "id": "camera",
+      "name": "camera",
+      "plural": "cameras",
+      "zhName": "相机",
+      "art": "assets/art/camera.webp",
+      "vocabWord": "camera",
+      "inStarters": true
+    },
+    "shell": {
+      "id": "shell",
+      "name": "shell",
+      "plural": "shells",
+      "zhName": "贝壳",
+      "art": "assets/art/shell.webp",
+      "vocabWord": "shell",
+      "inStarters": true
     }
   },
   "ui": {
@@ -816,7 +861,9 @@
       "Open Fruit for Lunch": "拆开午餐水果来信",
       "Open Warm Lunch Express": "拆开午餐快递来信",
       "Open Posters and Pencils": "拆开文具包来信",
-      "Open Where Is the Clock?": "开始小屋方位找物"
+      "Open Where Is the Clock?": "开始小屋方位找物",
+      "Open Kites and Guitars": "拆开海滩包裹来信",
+      "Open Who Is Jumping?": "去海滩找小伙伴"
     },
     "patterns": {
       "Give it to ": "交给{name}",
@@ -2201,7 +2248,137 @@
         "闹钟、收音机和花朵都找到啦！第五章「森林学校急件」圆满点亮！"
       ],
       "previewLabel": "第五章 · 小屋方位找物（in/on/under/next to）",
-      "stamp": "Forest School"
+      "stamp": "Forest School",
+      "nextQuest": "voyage-19-beach-parcels"
+    },
+    {
+      "id": "voyage-19-beach-parcels",
+      "episodeId": "ep6-1-beach-parcels",
+      "name": "Kites and Guitars",
+      "entryLabel": "Open Kites and Guitars",
+      "mode": "combo_delivery",
+      "region": "upriver",
+      "uniqueOrders": true,
+      "tallyUnit": "parcels",
+      "item": "kite",
+      "residents": ["cow", "horse", "sheep", "goat"],
+      "colors": ["blue", "yellow"],
+      "candidates": [
+        { "id": "blue-kite", "color": "blue", "item": "kite", "art": "assets/art/blue-kite.webp" },
+        { "id": "yellow-kite", "color": "yellow", "item": "kite", "art": "assets/art/yellow-kite.webp" },
+        { "id": "blue-guitar", "color": "blue", "item": "guitar", "art": "assets/art/blue-guitar.webp" },
+        { "id": "yellow-guitar", "color": "yellow", "item": "guitar", "art": "assets/art/yellow-guitar.webp" }
+      ],
+      "voices": {
+        "messages": {
+          "cow": { "blue-kite": "cow-blue-kite", "yellow-kite": "cow-yellow-kite", "blue-guitar": "cow-blue-guitar", "yellow-guitar": "cow-yellow-guitar" },
+          "horse": { "blue-kite": "horse-blue-kite", "yellow-kite": "horse-yellow-kite", "blue-guitar": "horse-blue-guitar", "yellow-guitar": "horse-yellow-guitar" },
+          "sheep": { "blue-kite": "sheep-blue-kite", "yellow-kite": "sheep-yellow-kite", "blue-guitar": "sheep-blue-guitar", "yellow-guitar": "sheep-yellow-guitar" },
+          "goat": { "blue-kite": "goat-blue-kite", "yellow-kite": "goat-yellow-kite", "blue-guitar": "goat-blue-guitar", "yellow-guitar": "goat-yellow-guitar" }
+        },
+        "answers": {
+          "blue-kite": "zh-blue-kite",
+          "yellow-kite": "zh-yellow-kite",
+          "blue-guitar": "zh-blue-guitar",
+          "yellow-guitar": "zh-yellow-guitar"
+        },
+        "destinations": {
+          "cow": "dock-cow",
+          "horse": "dock-horse",
+          "sheep": "dock-sheep",
+          "goat": "dock-goat"
+        },
+        "thanks": {
+          "cow": "dock-thanks",
+          "horse": "dock-thanks",
+          "sheep": "dock-thanks",
+          "goat": "dock-thanks"
+        },
+        "mail": "beach-mail",
+        "zhMail": "zh-beach-mail",
+        "load": "combo-load",
+        "zhLoad": "zh-combo-load",
+        "complete": "beach-parcels-done",
+        "zhComplete": "zh-beach-parcels-done"
+      },
+      "mailCopy": [
+        "Kites and Guitars",
+        "Down to Sunny Beach! Friends need blue and yellow kites and guitars.",
+        "顺流来到阳光海滩啦！听听大家要什么颜色的风筝和吉他。"
+      ],
+      "completeCopy": [
+        "Beach music ready!",
+        "Next, meet friends playing on the sunny sand!",
+        "风筝和吉他都送到啦！接下来去沙滩上找正在玩耍的小伙伴吧。"
+      ],
+      "previewLabel": "第六章 · 风筝与吉他",
+      "nextQuest": "voyage-20-beach-actions"
+    },
+    {
+      "id": "voyage-20-beach-actions",
+      "episodeId": "ep6-2-action-delivery",
+      "name": "Who Is Jumping?",
+      "entryLabel": "Open Who Is Jumping?",
+      "mode": "preposition_search",
+      "sceneTheme": "beach",
+      "clueKind": "action",
+      "completeItemsLabel": "ball, camera and shell",
+      "tallyUnit": "found",
+      "item": "ball",
+      "residents": ["dog", "duck", "frog", "monkey"],
+      "spots": [
+        { "id": "sea-left", "x": 28, "y": 50, "depth": "front" },
+        { "id": "sea-right", "x": 68, "y": 48, "depth": "front" },
+        { "id": "sand-left", "x": 30, "y": 76, "depth": "front" },
+        { "id": "sand-center", "x": 54, "y": 75, "depth": "front" },
+        { "id": "sand-right", "x": 78, "y": 76, "depth": "front" }
+      ],
+      "rounds": [
+        {
+          "id": "beach-dog-run",
+          "targetSpotId": "sand-left",
+          "voiceKey": "beach-give-ball-dog-run",
+          "placements": [
+            { "spotId": "sand-left", "item": "ball", "resident": "dog", "action": "run", "art": "assets/art/dog.webp" },
+            { "spotId": "sand-right", "item": "ball", "resident": "dog", "action": "jump", "art": "assets/art/dog.webp" },
+            { "spotId": "sand-center", "item": "ball", "resident": "monkey", "action": "run", "art": "assets/art/monkey.webp" },
+            { "spotId": "sea-right", "item": "ball", "resident": "duck", "action": "swim", "art": "assets/art/duck.webp" }
+          ]
+        },
+        {
+          "id": "beach-duck-swim",
+          "targetSpotId": "sea-left",
+          "voiceKey": "beach-give-camera-duck-swim",
+          "placements": [
+            { "spotId": "sea-left", "item": "camera", "resident": "duck", "action": "swim", "art": "assets/art/duck.webp" },
+            { "spotId": "sand-center", "item": "camera", "resident": "duck", "action": "sing", "art": "assets/art/duck.webp" },
+            { "spotId": "sea-right", "item": "camera", "resident": "frog", "action": "swim", "art": "assets/art/frog.webp" },
+            { "spotId": "sand-left", "item": "camera", "resident": "dog", "action": "run", "art": "assets/art/dog.webp" }
+          ]
+        },
+        {
+          "id": "beach-frog-jump",
+          "targetSpotId": "sand-right",
+          "voiceKey": "beach-give-shell-frog-jump",
+          "placements": [
+            { "spotId": "sand-right", "item": "shell", "resident": "frog", "action": "jump", "art": "assets/art/frog.webp" },
+            { "spotId": "sand-left", "item": "shell", "resident": "frog", "action": "sing", "art": "assets/art/frog.webp" },
+            { "spotId": "sand-center", "item": "shell", "resident": "monkey", "action": "jump", "art": "assets/art/monkey.webp" },
+            { "spotId": "sea-left", "item": "shell", "resident": "duck", "action": "swim", "art": "assets/art/duck.webp" }
+          ]
+        }
+      ],
+      "voices": {
+        "complete": "beach-actions-done",
+        "zhComplete": "zh-beach-actions-done"
+      },
+      "completeCopy": [
+        "Chapter 6 Complete!",
+        "Sunny Beach friends are ready to sail up for the Moonlight Birthday Festival!",
+        "海滩上的小伙伴们都收到礼物啦！第六章「阳光下游海滩」圆满点亮！"
+      ],
+      "previewLabel": "第六章 · 阳光海滩动作找人",
+      "stamp": "Sunny Beach"
     }
   ]
 }

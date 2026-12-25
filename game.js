@@ -860,7 +860,11 @@ function phaseCopy(){
   if(state.cove.returned) return ['Frog', 'Thank you!', 'Open the bag. Who is the letter for?', '点包口，看看信是寄给谁的。'];
   if(state.cove.scene.heldId) return ['Reed Cove', 'Back to Frog', 'Tap Frog to go back. Tap Frog again when you arrive.', '点青蛙回到它身边。站定后再点青蛙，把手里的东西递给它。'];
   return ['Reed Cove', 'Frog lost something.', 'Listen to Frog. Bring your find back to the dock.', '听青蛙的留言，靠近物件拿起，可以换，最后回码头交还。'];
- case 'search': return ['Tangtang', activeQuest().name || 'Where Is the Clock?', 'Check in, on, under, and next to each spot!', '听线索，点点桌子下面、木箱里面、椅子上面或旁边，找出藏好的物件！'];
+ case 'search':
+  if(activeQuest().clueKind === 'action'){
+   return ['Tangtang', activeQuest().name || 'Who Is Jumping?', 'Find the friend doing the right action on Sunny Beach!', '听线索，在阳光海滩上找到正在做对应动作的小伙伴，把礼物交给他！'];
+  }
+  return ['Tangtang', activeQuest().name || 'Where Is the Clock?', 'Check in, on, under, and next to each spot!', '听线索，点点桌子下面、木箱里面、椅子上面或旁边，找出藏好的物件！'];
  case 'invitation': return ['Frog', 'A birthday invitation!', 'A bird and a cake! Our next letter is for Bird.', '邀请函上画着小鸟和蛋糕。下一趟要给小鸟送信。'];
  case 'mail':
   if(activeQuest().mailCopy && peopleList().every(available)) return ['Tangtang', ...activeQuest().mailCopy];
@@ -996,17 +1000,22 @@ function syncProtoStage(){
    onRoundDone: ({roundId, evaluation}) => {
     state.searchRound = (state.searchRound || 0) + 1;
     const item = evaluation?.target?.item || q.item;
-    const preposition = evaluation?.target?.preposition || 'on';
-    const landmark = evaluation?.target?.landmark || 'table';
-    event('search_found', {questId: state.questId, roundId, item, preposition, landmark});
+    const preposition = evaluation?.target?.preposition || null;
+    const landmark = evaluation?.target?.landmark || null;
+    const action = evaluation?.target?.action || null;
+    const resident = evaluation?.target?.resident || null;
+    event('search_found', {questId: state.questId, roundId, item, ...(preposition ? {preposition, landmark} : {}), ...(action ? {action, resident} : {})});
     if(evaluation && !state.bagRun){
+     const searchWords = action
+      ? [item, action, resident].filter(Boolean)
+      : [item, String(preposition || '').replace('_', ' '), landmark].filter(Boolean);
      state.observations.push({
       ...evaluation,
       questId: state.questId,
       challengeId: roundId,
-      person: 'duck',
+      person: resident || 'duck',
       item,
-      searchWords: [item, String(preposition).replace('_', ' '), landmark].filter(Boolean)
+      searchWords
      });
     }
     const total = q.rounds?.length || 3;
@@ -1016,8 +1025,8 @@ function syncProtoStage(){
    onAllDone: () => {
     const runId = activeRunId(state.questId);
     event('delivery', {
-     person: 'duck', questId: state.questId, item: q.item,
-     orderText: 'clock, radio and flower',
+     person: q.residents?.[0] || 'duck', questId: state.questId, item: q.item,
+     orderText: q.completeItemsLabel || 'clock, radio and flower',
      ...(runId ? {reviewRun: runId} : {})
     });
     finishQuest();

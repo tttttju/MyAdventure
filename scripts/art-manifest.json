@@ -698,6 +698,48 @@
       "prompt": "Handmade needle-felted miniature potted sunflower for cottage preposition search"
     },
     {
+      "key": "blue-kite",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted sky-blue diamond kite for Sunny Beach"
+    },
+    {
+      "key": "yellow-kite",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted sunny-yellow diamond kite for Sunny Beach"
+    },
+    {
+      "key": "blue-guitar",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted sky-blue miniature guitar for Sunny Beach"
+    },
+    {
+      "key": "yellow-guitar",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted sunny-yellow miniature guitar for Sunny Beach"
+    },
+    {
+      "key": "ball",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted striped beach ball for Sunny Beach"
+    },
+    {
+      "key": "camera",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted miniature vintage camera for Sunny Beach"
+    },
+    {
+      "key": "shell",
+      "kind": "sprite",
+      "source": "manual",
+      "prompt": "Handmade needle-felted peach-cream sea scallop shell for Sunny Beach"
+    },
+    {
       "key": "upriver",
       "kind": "scene",
       "source": "manual",

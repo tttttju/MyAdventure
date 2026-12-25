@@ -7,7 +7,7 @@ window.JournalView = (() => {
    if(cand?.art) return {src: cand.art, direct: true};
   }
   const base = questData.items?.[item]?.art || ('assets/art/' + item + '.webp');
-  return {src: base, direct: item === 'invitation' || /\/(one|two|three|green|blue)-/.test(base) || /\/(clock|radio|flower)\.webp$/.test(base)};
+  return {src: base, direct: item === 'invitation' || /\/(one|two|three|green|blue|yellow)-/.test(base) || /\/(clock|radio|flower|ball|camera|shell)\.webp$/.test(base)};
  }
 
  function voiceForDelivery(r, questData){

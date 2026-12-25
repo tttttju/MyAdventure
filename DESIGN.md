@@ -204,3 +204,8 @@ P0–P2 均已落地；后续以家庭试玩验证与[实施计划](tasks/plan.m
 
 - **ep5-1 海报与文具包（`voyage-17-school`）**：承接 `voyage-16-lunch`，4 位上游居民（Monkey / Elephant / Giraffe / Dog）组合投递绿色/蓝色故事书与尺子（4 款定格手工羊毛毡透明底 WebP 原画），延续 `uniqueOrders` 严谨对比评估。
 - **ep5-2 小屋方位找物（`voyage-18-cottage-search`）**：正式将 `mode: 'preposition_search'`（`src/scene-search.js`）接入主线状态流（`phase: 'search'`，支持刷新断点恢复 `searchRound`），围绕 `clock / radio / flower` 3 款新毛毡原画展开 `in / on / under / next to` 3 轮对比寻物，完成后自动写入三维评估观察、解锁有声词典贴纸、颁发 `Forest School` 邮票并点亮完整第 5 章（航线总图推进至 5 / 8 章可玩）。
+
+### 第六章：阳光下游海滩（`voyage-19-beach-parcels` + `voyage-20-beach-actions` 正式主线）
+
+- **ep6-1 风筝与吉他（`voyage-19-beach-parcels`）**：承接 `voyage-18-cottage-search`，由草地河岸 4 位朋友（Cow / Horse / Sheep / Goat）组合投递蓝色/黄色风筝与吉他（4 款定格手工羊毛毡透明底 WebP 原画）。
+- **ep6-2 海滩上的小伙伴们（`voyage-20-beach-actions`）**：扩展 `src/scene-search.js` 支持阳光海滩场景（`sceneTheme: 'beach'`）与剑桥 Starters 动作线索寻人（`clueKind: 'action'`：`running / swimming / jumping / singing`），每轮内置同动物异动作与同动作异动物双重对比干扰项；新增 `ball / camera / shell` 3 款毛毡海滩道具原画，通关后颁发 `Sunny Beach` 火漆邮票并点亮完整第 6 章（全 8 章航线总图推进至 6 / 8 章、20 趟航程可玩）。

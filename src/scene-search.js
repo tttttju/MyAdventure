@@ -9,6 +9,14 @@
   next_to: {id: 'next_to', en: 'next to', zh: '旁边', phraseEn: 'next to the {landmark}', phraseZh: '在{landmark}旁边'}
  };
 
+ const ACTIONS = {
+  run: {id: 'run', base: 'run', ing: 'running', zh: '正在跑步'},
+  swim: {id: 'swim', base: 'swim', ing: 'swimming', zh: '正在游泳'},
+  jump: {id: 'jump', base: 'jump', ing: 'jumping', zh: '正在跳高'},
+  sing: {id: 'sing', base: 'sing', ing: 'singing', zh: '正在唱歌'},
+  paint: {id: 'paint', base: 'paint', ing: 'painting', zh: '正在画画'}
+ };
+
  const DEFAULT_PROTOTYPE_SCENE = {
   id: 'post-cottage-search',
   title: 'Find It in the Cottage',
@@ -68,10 +76,20 @@
   return PREPOSITIONS[id] || PREPOSITIONS.on;
  }
 
+ function actionMeta(id){
+  return ACTIONS[id] || ACTIONS.run;
+ }
+
  function formatClueEn(placement, scene, questData){
   if(!placement) return '';
   const itemMeta = questData?.items?.[placement.item];
   const itemLabel = (itemMeta?.name || placement.item || 'item').toLowerCase();
+  if(scene?.clueKind === 'action' || placement.action){
+   const res = questData?.residents?.[placement.resident];
+   const who = (res?.name || placement.resident || 'friend').toLowerCase();
+   const act = actionMeta(placement.action);
+   return 'Give the ' + itemLabel + ' to the ' + who + ' who is ' + act.ing + '!';
+  }
   const landmarkMeta = scene?.landmarks?.[placement.landmark];
   const landmarkName = landmarkMeta?.name || placement.landmark || 'place';
   const prep = prepositionMeta(placement.preposition);
@@ -82,6 +100,12 @@
   if(!placement) return '';
   const itemMeta = questData?.items?.[placement.item];
   const itemZh = itemMeta?.zhName || placement.item;
+  if(scene?.clueKind === 'action' || placement.action){
+   const res = questData?.residents?.[placement.resident];
+   const whoZh = res?.zhName || placement.resident || '小伙伴';
+   const act = actionMeta(placement.action);
+   return '把' + itemZh + '交给' + act.zh + '的' + whoZh + '！';
+  }
   const landmarkMeta = scene?.landmarks?.[placement.landmark];
   const landmarkZh = landmarkMeta?.zhName || placement.landmark;
   const prep = prepositionMeta(placement.preposition);
@@ -103,8 +127,13 @@
    };
   });
   const target = placements.find(p => p.spotId === round.targetSpotId) || placements[0];
-  const hasSameItemDiffSpot = placements.some(p => p.spotId !== target.spotId && p.item === target.item);
-  const hasDiffItemOtherSpot = placements.some(p => p.spotId !== target.spotId && p.item !== target.item);
+  const isAction = sceneConfig.clueKind === 'action' || Boolean(target?.action);
+  const hasSameItemDiffSpot = isAction
+   ? placements.some(p => p.spotId !== target.spotId && p.resident === target.resident && p.action !== target.action)
+   : placements.some(p => p.spotId !== target.spotId && p.item === target.item);
+  const hasDiffItemOtherSpot = isAction
+   ? placements.some(p => p.spotId !== target.spotId && p.resident !== target.resident)
+   : placements.some(p => p.spotId !== target.spotId && p.item !== target.item);
 
   return {
    sceneId: sceneConfig.id,
@@ -137,15 +166,41 @@
 
  function evaluateSearchTrial(trial){
   if(!trial?.target || !trial?.selected) return null;
-  const itemMatched = trial.selected.item === trial.target.item;
-  const prepositionMatched = trial.selected.preposition === trial.target.preposition;
-  const landmarkMatched = trial.selected.landmark === trial.target.landmark;
+  const isAction = Boolean(trial.target.action);
   const exact = trial.selected.spotId === trial.target.spotId;
 
   let level = 'independent';
   if(!exact) level = 'incorrect';
   else if(trial.answerShown) level = 'after_hint';
   else if(trial.repeat) level = 'after_repeat';
+
+  if(isAction){
+   const residentMatched = trial.selected.resident === trial.target.resident;
+   const actionMatched = trial.selected.action === trial.target.action;
+   let errorType = 'none';
+   if(!exact){
+    if(residentMatched && !actionMatched) errorType = 'action';
+    else if(!residentMatched && actionMatched) errorType = 'resident';
+    else errorType = 'both';
+   }
+   return {
+    skill: 'listen',
+    mode: 'action_search',
+    level,
+    exact,
+    residentMatched,
+    actionMatched,
+    errorType,
+    word: trial.target.action + ' ' + trial.target.resident,
+    target: {...trial.target},
+    selected: {...trial.selected},
+    time: trial.time || new Date().toISOString()
+   };
+  }
+
+  const itemMatched = trial.selected.item === trial.target.item;
+  const prepositionMatched = trial.selected.preposition === trial.target.preposition;
+  const landmarkMatched = trial.selected.landmark === trial.target.landmark;
 
   let errorType = 'none';
   if(!exact){
@@ -194,14 +249,26 @@
   let zhFeedback = '找到啦！真细心！';
   let enFeedback = 'You found it! Well done!';
   if(!ok){
-   const prep = prepositionMeta(session.target.preposition);
-   const lm = sceneConfig?.landmarks?.[session.target.landmark];
-   if(evaluation.errorType === 'preposition'){
-    zhFeedback = '物品对啦，再看看方位：要找' + prep.phraseZh.replace('{landmark}', lm?.zhName || session.target.landmark) + '的那一件哦！';
-    enFeedback = 'Right item, different place! Check ' + prep.phraseEn.replace('{landmark}', lm?.name || session.target.landmark) + '.';
+   if(session.target.action){
+    const act = actionMeta(session.target.action);
+    const res = questData?.residents?.[session.target.resident];
+    if(evaluation.errorType === 'action'){
+     zhFeedback = '小动物选对啦，再看看动作：要找' + act.zh + '的' + (res?.zhName || session.target.resident) + '哦！';
+     enFeedback = 'Right friend, different action! Find who is ' + act.ing + '.';
+    } else {
+     zhFeedback = '差一点点，再看看海滩上是谁' + act.zh + '！';
+     enFeedback = 'Not quite that friend — check who is ' + act.ing + '!';
+    }
    } else {
-    zhFeedback = '差一点点，再听一次线索，换一个位置找找看！';
-    enFeedback = 'Not quite that one — listen again and check another spot!';
+    const prep = prepositionMeta(session.target.preposition);
+    const lm = sceneConfig?.landmarks?.[session.target.landmark];
+    if(evaluation.errorType === 'preposition'){
+     zhFeedback = '物品对啦，再看看方位：要找' + prep.phraseZh.replace('{landmark}', lm?.zhName || session.target.landmark) + '的那一件哦！';
+     enFeedback = 'Right item, different place! Check ' + prep.phraseEn.replace('{landmark}', lm?.name || session.target.landmark) + '.';
+    } else {
+     zhFeedback = '差一点点，再听一次线索，换一个位置找找看！';
+     enFeedback = 'Not quite that one — listen again and check another spot!';
+    }
    }
   }
   return {session: next, ok, evaluation, zhFeedback, enFeedback};
@@ -257,7 +324,7 @@
    const badge = document.createElement('span');
    badge.className = 'proto-pill';
    badge.textContent = isMainline
-    ? (sceneConfig.title || 'Where Is the Clock?')
+    ? (sceneConfig.title || sceneConfig.name || 'Where Is the Clock?')
     : 'Ch5 Prototype · in / on / under / next to';
    const progress = document.createElement('span');
    progress.className = 'proto-progress';
@@ -301,6 +368,13 @@
 
    const clueBar = document.createElement('div');
    clueBar.className = 'search-clue-bar';
+   if(session.target?.action && session.target?.item){
+    const giftImg = document.createElement('img');
+    giftImg.className = 'basket-avatar';
+    giftImg.src = questData?.items?.[session.target.item]?.art || ('assets/art/' + session.target.item + '.webp');
+    giftImg.alt = session.target.item;
+    clueBar.append(giftImg);
+   }
    const clueCopy = document.createElement('div');
    clueCopy.className = 'search-clue-copy';
    const clueEn = document.createElement('strong');
@@ -332,41 +406,57 @@
    clueBar.append(clueCopy, clueBtns);
    stage.append(clueBar);
 
-   // Handmade miniature cottage room SVG + interactive felt-object spots
+   // Handmade miniature room or sunny beach SVG + interactive felt spots
+   const isBeach = sceneConfig.sceneTheme === 'beach';
    const room = document.createElement('div');
-   room.className = 'cottage-room';
-   room.innerHTML =
-    '<svg class="cottage-bg" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">' +
-     '<defs>' +
-      '<linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5e7ca"/><stop offset="100%" stop-color="#e8d2a9"/></linearGradient>' +
-      '<linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c89b67"/><stop offset="100%" stop-color="#9c7042"/></linearGradient>' +
-      '<radialGradient id="winGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#fff8d6" stop-opacity="0.9"/><stop offset="100%" stop-color="#6fa2be" stop-opacity="0.25"/></radialGradient>' +
-     '</defs>' +
-     '<rect width="800" height="295" fill="url(#wallG)"/>' +
-     '<rect y="295" width="800" height="125" fill="url(#floorG)"/>' +
-     '<line x1="0" y1="295" x2="800" y2="295" stroke="#855a30" stroke-width="4"/>' +
-     // Moonlit window
-     '<rect x="64" y="54" width="122" height="132" rx="18" fill="#23415a" stroke="#7d5630" stroke-width="8"/>' +
-     '<circle cx="112" cy="100" r="24" fill="url(#winGlow)"/>' +
-     '<line x1="125" y1="54" x2="125" y2="186" stroke="#7d5630" stroke-width="5"/>' +
-     '<line x1="64" y1="120" x2="186" y2="120" stroke="#7d5630" stroke-width="5"/>' +
-     // Wall shelf
-     '<rect x="330" y="114" width="175" height="16" rx="6" fill="#9a6b3e" stroke="#6d4623" stroke-width="3"/>' +
-     '<path d="M352 130v24M482 130v24" stroke="#6d4623" stroke-width="6" stroke-linecap="round"/>' +
-     // Wooden table
-     '<rect x="195" y="218" width="170" height="20" rx="7" fill="#a87442" stroke="#6e4621" stroke-width="3.5"/>' +
-     '<rect x="212" y="238" width="15" height="106" rx="4" fill="#8d5d31"/>' +
-     '<rect x="334" y="238" width="15" height="106" rx="4" fill="#8d5d31"/>' +
-     '<ellipse cx="280" cy="342" rx="82" ry="12" fill="rgba(45,26,11,0.22)"/>' +
-     // Wooden chair
-     '<rect x="468" y="176" width="16" height="164" rx="5" fill="#9a6838" stroke="#6a431f" stroke-width="2.5"/>' +
-     '<rect x="472" y="256" width="84" height="16" rx="6" fill="#b37f4a" stroke="#6a431f" stroke-width="2.5"/>' +
-     '<rect x="536" y="272" width="14" height="70" rx="4" fill="#8f5f32"/>' +
-     // Post wooden box
-     '<rect x="618" y="274" width="102" height="72" rx="10" fill="#a97542" stroke="#65401e" stroke-width="3.5"/>' +
-     '<line x1="618" y1="296" x2="720" y2="296" stroke="#65401e" stroke-width="3"/>' +
-     '<circle cx="669" cy="316" r="6" fill="#e8c373" stroke="#65401e" stroke-width="2"/>' +
-    '</svg>';
+   room.className = 'cottage-room' + (isBeach ? ' beach-scene' : '');
+   room.innerHTML = isBeach
+    ? '<svg class="cottage-bg" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">' +
+       '<defs>' +
+        '<linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#98d4e8"/><stop offset="100%" stop-color="#e9f4e2"/></linearGradient>' +
+        '<linearGradient id="seaB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3c9cb5"/><stop offset="100%" stop-color="#69bfb8"/></linearGradient>' +
+        '<linearGradient id="sandB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f3dca8"/><stop offset="100%" stop-color="#dfb978"/></linearGradient>' +
+       '</defs>' +
+       '<rect width="800" height="170" fill="url(#skyB)"/>' +
+       '<circle cx="690" cy="68" r="36" fill="#ffd86b"/>' +
+       '<circle cx="690" cy="68" r="50" fill="#ffe694" opacity="0.35"/>' +
+       '<rect y="160" width="800" height="105" fill="url(#seaB)"/>' +
+       '<path d="M0 245 Q120 225 250 245 T520 242 T800 248 L800 420 L0 420 Z" fill="url(#sandB)"/>' +
+       '<path d="M0 245 Q120 225 250 245 T520 242 T800 248" fill="none" stroke="#fff8e8" stroke-width="6" opacity="0.72"/>' +
+       // Beach umbrella
+       '<line x1="142" y1="156" x2="152" y2="292" stroke="#8a5c30" stroke-width="6" stroke-linecap="round"/>' +
+       '<path d="M72 182 Q142 108 212 182 Z" fill="#e16a54" stroke="#9e4332" stroke-width="3"/>' +
+       '<path d="M108 182 Q142 118 176 182 Z" fill="#fff4d8"/>' +
+       // Little clouds
+       '<ellipse cx="220" cy="66" rx="44" ry="18" fill="#fffaf0" opacity="0.88"/>' +
+       '<ellipse cx="470" cy="54" rx="52" ry="20" fill="#fffaf0" opacity="0.82"/>' +
+      '</svg>'
+    : '<svg class="cottage-bg" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">' +
+       '<defs>' +
+        '<linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5e7ca"/><stop offset="100%" stop-color="#e8d2a9"/></linearGradient>' +
+        '<linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c89b67"/><stop offset="100%" stop-color="#9c7042"/></linearGradient>' +
+        '<radialGradient id="winGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#fff8d6" stop-opacity="0.9"/><stop offset="100%" stop-color="#6fa2be" stop-opacity="0.25"/></radialGradient>' +
+       '</defs>' +
+       '<rect width="800" height="295" fill="url(#wallG)"/>' +
+       '<rect y="295" width="800" height="125" fill="url(#floorG)"/>' +
+       '<line x1="0" y1="295" x2="800" y2="295" stroke="#855a30" stroke-width="4"/>' +
+       '<rect x="64" y="54" width="122" height="132" rx="18" fill="#23415a" stroke="#7d5630" stroke-width="8"/>' +
+       '<circle cx="112" cy="100" r="24" fill="url(#winGlow)"/>' +
+       '<line x1="125" y1="54" x2="125" y2="186" stroke="#7d5630" stroke-width="5"/>' +
+       '<line x1="64" y1="120" x2="186" y2="120" stroke="#7d5630" stroke-width="5"/>' +
+       '<rect x="330" y="114" width="175" height="16" rx="6" fill="#9a6b3e" stroke="#6d4623" stroke-width="3"/>' +
+       '<path d="M352 130v24M482 130v24" stroke="#6d4623" stroke-width="6" stroke-linecap="round"/>' +
+       '<rect x="195" y="218" width="170" height="20" rx="7" fill="#a87442" stroke="#6e4621" stroke-width="3.5"/>' +
+       '<rect x="212" y="238" width="15" height="106" rx="4" fill="#8d5d31"/>' +
+       '<rect x="334" y="238" width="15" height="106" rx="4" fill="#8d5d31"/>' +
+       '<ellipse cx="280" cy="342" rx="82" ry="12" fill="rgba(45,26,11,0.22)"/>' +
+       '<rect x="468" y="176" width="16" height="164" rx="5" fill="#9a6838" stroke="#6a431f" stroke-width="2.5"/>' +
+       '<rect x="472" y="256" width="84" height="16" rx="6" fill="#b37f4a" stroke="#6a431f" stroke-width="2.5"/>' +
+       '<rect x="536" y="272" width="14" height="70" rx="4" fill="#8f5f32"/>' +
+       '<rect x="618" y="274" width="102" height="72" rx="10" fill="#a97542" stroke="#65401e" stroke-width="3.5"/>' +
+       '<line x1="618" y1="296" x2="720" y2="296" stroke="#65401e" stroke-width="3"/>' +
+       '<circle cx="669" cy="316" r="6" fill="#e8c373" stroke="#65401e" stroke-width="2"/>' +
+      '</svg>';
 
    for(const p of session.placements){
     const btn = document.createElement('button');
@@ -377,13 +467,22 @@
     btn.dataset.spot = p.spotId;
     btn.style.left = p.x + '%';
     btn.style.top = p.y + '%';
-    const prep = prepositionMeta(p.preposition);
-    const lm = sceneConfig.landmarks[p.landmark];
-    btn.setAttribute('aria-label', p.item + ' ' + prep.en + ' ' + (lm?.name || p.landmark));
-    const direct = !p.color || p.art.includes('red-') || p.art.includes('yellow-') || p.art.includes('green-') || p.art.includes('blue-') || /(clock|radio|flower)\.webp$/.test(p.art);
+    let badgeText;
+    if(p.action){
+     const act = actionMeta(p.action);
+     const res = questData?.residents?.[p.resident];
+     badgeText = act.ing;
+     btn.setAttribute('aria-label', (res?.name || p.resident) + ' is ' + act.ing);
+    } else {
+     const prep = prepositionMeta(p.preposition);
+     const lm = sceneConfig.landmarks?.[p.landmark];
+     badgeText = prep.en;
+     btn.setAttribute('aria-label', p.item + ' ' + prep.en + ' ' + (lm?.name || p.landmark));
+    }
+    const direct = !p.color || p.art.includes('red-') || p.art.includes('yellow-') || p.art.includes('green-') || p.art.includes('blue-') || /(clock|radio|flower|ball|camera|shell|dog|duck|frog|monkey)\.webp$/.test(p.art);
     btn.innerHTML =
      '<img class="spot-art ' + (direct ? 'direct' : (p.color || '')) + '" src="' + p.art + '" alt="">' +
-     '<span class="spot-tag">' + prep.en + '</span>';
+     '<span class="spot-tag">' + badgeText + '</span>';
     btn.onclick = () => {
      const res = inspectSpot(session, p.spotId);
      session = res.session;
@@ -443,8 +542,10 @@
 
  const api = {
   PREPOSITIONS,
+  ACTIONS,
   DEFAULT_PROTOTYPE_SCENE,
   prepositionMeta,
+  actionMeta,
   formatClueEn,
   formatClueZh,
   createSession,

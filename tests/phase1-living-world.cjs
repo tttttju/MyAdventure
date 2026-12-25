@@ -40,7 +40,7 @@ async function run(browser){
   // 2. Open 8-chapter River Map, verify all 8 chapters + planned preview + free revisit without parent gate.
   await page.locator('#riverMap').click();
   assert.equal(await page.locator('.rm-chapter').count(), 8, 'All 8 story chapters shown on River Map');
-  await page.locator('.rm-chapter[data-chapter="ch6-sunny-beach"]').click();
+  await page.locator('.rm-chapter[data-chapter="ch7-town-street"]').click();
   assert.ok((await page.locator('.rm-teaser').innerText()).includes('筹备中'));
 
   // Revisit Chapter 1 lamps directly as a child.
