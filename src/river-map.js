@@ -129,12 +129,14 @@
    body.replaceChildren();
    const pct = info.totalPlayable ? Math.round((info.totalDone / info.totalPlayable) * 100) : 0;
 
+   const openChapters = info.chapters.filter(c => c.totalCount > 0).length;
+   const openText = openChapters >= info.chapters.length ? '全 ' + openChapters + ' 章已开放' : '已开放前 ' + openChapters + ' 章';
    const hero = document.createElement('div');
    hero.className = 'rm-hero';
    hero.innerHTML =
     '<div class="rm-hero-top">' +
      '<div><strong lang="zh-CN">点亮月光河 · 前往满月生日庆典</strong>' +
-     '<small lang="zh-CN">已点亮 ' + info.totalDone + ' / ' + info.totalPlayable + ' 趟航程 · 已开放前 4 章，点击任意已解锁站点自由重游</small></div>' +
+     '<small lang="zh-CN">已点亮 ' + info.totalDone + ' / ' + info.totalPlayable + ' 趟航程 · ' + openText + '，点击任意已解锁站点自由重游</small></div>' +
      '<span class="rm-moon-badge" aria-hidden="true">☾ ' + pct + '%</span>' +
     '</div>' +
     '<div class="rm-progress-track" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100">' +
