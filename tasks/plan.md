@@ -1,28 +1,27 @@
-# 第 5 章「森林学校急件（Post for Forest School）」主线正式落地计划
+# 第 6 章「阳光下游海滩（Down to Sunny Beach）」主线正式落地计划
 
-在完成第 4.2 章「河岸午餐快递」并点亮完整第 4 章后，正式推进 **第 5 章「森林学校急件」** 全部两节主线内容，让 8 章航线总图推进至 5 / 8 章可玩与完整点亮，同时将阶段二构建的 `SceneSearch` 方位介词引擎正式接入主线剧情与学习评估闭环。
+在完成第 5 章「森林学校急件」（5 / 8 章完整可玩、18 趟航程）后，正式推进 **第 6 章「阳光下游海滩」** 全部两节主线内容，扩展通用 `SceneSearch` 引擎支持海滩场景与剑桥 Starters 动作线索寻人（`running / swimming / jumping / singing`），将航线总图推进至 **6 / 8 章（20 趟航程）**。
 
-[实时清单](todo.md) · [Ch4.2 归档](archive/ch4-lunch-express/plan.md) · [剧情圣经](../STORY.md) · [游戏设计](../DESIGN.md)
+[实时清单](todo.md) · [第 5 章归档](archive/ch5-forest-school/plan.md) · [剧情圣经](../STORY.md) · [游戏设计](../DESIGN.md)
 
 ---
 
 ## 核心交付目标
 
-### 1. ep5-1「海报与文具包（Posters and Pencils · `voyage-17-school`）」
-- 衔接：`voyage-16-lunch.nextQuest = "voyage-17-school"`，`voyage-17-school.nextQuest = "voyage-18-cottage-search"`。
-- 玩法与结构：`mode: 'combo_delivery'`，`region: 'upriver'`，`uniqueOrders: true`，居民为上游 4 座栈桥老朋友（`monkey`、`elephant`、`giraffe`、`dog`），目标词汇聚焦 `book`、`ruler` × `green`、`blue`（4 候选严格满足同色异物 + 同物异色对比）。
-- 4 款定格手工羊毛毡透明底 WebP 原画：`green-book.webp`、`blue-book.webp`、`green-ruler.webp`、`blue-ruler.webp`。
+### 1. ep6-1「风筝与吉他（Kites and Guitars · `voyage-19-beach-parcels`）」
+- 衔接：`voyage-18-cottage-search.nextQuest = "voyage-19-beach-parcels"`，`voyage-19-beach-parcels.nextQuest = "voyage-20-beach-actions"`。
+- 玩法与结构：`mode: 'combo_delivery'`，`region: 'upriver'`，`uniqueOrders: true`，居民为草地河岸 4 位朋友（`cow`、`horse`、`sheep`、`goat`），聚焦新海滩词 `kite`、`guitar` × `blue`、`yellow`（4 候选严格满足同色异物 + 同物异色对比）。
+- 4 款定格手工羊毛毡透明底 WebP 原画：`blue-kite.webp`、`yellow-kite.webp`、`blue-guitar.webp`、`yellow-guitar.webp`。
 
-### 2. ep5-2「找找屋里的小物件（Where Is the Clock? · `voyage-18-cottage-search`）」
-- 玩法与结构：正式将 `mode: 'preposition_search'`（[src/scene-search.js](../src/scene-search.js)）接入主线状态流（`phase: 'search'`）与评估闭环！
-- 3 轮循序渐进的方位介词寻物（覆盖 `under`、`in`、`next to`、`on` 全部 4 个 Starters 方位词，每轮内置同物不同方位 + 同方位不同物双重对比干扰项）：
-  1. `Find the clock under the table!`
-  2. `Find the radio in the box!`
-  3. `Find the flower next to the box!`
-- 3 款定格手工羊毛毡透明底 WebP 原画：`clock.webp`、`radio.webp`、`flower.webp`。
-- 完成 3 轮寻物后自动进入 `complete`、记录 `search_found` 观察与明信片、颁发 `Forest School` 邮票，并在航线总图正式点亮完整第 5 章！
+### 2. ep6-2「海滩上的小伙伴们（Who Is Jumping? · `voyage-20-beach-actions`）」
+- 引擎扩展：升级 [src/scene-search.js](../src/scene-search.js) 支持 `sceneTheme: 'beach'`（手绘定格微缩阳光海滩：碧蓝海浪、金色细沙、太阳与遮阳伞）与 `clueKind: 'action'`（动作线索：`run / swim / jump / sing`，如 `"Give the ball to the dog who is running!"`），每轮内置**同动物异动作**与**同动作异动物**双重对比干扰项！
+- 3 款定格手工羊毛毡海滩道具原画：`ball.webp`、`camera.webp`、`shell.webp`。
+- 3 轮循序渐进的动作送达挑战：
+  1. `Give the ball to the dog who is running!`
+  2. `Give the camera to the duck who is swimming!`
+  3. `Give the shell to the frog who is jumping!`
+- 完成后记录三维动作观察（物品 + 动物 + 动词）、解锁有声词典 `kite / guitar / ball / camera / shell` 贴纸、颁发 `Sunny Beach` 火漆邮票并点亮完整第 6 章！
 
 ### 3. 全链路同步与回归验收
-- **数据与清单**：同步 [data/quests.json](../data/quests.json)、[data/story.json](../data/story.json)（第 5 章两节均升级为 `playable`）、[scripts/art-manifest.json](../scripts/art-manifest.json)（97 项美术）、[scripts/voice-manifest.json](../scripts/voice-manifest.json)（新增台词规范标 `pending: true` 零 404）、[data/local-data.js](../data/local-data.js) 与 [sw.js](../sw.js)（升级至 `moonlight-post-v25`）。
-- **一致性门禁**：扩展 `scripts/check-consistency.cjs` 支持 `preposition_search` 航程校验。
-- **测试与复核**：新增单元测试 `tests/ch5-forest-school.test.cjs` 与端到端回归测试 `tests/ch5-forest-school.cjs`，实机截屏复核桌面 `1280×800` 与手机 `390×844` / `320×680`，跑通全量 `check / test:unit / test:e2e`。
+- 同步 `data/quests.json`、`data/story.json`（第 6 章两节升级为 `playable`）、`scripts/art-manifest.json`（104 项美术）、`scripts/voice-manifest.json`（新增台词规范标 `pending: true` 零 404）、`src/river-map.js`（第 6 章升级真实毛毡沙滩球徽标）、`data/local-data.js`、`sw.js`（v26）与 `DESIGN.md`。
+- 新增单元测试 `tests/ch6-sunny-beach.test.cjs` 与端到端回归测试 `tests/ch6-sunny-beach.cjs`，实机截屏复核并跑通全量检验后本地提交。
