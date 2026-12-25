@@ -144,7 +144,18 @@
  async function playKeys(segments, options = {}){
   const {voiceKeys = global.MoonlightData?.voiceIndex?.keys || null, pauseMs = 95, crossfadeMs = 18, rate = 1, onDone} = options;
   const plan = planPhrase(segments, {voiceKeys, pauseMs, crossfadeMs});
-  if(!plan.validKeys.length){ onDone?.(); return {mode: 'empty', plan}; }
+  if(!plan.validKeys.length){
+   // If all requested keys are pending manifest entries, fall back gracefully to GameAudio queue (Web Speech).
+   const pendingFallback = (plan.missingKeys || []).filter(k => global.GameAudio?.isPending?.(k));
+   if(pendingFallback.length){
+    stop();
+    global.GameAudio?.stop?.();
+    playFallbackQueue(pendingFallback, onDone, rate);
+    return {mode: 'pending_tts', plan};
+   }
+   onDone?.();
+   return {mode: 'empty', plan};
+  }
 
   stop();
   global.GameAudio?.stop?.();

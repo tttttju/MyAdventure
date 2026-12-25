@@ -136,6 +136,62 @@
   return 'Find the ' + itemLabel + ' ' + prep.phraseEn.replace('{landmark}', landmarkName) + '!';
  }
 
+ function formatKeywordTip(placement, scene, questData){
+  if(!placement) return '';
+  if(scene?.clueKind === 'place_time' || placement.timeSlot){
+   const pl = placeMeta(placement.place);
+   const tm = timeMeta(placement.timeSlot);
+   return pl.en + ' = ' + pl.zh + ' · ' + tm.en + ' = ' + tm.zh;
+  }
+  if(scene?.clueKind === 'guest' || placement.guest){
+   const g = guestMeta(placement.guest);
+   const tr = traitMeta(placement.trait);
+   return g.en + ' = ' + g.zh + ' · ' + tr.en + ' = ' + tr.zh;
+  }
+  if(scene?.clueKind === 'action' || placement.action){
+   const res = questData?.residents?.[placement.resident];
+   const act = actionMeta(placement.action);
+   return (res?.name || placement.resident) + ' = ' + (res?.zhName || placement.resident) + ' · ' + act.ing + ' = ' + act.zh;
+  }
+  const prep = prepositionMeta(placement.preposition);
+  const lm = scene?.landmarks?.[placement.landmark];
+  return prep.en + ' = 在……' + prep.zh + ' · ' + (lm?.name || placement.landmark) + ' = ' + (lm?.zhName || placement.landmark);
+ }
+
+ function formatClueHighlightedHtml(placement, scene, questData){
+  const raw = formatClueEn(placement, scene, questData);
+  if(!placement) return raw;
+  const targets = [];
+  if(scene?.clueKind === 'place_time' || placement.timeSlot){
+   targets.push(placeMeta(placement.place).en, timeMeta(placement.timeSlot).en);
+  } else if(scene?.clueKind === 'guest' || placement.guest){
+   targets.push(guestMeta(placement.guest).en, traitMeta(placement.trait).en);
+  } else if(scene?.clueKind === 'action' || placement.action){
+   const res = questData?.residents?.[placement.resident];
+   if(res?.name) targets.push(res.name.toLowerCase());
+   targets.push(actionMeta(placement.action).ing);
+  } else {
+   targets.push(prepositionMeta(placement.preposition).en);
+   const lm = scene?.landmarks?.[placement.landmark];
+   if(lm?.name) targets.push(lm.name);
+  }
+  let html = raw;
+  for(const kw of targets.filter(Boolean)){
+   const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+   html = html.replace(new RegExp('\\b(' + escaped + ')\\b', 'i'), '<mark class="clue-kw">$1</mark>');
+  }
+  return html;
+ }
+
+ function spotVisualIcon(p){
+  const get = id => global.WordWarmup?.conceptIcon?.(id) || '';
+  if(p.timeSlot) return get(p.timeSlot);
+  if(p.guest) return get(p.trait);
+  if(p.action) return get(p.action);
+  if(p.preposition) return get(p.preposition);
+  return '';
+ }
+
  function formatClueZh(placement, scene, questData){
   if(!placement) return '';
   const itemMeta = questData?.items?.[placement.item];
@@ -208,6 +264,8 @@
    completed: false,
    plays: 0,
    heard: false,
+   hintLevel: 0,
+   misses: 0,
    answerShown: false,
    firstAttempt: null
   };
@@ -404,6 +462,8 @@
    sceneConfig = DEFAULT_PROTOTYPE_SCENE,
    questData,
    scaffoldOn = true,
+   hideSpotLabels = false,
+   warmupCollapsed = false,
    startRoundIndex = 0,
    isMainline = false,
    say,
@@ -417,6 +477,7 @@
   let session = roundIndex < (sceneConfig.rounds || []).length ? createSession(sceneConfig, roundIndex) : null;
   let feedbackText = '';
   let feedbackState = '';
+  let visualOnly = Boolean(hideSpotLabels);
   const results = [];
 
   const stage = document.createElement('section');
@@ -425,9 +486,20 @@
   container.append(stage);
   activeStage = stage;
 
-  function playClue(){
+  function playClue(rate = 1){
+   if(!session) return;
    session = {...session, plays: session.plays + 1, heard: true};
-   if(session.voiceKey && say) say(session.voiceKey);
+   const hasRealClip = session.voiceKey && global.GameAudio && !global.GameAudio.isPending?.(session.voiceKey);
+   if(hasRealClip && say){
+    say(session.voiceKey, null, null, rate);
+    return;
+   }
+   const clueText = formatClueEn(session.target, sceneConfig, questData);
+   if(global.GameAudio?.speakPhrase){
+    global.GameAudio.speakPhrase(clueText, {rate: rate === 1 ? 0.92 : rate});
+   } else if(session.voiceKey && say){
+    say(session.voiceKey);
+   }
   }
 
   function render(){
@@ -445,7 +517,13 @@
    const progress = document.createElement('span');
    progress.className = 'proto-progress';
    progress.textContent = Math.min(roundIndex + 1, total) + ' / ' + total;
-   head.append(badge, progress);
+   const visToggle = document.createElement('button');
+   visToggle.type = 'button';
+   visToggle.className = 'proto-chip' + (visualOnly ? ' is-on' : '');
+   visToggle.setAttribute('aria-pressed', String(visualOnly));
+   visToggle.innerHTML = (typeof global.icon === 'function' ? global.icon('ear') : '') + '<span>' + (visualOnly ? '防抄词 ON' : '防抄词') + '</span>';
+   visToggle.onclick = () => { visualOnly = !visualOnly; sfx?.('tap'); render(); };
+   head.append(badge, progress, visToggle);
    stage.append(head);
 
    if(doneAll){
@@ -482,6 +560,17 @@
     return;
    }
 
+   // Non-blocking Pre-Voyage Discovery Cards for new grammar/vocab in this scene
+   if(global.WordWarmup){
+    global.WordWarmup.renderBar(stage, {
+     quest: {...sceneConfig, mode: 'preposition_search'},
+     questData,
+     scaffoldOn,
+     defaultCollapsed: warmupCollapsed,
+     sfx
+    });
+   }
+
    const clueBar = document.createElement('div');
    clueBar.className = 'search-clue-bar';
    if((session.target?.action || session.target?.timeSlot || session.target?.guest) && session.target?.item){
@@ -494,11 +583,24 @@
    const clueCopy = document.createElement('div');
    clueCopy.className = 'search-clue-copy';
    const clueEn = document.createElement('strong');
-   clueEn.textContent = formatClueEn(session.target, sceneConfig, questData);
+   const hLevel = session.hintLevel || 0;
+   if(hLevel >= 1){
+    clueEn.innerHTML = formatClueHighlightedHtml(session.target, sceneConfig, questData);
+   } else {
+    clueEn.textContent = formatClueEn(session.target, sceneConfig, questData);
+   }
    const clueZh = document.createElement('small');
    clueZh.lang = 'zh-CN';
-   clueZh.hidden = !scaffoldOn;
-   clueZh.textContent = formatClueZh(session.target, sceneConfig, questData);
+   clueZh.hidden = !scaffoldOn && hLevel < 1;
+   if(hLevel >= 2){
+    clueZh.className = 'clue-tip is-guided';
+    clueZh.textContent = '位置提示已亮起：' + formatKeywordTip(session.target, sceneConfig, questData);
+   } else if(hLevel === 1){
+    clueZh.className = 'clue-tip';
+    clueZh.textContent = '关键词小贴士：' + formatKeywordTip(session.target, sceneConfig, questData);
+   } else {
+    clueZh.textContent = '听一听英文线索，点画面选出目标，再交给糖糖（需要提示可点 Clue）。';
+   }
    clueCopy.append(clueEn, clueZh);
 
    const clueBtns = document.createElement('div');
@@ -507,18 +609,32 @@
    hearBtn.type = 'button';
    hearBtn.className = 'proto-hear';
    hearBtn.innerHTML = (typeof global.icon === 'function' ? global.icon('speaker') : '') + '<span>Hear</span>';
-   hearBtn.onclick = playClue;
+   hearBtn.onclick = () => playClue(1);
+
+   const slowBtn = document.createElement('button');
+   slowBtn.type = 'button';
+   slowBtn.className = 'proto-chip';
+   slowBtn.setAttribute('aria-label', 'Slow');
+   slowBtn.innerHTML = (typeof global.icon === 'function' ? global.icon('slow') : '') + '<span>Slow</span>';
+   slowBtn.onclick = () => {
+    if((session.hintLevel || 0) < 1) session = {...session, hintLevel: 1};
+    playClue(0.78);
+    render();
+   };
 
    const hintBtn = document.createElement('button');
    hintBtn.type = 'button';
-   hintBtn.className = 'proto-chip' + (session.answerShown ? ' is-on' : '');
-   hintBtn.innerHTML = (typeof global.icon === 'function' ? global.icon('lamp') : '') + '<span>Clue</span>';
+   hintBtn.className = 'proto-chip' + (hLevel > 0 ? ' is-on' : '');
+   hintBtn.innerHTML = (typeof global.icon === 'function' ? global.icon('lamp') : '') +
+    '<span>' + (hLevel === 0 ? 'Clue' : hLevel === 1 ? 'Locate' : 'Guided') + '</span>';
    hintBtn.onclick = () => {
-    session = {...session, answerShown: true};
+    const nextLevel = Math.min(2, (session.hintLevel || 0) + 1);
+    session = {...session, hintLevel: nextLevel, answerShown: nextLevel >= 2};
     sfx?.('tap');
+    if(nextLevel >= 2) playClue(0.8);
     render();
    };
-   clueBtns.append(hearBtn, hintBtn);
+   clueBtns.append(hearBtn, slowBtn, hintBtn);
    clueBar.append(clueCopy, clueBtns);
    stage.append(clueBar);
 
@@ -637,9 +753,15 @@
      btn.setAttribute('aria-label', p.item + ' ' + prep.en + ' ' + (lm?.name || p.landmark));
     }
     const direct = !p.color || p.art.includes('red-') || p.art.includes('yellow-') || p.art.includes('green-') || p.art.includes('blue-') || p.art.includes('one-') || /(clock|radio|flower|ball|camera|shell|dog|duck|frog|monkey|monster|alien)\.webp$/.test(p.art);
+    const visSvg = spotVisualIcon(p);
+    const showTagText = !visualOnly || session.heldSpotId === p.spotId || (session.hintLevel || 0) >= 2;
+    btn.classList.toggle('is-visual-only', visualOnly && !showTagText);
     btn.innerHTML =
      '<img class="spot-art ' + (direct ? 'direct' : (p.color || '')) + '" src="' + p.art + '" alt="">' +
-     '<span class="spot-tag">' + badgeText + '</span>';
+     '<span class="spot-tag">' +
+      (visSvg ? '<span class="spot-vis-icon" aria-hidden="true">' + visSvg + '</span>' : '') +
+      (showTagText ? '<span class="spot-tag-text">' + badgeText + '</span>' : '') +
+     '</span>';
     btn.onclick = () => {
      const res = inspectSpot(session, p.spotId);
      session = res.session;
@@ -684,6 +806,9 @@
      render();
     } else {
      sfx?.('mismatch');
+     const nextMisses = (session.misses || 0) + 1;
+     const nextHint = Math.min(2, Math.max(session.hintLevel || 0, nextMisses));
+     session = {...session, misses: nextMisses, hintLevel: nextHint, answerShown: session.answerShown || nextHint >= 2};
      feedbackState = 'retry';
      feedbackText = scaffoldOn ? res.zhFeedback : res.enFeedback;
      render();
@@ -713,6 +838,9 @@
   guestMeta,
   formatClueEn,
   formatClueZh,
+  formatKeywordTip,
+  formatClueHighlightedHtml,
+  spotVisualIcon,
   createSession,
   inspectSpot,
   evaluateSearchTrial,

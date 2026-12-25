@@ -995,10 +995,13 @@ function syncProtoStage(){
  };
  if(mainSearch && window.SceneSearch){
   const q = activeQuest();
+  const tierCfg = GameState.tierConfig(state.learningTier);
   SceneSearch.mount(container, {
    sceneConfig: q,
    questData,
    scaffoldOn: scaffoldOn(),
+   hideSpotLabels: Boolean(tierCfg.hideSpotLabels || state.listenOnly),
+   warmupCollapsed: !tierCfg.showWarmup,
    startRoundIndex: state.searchRound || 0,
    isMainline: true,
    say,
@@ -1065,8 +1068,8 @@ function syncProtoStage(){
    questData,
    scaffoldOn: scaffoldOn(),
    listenOnly: Boolean(state.listenOnly),
-   saySequence: keys => {
-    if(window.PhraseAudio) PhraseAudio.playKeys(keys);
+   saySequence: (keys, rate = 1) => {
+    if(window.PhraseAudio) PhraseAudio.playKeys(keys, {rate});
     else saySequence(keys);
    },
    sfx,
@@ -1075,9 +1078,12 @@ function syncProtoStage(){
    onExit: exitToMain
   });
  } else if(protoMode === 'preposition-proto' && window.SceneSearch){
+  const tierCfg = GameState.tierConfig(state.learningTier);
   SceneSearch.mount(container, {
    questData,
    scaffoldOn: scaffoldOn(),
+   hideSpotLabels: Boolean(tierCfg.hideSpotLabels || state.listenOnly),
+   warmupCollapsed: !tierCfg.showWarmup,
    say,
    sfx,
    onRoundDone: ({roundId, evaluation}) => { event('proto_search_round', {roundId, level: evaluation?.level}); store(); },
@@ -1178,6 +1184,16 @@ function render(){
  syncPlaces(state, peopleList(), available);
  renderCoplayBar();
  if(state.phase === 'mail'){
+  if(window.WordWarmup){
+   const tierCfg = GameState.tierConfig(state.learningTier);
+   WordWarmup.renderBar($('choices'), {
+    quest: qNow,
+    questData,
+    scaffoldOn: scaffoldOn(),
+    defaultCollapsed: !tierCfg.showWarmup,
+    sfx
+   });
+  }
   const letters = qNow.sealed ? state.letterOrder : peopleList();
   for(const p of letters.filter(available)){
    if(qNow.sealed){
@@ -1199,9 +1215,13 @@ function render(){
     orderBar.className = 'mb-order';
     const orderEn = BasketBuilder.formatOrderEn(round.order, questData);
     const orderZh = BasketBuilder.formatOrderZh(round.order, questData);
+    const showHintZh = Boolean(state.exposed[state.sender]);
+    const subCopy = showHintZh
+     ? '答案提示：' + orderZh
+     : '听一听要哪两样食物与数量，再点货架装进野餐篮（卡住可点底栏灯泡提示）。';
     orderBar.innerHTML =
      '<strong class="mb-order-en">' + (maskedOrder ? 'Listen to the lunch order…' : '“' + orderEn + '”') + '</strong>' +
-     (scaffoldOn() && !maskedOrder ? '<small class="mb-order-zh" lang="zh-CN">需要：' + orderZh + '</small>' : '');
+     (scaffoldOn() || showHintZh ? '<small class="mb-order-zh" lang="zh-CN">' + subCopy + '</small>' : '');
     panel.append(orderBar);
 
     const basketRow = document.createElement('div');
@@ -1496,6 +1516,16 @@ function openAdultPanel(){
   availablePeople: () => peopleList().filter(available),
   accentNames:GameAudio.accentNames, availableAccents:GameAudio.availableAccents,
   currentAccent:GameAudio.accent, setAccent:GameAudio.setAccent,
+  learningTier: () => GameState.tierOr(state.learningTier),
+  setLearningTier: tier => {
+   const cfg = GameState.tierConfig(tier);
+   stopSound();
+   Object.assign(state, GameState.applyTier(state, cfg.id));
+   note = '已切换到「' + cfg.label + '」。';
+   mountedProto = null;
+   update();
+  },
+  tierRecommendation: () => GameState.recommendTier(state),
   englishLevel: () => state.englishLevel,
   setEnglishLevel: level => {
    const next = level === 'basic' ? 'basic' : 'zero';

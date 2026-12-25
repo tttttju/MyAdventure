@@ -4,8 +4,11 @@ window.GameAudio = (() => {
  const accentNames = {'en-GB':'英式英语（默认）', 'en-US':'美式英语'};
  const index = MoonlightData.voiceIndex;
  const pending = new Set(index.pending || []);
+ const pendingTexts = index.pendingTexts || {};
  let selected = index.defaultAccent;
  let current = null;
+ let currentUtterance = null;
+ let speechTimer = null;
  let lastKey = null;
  try { selected = localStorage.getItem(accentKey) || selected; } catch {}
 
@@ -35,20 +38,97 @@ window.GameAudio = (() => {
   clip.preload = 'auto';
   clip.load();
  }
+
+ function cancelSpeech(){
+  if(speechTimer){ clearTimeout(speechTimer); speechTimer = null; }
+  if(currentUtterance){
+   currentUtterance.onend = currentUtterance.onerror = null;
+   currentUtterance = null;
+  }
+  try {
+   if(typeof window !== 'undefined' && window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)){
+    window.speechSynthesis.cancel();
+   }
+  } catch {}
+ }
+
  function stop(){
-  if(!current) return;
+  const hadSpeech = Boolean(currentUtterance);
+  cancelSpeech();
+  if(!current){
+   if(hadSpeech) setSpeaking(false);
+   return;
+  }
   current.onended = current.onerror = null;
   current.pause();
   current = null;
   setSpeaking(false);
  }
+
+ // Gentle local Web Speech fallback for pending manifest lines & warmup word cards.
+ // Resolves immediately when speechSynthesis has no voices (e.g. headless CI/Linux) so nothing ever hangs.
+ function speakPhrase(text, options = {}){
+  const clean = String(text || '').trim();
+  const finished = typeof options === 'function' ? options : options?.onDone;
+  if(!clean){ finished?.(); return false; }
+  const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
+  const Utter = typeof window !== 'undefined' ? window.SpeechSynthesisUtterance : null;
+  if(!synth || !Utter){ finished?.(); return false; }
+  let voices = [];
+  try { voices = synth.getVoices ? synth.getVoices() : []; } catch {}
+  if(!voices.length){ finished?.(); return false; }
+
+  stop();
+  const isZh = options?.lang ? String(options.lang).startsWith('zh') : /[\u3400-\u9fff]/.test(clean);
+  const lang = options?.lang || (isZh ? 'zh-CN' : accent());
+  const rate = Math.max(0.65, Math.min(1.25, Number(options?.rate) || (isZh ? 0.96 : 0.92)));
+  const utter = new Utter(clean);
+  utter.lang = lang;
+  utter.rate = rate;
+  const match = voices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
+   || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
+  if(match) utter.voice = match;
+
+  let settled = false;
+  const done = () => {
+   if(settled) return;
+   settled = true;
+   if(speechTimer){ clearTimeout(speechTimer); speechTimer = null; }
+   if(currentUtterance === utter) currentUtterance = null;
+   setSpeaking(false);
+   finished?.();
+  };
+  utter.onend = done;
+  utter.onerror = done;
+  currentUtterance = utter;
+  setSpeaking(true, options?.key || 'tts');
+  // Safety guard so a stalled browser TTS engine never blocks callbacks
+  const maxMs = Math.max(2500, Math.min(9000, clean.length * 140));
+  speechTimer = setTimeout(done, maxMs);
+  try {
+   synth.speak(utter);
+   return true;
+  } catch {
+   done();
+   return false;
+  }
+ }
+
  function play(key, failed, finished, options = {}){
   stop();
   lastKey = key;
-  if(pending.has(key)){ finished?.(); return; }
+  const rate = typeof options === 'number' ? options : (options?.rate || 1);
+  if(pending.has(key)){
+   const text = pendingTexts[key];
+   if(text && !options?.silentPending){
+    speakPhrase(text, {key, rate: rate && rate !== 1 ? rate : undefined, onDone: finished});
+   } else {
+    finished?.();
+   }
+   return;
+  }
   const folder = key.startsWith('zh-') ? '' : accent() + '/';
   const clip = new Audio('assets/voice/' + folder + key + '.mp3');
-  const rate = typeof options === 'number' ? options : (options?.rate || 1);
   if(rate && rate !== 1){
    clip.playbackRate = rate;
    if('preservesPitch' in clip) clip.preservesPitch = true;
@@ -69,8 +149,9 @@ window.GameAudio = (() => {
  return {
   get current(){return current;},
   get lastKey(){return lastKey;},
-  play, stop, preload, accent, setAccent, accentNames,
+  play, speakPhrase, stop, preload, accent, setAccent, accentNames,
   isPending: key => pending.has(key),
+  pendingText: key => pendingTexts[key] || '',
   availableAccents:() => index.availableAccents
  };
 })();

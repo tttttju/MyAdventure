@@ -45,16 +45,88 @@
   return value === 'zero' || value === 'basic' ? value : fallback;
  }
 
- function fresh(questData = DEFAULT_QUESTS, englishLevel = 'zero'){
+ const LEARNING_TIERS = {
+  starter: {
+   id: 'starter',
+   label: '启蒙友好（零基础默认）',
+   summary: '开启新词热身卡、三阶提示（不剧透中文答案）与物体英文标签，温和起步。',
+   englishLevel: 'zero',
+   listenOnly: false,
+   hideSpotLabels: false,
+   showWarmup: true,
+   autoRecommendEcho: false
+  },
+  standard: {
+   id: 'standard',
+   label: '标准掌握（Pre A1 Starters 推荐）',
+   summary: '开启新词热身卡 + 防抄词视觉线索（隐藏热点重复英文）+ 鼓励开口跟读，强化真听辨。',
+   englishLevel: 'zero',
+   listenOnly: false,
+   hideSpotLabels: true,
+   showWarmup: true,
+   autoRecommendEcho: true
+  },
+  challenge: {
+   id: 'challenge',
+   label: '进阶冲刺（独立听辨挑战）',
+   summary: '英文界面为主 + 默认纯听辨隐藏文字 + 新词卡按需展开，全面检验掌握度。',
+   englishLevel: 'basic',
+   listenOnly: true,
+   hideSpotLabels: true,
+   showWarmup: false,
+   autoRecommendEcho: true
+  }
+ };
+
+ function tierOr(value, fallback = 'starter'){
+  return Object.prototype.hasOwnProperty.call(LEARNING_TIERS, value) ? value : fallback;
+ }
+
+ function tierConfig(tier){
+  return LEARNING_TIERS[tierOr(tier)];
+ }
+
+ function applyTier(state, tier){
+  const cfg = tierConfig(tier);
+  return {
+   ...state,
+   learningTier: cfg.id,
+   englishLevel: cfg.englishLevel,
+   listenOnly: cfg.listenOnly
+  };
+ }
+
+ function recommendTier(state){
+  if(!state || tierOr(state.learningTier) !== 'starter') return null;
+  const listenObs = (state.observations || []).filter(o => o.skill === 'listen' && !o.companion);
+  if(listenObs.length < 6) return null;
+  const recent = listenObs.slice(-10);
+  const independent = recent.filter(o => o.level === 'independent').length;
+  const rate = independent / recent.length;
+  if(rate >= 0.8){
+   return {
+    targetTier: 'standard',
+    rate: Math.round(rate * 100),
+    sampleSize: recent.length,
+    reason: '最近 ' + recent.length + ' 次听辨独立正确率达 ' + Math.round(rate * 100) + '%，建议升级到「标准掌握」开启防抄词真听辨！'
+   };
+  }
+  return null;
+ }
+
+ function fresh(questData = DEFAULT_QUESTS, englishLevel = 'zero', learningTier){
   const firstQuest = startQuest(questData);
   const requests = Object.fromEntries(firstQuest.residents.map(p => [p, drawFrom(firstQuest.colors)]));
   const order = Math.random() < .5
    ? [firstQuest.colors[1], firstQuest.colors[0]]
    : [firstQuest.colors[0], firstQuest.colors[1]];
+  const lvl = levelOr(englishLevel);
+  const tier = tierOr(learningTier, lvl === 'basic' ? 'challenge' : 'starter');
   return {
    version: 3, questId: firstQuest.id, phase: 'mail', requests, order,
-   englishLevel: levelOr(englishLevel),
-   listenOnly: false,
+   englishLevel: lvl,
+   learningTier: tier,
+   listenOnly: tier === 'challenge',
    basket: [],
    sender: null, dest: null, cargo: null, help: emptyHelp(questData),
    heard: {}, exposed: {}, corrected: {}, speechHelp: 0,
@@ -390,9 +462,10 @@
   // Saves from before the scaffold setting default to the English-first level.
   const englishLevel = levelOr(saved.englishLevel, 'basic');
   const listenOnly = Boolean(saved.listenOnly);
+  const learningTier = tierOr(saved.learningTier, englishLevel === 'basic' ? 'challenge' : (listenOnly ? 'standard' : 'starter'));
   const basket = Array.isArray(saved.basket) ? saved.basket : [];
   const searchRound = Number.isInteger(saved.searchRound) ? saved.searchRound : 0;
-  if(saved.version === 3) return {...base, ...saved, englishLevel, listenOnly, basket, searchRound, questId:quest.id, item:quest.item};
+  if(saved.version === 3) return {...base, ...saved, englishLevel, learningTier, listenOnly, basket, searchRound, questId:quest.id, item:quest.item};
   const firstQuest = startQuest(questData);
   const mappedRequests = {};
   for(const [k, v] of Object.entries(saved.requests)) mappedRequests[migrateResident(k)] = v;
@@ -420,6 +493,7 @@
    ...saved,
    version: 3,
    englishLevel,
+   learningTier,
    listenOnly,
    item: quest.item,
    questId: quest.id,
@@ -502,6 +576,7 @@
   fresh, newTrip, startDelivery, startReplayBag, questChain, frontierQuestId, isQuestUnlocked, jumpToQuest,
   reviewPlan, startDailyReview,
   scaffoldConfig, operationStreaks, scaffoldStatus,
+  LEARNING_TIERS, tierOr, tierConfig, applyTier, recommendTier,
   newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState
  };
 

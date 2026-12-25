@@ -192,6 +192,42 @@
    body.append(coplayRow);
   }
 
+  if(typeof ctx.learningTier === 'function' && typeof ctx.setLearningTier === 'function'){
+   const tierRow = document.createElement('p');
+   tierRow.className = 'parent-tier-row';
+   tierRow.textContent = '学习难度档位：';
+   const tierSel = document.createElement('select');
+   tierSel.setAttribute('aria-label', '学习难度档位');
+   const tiers = global.GameState?.LEARNING_TIERS || {};
+   for(const id of ['starter', 'standard', 'challenge']){
+    const meta = tiers[id];
+    tierSel.add(new Option(meta?.label || id, id));
+   }
+   const curTier = ctx.learningTier();
+   tierSel.value = tiers[curTier] ? curTier : 'starter';
+   tierSel.onchange = () => {
+    ctx.setLearningTier(tierSel.value);
+    renderPanel(ctx);
+   };
+   const tierHint = document.createElement('small');
+   tierHint.textContent = ' ' + (tiers[tierSel.value]?.summary || '');
+   tierRow.append(tierSel, tierHint);
+   body.append(tierRow);
+
+   const rec = typeof ctx.tierRecommendation === 'function' ? ctx.tierRecommendation() : null;
+   if(rec){
+    const recBox = document.createElement('div');
+    recBox.className = 'parent-insight tier-suggestion';
+    const text = document.createElement('span');
+    text.textContent = '✦ 升档建议：' + rec.reason;
+    recBox.append(text, ctx.action('一键切至标准掌握', () => {
+     ctx.setLearningTier(rec.targetTier);
+     renderPanel(ctx);
+    }, 'primary'));
+    body.append(recBox);
+   }
+  }
+
   if(typeof ctx.listenOnly === 'function' && typeof ctx.setListenOnly === 'function'){
    const listenRow = document.createElement('p');
    const toggle = document.createElement('label');

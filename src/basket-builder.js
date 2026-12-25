@@ -174,6 +174,7 @@
   let revealedItems = new Set();
   let feedbackText = '';
   let feedbackState = '';
+  let hintLevel = 0;
   let isListenOnly = Boolean(listenOnly);
   const maxSlots = 5;
 
@@ -183,9 +184,14 @@
   container.append(stage);
   activeMount = stage;
 
-  function playRoundVoices(round){
-   if(!round?.voices?.length || !saySequence) return;
-   saySequence(round.voices);
+  function playRoundVoices(round, rate = 1){
+   if(round?.voices?.length && saySequence){
+    saySequence(round.voices, rate);
+    return;
+   }
+   if(round?.order && global.GameAudio?.speakPhrase){
+    global.GameAudio.speakPhrase(formatOrderEn(round.order, questData), {rate});
+   }
   }
 
   function render(){
@@ -221,7 +227,7 @@
     again.className = 'action primary';
     again.textContent = scaffoldOn ? 'Play again · 再玩一轮' : 'Play again';
     again.onclick = () => {
-     roundIndex = 0; basket = []; completedRounds = 0; revealedItems.clear(); feedbackText = ''; feedbackState = '';
+     roundIndex = 0; basket = []; completedRounds = 0; hintLevel = 0; revealedItems.clear(); feedbackText = ''; feedbackState = '';
      render();
      playRoundVoices(rounds[0]);
     };
@@ -257,20 +263,44 @@
    who.textContent = resident.name + (scaffoldOn ? ' · ' + resident.zhName : '');
    const line = document.createElement('strong');
    line.className = 'basket-line';
-   line.textContent = isListenOnly && feedbackState !== 'ok' ? 'Listen to the order…' : '“' + orderEn + '”';
+   line.textContent = isListenOnly && feedbackState !== 'ok' && hintLevel < 1 ? 'Listen to the order…' : '“' + orderEn + '”';
    const sub = document.createElement('small');
    sub.className = 'basket-zh';
    sub.lang = 'zh-CN';
-   sub.hidden = !scaffoldOn || (isListenOnly && feedbackState !== 'ok');
-   sub.textContent = '需要：' + orderZh;
+   sub.hidden = !scaffoldOn;
+   if(hintLevel >= 2){
+    sub.textContent = '小提示：' + orderZh;
+   } else if(hintLevel === 1){
+    const keys = createOrder(round.order).map(e => {
+     const m = questData?.items?.[e.item];
+     return (m?.name || e.item) + ' = ' + (m?.zhName || e.item);
+    }).join(' · ');
+    sub.textContent = '关键词提示：' + keys + '（再听数量放进篮子）';
+   } else {
+    sub.textContent = '听一听要哪两样食物与数量，再点货架装进野餐篮。';
+   }
    orderText.append(who, line, sub);
+   const hearBtns = document.createElement('div');
+   hearBtns.className = 'search-clue-btns';
    const hearBtn = document.createElement('button');
    hearBtn.type = 'button';
    hearBtn.className = 'proto-hear';
    hearBtn.setAttribute('aria-label', 'Hear order');
    hearBtn.innerHTML = (typeof global.icon === 'function' ? global.icon('speaker') : '') + '<span>Listen</span>';
-   hearBtn.onclick = () => playRoundVoices(round);
-   orderCard.append(avatar, orderText, hearBtn);
+   hearBtn.onclick = () => playRoundVoices(round, 1);
+   const slowBtn = document.createElement('button');
+   slowBtn.type = 'button';
+   slowBtn.className = 'proto-chip';
+   slowBtn.setAttribute('aria-label', 'Slow');
+   slowBtn.innerHTML = (typeof global.icon === 'function' ? global.icon('slow') : '') + '<span>Slow</span>';
+   slowBtn.onclick = () => playRoundVoices(round, 0.8);
+   const clueBtn = document.createElement('button');
+   clueBtn.type = 'button';
+   clueBtn.className = 'proto-chip' + (hintLevel > 0 ? ' is-on' : '');
+   clueBtn.innerHTML = (typeof global.icon === 'function' ? global.icon('lamp') : '') + '<span>' + (hintLevel === 0 ? 'Clue' : hintLevel === 1 ? 'More' : 'Shown') + '</span>';
+   clueBtn.onclick = () => { hintLevel = Math.min(2, hintLevel + 1); sfx?.('tap'); render(); };
+   hearBtns.append(hearBtn, slowBtn, clueBtn);
+   orderCard.append(avatar, orderText, hearBtns);
    stage.append(orderCard);
 
    // Woven picnic basket display
@@ -362,6 +392,7 @@
      onRoundDone?.({roundId: round.id, resident: round.resident, order: round.order, result: res});
      roundIndex++;
      basket = [];
+     hintLevel = 0;
      revealedItems.clear();
      render();
      if(roundIndex < rounds.length){

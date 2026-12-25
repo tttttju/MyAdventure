@@ -1,0 +1,64 @@
+'use strict';
+const assert = require('node:assert/strict');
+const quests = require('../data/quests.json');
+const stateMod = require('../src/state.js');
+const warmup = require('../src/word-warmup.js');
+const sceneSearch = require('../src/scene-search.js');
+
+// 1. Default learningTier is 'starter' (启蒙友好), and legacy saves migrate cleanly.
+const freshZero = stateMod.fresh(quests, 'zero');
+assert.equal(freshZero.learningTier, 'starter');
+assert.equal(freshZero.englishLevel, 'zero');
+assert.equal(freshZero.listenOnly, false);
+
+const freshBasic = stateMod.fresh(quests, 'basic');
+assert.equal(freshBasic.learningTier, 'challenge');
+assert.equal(freshBasic.listenOnly, true);
+
+const appliedStd = stateMod.applyTier(freshZero, 'standard');
+assert.equal(appliedStd.learningTier, 'standard');
+assert.equal(appliedStd.englishLevel, 'zero');
+assert.equal(stateMod.tierConfig('standard').hideSpotLabels, true);
+assert.equal(stateMod.tierConfig('starter').hideSpotLabels, false);
+
+const legacyBasic = {...freshBasic};
+delete legacyBasic.learningTier;
+const migratedBasic = stateMod.migrateSaved(legacyBasic, quests);
+assert.equal(migratedBasic.learningTier, 'challenge');
+
+// 2. Smart tier upgrade recommendation fires only after >=6 independent observations at >=80% accuracy.
+const lowObs = {...freshZero, observations: [
+ {skill: 'listen', level: 'independent'}, {skill: 'listen', level: 'independent'}
+]};
+assert.equal(stateMod.recommendTier(lowObs), null);
+
+const readyObs = {...freshZero, observations: Array.from({length: 8}, (_, i) => ({
+ skill: 'listen', level: i < 7 ? 'independent' : 'incorrect'
+}))};
+const rec = stateMod.recommendTier(readyObs);
+assert.ok(rec && rec.targetTier === 'standard' && rec.rate >= 80, 'Recommends upgrading to standard tier at >=80% accuracy');
+assert.equal(stateMod.recommendTier(stateMod.applyTier(readyObs, 'standard')), null, 'Does not re-recommend once already standard');
+
+// 3. Pre-Voyage Discovery Cards cover every quest archetype cleanly (2-4 cards, valid art/svg).
+for(const id of ['voyage-1-lamps', 'voyage-5-jackets', 'voyage-16-lunch', 'voyage-18-cottage-search', 'voyage-20-beach-actions', 'voyage-22-street-errands', 'voyage-24-festival-finale']){
+ const q = quests.quests.find(item => item.id === id);
+ const cards = warmup.cardsForQuest(q, quests);
+ assert.ok(cards.length >= 2 && cards.length <= 4, id + ' produces 2-4 warmup cards (got ' + cards.length + ')');
+ for(const c of cards){
+  assert.ok(c.word && (c.art || c.svg), 'Card has word and visual for ' + id + '/' + c.id);
+ }
+}
+
+// 4. SceneSearch 3-step clue ladder helpers highlight target keywords & provide non-spoiler keyword glosses.
+const ch5 = quests.quests.find(q => q.id === 'voyage-18-cottage-search');
+const s5 = sceneSearch.createSession(ch5, 0);
+assert.equal(s5.hintLevel, 0);
+assert.ok(sceneSearch.formatClueHighlightedHtml(s5.target, ch5, quests).includes('<mark class="clue-kw">under</mark>'));
+assert.ok(sceneSearch.formatKeywordTip(s5.target, ch5, quests).includes('under = 在……下面'));
+
+const ch8 = quests.quests.find(q => q.id === 'voyage-24-festival-finale');
+const s8 = sceneSearch.createSession(ch8, 0);
+assert.ok(sceneSearch.formatClueHighlightedHtml(s8.target, ch8, quests).includes('<mark class="clue-kw">three eyes</mark>'));
+assert.ok(sceneSearch.formatKeywordTip(s8.target, ch8, quests).includes('three eyes = 三只眼睛'));
+
+console.log('PASS: 3-tier adaptive learning difficulty, upgrade recommendations, pre-voyage warmup cards, and 3-step non-spoiler clue ladder');

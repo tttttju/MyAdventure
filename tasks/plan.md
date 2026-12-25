@@ -1,41 +1,31 @@
-# 第 7–8 章终章收官计划（接通森林小镇 + 星光生日庆典大结局）
+# 适度难度与真习得升级计划（Goldilocks Mastery）
 
-在完成前 6 章（20 趟正式航程、104 项手工美术资产）后，一鼓作气完成最后两章全部 4 趟正式航程（`voyage-21` 至 `voyage-24`），实现《月光邮局 · 糖糖的月光森林》**8 / 8 全章完整可玩与大结局通关**！
+在全 8 章（24 趟航程、114 项手工美术）与宫崎骏绘本剧场美学重构完成后，本轮聚焦**「难度适中、让孩子在游戏中真正掌握对应水平英语」**的教学设计闭环，将游戏稳定在二语习得的 `i + 1` 舒适挑战区，避免“中文剧透 / 字母对对碰”导致的无效通关，同时避免“后半段缺语音 / 新词零预热”造成的陡峭挫败。
 
-[实时清单](todo.md) · [第 6 章归档](archive/ch6-sunny-beach/plan.md) · [剧情圣经](../STORY.md) · [游戏设计](../DESIGN.md)
-
----
-
-## 第 7 章：接通森林小镇（Connecting the Street）
-
-1. **ep7-1「镇口码头的接驳（`voyage-21-town-vehicles`）」**
-   - `mode: 'combo_delivery'`，`region: 'upriver'`，`uniqueOrders: true`，居民 `monkey / elephant / giraffe / dog`，目标 `bus / train` × `red / blue`。
-   - 新增 4 款手工羊毛毡交通工具透明底 WebP：`red-bus.webp`、`blue-bus.webp`、`red-train.webp`、`blue-train.webp`。
-2. **ep7-2「从清晨到傍晚的街巷（`voyage-22-street-errands`）」**
-   - 扩展 `src/scene-search.js` 支持 `sceneTheme: 'street'`（手绘定格微缩森林小镇街巷）与 `clueKind: 'place_time'`（地点 `shop / park / house / tree` × 时段 `morning / afternoon / evening` 双重对比）。
-   - 3 轮任务：
-     - `Bring the cake from the shop in the morning!`
-     - `Bring the book from the park in the afternoon!`
-     - `Bring the flower from the house in the evening!`
-   - 通关颁发 `Town Pier` 火漆邮票，点亮第 7 章，总图第 7 章徽标升级为真实毛毡红巴士。
-
-## 第 8 章终章：星光生日庆典（Moonlight Birthday Festival）
-
-1. **ep8-1「给家人的生日礼物（`voyage-23-birthday-gifts`）」**
-   - `mode: 'combo_delivery'`，`region: 'upriver'`，`uniqueOrders: true`，居民 `cow / horse / sheep / goat`，目标 `balloon / robot` × `red / blue`。
-   - 新增 4 款手工羊毛毡生日玩具透明底 WebP：`red-balloon.webp`、`blue-balloon.webp`、`red-robot.webp`、`blue-robot.webp`。
-2. **ep8-2「按外貌找奇幻来宾（`voyage-24-festival-finale` · 全 8 章大结局）」**
-   - 扩展 `src/scene-search.js` 支持 `sceneTheme: 'festival'`（满月星光生日庆典岛舞台）与 `clueKind: 'guest'`（奇幻来宾 `monster / alien` × 外貌特征 `three eyes / big ears / long hair / big nose` 双重对比）。
-   - 新增 2 款可爱定格手工羊毛毡奇幻来宾原画：`monster.webp`、`alien.webp`。
-   - 3 轮大结局寻客：
-     - `Give the robot to the monster with three eyes!`
-     - `Give the balloon to the alien with big ears!`
-     - `Give the cake to the monster with long hair!`
-   - 通关颁发终章纪念火漆邮票 **`Moonlight Birthday`**，航线总图第 8 章徽标升级为真实毛毡红气球，全 8 章（8 / 8 章、24 趟航程）圆满点亮！
+[实时清单](todo.md) · [第 7–8 章归档](archive/ch7-8-finale/plan.md) · [剧情圣经](../STORY.md) · [游戏设计](../DESIGN.md)
 
 ---
 
-## 全量验收标准
-- `node --check game.js`、`npm run check`（全量 114 项美术、全量配音清单、`local-data.js` 同步）。
-- 单元测试全绿（新增 `tests/ch7-8-finale.test.cjs` 共 15 组）。
-- 端到端浏览器回归全绿（新增 `tests/ch7-8-finale.cjs` 共 20 组，含 320×680 手机零溢出），实机截屏复核街巷、星光庆典岛与全 8 章点亮总图。
+## 五大核心升级
+
+1. **三阶渐进支架，彻底消除“中文直接剧透答案”（`src/scene-search.js` / `src/basket-builder.js` / `game.js`）**
+   - 统一全 8 章教学纪律：第 4.2 章多件野餐篮与第 5–8 章场景寻物默认不再直接显示订单/线索的完整中文翻译，仅保留中文操作引导。
+   - 新增「慢速 0.8x（Slow）」与三阶梯提示：第 1 阶慢听+核心意群高亮 → 第 2 阶点按「Clue 提示」展开关键词小贴士（不直接标出位置，保留最后一步自主推理）→ 第 3 阶再次求助或连续试错后亮起目标位置光圈兜底。
+2. **非阻塞「10 秒新词热身卡」（`src/word-warmup.js`）**
+   - 为含新词类/新句型的航程提供可折叠、不阻塞操作的「本趟新词热身卡」条（展示毛毡实物或直观图解 + 英文词 + 点按听发音 + 已听勾选），实现“刚听过 → 立刻在故事里用出来 → 记住它”。
+3. **防“字母对对碰”：图像化热点线索与答后音形义巩固（`src/scene-search.js` / `style.css`）**
+   - 为方位（`on / under / in / next to`）、动作（`running / swimming / jumping / singing / painting`）、地点时段（`morning / afternoon / evening`）与奇幻外貌（`three eyes / big ears / long hair / big nose`）配备清晰手绘风 SVG 视觉徽标。
+   - 在「标准掌握」「进阶冲刺」或开启「纯听辨 / 防抄词」时隐藏热点上与题干重复的英文文字标签，防机械找相同单词；选中或答对后即刻揭示完整英文短语巩固认读。
+4. **后半段 128 条 `pending` 台词即时有声兜底（`scripts/build-local-data.cjs` / `src/audio.js` / `src/phrase-audio.js`）**
+   - 将 `pending` 台词文本同步打包进 `MoonlightData.voiceIndex.pendingTexts`（纯离线），`GameAudio` 在检测到 `pending` 条目时自动调用本地 Web Speech（按 `en-GB` / `en-US` / `zh-CN` 与 `0.8x` 慢速播报，无语音引擎时安全静默不阻塞），并暴露 `speakPhrase()` 支持新词卡与寻物线索即时发声；后续补录真实 MP3 后无缝自动切换。
+5. **三档适度难度切换与升档建议（`src/state.js` / `src/parent-panel.js` / `game.js`）**
+   - 新增 `learningTier`：`starter`（启蒙友好，新存档默认）、`standard`（标准掌握 · Pre A1 Starters 推荐）、`challenge`（进阶冲刺），完整兼容旧存档及既有 `englishLevel` / `listenOnly` 配置。
+   - 根据孩子近期独立听辨记录（≥6 次且独立率 ≥80%）在家长面板给出温和的升档建议。
+
+---
+
+## 验收标准
+- 第 4.2 章野餐篮与第 5–8 章场景寻物默认不剧透中文答案；三阶提示可按步展开且永不卡关；防抄词模式可隐藏重复英文热点文字并保留清晰视觉符号。
+- 新词热身卡可一键听发音、勾选、收起，且绝不阻断点击信件/货物/热点。
+- `GameAudio` 对 `pending` 语音具备安全 Web Speech 兜底且在无头测试环境零挂起；`data/local-data.js` 与 `sw.js` 同步更新。
+- 全部检查与测试通过：`node --check`、`npm run check`、`npm run test:unit`（含新增 `tests/mastery-difficulty.test.cjs`）、实机 Chrome 截屏验收（1280×800 与 320×680 零溢出）。
