@@ -227,23 +227,31 @@ function playLetter(person, repeat = false, resume = false, rate = 1, skipGuide 
  const handlePromptReceipt = receipt => {
   if(state.questId !== quest || state.requests[person] !== request) return;
   if(GameState.trialKey(state, questData, person) !== tId) return;
-  const settled = GameState.settlePromptPlay(state, tId, receipt);
+  // If the child has already left the active load task for this sender, treat non-cancel callbacks as stale/cancelled.
+  const stillActive = state.phase === 'load' && state.sender === person;
+  const effectiveReceipt = (!stillActive && receipt.status !== 'cancelled')
+   ? {...receipt, status: 'cancelled', reason: 'left_task'}
+   : receipt;
+  const settled = GameState.settlePromptPlay(state, tId, effectiveReceipt);
   if(!settled.applied) return;
   const rec = settled.record;
-  if(receipt.status === 'completed'){
-   state.playbackFailed[person] = false;
-   if(!rec.frozen || rec.frozen.completed) state.heard[person] = true;
+  const preserveFrozen = Boolean(rec.frozen);
+  if(effectiveReceipt.status === 'completed'){
+   if(!preserveFrozen){
+    state.playbackFailed[person] = false;
+    state.heard[person] = true;
+   }
    store();
-   if(state.phase === 'load' && state.sender === person && !skipGuide) sayDefaultGuidance();
-  } else if(receipt.status === 'no_engine'){
-   state.playbackFailed[person] = true;
+   if(stillActive && !skipGuide) sayDefaultGuidance();
+  } else if(effectiveReceipt.status === 'no_engine'){
+   if(!preserveFrozen) state.playbackFailed[person] = true;
    note = '当前设备暂无合成语音，可看文字继续，或点击重听再试。';
    store(); render();
-  } else if(receipt.status === 'error' || receipt.status === 'timeout'){
-   state.playbackFailed[person] = true;
+  } else if(effectiveReceipt.status === 'error' || effectiveReceipt.status === 'timeout'){
+   if(!preserveFrozen) state.playbackFailed[person] = true;
    note = '声音未能完整播放，请检查扬声器后点重听。';
    store(); render();
-  } else if(receipt.status === 'cancelled'){
+  } else if(effectiveReceipt.status === 'cancelled'){
    store();
   }
  };
@@ -403,13 +411,15 @@ function commitComboCargo(){
  const tId = GameState.trialKey(state, questData, person);
  const frozen = GameState.freezeTrialChoice(state, tId);
  const pb = GameState.trialPlaybackStatus(state, tId);
- const heardOk = state.trialPlayback?.[tId] ? pb.heardComplete : !!state.heard[person];
+ const hasTracked = Boolean(state.trialPlayback?.[tId]);
+ const heardOk = hasTracked ? pb.heardComplete : !!state.heard[person];
+ const failedOk = hasTracked ? pb.playbackFailed : !!state.playbackFailed[person];
  const trial = {
   person, questId:state.questId, challengeId, trialId: tId, ...(reviewRun ? {reviewRun} : {}),
   target:candidate(state.requests[person]),
   selected:candidate(state.cargo), candidates:state.comboChoices[person], heard: heardOk,
-  audioStatus: frozen?.status || pb.status, audioSource: frozen?.source || pb.source,
-  repeat:!!state.help[person], operationHelp:!!state.operationHelp[person], playbackFailed:!!state.playbackFailed[person],
+  audioStatus: frozen?.status || pb.status, audioSource: frozen?.source || pb.source, audioPlayId: frozen?.playId || pb.playId,
+  repeat:!!state.help[person], operationHelp:!!state.operationHelp[person], playbackFailed: failedOk,
   answerShown:!!(state.exposed[person] || state.corrected[person]), listenOnly:Boolean(state.listenOnly), time:new Date().toISOString()
  };
  if(activeQuest().targetItems){
@@ -425,10 +435,12 @@ function commitCargo(person){
  const tId = GameState.trialKey(state, questData, person);
  const frozen = GameState.freezeTrialChoice(state, tId);
  const pb = GameState.trialPlaybackStatus(state, tId);
- const heardOk = state.trialPlayback?.[tId] ? pb.heardComplete : !!state.heard[person];
+ const hasTracked = Boolean(state.trialPlayback?.[tId]);
+ const heardOk = hasTracked ? pb.heardComplete : !!state.heard[person];
+ const failedOk = hasTracked ? pb.playbackFailed : !!state.playbackFailed[person];
  const trial = {
   person, item: state.item, color: state.cargo, requested: state.requests[person], trialId: tId,
-  heard: heardOk, audioStatus: frozen?.status || pb.status, audioSource: frozen?.source || pb.source,
+  heard: heardOk, playbackFailed: failedOk, audioStatus: frozen?.status || pb.status, audioSource: frozen?.source || pb.source, audioPlayId: frozen?.playId || pb.playId,
   repeat: (state.help[person] || 0) > 0,
   answerShown: !!(state.corrected[person] || state.exposed[person]),
   listenOnly: Boolean(state.listenOnly),
@@ -476,16 +488,18 @@ function commitBasketCargo(person, result){
  const tId = GameState.trialKey(state, questData, person);
  const frozen = GameState.freezeTrialChoice(state, tId);
  const pb = GameState.trialPlaybackStatus(state, tId);
- const heardOk = state.trialPlayback?.[tId] ? pb.heardComplete : !!state.heard[person];
+ const hasTracked = Boolean(state.trialPlayback?.[tId]);
+ const heardOk = hasTracked ? pb.heardComplete : !!state.heard[person];
+ const failedOk = hasTracked ? pb.playbackFailed : !!state.playbackFailed[person];
  const orderText = BasketBuilder.formatOrderEn(round.order, questData).replace(/, please\.$/i, '').toLowerCase();
  const trial = {
   person, questId: state.questId, challengeId: round.id, trialId: tId,
   order: round.order, orderText, basket: [...(state.basket || [])],
   exact: Boolean(result?.exact), missing: result?.missing || [], extra: result?.extra || [],
-  heard: heardOk, audioStatus: frozen?.status || pb.status, audioSource: frozen?.source || pb.source,
+  heard: heardOk, audioStatus: frozen?.status || pb.status, audioSource: frozen?.source || pb.source, audioPlayId: frozen?.playId || pb.playId,
   repeat: !!state.help[person],
   answerShown: !!(state.exposed[person] || state.corrected[person]),
-  playbackFailed: !!state.playbackFailed[person],
+  playbackFailed: failedOk,
   listenOnly: Boolean(state.listenOnly),
   time: new Date().toISOString()
  };
@@ -504,6 +518,7 @@ function loadCargo(id){
 }
 function sail(){
  if(!state.cargo) return;
+ stopSound();
  const pending = peopleList().filter(available);
  state.phase = 'route'; note = '';
  if(pending.length === 1){ depart(pending[0], 'only_route'); return; }
@@ -677,6 +692,7 @@ function unlock(quest){
  state.unlockedResidents = [...new Set([...state.unlockedResidents, ...quest.residents])];
 }
 function home(){
+ stopSound();
  const q = activeQuest();
  if(multiBasket() && state.phase === 'mismatch' && state.sender){
   state.phase = 'load'; state.dest = null; note = ''; update(); return;
@@ -863,8 +879,8 @@ function cargoArt(color){
  const art = itemsMap()[state.item]?.art || ('assets/art/' + state.item + '.webp');
  return '<img class="cargo-art ' + color + '" src="' + art + '" alt="">';
 }
-function listenAgain(){ playLetter(state.sender, true); note = 'Playing the letter again.'; update(); }
-function listenSlow(){ playLetter(state.sender, true, false, 0.8); note = 'Playing slowly (0.8×).'; update(); }
+function listenAgain(){ note = 'Playing the letter again.'; playLetter(state.sender, true); update(); }
+function listenSlow(){ note = 'Playing slowly (0.8×).'; playLetter(state.sender, true, false, 0.8); update(); }
 function guideKey(){
  if(state.phase === 'bridge'){
   if(state.crossing?.stage === 'walk') return 'shore';
@@ -1347,7 +1363,7 @@ function render(){
    choose('Slow', listenSlow);
    if(basket.length) choose('Clear basket', clearMainBasket);
    if(basket.length) choose(echoOpen ? 'Hide echo' : 'Echo with Tangtang', toggleEcho, 'echo-trigger' + (echoOpen ? ' is-open' : ''));
-   choose('Open mailbag', () => { state.phase = 'mail'; note = ''; update(); });
+   choose('Open mailbag', () => { stopSound(); state.phase = 'mail'; note = ''; update(); });
   } else {
   const order = combo() ? state.comboChoices[state.sender].map(c => c.id) : state.order;
   const goods = order.map(c => ({
@@ -1370,7 +1386,7 @@ function render(){
   choose('Listen again', listenAgain);
   choose('Slow', listenSlow);
   if(state.cargo) choose(echoOpen ? 'Hide echo' : 'Echo with Tangtang', toggleEcho, 'echo-trigger' + (echoOpen ? ' is-open' : ''));
-  choose('Open mailbag', () => { state.phase = 'mail'; note = ''; update(); });
+  choose('Open mailbag', () => { stopSound(); state.phase = 'mail'; note = ''; update(); });
   }
  } else if(state.phase === 'route'){
   const pending = peopleList().filter(available);

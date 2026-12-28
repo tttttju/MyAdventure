@@ -256,6 +256,7 @@
      rate,
      role,
      timeoutMs,
+     fromPhraseAudio: true,
      onResult: rec => {
       if(settled) return;
       segReceipts.push(rec);
@@ -296,10 +297,27 @@
    return Object.assign(promise, {playId});
   }
 
+  // Start timeout protection BEFORE fetch/decode so slow or stalled loads never hang indefinitely.
+  let stage = 'loading';
+  const startTime = Date.now();
+  const explicitTimeout = Number.isFinite(timeoutMs);
+  const initialGuardMs = explicitTimeout ? Math.max(1, timeoutMs) : 12000;
+  const triggerTimeout = () => {
+   const reason = stage === 'loading' ? 'webaudio_load_timeout' : 'webaudio_timeout';
+   settle({
+    playId, role, mode: 'webaudio', source: stage === 'loading' ? 'none' : 'webaudio', status: 'timeout',
+    reason, requiredCount: required.length, completedCount: 0,
+    segments: required.map(k => ({key: k, role, source: stage === 'loading' ? 'none' : 'webaudio', status: 'timeout', reason})),
+    missingKeys: [], plan
+   });
+  };
+  runTimer = setTimer(triggerTimeout, initialGuardMs);
+
   // Attempt seamless WebAudio stitching; fall back to sequential queue on any fetch/decode error.
   Promise.all(required.map(k => fetchDecoded(ac, k, fetchFn, gameAudio)))
    .then(decoded => {
     if(settled || cancelled) return;
+    stage = 'playing';
     const stitched = stitchBuffers(ac, decoded, {pauseMs: plan.pauseMs, crossfadeMs: plan.crossfadeMs});
     const src = ac.createBufferSource();
     src.buffer = stitched;
@@ -308,15 +326,12 @@
     activeSource = src;
     if(typeof document !== 'undefined' && document.body) document.body.classList.add('is-speaking');
     global.GameSFX?.setDucking?.(true);
-    const guardMs = Number.isFinite(timeoutMs) ? timeoutMs : Math.max(8000, Math.ceil((stitched.duration || 4) * 1000 / Math.max(0.5, rate)) + 3000);
-    runTimer = setTimer(() => {
-     settle({
-      playId, role, mode: 'webaudio', source: 'webaudio', status: 'timeout',
-      reason: 'webaudio_timeout', requiredCount: required.length, completedCount: 0,
-      segments: required.map(k => ({key: k, role, source: 'webaudio', status: 'timeout', reason: 'webaudio_timeout'})),
-      missingKeys: [], plan
-     });
-    }, guardMs);
+    if(runTimer){ clearTimer(runTimer); runTimer = null; }
+    const elapsed = Date.now() - startTime;
+    const playGuardMs = explicitTimeout
+     ? Math.max(1, timeoutMs - elapsed)
+     : Math.max(8000, Math.ceil((stitched.duration || 4) * 1000 / Math.max(0.5, rate)) + 3000);
+    runTimer = setTimer(triggerTimeout, playGuardMs);
     src.onended = () => {
      if(settled || cancelled) return;
      settle({
@@ -330,6 +345,7 @@
    })
    .catch(() => {
     if(settled || cancelled) return;
+    if(runTimer){ clearTimer(runTimer); runTimer = null; }
     runSequentialQueue('fallback');
    });
 

@@ -4655,9 +4655,21 @@ dialog:has(.journal-body) {
   border-color: #b88736;
   filter: none;
 }
+.warmup-card.is-playing {
+  border-color: #c98e2e;
+  background: linear-gradient(180deg, #fffdf4, #fcecc5);
+  box-shadow: 0 0 0 3px rgba(235, 187, 94, 0.35);
+}
 .warmup-card.is-heard {
   border-color: #4f9473;
   background: linear-gradient(180deg, #fffdf6, #eef7f0);
+}
+.warmup-check.is-playing {
+  background: #c98e2e;
+}
+.warmup-notice {
+  color: #8c5220 !important;
+  font-weight: 700;
 }
 .warmup-art {
   width: 28px;

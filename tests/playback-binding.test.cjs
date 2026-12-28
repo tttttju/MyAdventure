@@ -291,7 +291,78 @@ function makeFakeTimers(){
   assert.equal(GameState.trialPlaybackStatus(st, tBear).heardComplete, true);
   GameState.freezeTrialChoice(st, tBear, '2026-12-28T10:02:00.000Z');
   assert.equal(GameState.trialPlaybackStatus(st, tBear).heardComplete, true);
+
+  // A1.1: Subsequent failed replay AFTER valid frozen first choice NEVER poisons playbackFailed or heardComplete!
+  GameState.beginPromptPlay(st, tBear, 'play-4', 'prompt');
+  const failReplay = GameState.settlePromptPlay(st, tBear, {playId: 'play-4', role: 'prompt', status: 'error', source: 'mp3'});
+  assert.equal(failReplay.applied, true);
+  assert.equal(failReplay.postFreeze, true);
+  const pbAfterFailReplay = GameState.trialPlaybackStatus(st, tBear);
+  assert.equal(pbAfterFailReplay.heardComplete, true, 'frozen heardComplete stays true after replay failure');
+  assert.equal(pbAfterFailReplay.playbackFailed, false, 'frozen playbackFailed stays false after replay failure');
+  assert.equal(pbAfterFailReplay.status, 'completed', 'frozen audio status stays completed');
+  assert.equal(pbAfterFailReplay.playId, 'play-3', 'frozen playId preserves original prompt play');
+  assert.equal(st.trialPlayback[tBear].replayStatus, 'error', 'failed replay tracked independently');
  }
 
- console.log('PASS: A01 playback receipts, A02 multi-segment aggregation, and A03 trial-bound freezing');
+ // ==========================================================================
+ // A1.2: PhraseAudio load/decode phase respects timeoutMs and never hangs indefinitely
+ // ==========================================================================
+ {
+  const {MockAudio} = makeMockAudioCtor({});
+  const gameAudio = createAudio({
+   Audio: MockAudio,
+   speechSynthesis: null,
+   SpeechSynthesisUtterance: null,
+   voiceIndex: {defaultAccent: 'en-GB', availableAccents: ['en-GB'], pending: [], pendingTexts: {}}
+  });
+  const keys = new Set(['seg-a', 'seg-b']);
+  const results = [];
+  const t0 = Date.now();
+  const resTimeout = await PhraseAudio.playKeys(['seg-a', 'seg-b'], {
+   voiceKeys: keys,
+   gameAudio,
+   timeoutMs: 35,
+   fetchFn: () => new Promise(() => {}), // hangs forever during download!
+   audioContextFactory: () => ({createBuffer(){}, createBufferSource(){}, decodeAudioData(){ return new Promise(() => {}); }}),
+   role: 'prompt',
+   onResult: r => results.push(r)
+  });
+  const elapsed = Date.now() - t0;
+  assert.equal(results.length, 1, 'load timeout settles exactly once');
+  assert.equal(resTimeout.status, 'timeout');
+  assert.equal(resTimeout.reason, 'webaudio_load_timeout');
+  assert.ok(elapsed < 400, 'settled promptly without hanging (' + elapsed + 'ms)');
+ }
+
+ // ==========================================================================
+ // A1.3: Starting GameAudio.speakPhrase (e.g. warmup card) cancels active PhraseAudio
+ // ==========================================================================
+ {
+  const {MockAudio} = makeMockAudioCtor({
+   'assets/voice/en-GB/seg-hold.mp3': 'manual',
+   'assets/voice/en-GB/seg-b.mp3': 'complete'
+  });
+  const gameAudio = createAudio({
+   Audio: MockAudio,
+   speechSynthesis: null,
+   SpeechSynthesisUtterance: null,
+   voiceIndex: {defaultAccent: 'en-GB', availableAccents: ['en-GB'], pending: [], pendingTexts: {}}
+  });
+  const keys = new Set(['seg-hold', 'seg-b']);
+  const p = PhraseAudio.playKeys(['seg-hold', 'seg-b'], {
+   voiceKeys: keys,
+   gameAudio,
+   role: 'prompt'
+  });
+  // Simulates clicking a warmup card via GameAudio.speakPhrase while PhraseAudio is playing
+  const warmupReceipts = [];
+  gameAudio.speakPhrase('bread', {role: 'warmup', onResult: r => warmupReceipts.push(r)});
+  const phraseReceipt = await p;
+  assert.equal(phraseReceipt.status, 'cancelled', 'warmup speech cancels active multi-segment prompt');
+  assert.equal(warmupReceipts.length, 1);
+  assert.equal(warmupReceipts[0].status, 'no_engine');
+ }
+
+ console.log('PASS: A01 playback receipts, A02 multi-segment + load timeout, A03 trial freezing + A1.1-A1.3 guards');
 })().catch(err => { console.error(err); process.exitCode = 1; });

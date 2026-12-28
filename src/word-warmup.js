@@ -141,7 +141,7 @@
 
  function renderBar(container, options){
   if(!container) return null;
-  const {quest, questData, scaffoldOn = true, defaultCollapsed = false, sfx} = options || {};
+  const {quest, questData, scaffoldOn = true, defaultCollapsed = false, sfx, audio = global.GameAudio} = options || {};
   const cards = cardsForQuest(quest, questData);
   if(!cards.length) return null;
 
@@ -149,6 +149,8 @@
   if(!heardSetByQuest.has(qKey)) heardSetByQuest.set(qKey, new Set());
   if(!collapsedByQuest.has(qKey)) collapsedByQuest.set(qKey, Boolean(defaultCollapsed));
   const heard = heardSetByQuest.get(qKey);
+  let playingId = null;
+  let silentNotice = '';
 
   const bar = document.createElement('section');
   bar.className = 'warmup-bar';
@@ -164,7 +166,8 @@
    const title = document.createElement('span');
    title.className = 'warmup-title';
    title.innerHTML = '<strong>✦ Word Warm-up</strong>' +
-    (scaffoldOn ? '<small lang="zh-CN">本趟新词热身 · 点一下听发音（' + heard.size + '/' + cards.length + '）</small>' : '<small>(' + heard.size + '/' + cards.length + ')</small>');
+    (scaffoldOn ? '<small lang="zh-CN">本趟新词热身 · 点一下听发音（' + heard.size + '/' + cards.length + '）</small>' : '<small>(' + heard.size + '/' + cards.length + ')</small>') +
+    (silentNotice ? '<small class="warmup-notice" role="status" lang="zh-CN">' + silentNotice + '</small>' : '');
    const toggle = document.createElement('button');
    toggle.type = 'button';
    toggle.className = 'warmup-toggle';
@@ -182,26 +185,59 @@
    const row = document.createElement('div');
    row.className = 'warmup-cards';
    for(const card of cards){
+    const isPlaying = playingId === card.id;
+    const isHeard = heard.has(card.id);
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'warmup-card' + (heard.has(card.id) ? ' is-heard' : '');
+    btn.className = 'warmup-card' + (isPlaying ? ' is-playing' : '') + (isHeard ? ' is-heard' : '');
     btn.dataset.warmupId = card.id;
+    btn.dataset.warmupState = isPlaying ? 'playing' : isHeard ? 'heard' : 'idle';
     btn.setAttribute('aria-label', 'Hear ' + card.word);
     const visual = card.svg
      ? '<span class="warmup-svg" aria-hidden="true">' + card.svg + '</span>'
      : '<img class="warmup-art ' + (card.direct ? 'direct' : (card.tint || '')) + '" src="' + card.art + '" alt="">';
     const swatch = card.pigment ? '<span class="warmup-swatch" style="background:' + card.pigment + '" aria-hidden="true"></span>' : '';
-    const check = heard.has(card.id) ? '<span class="warmup-check" aria-hidden="true">✓</span>' : '';
+    const badge = isPlaying
+     ? '<span class="warmup-check is-playing" aria-hidden="true">♪</span>'
+     : isHeard
+      ? '<span class="warmup-check" aria-hidden="true">✓</span>'
+      : '';
     btn.innerHTML =
-     swatch + check + visual +
+     swatch + badge + visual +
      '<span class="warmup-copy"><strong>' + card.word + '</strong>' +
      (scaffoldOn && card.zh ? '<small lang="zh-CN">' + card.zh + '</small>' : '') +
      '</span>';
     btn.onclick = () => {
      sfx?.('tap');
-     heard.add(card.id);
-     global.GameAudio?.speakPhrase?.(card.speak || card.word, {rate: 0.88, role: 'warmup'});
+     playingId = card.id;
+     silentNotice = '';
      paint();
+     const speaker = audio || global.GameAudio;
+     if(!speaker?.speakPhrase){
+      playingId = null;
+      silentNotice = scaffoldOn ? '当前设备暂无语音，可看图文认读' : 'No speech engine available';
+      paint();
+      return;
+     }
+     let settledSync = false;
+     speaker.speakPhrase(card.speak || card.word, {
+      rate: 0.88,
+      role: 'warmup',
+      onResult: receipt => {
+       settledSync = true;
+       if(playingId === card.id) playingId = null;
+       if(receipt?.status === 'completed'){
+        heard.add(card.id);
+        silentNotice = '';
+       } else if(receipt?.status === 'no_engine'){
+        silentNotice = scaffoldOn ? '当前设备暂无语音，可看图文认读' : 'No speech engine available';
+       } else if(receipt?.status === 'error' || receipt?.status === 'timeout'){
+        silentNotice = scaffoldOn ? '刚才未能播音，可再点一次重试' : 'Playback failed — tap to retry';
+       }
+       paint();
+      }
+     });
+     if(settledSync) return;
     };
     row.append(btn);
    }

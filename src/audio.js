@@ -105,6 +105,7 @@
    const key = opts.key || 'tts';
 
    stop('superseded');
+   if(!opts.fromPhraseAudio) global.PhraseAudio?.stop?.('superseded');
 
    const emitImmediate = (status, reason) => {
     const receipt = {playId, key, role, source: 'none', status, started: false, reason};
@@ -172,6 +173,7 @@
    const role = opts.role || 'other';
    const rate = opts.rate || 1;
    stop('superseded');
+   if(!opts.fromPhraseAudio) global.PhraseAudio?.stop?.('superseded');
    lastKey = key;
 
    if(pending.has(key)){
@@ -182,6 +184,7 @@
       role,
       rate: rate && rate !== 1 ? rate : undefined,
       timeoutMs: opts.timeoutMs,
+      fromPhraseAudio: opts.fromPhraseAudio,
       onResult: opts.onResult,
       onDone: finished,
       onError: failed

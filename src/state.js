@@ -130,10 +130,12 @@
    state.trialPlayback[trialId] = {
     trialId,
     activePlayId: null,
+    lastPlayId: null,
     attempts: 0,
     completed: false,
     lastStatus: 'idle',
     lastSource: 'none',
+    replayStatus: null,
     frozen: null
    };
   }
@@ -144,8 +146,10 @@
   if(!state || !trialId || !playId || role !== 'prompt') return null;
   const rec = ensureTrialPlayback(state, trialId);
   rec.activePlayId = playId;
+  rec.lastPlayId = playId;
   rec.attempts += 1;
-  rec.lastStatus = 'playing';
+  if(rec.frozen) rec.replayStatus = 'playing';
+  else rec.lastStatus = 'playing';
   return rec;
  }
 
@@ -158,27 +162,31 @@
    return {applied: false, reason: 'stale_or_wrong_trial', record: rec || null};
   }
   rec.activePlayId = null;
+  if(rec.frozen){
+   // Post-freeze replays are tracked independently and NEVER alter frozen first-choice evidence.
+   rec.replayStatus = receipt.status || 'error';
+   return {applied: true, reason: null, record: rec, postFreeze: true};
+  }
   rec.lastStatus = receipt.status || 'error';
   rec.lastSource = receipt.source || 'none';
   if(receipt.status === 'completed'){
-   // Late callbacks after an early first choice can update replay state,
-   // but NEVER retroactively flip frozen.completed from false to true.
-   if(!rec.frozen || rec.frozen.completed){
-    rec.completed = true;
-   }
+   rec.completed = true;
   }
-  return {applied: true, reason: null, record: rec};
+  return {applied: true, reason: null, record: rec, postFreeze: false};
  }
 
  function freezeTrialChoice(state, trialId, nowIso){
   const rec = ensureTrialPlayback(state, trialId);
   if(!rec) return null;
   if(rec.frozen) return rec.frozen;
+  const completed = Boolean(rec.completed);
+  const failed = !completed && ['error', 'no_engine', 'timeout'].includes(rec.lastStatus);
   rec.frozen = {
-   completed: Boolean(rec.completed),
+   completed,
+   playbackFailed: failed,
    status: rec.lastStatus,
    source: rec.lastSource,
-   playId: rec.activePlayId,
+   playId: rec.lastPlayId || rec.activePlayId || null,
    frozenAt: nowIso || new Date().toISOString()
   };
   return rec.frozen;
@@ -186,19 +194,24 @@
 
  function trialPlaybackStatus(state, trialId){
   const rec = state?.trialPlayback?.[trialId];
-  if(!rec) return {heardComplete: false, status: 'idle', source: 'none', frozen: false};
+  if(!rec) return {heardComplete: false, playbackFailed: false, status: 'idle', source: 'none', playId: null, frozen: false};
   if(rec.frozen){
    return {
     heardComplete: Boolean(rec.frozen.completed),
+    playbackFailed: Boolean(rec.frozen.playbackFailed),
     status: rec.frozen.status,
     source: rec.frozen.source,
+    playId: rec.frozen.playId || null,
     frozen: true
    };
   }
+  const completed = Boolean(rec.completed);
   return {
-   heardComplete: Boolean(rec.completed),
+   heardComplete: completed,
+   playbackFailed: !completed && ['error', 'no_engine', 'timeout'].includes(rec.lastStatus),
    status: rec.lastStatus,
    source: rec.lastSource,
+   playId: rec.lastPlayId || rec.activePlayId || null,
    frozen: false
   };
  }
