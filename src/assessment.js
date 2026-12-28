@@ -23,6 +23,34 @@
 
  const SPEECH_LEVELS = ['independent', 'after_repeat', 'after_hint', 'after_model', 'imitation', 'unconfirmed'];
  const SPEECH_HELP_ORDER = ['independent', 'after_repeat', 'after_hint', 'after_model'];
+ const QUANTITY_WORDS = new Set(['one', 'two', 'three', 'four', 'five']);
+ const NUMBER_TO_WORD = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five'};
+
+ function isLegacyObservation(obs){
+  if(!obs) return false;
+  if(obs.legacyEvidence || obs.isLegacy) return true;
+  if(obs.recordVersion !== undefined && Number(obs.recordVersion) < EVIDENCE_VERSION) return true;
+  return false;
+ }
+
+ function isQualifiedEvidence(obs){
+  if(!obs || obs.skill !== 'listen') return false;
+  if(!ELIGIBLE_LISTEN_LEVELS.has(obs.level)) return false;
+  if(isLegacyObservation(obs) || obs.isPreview || obs.isReplay || obs.companion) return false;
+  return Number(obs.recordVersion) >= EVIDENCE_VERSION;
+ }
+
+ function splitByEvidenceVersion(observations){
+  const qualified = [], legacy = [], previewOrReplay = [], other = [];
+  for(const obs of observations || []){
+   if(!obs) continue;
+   if(obs.isPreview || obs.isReplay) previewOrReplay.push(obs);
+   else if(isLegacyObservation(obs) || (obs.skill === 'listen' && obs.recordVersion === undefined)) legacy.push(obs);
+   else if(isQualifiedEvidence(obs)) qualified.push(obs);
+   else other.push(obs);
+  }
+  return {qualified, legacy, previewOrReplay, other};
+ }
 
  function isInStarters(word, startersVocab){
   const key = String(word || '').toLowerCase();
@@ -38,34 +66,181 @@
   return [];
  }
 
- function extractWords(obs, startersVocab){
-  const list = [];
-  if(Array.isArray(obs?.searchWords) && obs.searchWords.length){
+ function analyzeWordEvidence(obs, startersVocab){
+  const raw = [];
+  let errorAttribution = 'none';
+  if(!obs) return {words: [], errorAttribution};
+
+  const pushWord = (w, part, correct, tested = true) => {
+   const word = String(w || '').toLowerCase().trim().replace(/_/g, ' ');
+   if(!word) return;
+   if(startersVocab && !isInStarters(word, startersVocab)) return;
+   raw.push({word, part, correct: Boolean(correct), tested: Boolean(tested), exposureOnly: !tested});
+  };
+
+  // 1. SceneSearch observations with placement contrasts (e.g. everyone holds a ball -> ball is exposureOnly!)
+  if(Array.isArray(obs.placements) && obs.placements.length && obs.target){
+   const t = obs.target;
+   const s = obs.selected || t;
+   const pl = obs.placements;
+   const exact = obs.exact !== undefined ? Boolean(obs.exact) : (s.spotId === t.spotId);
+   const distinctItems = new Set(pl.map(p => p.item).filter(Boolean));
+   const itemContrasted = distinctItems.size > 1;
+
+   if(t.action){
+    const hasActionContrast = pl.some(p => p.spotId !== t.spotId && p.resident === t.resident && p.action !== t.action);
+    const hasResidentContrast = pl.some(p => p.spotId !== t.spotId && p.action === t.action && p.resident !== t.resident);
+    if(t.item) pushWord(t.item, 'item', s.item === t.item, itemContrasted);
+    pushWord(t.action, 'action', s.action === t.action, hasActionContrast);
+    if(t.resident) pushWord(t.resident, 'resident', s.resident === t.resident, hasResidentContrast);
+    if(!exact){
+     if(s.resident === t.resident && s.action !== t.action) errorAttribution = 'action_only';
+     else if(s.action === t.action && s.resident !== t.resident) errorAttribution = 'resident_only';
+     else errorAttribution = 'unattributable';
+    }
+    return {words: raw, errorAttribution};
+   }
+
+   if(t.timeSlot){
+    const hasTimeContrast = pl.some(p => p.spotId !== t.spotId && p.place === t.place && p.timeSlot !== t.timeSlot);
+    const hasPlaceContrast = pl.some(p => p.spotId !== t.spotId && p.timeSlot === t.timeSlot && p.place !== t.place);
+    if(t.item) pushWord(t.item, 'item', s.item === t.item, itemContrasted);
+    if(t.place) pushWord(t.place, 'place', s.place === t.place, hasPlaceContrast);
+    pushWord(t.timeSlot, 'time', s.timeSlot === t.timeSlot, hasTimeContrast);
+    if(!exact){
+     if(s.place === t.place && s.timeSlot !== t.timeSlot) errorAttribution = 'time_only';
+     else if(s.timeSlot === t.timeSlot && s.place !== t.place) errorAttribution = 'place_only';
+     else errorAttribution = 'unattributable';
+    }
+    return {words: raw, errorAttribution};
+   }
+
+   if(t.guest){
+    const hasTraitContrast = pl.some(p => p.spotId !== t.spotId && p.guest === t.guest && p.trait !== t.trait);
+    const hasGuestContrast = pl.some(p => p.spotId !== t.spotId && p.trait === t.trait && p.guest !== t.guest);
+    if(t.item) pushWord(t.item, 'item', s.item === t.item, itemContrasted);
+    pushWord(t.guest, 'guest', s.guest === t.guest, hasGuestContrast);
+    for(const tw of (obs.searchWords || [])){
+     const norm = String(tw || '').toLowerCase().trim();
+     if(norm && norm !== String(t.item || '').toLowerCase() && norm !== String(t.guest || '').toLowerCase()){
+      pushWord(norm, 'trait', s.trait === t.trait, hasTraitContrast);
+     }
+    }
+    if(!exact){
+     if(s.guest === t.guest && s.trait !== t.trait) errorAttribution = 'trait_only';
+     else if(s.trait === t.trait && s.guest !== t.guest) errorAttribution = 'guest_only';
+     else errorAttribution = 'unattributable';
+    }
+    return {words: raw, errorAttribution};
+   }
+
+   // Cottage preposition search
+   const hasPrepContrast = pl.some(p => p.spotId !== t.spotId && p.item === t.item && (p.preposition !== t.preposition || p.landmark !== t.landmark));
+   const hasLandmarkContrast = pl.some(p => p.spotId !== t.spotId && p.landmark !== t.landmark);
+   if(t.item) pushWord(t.item, 'item', s.item === t.item, itemContrasted);
+   if(t.preposition) pushWord(t.preposition, 'preposition', s.preposition === t.preposition, hasPrepContrast);
+   if(t.landmark) pushWord(t.landmark, 'landmark', s.landmark === t.landmark, hasLandmarkContrast);
+   if(!exact){
+    if(s.item === t.item && s.preposition !== t.preposition) errorAttribution = 'preposition_only';
+    else if(s.preposition === t.preposition && s.item !== t.item) errorAttribution = 'item_only';
+    else errorAttribution = 'unattributable';
+   }
+   return {words: raw, errorAttribution};
+  }
+
+  // Fallback for legacy/synthetic searchWords without placements
+  if(Array.isArray(obs.searchWords) && obs.searchWords.length){
    for(const w of obs.searchWords){
-    const word = String(w || '').toLowerCase().trim();
-    if(isInStarters(word, startersVocab)){
-     list.push({word, part: 'search', correct: obs.level !== 'incorrect'});
-    }
+    pushWord(w, 'search', obs.level !== 'incorrect', true);
    }
-   return list;
+   if(obs.level === 'incorrect'){
+    errorAttribution = obs.errorType === 'both' ? 'unattributable' : (obs.errorType ? obs.errorType + '_only' : 'unattributable');
+   }
+   return {words: raw, errorAttribution};
   }
-  if(Array.isArray(obs?.basketItems) && obs.basketItems.length){
+
+  // 2. Multi-basket observations with item & quantity breakdown (missing 1 apple must not penalize banana!)
+  if(obs.mode === 'multi_basket' && Array.isArray(obs.order) && obs.order.length){
+   const missing = Array.isArray(obs.missing) ? obs.missing : [];
+   const extra = Array.isArray(obs.extra) ? obs.extra : [];
+   const missMap = new Map(missing.map(m => [m.item, m]));
+   const extraMap = new Map(extra.map(e => [e.item, e]));
+   const basketCounts = {};
+   for(const b of obs.basket || []) basketCounts[b] = (basketCounts[b] || 0) + 1;
+   const hasBasket = Array.isArray(obs.basket);
+
+   let anyRecognized = false;
+   let missingZeroCount = 0;
+   let wrongQtyCount = 0;
+   let extraUnknownCount = 0;
+
+   for(const entry of obs.order){
+    const item = String(entry.item || '').toLowerCase();
+    const need = Number(entry.count) || 0;
+    if(!item || !need) continue;
+    const m = missMap.get(item);
+    const e = extraMap.get(item);
+    const have = m ? Number(m.have || 0) : e ? Number(e.have || 0) : (hasBasket ? (basketCounts[item] || 0) : need);
+    const itemExact = have === need;
+    const itemRecognized = have > 0;
+    if(itemRecognized) anyRecognized = true;
+    if(have === 0) missingZeroCount++;
+    else if(have !== need) wrongQtyCount++;
+    pushWord(item, 'item', itemRecognized, true);
+    const numWord = NUMBER_TO_WORD[need];
+    if(numWord) pushWord(numWord, 'quantity', itemExact, true);
+   }
+   for(const e of extra){
+    if(!obs.order.some(o => o.item === e.item)) extraUnknownCount++;
+   }
+
+   const isWrong = obs.level === 'incorrect' || obs.exact === false || missing.length > 0 || extra.length > 0;
+   if(isWrong){
+    if(obs.wrongDestination) errorAttribution = 'destination_only';
+    else if(!anyRecognized || (missingZeroCount > 0 && wrongQtyCount > 0) || (missingZeroCount >= obs.order.length)) errorAttribution = 'unattributable';
+    else if(wrongQtyCount > 0 && missingZeroCount === 0 && extraUnknownCount === 0) errorAttribution = 'quantity_only';
+    else if(missingZeroCount > 0 && wrongQtyCount === 0) errorAttribution = 'item_only';
+    else if(extraUnknownCount > 0 && missingZeroCount === 0 && wrongQtyCount === 0) errorAttribution = 'item_only';
+    else errorAttribution = 'unattributable';
+   }
+   return {words: raw, errorAttribution};
+  }
+
+  if(Array.isArray(obs.basketItems) && obs.basketItems.length){
    for(const w of obs.basketItems){
-    const word = String(w || '').toLowerCase().trim();
-    if(isInStarters(word, startersVocab)){
-     list.push({word, part: 'item', correct: obs.level !== 'incorrect'});
-    }
+    pushWord(w, 'item', obs.level !== 'incorrect', true);
    }
-   return list;
+   if(obs.level === 'incorrect') errorAttribution = 'unattributable';
+   return {words: raw, errorAttribution};
   }
-  if(obs?.target && obs?.selected){
-   if(obs.target.color) list.push({word: String(obs.target.color).toLowerCase(), part: 'color', correct: obs.selected.color === obs.target.color});
-   if(obs.target.item) list.push({word: String(obs.target.item).toLowerCase(), part: 'item', correct: obs.selected.item === obs.target.item});
-   return list.filter(item => isInStarters(item.word, startersVocab));
+
+  // 3. Combo observations (attribute/quantity + item)
+  if(obs.target && obs.selected){
+   const cands = Array.isArray(obs.candidates) && obs.candidates.length ? obs.candidates : null;
+   const colorTested = cands ? cands.some(c => c.item === obs.target.item && c.color !== obs.target.color) : true;
+   const itemTested = cands ? cands.some(c => c.color === obs.target.color && c.item !== obs.target.item) : true;
+   const colorCorrect = obs.selected.color === obs.target.color;
+   const itemCorrect = obs.selected.item === obs.target.item;
+   const isQty = QUANTITY_WORDS.has(String(obs.target.color || '').toLowerCase());
+   if(obs.target.color) pushWord(obs.target.color, 'color', colorCorrect, colorTested);
+   if(obs.target.item) pushWord(obs.target.item, 'item', itemCorrect, itemTested);
+   if(!colorCorrect && !itemCorrect) errorAttribution = 'unattributable';
+   else if(!colorCorrect && itemCorrect) errorAttribution = isQty ? 'quantity_only' : 'attribute_only';
+   else if(colorCorrect && !itemCorrect) errorAttribution = 'item_only';
+   return {words: raw, errorAttribution};
   }
-  const w = String(obs?.word || '').toLowerCase().trim();
-  if(isInStarters(w, startersVocab)) return [{word: w, part: 'single', correct: obs.level !== 'incorrect'}];
-  return [];
+
+  // 4. Single-word observations
+  const w = String(obs.word || '').toLowerCase().trim();
+  if(w){
+   pushWord(w, 'single', obs.level !== 'incorrect', true);
+   if(obs.level === 'incorrect') errorAttribution = 'item_only';
+  }
+  return {words: raw, errorAttribution};
+ }
+
+ function extractWords(obs, startersVocab){
+  return analyzeWordEvidence(obs, startersVocab).words;
  }
 
  function classifyListeningTrial(trial = {}){
@@ -116,7 +291,7 @@
    exact
   });
   if(cls.level === 'excluded') return null;
-  return {
+  const obs = {
    recordVersion: EVIDENCE_VERSION,
    skill:'listen', level: cls.level, word: target.color + ' ' + target.item,
    questId:trial.questId, challengeId:trial.challengeId,
@@ -135,6 +310,8 @@
    ...(trial.audioPlayId ? {audioPlayId: trial.audioPlayId} : {}),
    time:trial.time || new Date().toISOString()
   };
+  obs.errorAttribution = analyzeWordEvidence(obs).errorAttribution;
+  return obs;
  }
 
  function evaluateBasketTrial(trial, priorCommitment){
@@ -145,19 +322,21 @@
   });
   if(cls.level === 'excluded') return null;
   const items = [...new Set((trial.order || []).map(o => String(o.item || '').toLowerCase()).filter(Boolean))];
-  return {
+  const obs = {
    recordVersion: EVIDENCE_VERSION,
    skill: 'listen',
    mode: 'multi_basket',
    level: cls.level,
    word: trial.orderText || items.join(' '),
    basketItems: items,
+   order: Array.isArray(trial.order) ? trial.order.map(o => ({...o})) : [],
    questId: trial.questId,
    challengeId: trial.challengeId,
    ...(trial.trialId ? {trialId: trial.trialId} : {}),
    item: items[0] || '',
    person: trial.person || '',
    exact: Boolean(trial.exact),
+   ...(trial.wrongDestination ? {wrongDestination: true} : {}),
    ...(Array.isArray(trial.missing) ? {missing: trial.missing.map(m => ({...m}))} : {}),
    ...(Array.isArray(trial.extra) ? {extra: trial.extra.map(e => ({...e}))} : {}),
    ...(Array.isArray(trial.basket) ? {basket: [...trial.basket]} : {}),
@@ -173,6 +352,8 @@
    ...(trial.audioPlayId ? {audioPlayId: trial.audioPlayId} : {}),
    time: trial.time || new Date().toISOString()
   };
+  obs.errorAttribution = analyzeWordEvidence(obs).errorAttribution;
+  return obs;
  }
 
  function evaluateSearchTrial(trial, priorCommitment){
@@ -183,7 +364,7 @@
    exact: Boolean(trial.exact)
   });
   if(cls.level === 'excluded') return null;
-  return {
+  const obs = {
    recordVersion: EVIDENCE_VERSION,
    skill: 'listen',
    mode: trial.mode || 'preposition_search',
@@ -199,6 +380,7 @@
    searchWords: Array.isArray(trial.searchWords) ? [...trial.searchWords] : [],
    target: trial.target ? {...trial.target} : null,
    selected: trial.selected ? {...trial.selected} : null,
+   ...(Array.isArray(trial.placements) ? {placements: trial.placements.map(p => ({...p}))} : {}),
    heard: true,
    repeat: trial.repeat === true,
    slowPlay: trial.slowPlay === true,
@@ -210,12 +392,20 @@
    ...(trial.audioPlayId ? {audioPlayId: trial.audioPlayId} : {}),
    time: trial.time || new Date().toISOString()
   };
+  obs.errorAttribution = analyzeWordEvidence(obs).errorAttribution;
+  return obs;
  }
 
- function dedupeKeyForRecord(rec, fallbackIdx){
+ function dedupeKeyForRecord(rec, fallbackIdx, withinList = false){
   if(rec?.trialId) return 'trial:' + rec.trialId;
-  if(rec?.questId && rec?.challengeId) return 'qc:' + rec.questId + ':' + rec.challengeId;
-  if(rec?.questId && rec?.person && (rec?.item || rec?.word)) return 'qpi:' + rec.questId + ':' + rec.person + ':' + (rec.item || rec.word);
+  if(rec?.questId && rec?.challengeId){
+   if(withinList) return 'qc:' + rec.questId + ':' + rec.challengeId + ':' + (rec.level || '') + ':' + (rec.selected?.id || '') + ':' + (rec.time || '');
+   return 'qc:' + rec.questId + ':' + rec.challengeId;
+  }
+  if(rec?.questId && rec?.person && (rec?.item || rec?.word)){
+   if(withinList) return 'qpi:' + rec.questId + ':' + rec.person + ':' + (rec.item || rec.word) + ':' + (rec.level || '') + ':' + (rec.time || '') + ':' + fallbackIdx;
+   return 'qpi:' + rec.questId + ':' + rec.person + ':' + (rec.item || rec.word);
+  }
   return 'idx:' + fallbackIdx;
  }
 
@@ -225,28 +415,33 @@
    ? Object.values(input.commitments)
    : [];
   const seen = new Map();
+  const seenBaseKeys = new Set();
   let idx = 0;
 
   for(const obs of list){
    if(!obs || (obs.skill && obs.skill !== 'listen')) continue;
-   const key = dedupeKeyForRecord(obs, idx++);
+   if(isLegacyObservation(obs) || obs.isPreview || obs.isReplay || obs.companion) continue;
+   const key = dedupeKeyForRecord(obs, idx++, true);
    if(seen.has(key)) continue;
+   const baseKey = dedupeKeyForRecord(obs, idx, false);
+   seenBaseKeys.add(baseKey);
    const level = obs.level || classifyListeningTrial(obs).level;
    const reason = obs.exclusionReason || (level === 'excluded' ? classifyListeningTrial(obs).reason : null);
    seen.set(key, {level, reason});
   }
 
   for(const trial of commitments){
-   if(!trial) continue;
-   const key = dedupeKeyForRecord(trial, idx++);
-   if(seen.has(key)) continue;
+   if(!trial || isLegacyObservation(trial) || trial.isPreview || trial.isReplay) continue;
+   const baseKey = dedupeKeyForRecord(trial, idx++, false);
+   if(seen.has(baseKey) || seenBaseKeys.has(baseKey)) continue;
    const exact = trial.exact !== undefined
     ? Boolean(trial.exact)
     : (trial.target && trial.selected)
      ? (trial.selected.color === trial.target.color && trial.selected.item === trial.target.item)
      : (trial.requested !== undefined ? trial.color === trial.requested : true);
    const cls = classifyListeningTrial({...trial, exact});
-   seen.set(key, {level: cls.level, reason: trial.exclusionReason || cls.reason});
+   seen.set(baseKey, {level: cls.level, reason: trial.exclusionReason || cls.reason});
+   seenBaseKeys.add(baseKey);
   }
 
   const counts = {
@@ -272,10 +467,18 @@
 
   const numerator = counts.independent;
   const denominator = counts.independent + counts.incorrect + counts.after_repeat + counts.after_slow + counts.after_hint + counts.text_assisted;
+  const rate = denominator > 0 ? numerator / denominator : null;
+  const ratePct = rate !== null ? Math.round(rate * 100) : null;
+  const headline = denominator === 0
+   ? ('暂无可判断的题' + (counts.excluded > 0 ? '（另有 ' + counts.excluded + ' 次异常或未播完，未计入分母）' : ''))
+   : ('有效独立首答：' + numerator + '/' + denominator + '（' + ratePct + '%）' +
+      (counts.excluded > 0 ? ' · ' + counts.excluded + ' 次异常已排除' : ''));
   return {
    numerator,
    denominator,
-   rate: denominator > 0 ? numerator / denominator : null,
+   rate,
+   ratePct,
+   headline,
    counts,
    practice: counts.paired_practice,
    excluded: counts.excluded,
@@ -284,9 +487,10 @@
   };
  }
 
- function createObservation({skill, word, level, person, item, questId, startersVocab, time}){
+ function createObservation({skill, word, level, person, item, questId, startersVocab, time, recordVersion}){
   const normalized = String(word || '').toLowerCase();
   return {
+   recordVersion: recordVersion !== undefined ? recordVersion : EVIDENCE_VERSION,
    skill,
    word: normalized,
    level,
@@ -305,15 +509,18 @@
   const comboIndependent = new Set();
 
   for(const obs of observations || []){
-   const extracted = extractWords(obs, startersVocab);
+   if(!obs || isLegacyObservation(obs) || obs.isPreview || obs.isReplay) continue;
+   if(obs.skill === 'listen' && (obs.level === 'excluded' || obs.level === 'paired_practice')) continue;
+   const {words: extracted} = analyzeWordEvidence(obs, startersVocab);
    if(!extracted.length) continue;
    const ctxKey = (obs.questId || '') + ':' + (obs.item || obs.target?.item || '') + ':' + (obs.person || '');
    if(obs.target && obs.selected && obs.skill === 'listen' && obs.level === 'independent'){
     comboIndependent.add(String(obs.word || '').toLowerCase());
    }
-   for(const {word: w} of extracted){
+   for(const entry of extracted){
+    const w = entry.word;
     seenWords.add(w);
-    if(obs.skill === 'listen' && obs.level === 'independent'){
+    if(obs.skill === 'listen' && obs.level === 'independent' && entry.tested !== false && !entry.exposureOnly){
      listenContexts[w] ??= new Set();
      listenContexts[w].add(ctxKey);
     }
@@ -347,59 +554,97 @@
   };
  }
 
- function diagnoseErrors(observations){
+ function diagnoseErrors(observations, commitments = null){
+  const evidence = summarizeListeningEvidence(commitments ? {observations, commitments} : (observations || []));
   const colorMistakes = {};
   const itemMistakes = {};
+  const quantityMistakes = {};
   const weakWords = {};
-  let totalListen = 0, independentListen = 0, comboTrials = 0, colorErrorCount = 0, itemErrorCount = 0;
+  const seenKeys = new Set();
+  let comboTrials = 0, colorErrorCount = 0, itemErrorCount = 0, quantityErrorCount = 0, unattributableCount = 0;
+  let idx = 0;
+
   for(const obs of observations || []){
-   if(obs.skill !== 'listen' || obs.level === 'excluded' || obs.level === 'paired_practice') continue;
-   totalListen++;
-   if(obs.level === 'independent') independentListen++;
-   if(obs.target && obs.selected){
-    comboTrials++;
-    const wrongColor = obs.selected.color !== obs.target.color;
-    const wrongItem = obs.selected.item !== obs.target.item;
-    if(wrongColor){
+   if(!obs || obs.skill !== 'listen' || !ELIGIBLE_LISTEN_LEVELS.has(obs.level)) continue;
+   if(isLegacyObservation(obs) || obs.isPreview || obs.isReplay || obs.companion) continue;
+   const key = dedupeKeyForRecord(obs, idx++, true);
+   if(seenKeys.has(key)) continue;
+   seenKeys.add(key);
+
+   const {words, errorAttribution} = analyzeWordEvidence(obs);
+   if(obs.target && obs.selected && obs.target.color) comboTrials++;
+
+   if(obs.level === 'incorrect'){
+    if(errorAttribution === 'unattributable'){
+     unattributableCount++;
+     continue;
+    }
+    if(errorAttribution === 'quantity_only'){
+     quantityErrorCount++;
      colorErrorCount++;
-     colorMistakes[obs.target.color] = (colorMistakes[obs.target.color] || 0) + 1;
-     weakWords[obs.target.color] = (weakWords[obs.target.color] || 0) + 2;
-    }
-    if(wrongItem){
+     for(const w of words){
+      if((w.part === 'quantity' || (w.part === 'color' && QUANTITY_WORDS.has(w.word))) && !w.correct){
+       quantityMistakes[w.word] = (quantityMistakes[w.word] || 0) + 1;
+       colorMistakes[w.word] = (colorMistakes[w.word] || 0) + 1;
+       weakWords[w.word] = (weakWords[w.word] || 0) + 2;
+      }
+     }
+    } else if(errorAttribution === 'item_only'){
      itemErrorCount++;
-     itemMistakes[obs.target.item] = (itemMistakes[obs.target.item] || 0) + 1;
-     weakWords[obs.target.item] = (weakWords[obs.target.item] || 0) + 2;
+     for(const w of words){
+      if((w.part === 'item' || w.part === 'single') && !w.correct && w.tested){
+       itemMistakes[w.word] = (itemMistakes[w.word] || 0) + 1;
+       weakWords[w.word] = (weakWords[w.word] || 0) + 2;
+      }
+     }
+    } else if(errorAttribution === 'attribute_only'){
+     colorErrorCount++;
+     for(const w of words){
+      if(w.part === 'color' && !w.correct && w.tested){
+       colorMistakes[w.word] = (colorMistakes[w.word] || 0) + 1;
+       weakWords[w.word] = (weakWords[w.word] || 0) + 2;
+      }
+     }
+    } else {
+     // Specific single-dimension search error (preposition_only, action_only, time_only, trait_only, etc.)
+     for(const w of words){
+      if(!w.correct && w.tested) weakWords[w.word] = (weakWords[w.word] || 0) + 2;
+     }
     }
-    if(obs.level === 'independent'){
-     if(obs.target.color && weakWords[obs.target.color]) weakWords[obs.target.color] = Math.max(0, weakWords[obs.target.color] - 1);
-     if(obs.target.item && weakWords[obs.target.item]) weakWords[obs.target.item] = Math.max(0, weakWords[obs.target.item] - 1);
-    } else if(obs.level === 'after_hint' || obs.level === 'text_assisted'){
-     weakWords[obs.target.color] = (weakWords[obs.target.color] || 0) + 1;
-     weakWords[obs.target.item] = (weakWords[obs.target.item] || 0) + 1;
+   } else if(obs.level === 'independent'){
+    for(const w of words){
+     if(w.tested && weakWords[w.word]) weakWords[w.word] = Math.max(0, weakWords[w.word] - 1);
     }
-   } else if(obs.word){
-    const w = String(obs.word).toLowerCase();
-    if(obs.level === 'incorrect') weakWords[w] = (weakWords[w] || 0) + 2;
-    else if(obs.level === 'after_hint' || obs.level === 'text_assisted') weakWords[w] = (weakWords[w] || 0) + 1;
-    else if(obs.level === 'independent' && weakWords[w]) weakWords[w] = Math.max(0, weakWords[w] - 1);
+   } else if(obs.level === 'after_hint' || obs.level === 'text_assisted'){
+    for(const w of words){
+     if(w.tested) weakWords[w.word] = (weakWords[w.word] || 0) + 1;
+    }
    }
   }
+
+  const totalListen = evidence.denominator;
+  const independentListen = evidence.numerator;
   const hints = [];
   if(!totalListen){
-   hints.push('尚未形成完整听力观察，可先带孩子听完一封信并完成首趟装货出航。');
+   hints.push('暂无可判断的题' + (evidence.excluded ? '（另有 ' + evidence.excluded + ' 次异常或未播完已排除）。' : '，可先带孩子听完一封信并完成首趟装货出航。'));
   } else {
-   const rate = Math.round((independentListen / totalListen) * 100);
-   hints.push('听力独立正确率 ' + rate + '%（' + independentListen + '/' + totalListen + '）。');
-   if(comboTrials > 0){
+   hints.push('有效独立首答 ' + independentListen + '/' + totalListen + '（' + evidence.ratePct + '%）' +
+    (evidence.excluded ? '，' + evidence.excluded + ' 次异常已排除' : '') + '。');
+   if(unattributableCount > 0){
+    hints.push('有 ' + unattributableCount + ' 次同时选错多个条件，建议先安排单变量对比题确认具体薄弱点。');
+   } else if(comboTrials > 0){
     if(colorErrorCount === 0 && itemErrorCount === 0) hints.push('双信息组合（特征 + 物品）表现稳健！');
     else if(itemErrorCount > colorErrorCount) hints.push('特征辨识较稳，物品词（' + Object.keys(itemMistakes).join('、') + '）偶有混淆，每日邮袋将优先安排同特征不同物对比。');
-    else if(colorErrorCount > itemErrorCount) hints.push('物品辨识较稳，特征词（' + Object.keys(colorMistakes).join('、') + '）可结合同物不同特征多巩固。');
+    else if(colorErrorCount > itemErrorCount) hints.push('物品辨识较稳，特征/数量词（' + Object.keys(colorMistakes).join('、') + '）可结合同物不同特征多巩固。');
     else hints.push('特征与物品同时辨认时偶有顾此失彼，可善用「🐢 慢速重听」帮孩子拆解两个信息点。');
    }
   }
   return {
-   totalListen, independentListen, comboTrials, colorErrorCount, itemErrorCount,
-   colorMistakes, itemMistakes,
+   totalListen, independentListen,
+   excludedCount: evidence.excluded,
+   comboTrials, colorErrorCount, itemErrorCount, quantityErrorCount, unattributableCount,
+   needsSingleVariableCheck: unattributableCount > 0,
+   colorMistakes, itemMistakes, quantityMistakes,
    weakWords: Object.entries(weakWords).filter(([, score]) => score > 0).sort((a, b) => b[1] - a[1]).map(([w]) => w),
    summaryText: hints.join(' ')
   };
@@ -414,10 +659,12 @@
    for(const t of wordThemes(w, startersVocab)) totalByTheme[t] = (totalByTheme[t] || 0) + 1;
   }
   for(const obs of observations || []){
-   for(const {word: w} of extractWords(obs, startersVocab)){
-    for(const t of wordThemes(w, startersVocab)){
-     seenByTheme[t]?.add(w);
-     if(obs.level === 'independent') independentByTheme[t]?.add(w);
+   if(!obs || isLegacyObservation(obs) || obs.isPreview || obs.isReplay) continue;
+   if(obs.skill === 'listen' && (obs.level === 'excluded' || obs.level === 'paired_practice')) continue;
+   for(const entry of extractWords(obs, startersVocab)){
+    for(const t of wordThemes(entry.word, startersVocab)){
+     seenByTheme[t]?.add(entry.word);
+     if(obs.level === 'independent' && entry.tested !== false && !entry.exposureOnly) independentByTheme[t]?.add(entry.word);
     }
    }
   }
@@ -431,8 +678,14 @@
 
  function recentListening(observations){
   const days = new Map();
-  for(const o of observations){
-   if(o.skill !== 'listen' || !o.time || !ELIGIBLE_LISTEN_LEVELS.has(o.level)) continue;
+  const seen = new Set();
+  let idx = 0;
+  for(const o of observations || []){
+   if(!o || o.skill !== 'listen' || !o.time || !ELIGIBLE_LISTEN_LEVELS.has(o.level)) continue;
+   if(isLegacyObservation(o) || o.isPreview || o.isReplay || o.companion) continue;
+   const key = dedupeKeyForRecord(o, idx++, true);
+   if(seen.has(key)) continue;
+   seen.add(key);
    const time = new Date(o.time);
    if(!Number.isFinite(time.getTime())) continue;
    const date = time.toLocaleDateString('sv-SE');
@@ -444,6 +697,50 @@
   return [...days.values()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,7);
  }
 
+ function buildReportSummary(state, questData, startersVocab){
+  const observations = Array.isArray(state?.observations) ? state.observations : [];
+  const commitments = state?.commitments && typeof state.commitments === 'object' ? state.commitments : {};
+  const evidence = summarizeListeningEvidence({observations, commitments});
+  const progress = summarizeStartersProgress(observations, questData, startersVocab);
+  const diag = diagnoseErrors(observations, commitments);
+  const recent = recentListening(observations);
+  const themeRows = summarizeByTheme(observations, startersVocab);
+  const versionSplit = splitByEvidenceVersion(observations);
+  const legacyCount = (state?.legacyObservations?.length || 0) + versionSplit.legacy.length;
+  return {
+   evidenceVersion: EVIDENCE_VERSION,
+   evidence,
+   progress,
+   diag,
+   recent,
+   themeRows,
+   legacyCount,
+   qualifiedCount: versionSplit.qualified.length
+  };
+ }
+
+ function buildExportReport(state, questData, startersVocab, dateKey = ''){
+  const summary = buildReportSummary(state, questData, startersVocab);
+  return {
+   ...state,
+   reportMeta: {
+    exportedAt: new Date().toISOString(),
+    date: dateKey || new Date().toISOString().slice(0, 10),
+    evidenceVersion: EVIDENCE_VERSION,
+    numerator: summary.evidence.numerator,
+    denominator: summary.evidence.denominator,
+    ratePct: summary.evidence.ratePct,
+    excluded: summary.evidence.excluded,
+    excludedByReason: summary.evidence.excludedByReason,
+    headline: summary.evidence.headline,
+    legacyCount: summary.legacyCount,
+    masteredListen: summary.progress.masteredListen,
+    singleListen: summary.progress.singleListen,
+    weakWords: summary.diag.weakWords
+   }
+  };
+ }
+
  const api = {
   EVIDENCE_VERSION,
   recentListening,
@@ -451,8 +748,12 @@
   ELIGIBLE_LISTEN_LEVELS,
   SPEECH_LEVELS,
   SPEECH_HELP_ORDER,
+  isLegacyObservation,
+  isQualifiedEvidence,
+  splitByEvidenceVersion,
   isInStarters,
   wordThemes,
+  analyzeWordEvidence,
   extractWords,
   classifyListeningTrial,
   evaluateListeningTrial,
@@ -460,6 +761,8 @@
   evaluateBasketTrial,
   evaluateSearchTrial,
   summarizeListeningEvidence,
+  buildReportSummary,
+  buildExportReport,
   createObservation,
   summarizeStartersProgress,
   diagnoseErrors,

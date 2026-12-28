@@ -26,14 +26,19 @@ delete legacyBasic.learningTier;
 const migratedBasic = stateMod.migrateSaved(legacyBasic, quests);
 assert.equal(migratedBasic.learningTier, 'challenge');
 
-// 2. Smart tier upgrade recommendation fires only after >=6 independent observations at >=80% accuracy.
+// 2. Smart tier upgrade recommendation fires only after >=6 qualified v2 observations at >=80% accuracy (never from legacy records!).
 const lowObs = {...freshZero, observations: [
- {skill: 'listen', level: 'independent'}, {skill: 'listen', level: 'independent'}
+ {recordVersion: 2, skill: 'listen', level: 'independent'}, {recordVersion: 2, skill: 'listen', level: 'independent'}
 ]};
 assert.equal(stateMod.recommendTier(lowObs), null);
 
+const legacyOnly = {...freshZero, observations: Array.from({length: 10}, (_, i) => ({
+ skill: 'listen', level: 'independent', word: 'red', questId: 'voyage-1-lamps', challengeId: 'old-' + i
+}))};
+assert.equal(stateMod.recommendTier(legacyOnly), null, 'Legacy observations without recordVersion>=2 must NOT trigger tier upgrade');
+
 const readyObs = {...freshZero, observations: Array.from({length: 8}, (_, i) => ({
- skill: 'listen', level: i < 7 ? 'independent' : 'incorrect'
+ recordVersion: 2, skill: 'listen', level: i < 7 ? 'independent' : 'incorrect', trialId: 'v2-trial-' + i
 }))};
 const rec = stateMod.recommendTier(readyObs);
 assert.ok(rec && rec.targetTier === 'standard' && rec.rate >= 80, 'Recommends upgrading to standard tier at >=80% accuracy');

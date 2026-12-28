@@ -379,6 +379,7 @@
    audioSource: trial.audioSource || 'none',
    audioPlayId: trial.audioPlayId || null,
    hasContrasts,
+   ...(Array.isArray(trial.placements) ? {placements: trial.placements.map(p => ({...p}))} : {}),
    repeat: Boolean(trial.repeat),
    slowPlay: Boolean(trial.slowPlay),
    clueRevealed: Boolean(trial.clueRevealed),
@@ -487,6 +488,7 @@
   const trial = {
    target: frozenSession.target,
    selected,
+   placements: frozenSession.placements,
    heard: Boolean(fa?.heard),
    playbackFailed: Boolean(fa?.playbackFailed),
    audioStatus: fa?.status || 'idle',

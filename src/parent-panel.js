@@ -30,9 +30,21 @@
   ctx.show('家长试玩记录', '游戏行为记录操作经过，学习观察只在有完整选择证据时解释。');
   const body = ctx.dialogBody;
 
-  if(state.legacyObservations?.length){
+  const report = assessment.buildReportSummary
+   ? assessment.buildReportSummary(state, questData, startersVocab)
+   : {
+    evidence: assessment.summarizeListeningEvidence ? assessment.summarizeListeningEvidence({observations: state.observations, commitments: state.commitments}) : {numerator: 0, denominator: 0, excluded: 0, headline: '暂无可判断的题', counts: {}},
+    progress: assessment.summarizeStartersProgress(state.observations, questData, startersVocab),
+    diag: assessment.diagnoseErrors ? assessment.diagnoseErrors(state.observations, state.commitments) : null,
+    recent: assessment.recentListening(state.observations),
+    themeRows: assessment.summarizeByTheme ? assessment.summarizeByTheme(state.observations, startersVocab) : [],
+    legacyCount: state.legacyObservations?.length || 0
+   };
+
+  if(report.legacyCount > 0){
    const archive = document.createElement('p');
-   archive.textContent = '保留了 ' + state.legacyObservations.length + ' 条旧版记录，仅供回顾，已排除在复习选词之外。';
+   archive.className = 'parent-legacy-notice';
+   archive.textContent = '保留了 ' + report.legacyCount + ' 条旧版记录，仅供回顾，已排除在当前统计与升档之外。';
    body.append(archive);
   }
 
@@ -73,9 +85,24 @@
    }
   }
 
-  const progress = assessment.summarizeStartersProgress(state.observations, questData, startersVocab);
-  const diag = assessment.diagnoseErrors ? assessment.diagnoseErrors(state.observations) : null;
-  const themeRows = assessment.summarizeByTheme ? assessment.summarizeByTheme(state.observations, startersVocab) : [];
+  const {evidence, progress, diag, themeRows, recent} = report;
+
+  const evBox = document.createElement('div');
+  evBox.className = 'parent-evidence-summary';
+  const evParts = [evidence.headline];
+  if(evidence.denominator > 0){
+   const c = evidence.counts || {};
+   const detail = [];
+   const replayed = (c.after_repeat || 0) + (c.after_slow || 0);
+   const assisted = (c.after_hint || 0) + (c.text_assisted || 0);
+   if(replayed) detail.push('重听/慢听后会做 ' + replayed + ' 次');
+   if(assisted) detail.push('提示/看文字后答对 ' + assisted + ' 次');
+   if(c.incorrect) detail.push('首错 ' + c.incorrect + ' 次');
+   if(evidence.practice) detail.push('配套练习 ' + evidence.practice + ' 次（不计入分母）');
+   if(detail.length) evParts.push('明细：' + detail.join('，') + '。');
+  }
+  evBox.textContent = evParts.join(' ');
+  body.append(evBox);
 
   const progHeading = document.createElement('p');
   progHeading.textContent = 'Starters 词表进度：本轮涉及 ' + progress.seenCount + ' / ' + progress.plannedCount + ' 词（总词表 ' + progress.totalStarters + ' 词）';
@@ -131,8 +158,8 @@
   }
 
   const list = document.createElement('ul');
-  const comboObservations = (state.observations || []).filter(r => r.challengeId && r.target && r.selected);
-  const comboTrials = Object.entries(state.commitments || {}).filter(([, trial]) => trial?.target && trial?.selected);
+  const comboObservations = (state.observations || []).filter(r => r.challengeId && r.target?.color && r.selected?.color);
+  const comboTrials = Object.entries(state.commitments || {}).filter(([, trial]) => trial?.target?.color && trial?.selected?.color && Array.isArray(trial.candidates));
   for(const [key, trial] of comboTrials){
    const observed = comboObservations.find(r => r.questId === trial.questId && r.challengeId === trial.challengeId);
    const li = document.createElement('li');
@@ -144,7 +171,7 @@
    const mismatch = trial.selected.color !== trial.target.color && trial.selected.item !== trial.target.item
     ? feature + '和物品都不匹配'
     : trial.selected.color !== trial.target.color ? feature + '不匹配' : trial.selected.item !== trial.target.item ? '物品不匹配' : feature + '与物品匹配';
-   const help = [trial.operationHelp && '操作帮助', trial.answerShown && '答案帮助', trial.repeat && '主动重听'].filter(Boolean);
+   const help = [trial.operationHelp && '操作帮助', trial.answerShown && '答案帮助', trial.slowPlay && '慢速重听', trial.repeat && '主动重听'].filter(Boolean);
    li.textContent = (trial.person ? ctx.residentZh(trial.person) + '首次装货' : '找包首次交还') + ' · 留言目标 ' + name(trial.target) + ' · 候选 ' + choices +
     ' · ' + (trial.heard ? '留言已听完' : '留言未听完') + (trial.playbackFailed ? '，播放失败' : '') +
     ' · 首次选择 ' + selected + '，' + mismatch +
@@ -153,10 +180,21 @@
    li.dataset.commitment = key;
    list.append(li);
   }
-  for(const r of state.observations.slice(-8)){
-   if(r.challengeId && r.target && r.selected) continue;
+  const otherCommitments = Object.entries(state.commitments || {}).filter(([, trial]) => trial && !(trial.target?.color && trial.selected?.color && Array.isArray(trial.candidates)));
+  for(const [key, trial] of otherCommitments.slice(-6)){
+   if(!trial.excluded && !trial.mode) continue;
    const li = document.createElement('li');
-   li.textContent = ctx.residentZh(r.person) + ' · ' + r.word + ' · ' + (r.skill === 'listen' ? '听辨' : '口语') + ' · ' + assessment.LEVEL_LABELS[r.level];
+   li.dataset.commitment = key;
+   const label = trial.mode === 'sealed_route' ? '密封信选路' : trial.mode === 'multi_basket' ? '多件午餐篮' : '场景寻物';
+   li.textContent = label + '（' + (trial.challengeId || trial.person || key) + '） · ' +
+    (trial.heard ? '已听完' : '未播完/未播音') +
+    (trial.excluded ? ' · 不计入测验（' + (trial.exclusionReason || 'excluded') + '）' : ' · ' + (trial.exact ? '首次匹配' : '首次未匹配'));
+   list.append(li);
+  }
+  for(const r of state.observations.slice(-8)){
+   if(r.challengeId && r.target?.color && r.selected?.color) continue;
+   const li = document.createElement('li');
+   li.textContent = ctx.residentZh(r.person) + ' · ' + r.word + ' · ' + (r.skill === 'listen' ? '听辨' : '口语') + ' · ' + (assessment.LEVEL_LABELS[r.level] || r.level);
    list.append(li);
   }
   body.append(list);
@@ -297,8 +335,9 @@
    const deliveries = (state.memories || []).filter(e => e.type === 'delivery').length;
    c.fillText('累计送达：' + deliveries + ' 份邮包   ｜   Starters 接触词：' + progress.seenCount + ' / ' + progress.totalStarters, 32, 132);
    c.font = '17px sans-serif'; c.fillStyle = '#4a5445';
-   c.fillText((diag?.summaryText || '').slice(0, 42), 32, 174);
-   if((diag?.summaryText || '').length > 42) c.fillText(diag.summaryText.slice(42, 86), 32, 202);
+   const pngSummary = evidence.headline;
+   c.fillText(pngSummary.slice(0, 42), 32, 174);
+   if(pngSummary.length > 42) c.fillText(pngSummary.slice(42, 86), 32, 202);
    c.fillStyle = '#283f34'; c.font = 'bold 17px sans-serif';
    c.fillText('独立听懂：' + ([...progress.masteredListen, ...progress.singleListen].join('、') || '持续积累中'), 32, 256);
    c.fillText('独立说出：' + (progress.speakIndependent.join('、') || '可开启船长语音或陪伴速记'), 32, 294);
@@ -311,7 +350,6 @@
    a.click();
   }));
 
-  const recent = assessment.recentListening(state.observations);
   if(recent.length){
    const trend = document.createElement('p');
    trend.textContent = '最近学习日 · 独立听辨 / 有效首答（不含配套练习）';
@@ -354,7 +392,10 @@
   }
 
   body.append(ctx.action('导出本轮 JSON', () => {
-   const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], {type:'application/json'}));
+   const payload = assessment.buildExportReport
+    ? assessment.buildExportReport(state, questData, startersVocab, ctx.dateKey())
+    : state;
+   const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'}));
    const a = document.createElement('a');
    a.href = url;
    a.download = '月光邮局-' + ctx.dateKey() + '.json';

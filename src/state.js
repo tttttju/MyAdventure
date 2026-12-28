@@ -98,7 +98,24 @@
 
  function recommendTier(state){
   if(!state || tierOr(state.learningTier) !== 'starter') return null;
-  const listenObs = (state.observations || []).filter(o => o.skill === 'listen' && !o.companion);
+  if(state.isPreview) return null;
+  const assess = typeof require === 'function' ? (() => { try { return require('./assessment.js'); } catch { return global.Assessment; } })() : global.Assessment;
+  const raw = Array.isArray(state.observations) ? state.observations : [];
+  const seen = new Set();
+  const listenObs = [];
+  for(const o of raw){
+   if(!o || o.skill !== 'listen' || o.companion) continue;
+   const qualified = assess?.isQualifiedEvidence
+    ? assess.isQualifiedEvidence(o)
+    : (Number(o.recordVersion) >= 2 && !o.legacyEvidence && !o.isLegacy && !o.isPreview && !o.isReplay && o.level !== 'paired_practice' && o.level !== 'excluded');
+   if(!qualified) continue;
+   const key = o.trialId || (o.questId && o.challengeId ? o.questId + ':' + o.challengeId : null);
+   if(key){
+    if(seen.has(key)) continue;
+    seen.add(key);
+   }
+   listenObs.push(o);
+  }
   if(listenObs.length < 6) return null;
   const recent = listenObs.slice(-10);
   const independent = recent.filter(o => o.level === 'independent').length;
@@ -108,7 +125,9 @@
     targetTier: 'standard',
     rate: Math.round(rate * 100),
     sampleSize: recent.length,
-    reason: '最近 ' + recent.length + ' 次听辨独立正确率达 ' + Math.round(rate * 100) + '%，建议升级到「标准掌握」开启防抄词真听辨！'
+    numerator: independent,
+    denominator: recent.length,
+    reason: '最近 ' + recent.length + ' 次合格听辨中独立答对 ' + independent + ' 次（' + Math.round(rate * 100) + '%），建议升级到「标准掌握」开启防抄词真听辨！'
    };
   }
   return null;
@@ -575,7 +594,15 @@
   const firstChoice = saved.firstChoice && typeof saved.firstChoice === 'object' ? saved.firstChoice : {};
   const slowHelp = saved.slowHelp && typeof saved.slowHelp === 'object' ? saved.slowHelp : {};
   const searchProgress = saved.searchProgress && typeof saved.searchProgress === 'object' ? saved.searchProgress : {};
-  if(saved.version === 3) return {...base, ...saved, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, firstChoice, slowHelp, searchProgress, questId:quest.id, item:quest.item};
+  const tagLegacyObs = row => {
+   if(!row || row.skill !== 'listen') return row;
+   if(Number(row.recordVersion) >= 2) return row;
+   return {...row, legacyEvidence: true};
+  };
+  if(saved.version === 3){
+   const observations = (saved.observations || []).map(tagLegacyObs);
+   return {...base, ...saved, observations, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, firstChoice, slowHelp, searchProgress, questId:quest.id, item:quest.item};
+  }
   const firstQuest = startQuest(questData);
   const mappedRequests = {};
   for(const [k, v] of Object.entries(saved.requests)) mappedRequests[migrateResident(k)] = v;
@@ -622,7 +649,7 @@
    legacyObservations: saved.version === 1 ? saved.observations : (saved.legacyObservations || []),
    observations: saved.version === 1
     ? []
-    : saved.observations.map(mapRecord),
+    : saved.observations.map(row => tagLegacyObs(mapRecord(row))),
    commitments: saved.version === 1 ? {} : commitments
   };
   if(migrated.phase === 'under') migrated.phase = 'bridge';

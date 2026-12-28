@@ -4683,6 +4683,24 @@ dialog:has(.journal-body) {
   color: #8c5220 !important;
   font-weight: 700;
 }
+.parent-evidence-summary {
+  padding: 10px 12px;
+  margin: 8px 0 12px;
+  border-radius: 12px;
+  background: #f5efe0;
+  border: 1px solid #d9c59d;
+  color: #1f3c34;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.parent-legacy-notice {
+  font-size: 13px;
+  color: #6b5739;
+  background: #fbf7ec;
+  border-left: 3px solid #c5a66c;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
 .warmup-art {
   width: 28px;
   height: 28px;

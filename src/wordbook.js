@@ -75,7 +75,10 @@
 
  function buildCatalog(state, questData, startersVocab, assessment, voiceKeys){
   const keySet = voiceKeys ? new Set(voiceKeys) : null;
-  const progress = assessment.summarizeStartersProgress(state?.observations || [], questData, startersVocab);
+  const report = assessment.buildReportSummary
+   ? assessment.buildReportSummary(state, questData, startersVocab)
+   : {progress: assessment.summarizeStartersProgress(state?.observations || [], questData, startersVocab)};
+  const progress = report.progress;
   const mastered = new Set(progress.masteredListen || []);
   const single = new Set(progress.singleListen || []);
   const spoken = new Set(progress.speakIndependent || []);
