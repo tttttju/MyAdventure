@@ -184,6 +184,21 @@
   s.cleanup();
  }
 
+ const PREFERRED_MIME_TYPES = [
+  'audio/mp4;codecs=mp4a.40.2',
+  'audio/mp4',
+  'audio/webm;codecs=opus',
+  'audio/webm'
+ ];
+
+ function pickRecorderMimeType(MR = global.MediaRecorder){
+  if(!MR || typeof MR.isTypeSupported !== 'function') return '';
+  for(const type of PREFERRED_MIME_TYPES){
+   try { if(MR.isTypeSupported(type)) return type; } catch {}
+  }
+  return '';
+ }
+
  function canRecord(){
   return typeof navigator !== 'undefined' &&
    Boolean(navigator.mediaDevices?.getUserMedia) &&
@@ -391,6 +406,7 @@
     if(AC && !reduced){
      try {
       audioCtx = new AC();
+      if(audioCtx.state === 'suspended') audioCtx.resume?.().catch(() => {});
       const source = audioCtx.createMediaStreamSource(stream);
       const analyser = audioCtx.createAnalyser();
       analyser.fftSize = 128;
@@ -423,11 +439,13 @@
      } catch { speechRec = null; }
     }
 
-    recorder = new global.MediaRecorder(stream);
+    const mimeType = pickRecorderMimeType(global.MediaRecorder);
+    recorder = mimeType ? new global.MediaRecorder(stream, {mimeType}) : new global.MediaRecorder(stream);
     recorder.ondataavailable = ev => { if(ev.data?.size) recChunks.push(ev.data); };
     recorder.onstop = () => {
      if(disposed) return;
-     const blob = new Blob(recChunks, {type: recorder?.mimeType || 'audio/webm'});
+     const resolvedType = recorder?.mimeType || mimeType || 'audio/mp4';
+     const blob = new Blob(recChunks, {type: resolvedType});
      if(blobUrl) try { URL.revokeObjectURL(blobUrl); } catch {}
      blobUrl = blob.size ? URL.createObjectURL(blob) : '';
      replayBtn.hidden = !blobUrl;
@@ -475,7 +493,7 @@
   return activeSession;
  }
 
- const api = {buildPrompt, normalizeLevels, scoreTranscript, canRecord, mount, dispose};
+ const api = {buildPrompt, normalizeLevels, scoreTranscript, canRecord, pickRecorderMimeType, mount, dispose};
  if(typeof module !== 'undefined' && module.exports) module.exports = api;
  global.EchoSpeak = api;
 })(typeof window !== 'undefined' ? window : globalThis);

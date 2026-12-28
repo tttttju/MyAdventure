@@ -10,7 +10,17 @@ window.GameAudio = (() => {
  let currentUtterance = null;
  let speechTimer = null;
  let lastKey = null;
+ let cachedVoices = [];
  try { selected = localStorage.getItem(accentKey) || selected; } catch {}
+ // Warm up Safari / iPadOS speechSynthesis voice list early so the first tap speaks immediately.
+ try {
+  const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
+  if(synth){
+   const refreshVoices = () => { try { cachedVoices = synth.getVoices ? synth.getVoices() : []; } catch {} };
+   refreshVoices();
+   if(typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', refreshVoices);
+  }
+ } catch {}
 
  function setSpeaking(active, key = ''){
   if(typeof document === 'undefined' || !document.body) return;
@@ -74,8 +84,11 @@ window.GameAudio = (() => {
   const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
   const Utter = typeof window !== 'undefined' ? window.SpeechSynthesisUtterance : null;
   if(!synth || !Utter){ finished?.(); return false; }
-  let voices = [];
-  try { voices = synth.getVoices ? synth.getVoices() : []; } catch {}
+  let voices = cachedVoices;
+  try {
+   const live = synth.getVoices ? synth.getVoices() : [];
+   if(live.length){ voices = live; cachedVoices = live; }
+  } catch {}
   if(!voices.length){ finished?.(); return false; }
 
   stop();

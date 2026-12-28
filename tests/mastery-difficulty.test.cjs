@@ -61,4 +61,17 @@ const s8 = sceneSearch.createSession(ch8, 0);
 assert.ok(sceneSearch.formatClueHighlightedHtml(s8.target, ch8, quests).includes('<mark class="clue-kw">three eyes</mark>'));
 assert.ok(sceneSearch.formatKeywordTip(s8.target, ch8, quests).includes('three eyes = 三只眼睛'));
 
-console.log('PASS: 3-tier adaptive learning difficulty, upgrade recommendations, pre-voyage warmup cards, and 3-step non-spoiler clue ladder');
+const echoSpeak = require('../src/echo-speak.js');
+
+// 5. EchoSpeak prefers Safari/iPadOS-playable audio/mp4 MIME type when supported.
+assert.equal(
+ echoSpeak.pickRecorderMimeType({isTypeSupported: t => t === 'audio/mp4' || t === 'audio/webm'}),
+ 'audio/mp4'
+);
+assert.equal(
+ echoSpeak.pickRecorderMimeType({isTypeSupported: t => t === 'audio/webm;codecs=opus'}),
+ 'audio/webm;codecs=opus'
+);
+assert.equal(echoSpeak.pickRecorderMimeType(null), '');
+
+console.log('PASS: 3-tier adaptive learning difficulty, upgrade recommendations, pre-voyage warmup cards, 3-step non-spoiler clue ladder, and Safari MIME negotiation');
