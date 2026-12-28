@@ -142,6 +142,40 @@
   return {exact, missing, extra, zhHint, enHint};
  }
 
+ function createSubmissionTrial({person, questId, challengeId, trialId, order, basket, firstChoice, destination, questData, audio = {}, help = {}, listenOnly = false, time}){
+  const evalRes = evaluateBasket(basket || [], order || [], questData);
+  const orderText = formatOrderEn(order || [], questData).replace(/, please\.$/i, '').toLowerCase();
+  const wrongDestination = Boolean(destination && person && destination !== person);
+  return {
+   recordVersion: 2,
+   person,
+   questId,
+   challengeId,
+   trialId,
+   order: createOrder(order || []),
+   orderText,
+   firstChoice: firstChoice || (basket?.[0] || null),
+   basket: [...(basket || [])],
+   exact: Boolean(evalRes.exact && !wrongDestination),
+   basketExact: Boolean(evalRes.exact),
+   destination: destination || person || null,
+   wrongDestination,
+   missing: evalRes.missing,
+   extra: evalRes.extra,
+   heard: Boolean(audio.heard),
+   playbackFailed: Boolean(audio.playbackFailed),
+   audioStatus: audio.status || (audio.heard ? 'completed' : 'idle'),
+   audioSource: audio.source || 'none',
+   audioPlayId: audio.playId || null,
+   repeat: Boolean(help.repeat),
+   slowPlay: Boolean(help.slowPlay),
+   answerShown: Boolean(help.answerShown),
+   textRevealed: Boolean(help.textRevealed),
+   listenOnly: Boolean(listenOnly),
+   time: time || new Date().toISOString()
+  };
+ }
+
  function artFor(itemId, questData){
   return SINGLE_ART[itemId] || questData?.items?.[itemId]?.art || ('assets/art/' + itemId + '.webp');
  }
@@ -435,6 +469,7 @@
   formatOrderEn,
   formatOrderZh,
   evaluateBasket,
+  createSubmissionTrial,
   mount,
   close
  };

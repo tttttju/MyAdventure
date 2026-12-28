@@ -218,7 +218,7 @@
   return '找找' + prep.phraseZh.replace('{landmark}', landmarkZh) + '的' + itemZh + '！';
  }
 
- function createSession(sceneConfig = DEFAULT_PROTOTYPE_SCENE, roundIndex = 0){
+ function createSession(sceneConfig = DEFAULT_PROTOTYPE_SCENE, roundIndex = 0, savedRound = null){
   const round = sceneConfig.rounds[roundIndex] || sceneConfig.rounds[0];
   const spotMap = new Map((sceneConfig.spots || []).map(s => [s.id, s]));
   const placements = (round.placements || []).map(p => {
@@ -251,6 +251,11 @@
      ? placements.some(p => p.spotId !== target.spotId && p.resident !== target.resident)
      : placements.some(p => p.spotId !== target.spotId && p.item !== target.item);
 
+  const saved = savedRound && typeof savedRound === 'object' ? savedRound : null;
+  const restoredStatus = saved?.audioStatus === 'playing'
+   ? (saved?.heard ? 'completed' : 'idle')
+   : (saved?.audioStatus || 'idle');
+
   return {
    sceneId: sceneConfig.id,
    roundId: round.id,
@@ -262,12 +267,61 @@
    discovered: [],
    heldSpotId: null,
    completed: false,
-   plays: 0,
-   heard: false,
-   hintLevel: 0,
-   misses: 0,
-   answerShown: false,
-   firstAttempt: null
+   plays: Number(saved?.plays) || 0,
+   heard: Boolean(saved?.heard),
+   audioStatus: restoredStatus,
+   audioSource: saved?.audioSource || 'none',
+   audioPlayId: saved?.audioPlayId || null,
+   activePlayId: null,
+   playbackFailed: Boolean(saved?.playbackFailed),
+   audioNotice: '',
+   slowPlay: Boolean(saved?.slowPlay),
+   clueRevealed: Boolean(saved?.clueRevealed),
+   textRevealed: Boolean(saved?.textRevealed),
+   hintLevel: Number(saved?.hintLevel) || 0,
+   misses: Number(saved?.misses) || 0,
+   answerShown: Boolean(saved?.answerShown),
+   firstAudio: saved?.firstAudio ? {...saved.firstAudio} : null,
+   firstAttempt: saved?.firstAttempt ? {...saved.firstAttempt} : null
+  };
+ }
+
+ function snapshotSession(session){
+  if(!session) return null;
+  return {
+   roundId: session.roundId,
+   plays: session.plays || 0,
+   heard: Boolean(session.heard),
+   audioStatus: session.audioStatus || 'idle',
+   audioSource: session.audioSource || 'none',
+   audioPlayId: session.audioPlayId || null,
+   playbackFailed: Boolean(session.playbackFailed),
+   slowPlay: Boolean(session.slowPlay),
+   clueRevealed: Boolean(session.clueRevealed),
+   textRevealed: Boolean(session.textRevealed),
+   hintLevel: session.hintLevel || 0,
+   misses: session.misses || 0,
+   answerShown: Boolean(session.answerShown),
+   firstAudio: session.firstAudio ? {...session.firstAudio} : null,
+   firstAttempt: session.firstAttempt ? {...session.firstAttempt} : null
+  };
+ }
+
+ function freezeSearchAudio(session, now = new Date().toISOString()){
+  if(!session || session.firstAudio) return session;
+  const heard = Boolean(session.heard);
+  const status = heard ? 'completed' : (session.audioStatus || 'idle');
+  const playbackFailed = !heard && (Boolean(session.playbackFailed) || ['no_engine', 'error', 'timeout'].includes(status));
+  return {
+   ...session,
+   firstAudio: {
+    heard,
+    playbackFailed,
+    status,
+    source: session.audioSource || 'none',
+    playId: session.audioPlayId || null,
+    frozenAt: now
+   }
   };
  }
 
@@ -276,9 +330,10 @@
   const found = session.placements.find(p => p.spotId === spotId) || null;
   if(!found) return {session, found: null, picked: false};
   const discovered = session.discovered.includes(spotId) ? [...session.discovered] : [...session.discovered, spotId];
+  const frozenSession = freezeSearchAudio(session);
   // First click reveals the hiding spot; clicking a revealed spot (or direct pickup) holds it.
   const picked = true;
-  const next = {...session, discovered, heldSpotId: spotId};
+  const next = {...frozenSession, discovered, heldSpotId: spotId};
   return {session: next, found, picked};
  }
 
@@ -286,11 +341,50 @@
   if(!trial?.target || !trial?.selected) return null;
   const isAction = Boolean(trial.target.action);
   const exact = trial.selected.spotId === trial.target.spotId;
+  const heard = Boolean(trial.heard);
+  const playbackFailed = Boolean(trial.playbackFailed);
+  const audioStatus = trial.audioStatus || (heard ? 'completed' : 'idle');
+  const hasContrasts = trial.hasContrasts !== false;
+
+  let eligible = true;
+  let exclusionReason = null;
+  if(playbackFailed){
+   eligible = false;
+   exclusionReason = audioStatus && audioStatus !== 'completed' ? audioStatus : 'playback_failed';
+  } else if(audioStatus !== 'completed'){
+   eligible = false;
+   exclusionReason = audioStatus === 'idle' ? 'not_heard' : audioStatus;
+  } else if(!heard){
+   eligible = false;
+   exclusionReason = 'not_heard';
+  } else if(!hasContrasts){
+   eligible = false;
+   exclusionReason = 'invalid_contrast';
+  }
 
   let level = 'independent';
   if(!exact) level = 'incorrect';
-  else if(trial.answerShown) level = 'after_hint';
+  else if(!eligible) level = 'excluded';
+  else if(trial.answerShown || trial.clueRevealed) level = 'after_hint';
+  else if(trial.textRevealed) level = 'text_assisted';
+  else if(trial.slowPlay) level = 'after_slow';
   else if(trial.repeat) level = 'after_repeat';
+
+  const evidenceMeta = {
+   eligible,
+   exclusionReason,
+   heard,
+   playbackFailed,
+   audioStatus,
+   audioSource: trial.audioSource || 'none',
+   audioPlayId: trial.audioPlayId || null,
+   hasContrasts,
+   repeat: Boolean(trial.repeat),
+   slowPlay: Boolean(trial.slowPlay),
+   clueRevealed: Boolean(trial.clueRevealed),
+   textRevealed: Boolean(trial.textRevealed),
+   answerShown: Boolean(trial.answerShown)
+  };
 
   if(trial.target.timeSlot){
    const placeMatched = trial.selected.place === trial.target.place;
@@ -304,6 +398,7 @@
    return {
     skill: 'listen', mode: 'place_time_search', level, exact,
     placeMatched, timeMatched, errorType,
+    ...evidenceMeta,
     word: trial.target.place + ' ' + trial.target.timeSlot,
     target: {...trial.target}, selected: {...trial.selected},
     time: trial.time || new Date().toISOString()
@@ -322,6 +417,7 @@
    return {
     skill: 'listen', mode: 'guest_search', level, exact,
     guestMatched, traitMatched, errorType,
+    ...evidenceMeta,
     word: trial.target.guest + ' ' + trial.target.trait.replace('_', ' '),
     target: {...trial.target}, selected: {...trial.selected},
     time: trial.time || new Date().toISOString()
@@ -345,6 +441,7 @@
     residentMatched,
     actionMatched,
     errorType,
+    ...evidenceMeta,
     word: trial.target.action + ' ' + trial.target.resident,
     target: {...trial.target},
     selected: {...trial.selected},
@@ -372,6 +469,7 @@
    prepositionMatched,
    landmarkMatched,
    errorType,
+   ...evidenceMeta,
    word: trial.target.preposition.replace('_', ' ') + ' ' + trial.target.landmark,
    target: {...trial.target},
    selected: {...trial.selected},
@@ -384,20 +482,30 @@
   const selected = session.placements.find(p => p.spotId === session.heldSpotId);
   if(!selected) return {session, ok: false, evaluation: null};
 
+  const frozenSession = freezeSearchAudio(session);
+  const fa = frozenSession.firstAudio;
   const trial = {
-   target: session.target,
+   target: frozenSession.target,
    selected,
-   heard: session.heard,
-   repeat: session.plays > 1,
-   answerShown: session.answerShown
+   heard: Boolean(fa?.heard),
+   playbackFailed: Boolean(fa?.playbackFailed),
+   audioStatus: fa?.status || 'idle',
+   audioSource: fa?.source || 'none',
+   audioPlayId: fa?.playId || null,
+   hasContrasts: frozenSession.hasContrasts,
+   repeat: (frozenSession.plays || 0) > 1,
+   slowPlay: Boolean(frozenSession.slowPlay),
+   clueRevealed: Boolean(frozenSession.clueRevealed),
+   textRevealed: Boolean(frozenSession.textRevealed),
+   answerShown: Boolean(frozenSession.answerShown)
   };
   const evaluation = evaluateSearchTrial(trial);
   const ok = Boolean(evaluation?.exact);
   const next = {
-   ...session,
+   ...frozenSession,
    completed: ok,
-   heldSpotId: ok ? session.heldSpotId : null,
-   firstAttempt: session.firstAttempt || evaluation
+   heldSpotId: ok ? frozenSession.heldSpotId : null,
+   firstAttempt: frozenSession.firstAttempt || evaluation
   };
 
   let zhFeedback = '找到啦！真细心！';
@@ -451,6 +559,8 @@
  let activeStage = null;
  function close(){
   if(!activeStage) return;
+  global.GameAudio?.stop?.('left_search');
+  global.PhraseAudio?.stop?.('left_search');
   activeStage.remove();
   activeStage = null;
  }
@@ -466,6 +576,8 @@
    warmupCollapsed = false,
    startRoundIndex = 0,
    isMainline = false,
+   savedRounds = null,
+   onSessionChange,
    say,
    sfx,
    onRoundDone,
@@ -474,7 +586,12 @@
   } = options || {};
 
   let roundIndex = Math.max(0, Math.min(Number(startRoundIndex) || 0, (sceneConfig.rounds || []).length));
-  let session = roundIndex < (sceneConfig.rounds || []).length ? createSession(sceneConfig, roundIndex) : null;
+  const roundAt = idx => {
+   const r = sceneConfig.rounds?.[idx];
+   if(!r) return null;
+   return createSession(sceneConfig, idx, savedRounds?.[r.id] || null);
+  };
+  let session = roundIndex < (sceneConfig.rounds || []).length ? roundAt(roundIndex) : null;
   let feedbackText = '';
   let feedbackState = '';
   let visualOnly = Boolean(hideSpotLabels);
@@ -486,19 +603,102 @@
   container.append(stage);
   activeStage = stage;
 
-  function playClue(rate = 1){
+  function persistSession(){
+   if(session) onSessionChange?.(session.roundId, snapshotSession(session));
+  }
+
+  function playClue(rate = 1, isSlow = false){
    if(!session) return;
-   session = {...session, plays: session.plays + 1, heard: true};
-   const hasRealClip = session.voiceKey && global.GameAudio && !global.GameAudio.isPending?.(session.voiceKey);
-   if(hasRealClip && say){
-    say(session.voiceKey, null, null, rate);
-    return;
-   }
+   const targetRoundId = session.roundId;
+   const nextSlow = Boolean(session.slowPlay || isSlow);
+   session = {
+    ...session,
+    slowPlay: nextSlow,
+    audioNotice: '',
+    audioStatus: session.heard ? session.audioStatus : 'playing'
+   };
+   persistSession();
+   render();
+
+   const handleReceipt = receipt => {
+    if(!session || session.roundId !== targetRoundId) return;
+    if(session.activePlayId && receipt?.playId && receipt.playId !== session.activePlayId) return;
+    const status = receipt?.status || 'error';
+    const source = receipt?.source || 'none';
+    const playId = receipt?.playId || session.activePlayId || null;
+    if(session.firstAudio){
+     // Keep frozen first-choice audio evidence untouched; only surface replay notice.
+     const notice = status === 'no_engine'
+      ? (scaffoldOn ? '当前设备暂无合成语音，可点「看英文」或「Clue」继续。' : 'No speech engine available — tap Show text or Clue.')
+      : (status === 'error' || status === 'timeout')
+       ? (scaffoldOn ? '刚才未能完整播音，可再点 Hear 重试，或点「看英文」继续。' : 'Audio did not finish — tap Hear to retry.')
+       : '';
+     session = {...session, activePlayId: null, audioNotice: notice};
+     persistSession();
+     render();
+     return;
+    }
+    if(status === 'completed'){
+     session = {
+      ...session,
+      plays: (session.plays || 0) + 1,
+      heard: true,
+      playbackFailed: false,
+      audioStatus: 'completed',
+      audioSource: source,
+      audioPlayId: playId,
+      activePlayId: null,
+      audioNotice: ''
+     };
+    } else if(status === 'no_engine'){
+     session = {
+      ...session,
+      playbackFailed: !session.heard,
+      audioStatus: session.heard ? 'completed' : 'no_engine',
+      audioSource: session.heard ? session.audioSource : 'none',
+      audioPlayId: playId || session.audioPlayId,
+      activePlayId: null,
+      audioNotice: scaffoldOn ? '当前设备暂无合成语音，可点「看英文」或「Clue」继续。' : 'No speech engine available — tap Show text or Clue.'
+     };
+    } else if(status === 'error' || status === 'timeout'){
+     session = {
+      ...session,
+      playbackFailed: !session.heard,
+      audioStatus: session.heard ? 'completed' : status,
+      audioSource: session.heard ? session.audioSource : source,
+      audioPlayId: playId || session.audioPlayId,
+      activePlayId: null,
+      audioNotice: scaffoldOn ? '刚才未能完整播音，可再点 Hear 重试，或点「看英文」继续。' : 'Audio did not finish — tap Hear to retry.'
+     };
+    } else {
+     session = {
+      ...session,
+      audioStatus: session.heard ? 'completed' : 'cancelled',
+      activePlayId: null
+     };
+    }
+    persistSession();
+    render();
+   };
+
+   const ga = global.GameAudio;
    const clueText = formatClueEn(session.target, sceneConfig, questData);
-   if(global.GameAudio?.speakPhrase){
-    global.GameAudio.speakPhrase(clueText, {rate: rate === 1 ? 0.92 : rate});
+   let settledSync = false;
+   const wrappedResult = r => { settledSync = true; handleReceipt(r); };
+   let playId = null;
+
+   if(ga?.play && session.voiceKey && (!ga.isPending?.(session.voiceKey) || ga.pendingText?.(session.voiceKey))){
+    playId = ga.play(session.voiceKey, null, null, {rate, role: 'prompt', onResult: wrappedResult});
+   } else if(ga?.speakPhrase){
+    playId = ga.speakPhrase(clueText, {key: session.voiceKey || 'search-clue', rate: rate === 1 ? 0.92 : rate, role: 'prompt', onResult: wrappedResult});
    } else if(session.voiceKey && say){
-    say(session.voiceKey);
+    say(session.voiceKey, () => wrappedResult({status: 'error', source: 'none'}), () => wrappedResult({status: 'completed', source: 'mp3'}), rate, 'prompt');
+   } else {
+    wrappedResult({status: 'no_engine', source: 'none', reason: 'no_audio_api'});
+   }
+   if(!settledSync && session && session.roundId === targetRoundId){
+    session = {...session, activePlayId: playId || session.activePlayId, audioPlayId: playId || session.audioPlayId};
+    persistSession();
    }
   }
 
@@ -584,22 +784,34 @@
    clueCopy.className = 'search-clue-copy';
    const clueEn = document.createElement('strong');
    const hLevel = session.hintLevel || 0;
+   const showText = Boolean(session.textRevealed || hLevel >= 1);
    if(hLevel >= 1){
     clueEn.innerHTML = formatClueHighlightedHtml(session.target, sceneConfig, questData);
-   } else {
+   } else if(showText){
     clueEn.textContent = formatClueEn(session.target, sceneConfig, questData);
+   } else {
+    clueEn.className = 'clue-masked';
+    clueEn.textContent = session.audioStatus === 'playing'
+     ? (scaffoldOn ? '正在播放英文线索，认真听哦…' : 'Listening to the clue…')
+     : session.heard
+      ? (scaffoldOn ? '听完线索啦！点画面选出目标，需要看字可点「看英文」' : 'Clue played! Pick the spot, or tap Show text.')
+      : (scaffoldOn ? '点右侧 Hear 听英文线索，找出目标交给糖糖' : 'Tap Hear to listen to the clue!');
    }
    const clueZh = document.createElement('small');
    clueZh.lang = 'zh-CN';
-   clueZh.hidden = !scaffoldOn && hLevel < 1;
-   if(hLevel >= 2){
+   clueZh.hidden = !scaffoldOn && hLevel < 1 && !session.audioNotice;
+   if(session.audioNotice){
+    clueZh.className = 'clue-tip search-audio-notice';
+    clueZh.setAttribute('role', 'status');
+    clueZh.textContent = session.audioNotice;
+   } else if(hLevel >= 2){
     clueZh.className = 'clue-tip is-guided';
     clueZh.textContent = '位置提示已亮起：' + formatKeywordTip(session.target, sceneConfig, questData);
    } else if(hLevel === 1){
     clueZh.className = 'clue-tip';
     clueZh.textContent = '关键词小贴士：' + formatKeywordTip(session.target, sceneConfig, questData);
    } else {
-    clueZh.textContent = '听一听英文线索，点画面选出目标，再交给糖糖（需要提示可点 Clue）。';
+    clueZh.textContent = '先点 Hear 听英文线索，再点画面选出目标（需要文字或提示可点右侧按钮）。';
    }
    clueCopy.append(clueEn, clueZh);
 
@@ -607,34 +819,56 @@
    clueBtns.className = 'search-clue-btns';
    const hearBtn = document.createElement('button');
    hearBtn.type = 'button';
-   hearBtn.className = 'proto-hear';
+   hearBtn.className = 'proto-hear' + (session.audioStatus === 'playing' ? ' is-playing' : '');
+   hearBtn.dataset.action = 'hear';
+   hearBtn.setAttribute('aria-label', 'Hear');
    hearBtn.innerHTML = (typeof global.icon === 'function' ? global.icon('speaker') : '') + '<span>Hear</span>';
-   hearBtn.onclick = () => playClue(1);
+   hearBtn.onclick = () => playClue(1, false);
 
    const slowBtn = document.createElement('button');
    slowBtn.type = 'button';
-   slowBtn.className = 'proto-chip';
+   slowBtn.className = 'proto-chip' + (session.slowPlay ? ' is-on' : '');
+   slowBtn.dataset.action = 'slow';
    slowBtn.setAttribute('aria-label', 'Slow');
    slowBtn.innerHTML = (typeof global.icon === 'function' ? global.icon('slow') : '') + '<span>Slow</span>';
-   slowBtn.onclick = () => {
-    if((session.hintLevel || 0) < 1) session = {...session, hintLevel: 1};
-    playClue(0.78);
+   slowBtn.onclick = () => playClue(0.78, true);
+
+   const textBtn = document.createElement('button');
+   textBtn.type = 'button';
+   textBtn.className = 'proto-chip' + (session.textRevealed ? ' is-on' : '');
+   textBtn.dataset.action = 'show-text';
+   textBtn.setAttribute('aria-label', 'Show text');
+   textBtn.setAttribute('aria-expanded', String(showText));
+   textBtn.innerHTML = '<span>' + (session.textRevealed ? (scaffoldOn ? '已看英文' : 'Text ON') : (scaffoldOn ? '看英文' : 'Show text')) + '</span>';
+   textBtn.onclick = () => {
+    if(!session.textRevealed){
+     session = {...session, textRevealed: true};
+     persistSession();
+    }
+    sfx?.('tap');
     render();
    };
 
    const hintBtn = document.createElement('button');
    hintBtn.type = 'button';
    hintBtn.className = 'proto-chip' + (hLevel > 0 ? ' is-on' : '');
+   hintBtn.dataset.action = 'clue';
    hintBtn.innerHTML = (typeof global.icon === 'function' ? global.icon('lamp') : '') +
     '<span>' + (hLevel === 0 ? 'Clue' : hLevel === 1 ? 'Locate' : 'Guided') + '</span>';
    hintBtn.onclick = () => {
     const nextLevel = Math.min(2, (session.hintLevel || 0) + 1);
-    session = {...session, hintLevel: nextLevel, answerShown: nextLevel >= 2};
+    session = {
+     ...session,
+     hintLevel: nextLevel,
+     clueRevealed: true,
+     answerShown: session.answerShown || nextLevel >= 2
+    };
+    persistSession();
     sfx?.('tap');
-    if(nextLevel >= 2) playClue(0.8);
-    render();
+    if(nextLevel >= 2) playClue(0.8, false);
+    else render();
    };
-   clueBtns.append(hearBtn, slowBtn, hintBtn);
+   clueBtns.append(hearBtn, slowBtn, textBtn, hintBtn);
    clueBar.append(clueCopy, clueBtns);
    stage.append(clueBar);
 
@@ -726,7 +960,7 @@
     btn.type = 'button';
     btn.className = 'cottage-spot depth-' + p.depth +
      (session.heldSpotId === p.spotId ? ' is-held' : '') +
-     (session.answerShown && p.spotId === session.target.spotId ? ' is-guided' : '');
+     (((session.hintLevel || 0) >= 2 || session.answerShown) && p.spotId === session.target.spotId ? ' is-guided' : '');
     btn.dataset.spot = p.spotId;
     btn.style.left = p.x + '%';
     btn.style.top = p.y + '%';
@@ -765,6 +999,7 @@
     btn.onclick = () => {
      const res = inspectSpot(session, p.spotId);
      session = res.session;
+     persistSession();
      feedbackText = ''; feedbackState = '';
      sfx?.('load');
      render();
@@ -791,15 +1026,18 @@
    confirmBtn.onclick = () => {
     const res = submitHeld(session, sceneConfig, questData);
     session = res.session;
+    persistSession();
     if(res.ok){
+     global.GameAudio?.stop?.('search_round_done');
+     global.PhraseAudio?.stop?.('search_round_done');
      sfx?.('deliver');
      feedbackState = 'ok';
      feedbackText = scaffoldOn ? res.zhFeedback : res.enFeedback;
      results.push(session.firstAttempt);
-     onRoundDone?.({roundId: session.roundId, evaluation: session.firstAttempt});
+     onRoundDone?.({roundId: session.roundId, evaluation: session.firstAttempt, session: snapshotSession(session)});
      roundIndex++;
      if(roundIndex < total){
-      session = createSession(sceneConfig, roundIndex);
+      session = roundAt(roundIndex);
      } else {
       onAllDone?.({results});
      }
@@ -808,7 +1046,14 @@
      sfx?.('mismatch');
      const nextMisses = (session.misses || 0) + 1;
      const nextHint = Math.min(2, Math.max(session.hintLevel || 0, nextMisses));
-     session = {...session, misses: nextMisses, hintLevel: nextHint, answerShown: session.answerShown || nextHint >= 2};
+     session = {
+      ...session,
+      misses: nextMisses,
+      hintLevel: nextHint,
+      clueRevealed: session.clueRevealed || nextHint >= 1,
+      answerShown: session.answerShown || nextHint >= 2
+     };
+     persistSession();
      feedbackState = 'retry';
      feedbackText = scaffoldOn ? res.zhFeedback : res.enFeedback;
      render();
@@ -842,6 +1087,8 @@
   formatClueHighlightedHtml,
   spotVisualIcon,
   createSession,
+  snapshotSession,
+  freezeSearchAudio,
   inspectSpot,
   evaluateSearchTrial,
   submitHeld,

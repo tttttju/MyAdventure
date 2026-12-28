@@ -31,10 +31,14 @@
  function record(state, trial, evaluate){
   const prefix = trial.reviewRun ? 'review:' + trial.reviewRun + ':' : '';
   const key = prefix + trial.questId + ':' + trial.person;
-  if(state.commitments[key]) return;
-  const observation = evaluate(trial);
+  if(state.commitments[key]) return {recorded: false, duplicate: true, key, observation: null};
+  const alreadyObserved = Boolean(
+   trial.trialId && Array.isArray(state.observations) && state.observations.some(o => o.trialId && o.trialId === trial.trialId)
+  );
+  const observation = alreadyObserved ? null : evaluate(trial);
   state.commitments[key] = trial;
   if(observation) state.observations.push(observation);
+  return {recorded: true, duplicate: false, key, observation};
  }
  const api = {choices, deal, record};
  if(typeof module !== 'undefined') module.exports = api;

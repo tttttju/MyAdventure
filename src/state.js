@@ -231,6 +231,7 @@
    listenOnly: tier === 'challenge',
    basket: [],
    sender: null, dest: null, cargo: null, help: emptyHelp(questData),
+   slowHelp: {}, firstChoice: {}, searchProgress: {},
    heard: {}, exposed: {}, corrected: {}, speechHelp: 0, trialPlayback: {},
    item: firstQuest.item, lit: [], stamp: false, memories: [], observations: [], commitments: {},
    legacyLamp: false, legacyReview: false, reviewPerson: null, reviewDone: false, crossing: null,
@@ -257,7 +258,7 @@
    unlockedResidents:[...new Set([...state.unlockedResidents, ...quest.residents])],
    sender:null, dest:parcel ? quest.residents[0] : null, cargo:parcel ? quest.item : null,
    phase:parcel ? 'bridge' : prepSearch ? 'search' : 'mail', crossing:null, bagRun:null, dailyReview:null,
-   heard:{}, played:{}, help:{}, exposed:{}, corrected:{}, playbackFailed:{}, operationHelp:{}, trialPlayback:{}, speechHelp:0};
+   heard:{}, played:{}, help:{}, slowHelp:{}, firstChoice:{}, searchProgress:{}, exposed:{}, corrected:{}, playbackFailed:{}, operationHelp:{}, trialPlayback:{}, speechHelp:0};
  }
 
  function startReplayBag(state, quest){
@@ -327,6 +328,9 @@
    heard: {},
    played: {},
    help: emptyHelp(questData),
+   slowHelp: {},
+   firstChoice: {},
+   searchProgress: {},
    exposed: {},
    corrected: {},
    playbackFailed: {},
@@ -568,7 +572,10 @@
   const basket = Array.isArray(saved.basket) ? saved.basket : [];
   const searchRound = Number.isInteger(saved.searchRound) ? saved.searchRound : 0;
   const trialPlayback = saved.trialPlayback && typeof saved.trialPlayback === 'object' ? saved.trialPlayback : {};
-  if(saved.version === 3) return {...base, ...saved, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, questId:quest.id, item:quest.item};
+  const firstChoice = saved.firstChoice && typeof saved.firstChoice === 'object' ? saved.firstChoice : {};
+  const slowHelp = saved.slowHelp && typeof saved.slowHelp === 'object' ? saved.slowHelp : {};
+  const searchProgress = saved.searchProgress && typeof saved.searchProgress === 'object' ? saved.searchProgress : {};
+  if(saved.version === 3) return {...base, ...saved, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, firstChoice, slowHelp, searchProgress, questId:quest.id, item:quest.item};
   const firstQuest = startQuest(questData);
   const mappedRequests = {};
   for(const [k, v] of Object.entries(saved.requests)) mappedRequests[migrateResident(k)] = v;

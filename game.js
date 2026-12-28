@@ -405,6 +405,7 @@ function available(person){
  return q.mode === 'review_single' ? person === state.reviewPerson : !state.lit.includes(person);
 }
 function commitComboCargo(){
+ if(state.bagRun) return;
  const person = state.sender;
  const reviewRun = state.dailyReview?.questId === state.questId ? state.dailyReview.runId : null;
  const challengeId = reviewRun ? person + ':review:' + reviewRun : person;
@@ -414,21 +415,39 @@ function commitComboCargo(){
  const hasTracked = Boolean(state.trialPlayback?.[tId]);
  const heardOk = hasTracked ? pb.heardComplete : !!state.heard[person];
  const failedOk = hasTracked ? pb.playbackFailed : !!state.playbackFailed[person];
+ const firstChoiceId = state.firstChoice?.[person] || state.cargo;
+ const firstChoiceObj = candidate(firstChoiceId);
+ const selectedObj = candidate(state.cargo);
+ const candidates = state.comboChoices[person] || [];
  const trial = {
+  recordVersion: 2,
   person, questId:state.questId, challengeId, trialId: tId, ...(reviewRun ? {reviewRun} : {}),
   target:candidate(state.requests[person]),
-  selected:candidate(state.cargo), candidates:state.comboChoices[person], heard: heardOk,
+  firstChoice: firstChoiceObj ? {...firstChoiceObj} : firstChoiceId,
+  selected:selectedObj,
+  swappedBeforeCommit: Boolean(firstChoiceId && firstChoiceId !== state.cargo),
+  candidates, heard: heardOk,
   audioStatus: frozen?.status || pb.status, audioSource: frozen?.source || pb.source, audioPlayId: frozen?.playId || pb.playId,
-  repeat:!!state.help[person], operationHelp:!!state.operationHelp[person], playbackFailed: failedOk,
+  repeat:!!state.help[person], slowPlay:!!state.slowHelp?.[person], operationHelp:!!state.operationHelp[person], playbackFailed: failedOk,
   answerShown:!!(state.exposed[person] || state.corrected[person]), listenOnly:Boolean(state.listenOnly), time:new Date().toISOString()
  };
  if(activeQuest().targetItems){
   trial.pairedContext = peopleList().some(p => p !== person &&
    (state.heard[p] || state.exposed[p] || state.corrected[p] || !available(p)));
+ } else if(activeQuest().uniqueOrders){
+  const deliveredIds = new Set(
+   peopleList()
+    .filter(p => p !== person && !available(p))
+    .map(p => state.requests[p])
+    .filter(Boolean)
+  );
+  const remainingChoices = candidates.filter(c => !deliveredIds.has(c.id));
+  if(remainingChoices.length <= 1) trial.pairedContext = true;
  }
  Mailbag.record(state, trial, Assessment.evaluateComboTrial);
 }
 function commitCargo(person){
+ if(state.bagRun) return;
  const legacy = activeQuest().legacyCommitment === true;
  const key = legacy ? state.item + '-' + person : state.questId + ':' + person;
  if(state.commitments[key]) return;
@@ -438,10 +457,15 @@ function commitCargo(person){
  const hasTracked = Boolean(state.trialPlayback?.[tId]);
  const heardOk = hasTracked ? pb.heardComplete : !!state.heard[person];
  const failedOk = hasTracked ? pb.playbackFailed : !!state.playbackFailed[person];
+ const firstChoiceId = state.firstChoice?.[person] || state.cargo;
  const trial = {
+  recordVersion: 2,
   person, item: state.item, color: state.cargo, requested: state.requests[person], trialId: tId,
+  firstChoice: firstChoiceId,
+  swappedBeforeCommit: Boolean(firstChoiceId && firstChoiceId !== state.cargo),
   heard: heardOk, playbackFailed: failedOk, audioStatus: frozen?.status || pb.status, audioSource: frozen?.source || pb.source, audioPlayId: frozen?.playId || pb.playId,
   repeat: (state.help[person] || 0) > 0,
+  slowPlay: (state.slowHelp?.[person] || 0) > 0,
   answerShown: !!(state.corrected[person] || state.exposed[person]),
   listenOnly: Boolean(state.listenOnly),
   time: new Date().toISOString()
@@ -449,11 +473,21 @@ function commitCargo(person){
  state.commitments[key] = trial;
  const isLegacy = activeQuest().lightsHouses ? state.legacyLamp : state.legacyReview;
  const level = Assessment.evaluateListeningTrial(trial, isLegacy);
- if(level) observe('listen', trial.requested, level, person);
+ const dup = Boolean(tId && state.observations.some(o => o.trialId && o.trialId === tId));
+ if(level && !dup){
+  const obs = Assessment.createObservation({skill: 'listen', word: trial.requested, level, person, item: state.item, questId: state.questId, startersVocab});
+  obs.recordVersion = 2;
+  obs.trialId = tId;
+  state.observations.push(obs);
+ }
 }
 function addBasketItem(itemId){
  if(state.phase !== 'load' || !multiBasket()) return;
- if(state.sender) GameState.freezeTrialChoice(state, GameState.trialKey(state, questData, state.sender));
+ if(state.sender){
+  GameState.freezeTrialChoice(state, GameState.trialKey(state, questData, state.sender));
+  state.firstChoice ??= {};
+  if(!state.firstChoice[state.sender]) state.firstChoice[state.sender] = itemId;
+ }
  state.basket = BasketBuilder.addItem(state.basket || [], itemId, 5);
  state.cargo = state.basket[0] || null;
  state.basketFeedback = null;
@@ -480,10 +514,12 @@ function clearMainBasket(){
  note = '';
  update();
 }
-function commitBasketCargo(person, result){
+function commitBasketCargo(person, result, destination){
+ if(state.bagRun) return;
  const round = basketRound(person);
  if(!round) return;
- const key = state.questId + ':' + person;
+ const reviewRun = state.dailyReview?.questId === state.questId ? state.dailyReview.runId : null;
+ const key = (reviewRun ? 'review:' + reviewRun + ':' : '') + state.questId + ':' + person;
  if(state.commitments[key]) return;
  const tId = GameState.trialKey(state, questData, person);
  const frozen = GameState.freezeTrialChoice(state, tId);
@@ -491,19 +527,37 @@ function commitBasketCargo(person, result){
  const hasTracked = Boolean(state.trialPlayback?.[tId]);
  const heardOk = hasTracked ? pb.heardComplete : !!state.heard[person];
  const failedOk = hasTracked ? pb.playbackFailed : !!state.playbackFailed[person];
- const orderText = BasketBuilder.formatOrderEn(round.order, questData).replace(/, please\.$/i, '').toLowerCase();
- const trial = {
-  person, questId: state.questId, challengeId: round.id, trialId: tId,
-  order: round.order, orderText, basket: [...(state.basket || [])],
-  exact: Boolean(result?.exact), missing: result?.missing || [], extra: result?.extra || [],
-  heard: heardOk, audioStatus: frozen?.status || pb.status, audioSource: frozen?.source || pb.source, audioPlayId: frozen?.playId || pb.playId,
-  repeat: !!state.help[person],
-  answerShown: !!(state.exposed[person] || state.corrected[person]),
-  playbackFailed: failedOk,
-  listenOnly: Boolean(state.listenOnly),
-  time: new Date().toISOString()
- };
- const obs = Assessment.evaluateBasketTrial(trial, state.commitments[key]);
+ const trial = BasketBuilder.createSubmissionTrial({
+  person,
+  questId: state.questId,
+  challengeId: reviewRun ? round.id + ':review:' + reviewRun : round.id,
+  trialId: tId,
+  order: round.order,
+  basket: state.basket || [],
+  firstChoice: state.firstChoice?.[person] || state.basket?.[0] || null,
+  destination: destination || person,
+  questData,
+  audio: {
+   heard: heardOk,
+   playbackFailed: failedOk,
+   status: frozen?.status || pb.status,
+   source: frozen?.source || pb.source,
+   playId: frozen?.playId || pb.playId
+  },
+  help: {
+   repeat: !!state.help[person],
+   slowPlay: !!state.slowHelp?.[person],
+   answerShown: !!(state.exposed[person] || state.corrected[person])
+  },
+  listenOnly: Boolean(state.listenOnly)
+ });
+ if(result && typeof result.exact === 'boolean' && !trial.wrongDestination){
+  trial.exact = result.exact;
+  trial.missing = result.missing || trial.missing;
+  trial.extra = result.extra || trial.extra;
+ }
+ const alreadyObs = Boolean(tId && state.observations.some(o => o.trialId && o.trialId === tId));
+ const obs = alreadyObs ? null : Assessment.evaluateBasketTrial(trial, state.commitments[key]);
  state.commitments[key] = trial;
  if(obs) state.observations.push(obs);
 }
@@ -511,7 +565,11 @@ function loadCargo(id){
  if(state.phase !== 'load') return;
  const choices = modeOf()?.cargoChoices?.(activeQuest(), state) || (combo() ? state.comboChoices[state.sender].map(c => c.id) : state.order);
  if(!choices.includes(id)) return;
- if(state.sender) GameState.freezeTrialChoice(state, GameState.trialKey(state, questData, state.sender));
+ if(state.sender){
+  GameState.freezeTrialChoice(state, GameState.trialKey(state, questData, state.sender));
+  state.firstChoice ??= {};
+  if(!state.firstChoice[state.sender]) state.firstChoice[state.sender] = id;
+ }
  sfx('load');
  state.cargo = id; note = 'On board: ' + cargoLabel(id); update();
  gesture('cargo');
@@ -530,13 +588,58 @@ function depart(person, method){
  if(choosing && activeQuest().sealed && !state.routeAttempts[state.sender]){
   const sender = state.sender;
   state.routeAttempts[sender] = person;
-  if(!state.bagRun && state.heard[sender] && !state.playbackFailed[sender]){
-   const level = person !== sender ? 'incorrect' : state.speechHelp ? 'after_hint' :
-    state.help[sender] ? 'after_repeat' : 'independent';
-   observe('listen', sender, level, sender);
+  const reviewRun = state.dailyReview?.questId === state.questId ? state.dailyReview.runId : null;
+  const sealedKey = (reviewRun ? 'review:' + reviewRun + ':' : '') + state.questId + ':route:' + sender;
+  if(!state.bagRun && !state.commitments[sealedKey]){
+   const tId = GameState.trialKey(state, questData, sender);
+   const frozen = GameState.freezeTrialChoice(state, tId);
+   const pb = GameState.trialPlaybackStatus(state, tId);
+   const hasTracked = Boolean(state.trialPlayback?.[tId]);
+   const heardOk = hasTracked ? pb.heardComplete : !!state.heard[sender];
+   const failedOk = hasTracked ? pb.playbackFailed : !!state.playbackFailed[sender];
+   const onlyOption = method === 'only_route';
+   const routeTrial = {
+    recordVersion: 2,
+    mode: 'sealed_route',
+    person: sender,
+    questId: state.questId,
+    challengeId: 'route:' + sender,
+    trialId: tId + ':route',
+    targetPerson: sender,
+    selectedPerson: person,
+    exact: person === sender,
+    onlyOption,
+    heard: heardOk,
+    playbackFailed: failedOk,
+    audioStatus: frozen?.status || pb.status,
+    audioSource: frozen?.source || pb.source,
+    audioPlayId: frozen?.playId || pb.playId,
+    repeat: !!state.help[sender],
+    slowPlay: !!state.slowHelp?.[sender],
+    answerShown: Boolean(state.speechHelp),
+    time: new Date().toISOString()
+   };
+   const cls = Assessment.classifyListeningTrial(routeTrial);
+   if(cls.level === 'excluded'){
+    routeTrial.excluded = true;
+    routeTrial.exclusionReason = cls.reason;
+   }
+   state.commitments[sealedKey] = routeTrial;
+   if(cls.eligible && !state.observations.some(o => o.trialId && o.trialId === routeTrial.trialId)){
+    const obs = Assessment.createObservation({skill: 'listen', word: sender, level: cls.level, person: sender, item: state.item, questId: state.questId, startersVocab});
+    obs.recordVersion = 2;
+    obs.trialId = routeTrial.trialId;
+    obs.mode = 'sealed_route';
+    state.observations.push(obs);
+   }
   }
  }
  if(choosing && combo()) commitComboCargo();
+ else if(choosing && multiBasket()){
+  const round = basketRound(state.sender);
+  const res = round ? BasketBuilder.evaluateBasket(state.basket || [], round.order, questData) : null;
+  commitBasketCargo(state.sender, res, person);
+ }
  else if(choosing && person === state.sender) commitCargo(person);
  if(choosing && peopleList().filter(available).length > 1 && !['gesture','only_route'].includes(method)){
   observe('speak', person, method, person);
@@ -880,7 +983,15 @@ function cargoArt(color){
  return '<img class="cargo-art ' + color + '" src="' + art + '" alt="">';
 }
 function listenAgain(){ note = 'Playing the letter again.'; playLetter(state.sender, true); update(); }
-function listenSlow(){ note = 'Playing slowly (0.8×).'; playLetter(state.sender, true, false, 0.8); update(); }
+function listenSlow(){
+ note = 'Playing slowly (0.8×).';
+ if(state.sender){
+  state.slowHelp ??= {};
+  state.slowHelp[state.sender] = (state.slowHelp[state.sender] || 0) + 1;
+ }
+ playLetter(state.sender, false, false, 0.8);
+ update();
+}
 function guideKey(){
  if(state.phase === 'bridge'){
   if(state.crossing?.stage === 'walk') return 'shore';
@@ -1081,6 +1192,8 @@ function syncProtoStage(){
  if(mainSearch && window.SceneSearch){
   const q = activeQuest();
   const tierCfg = GameState.tierConfig(state.learningTier);
+  const runId = activeRunId(q.id);
+  const scopeKey = q.id + ':' + (runId || 'main');
   SceneSearch.mount(container, {
    sceneConfig: q,
    questData,
@@ -1089,6 +1202,13 @@ function syncProtoStage(){
    warmupCollapsed: !tierCfg.showWarmup,
    startRoundIndex: state.searchRound || 0,
    isMainline: true,
+   savedRounds: state.searchProgress?.[scopeKey] || null,
+   onSessionChange: (roundId, snap) => {
+    state.searchProgress ??= {};
+    state.searchProgress[scopeKey] ??= {};
+    state.searchProgress[scopeKey][roundId] = snap;
+    store();
+   },
    say,
    sfx,
    onRoundDone: ({roundId, evaluation}) => {
@@ -1110,6 +1230,9 @@ function syncProtoStage(){
      ...(guest ? {guest, trait} : {})
     });
     if(evaluation && !state.bagRun){
+     const reviewRun = state.dailyReview?.questId === state.questId ? state.dailyReview.runId : null;
+     const commitKey = (reviewRun ? 'review:' + reviewRun + ':' : '') + state.questId + ':' + roundId;
+     const trialId = GameState.trialKey(state, questData, roundId);
      const traitWords = trait && window.SceneSearch?.traitMeta ? SceneSearch.traitMeta(trait).words : [];
      const searchWords = timeSlot
       ? [item, place, timeSlot].filter(Boolean)
@@ -1118,14 +1241,24 @@ function syncProtoStage(){
        : action
         ? [item, action, resident].filter(Boolean)
         : [item, String(preposition || '').replace('_', ' '), landmark].filter(Boolean);
-     state.observations.push({
-      ...evaluation,
-      questId: state.questId,
-      challengeId: roundId,
-      person: resident || 'duck',
-      item,
-      searchWords
-     });
+     if(!state.commitments[commitKey]){
+      const searchTrial = {
+       recordVersion: 2,
+       ...evaluation,
+       questId: state.questId,
+       challengeId: reviewRun ? roundId + ':review:' + reviewRun : roundId,
+       trialId,
+       person: resident || 'duck',
+       item,
+       searchWords,
+       excluded: !evaluation.eligible,
+       exclusionReason: evaluation.exclusionReason || null
+      };
+      state.commitments[commitKey] = searchTrial;
+      const alreadyObs = state.observations.some(o => o.trialId && o.trialId === trialId);
+      const obs = alreadyObs ? null : Assessment.evaluateSearchTrial(searchTrial, null);
+      if(obs) state.observations.push(obs);
+     }
     }
     const total = q.rounds?.length || 3;
     $('count').textContent = Math.min(state.searchRound, total) + ' / ' + total + ' found';

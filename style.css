@@ -4267,6 +4267,18 @@ dialog:has(.journal-body) {
   gap: 6px;
   flex-wrap: wrap;
 }
+.search-clue-copy strong.clue-masked {
+  font-size: 15px;
+  color: #4f5f57;
+  font-weight: 700;
+}
+.search-audio-notice {
+  color: #8c5220 !important;
+  font-weight: 700;
+}
+.proto-hear.is-playing {
+  box-shadow: 0 0 0 3px rgba(217, 152, 46, 0.35);
+}
 
 .woven-basket {
   padding: 10px 12px;

@@ -181,3 +181,94 @@ const goodDress2 = {...goodDress1, challengeId: 'bird:review:2'};
 assert.ok(Assessment.diagnoseErrors([wrongDress]).weakWords.includes('dress'));
 assert.ok(Assessment.diagnoseErrors([wrongDress, goodDress1]).weakWords.includes('dress'), 'One independent win lowers but does not yet clear a prior mistake');
 assert.ok(!Assessment.diagnoseErrors([wrongDress, goodDress1, goodDress2]).weakWords.includes('dress'), 'Two independent wins clear the weak word');
+
+// 9. A04 Evidence Table: 5 canonical cases verify numerator (1), denominator (4), and excluded (1).
+{
+ const baseCandidates = [
+  {id: 'yellow-jacket', color: 'yellow', item: 'jacket'},
+  {id: 'green-jacket', color: 'green', item: 'jacket'},
+  {id: 'yellow-bag', color: 'yellow', item: 'bag'}
+ ];
+ const baseTarget = baseCandidates[0];
+ const mkTrial = (id, overrides = {}) => ({
+  questId: 'voyage-5-jackets',
+  challengeId: id,
+  trialId: 'voyage-5-jackets:main:' + id,
+  person: 'bird',
+  target: baseTarget,
+  selected: baseTarget,
+  candidates: baseCandidates,
+  heard: true,
+  audioStatus: 'completed',
+  playbackFailed: false,
+  repeat: false,
+  slowPlay: false,
+  answerShown: false,
+  textRevealed: false,
+  ...overrides
+ });
+
+ // Case 1: 首错后改对 (wrong first choice -> retry with same trialId must NOT overwrite or add)
+ const tWrong = mkTrial('case-1', {selected: baseCandidates[1]});
+ const oWrong = Assessment.evaluateComboTrial(tWrong, null);
+ const oRetry = Assessment.evaluateComboTrial(mkTrial('case-1', {selected: baseTarget}), tWrong);
+ assert.equal(oWrong.level, 'incorrect');
+ assert.equal(oRetry, null, 'retry on committed trial produces no second observation');
+
+ // Case 2: 主动重听 (heard + repeat -> after_repeat; in denominator, NOT in numerator, NOT penalized as weak)
+ const tRepeat = mkTrial('case-2', {repeat: true});
+ const oRepeat = Assessment.evaluateComboTrial(tRepeat, null);
+ assert.equal(oRepeat.level, 'after_repeat');
+ assert.deepEqual(Assessment.diagnoseErrors([oRepeat]).weakWords, [], 'voluntary replay is not penalized as weak');
+
+ // Case 3: 无声 (no_engine / !heard -> excluded from both numerator and denominator, tracked as excluded)
+ const tSilent = mkTrial('case-3', {heard: false, audioStatus: 'no_engine', playbackFailed: true});
+ const oSilent = Assessment.evaluateComboTrial(tSilent, null);
+ assert.equal(oSilent, null, 'silent/no_engine produces no listening observation');
+
+ // Case 4: 提示后答对 (answerShown -> after_hint; in denominator, NOT in numerator)
+ const tHint = mkTrial('case-4', {answerShown: true});
+ const oHint = Assessment.evaluateComboTrial(tHint, null);
+ assert.equal(oHint.level, 'after_hint');
+
+ // Case 5: 有效首答 (heard + no help/repeat/text + exact -> independent; in BOTH numerator and denominator)
+ const tGood = mkTrial('case-5');
+ const oGood = Assessment.evaluateComboTrial(tGood, null);
+ assert.equal(oGood.level, 'independent');
+
+ // Summarize combined observations + commitments (including duplicate retry attempt)
+ const summary5 = Assessment.summarizeListeningEvidence({
+  observations: [oWrong, oRepeat, oHint, oGood, {...oGood}], // duplicate oGood must dedupe!
+  commitments: {
+   'case-1': tWrong,
+   'case-2': tRepeat,
+   'case-3': tSilent,
+   'case-4': tHint,
+   'case-5': tGood
+  }
+ });
+ assert.equal(summary5.numerator, 1, 'A04: 1 independent out of 5 cases');
+ assert.equal(summary5.denominator, 4, 'A04: 4 eligible trials (wrong + repeat + hint + independent)');
+ assert.equal(summary5.excluded, 1, 'A04: 1 silent trial excluded from denominator');
+ assert.equal(summary5.excludedByReason.no_engine, 1);
+ assert.equal(summary5.rate, 0.25);
+
+ // Slow play, text revealed, onlyOption, pairedContext, and SceneSearch evaluation
+ assert.equal(Assessment.classifyListeningTrial({heard: true, audioStatus: 'completed', exact: true, slowPlay: true}).level, 'after_slow');
+ assert.equal(Assessment.classifyListeningTrial({heard: true, audioStatus: 'completed', exact: true, textRevealed: true}).level, 'text_assisted');
+ assert.equal(Assessment.classifyListeningTrial({heard: true, audioStatus: 'completed', exact: true, onlyOption: true}).level, 'excluded');
+ assert.equal(Assessment.classifyListeningTrial({heard: true, audioStatus: 'completed', exact: true, pairedContext: true}).level, 'paired_practice');
+
+ const searchUnheard = Assessment.evaluateSearchTrial({
+  questId: 'voyage-18-cottage-search', challengeId: 'cottage-clock', trialId: 'voyage-18-cottage-search:main:cottage-clock',
+  exact: true, heard: false, audioStatus: 'idle', hasContrasts: true, searchWords: ['clock', 'under', 'table']
+ }, null);
+ assert.equal(searchUnheard, null, 'Unheard SceneSearch round produces 0 observations');
+
+ const searchIndependent = Assessment.evaluateSearchTrial({
+  questId: 'voyage-18-cottage-search', challengeId: 'cottage-clock', trialId: 'voyage-18-cottage-search:main:cottage-clock',
+  exact: true, heard: true, audioStatus: 'completed', hasContrasts: true, searchWords: ['clock', 'under', 'table']
+ }, null);
+ assert.equal(searchIndependent.level, 'independent');
+ assert.equal(searchIndependent.recordVersion, 2);
+}
