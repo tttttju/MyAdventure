@@ -1,11 +1,13 @@
 'use strict';
 (function(global){
  // WebAudio composable phrase engine: stitches atomic voice clips seamlessly
- // with silence-trimming + crossfade, and falls back gracefully to <audio> queue on file://.
+ // with silence-trimming + crossfade, falls back gracefully to <audio>/TTS queue,
+ // and aggregates exact multi-segment playback receipts (A02).
  const MAX_CACHE = 48;
  const bufferCache = new Map();
  let audioCtx = null;
- let activeSource = null;
+ let seq = 0;
+ let activeRun = null; // { playId, cancel(reason) }
 
  function trimSilenceBounds(channelData, sampleRate, threshold = 0.012, padMs = 20){
   if(!channelData || !channelData.length) return {start: 0, end: 0};
@@ -29,71 +31,69 @@
   const pauseMs = Number.isFinite(options.pauseMs) ? Math.max(0, options.pauseMs) : 95;
   const crossfadeMs = Number.isFinite(options.crossfadeMs) ? Math.max(0, options.crossfadeMs) : 18;
   const steps = [];
+  const requiredKeys = [];
   const validKeys = [];
   const missingKeys = [];
 
   for(const raw of segments || []){
-   if(typeof raw === 'string'){
-    if(!voiceKeys || voiceKeys.has(raw)){
-     steps.push({type: 'clip', key: raw});
-     validKeys.push(raw);
+   const key = typeof raw === 'string' ? raw : (raw && typeof raw === 'object' ? raw.key : null);
+   if(key){
+    requiredKeys.push(key);
+    if(!voiceKeys || voiceKeys.has(key)){
+     steps.push({type: 'clip', key});
+     validKeys.push(key);
     } else {
-     missingKeys.push(raw);
+     missingKeys.push(key);
     }
-   } else if(raw && typeof raw === 'object'){
-    if(raw.key){
-     if(!voiceKeys || voiceKeys.has(raw.key)){
-      steps.push({type: 'clip', key: raw.key});
-      validKeys.push(raw.key);
-     } else {
-      missingKeys.push(raw.key);
-     }
-    } else if(Number.isFinite(raw.pauseMs) && raw.pauseMs > 0){
-     steps.push({type: 'pause', ms: raw.pauseMs});
-    }
+   } else if(raw && typeof raw === 'object' && Number.isFinite(raw.pauseMs) && raw.pauseMs > 0){
+    steps.push({type: 'pause', ms: raw.pauseMs});
    }
   }
-  return {steps, validKeys, missingKeys, pauseMs, crossfadeMs};
+  return {steps, requiredKeys, validKeys, missingKeys, pauseMs, crossfadeMs};
  }
 
- function clipUrl(key){
-  const accent = global.GameAudio?.accent?.() || 'en-GB';
+ function clipUrl(key, gameAudio = global.GameAudio){
+  const accent = gameAudio?.accent?.() || 'en-GB';
   const folder = key.startsWith('zh-') ? '' : accent + '/';
   return 'assets/voice/' + folder + key + '.mp3';
  }
 
- function ensureContext(){
+ function ensureContext(factory){
+  if(typeof factory === 'function'){
+   try { return factory(); } catch { return null; }
+  }
   const AC = global.AudioContext || global.webkitAudioContext;
   if(!AC) return null;
   if(!audioCtx){
    try { audioCtx = new AC(); } catch { return null; }
   }
-  if(audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  if(audioCtx.state === 'suspended') audioCtx.resume?.().catch(() => {});
   return audioCtx;
  }
 
- function stop(){
-  if(!activeSource) return;
-  try { activeSource.onended = null; activeSource.stop(); } catch {}
-  activeSource = null;
-  if(typeof document !== 'undefined' && document.body){
-   document.body.classList.remove('is-speaking');
-  }
-  global.GameSFX?.setDucking?.(false);
+ function stop(reason = 'stopped'){
+  const prev = activeRun;
+  if(!prev) return;
+  activeRun = null;
+  prev.cancel(reason);
  }
 
- async function fetchDecoded(ac, key){
-  const url = clipUrl(key);
-  if(bufferCache.has(url)) return bufferCache.get(url);
-  const res = await fetch(url);
-  if(!res.ok) throw new Error('HTTP ' + res.status);
+ async function fetchDecoded(ac, key, fetchFn, gameAudio){
+  const url = clipUrl(key, gameAudio);
+  if(!fetchFn && bufferCache.has(url)) return bufferCache.get(url);
+  const fetcher = fetchFn || global.fetch;
+  if(typeof fetcher !== 'function') throw new Error('no_fetch');
+  const res = await fetcher(url);
+  if(!res?.ok) throw new Error('HTTP ' + (res?.status || 'fail'));
   const arr = await res.arrayBuffer();
   const buf = await ac.decodeAudioData(arr);
-  if(bufferCache.size >= MAX_CACHE){
-   const oldest = bufferCache.keys().next().value;
-   bufferCache.delete(oldest);
+  if(!fetchFn){
+   if(bufferCache.size >= MAX_CACHE){
+    const oldest = bufferCache.keys().next().value;
+    bufferCache.delete(oldest);
+   }
+   bufferCache.set(url, buf);
   }
-  bufferCache.set(url, buf);
   return buf;
  }
 
@@ -128,68 +128,212 @@
   return out;
  }
 
- function playFallbackQueue(keys, done, rate = 1){
-  const queue = [...keys];
-  (function next(){
-   const key = queue.shift();
-   if(!key){ done?.(); return; }
-   if(global.GameAudio?.play){
-    global.GameAudio.play(key, next, next, {rate});
-   } else {
-    done?.();
-   }
-  })();
+ function summarizeQueueStatus(segmentReceipts, requiredCount){
+  const completedCount = segmentReceipts.filter(r => r.status === 'completed').length;
+  if(requiredCount > 0 && completedCount === requiredCount){
+   const sources = new Set(segmentReceipts.map(r => r.source).filter(Boolean));
+   const source = sources.size === 1 ? [...sources][0] : (sources.size > 1 ? 'mixed' : 'none');
+   return {status: 'completed', completedCount, source};
+  }
+  const failed = segmentReceipts.filter(r => r.status !== 'completed');
+  if(failed.some(r => r.status === 'cancelled')) return {status: 'cancelled', completedCount, source: 'none'};
+  if(failed.some(r => r.status === 'timeout')) return {status: 'timeout', completedCount, source: 'none'};
+  if(failed.length && failed.every(r => r.status === 'no_engine')) return {status: 'no_engine', completedCount, source: 'none'};
+  return {status: 'error', completedCount, source: 'none'};
  }
 
- async function playKeys(segments, options = {}){
-  const {voiceKeys = global.MoonlightData?.voiceIndex?.keys || null, pauseMs = 95, crossfadeMs = 18, rate = 1, onDone} = options;
+ function playKeys(segments, options = {}){
+  const {
+   voiceKeys = global.MoonlightData?.voiceIndex?.keys || null,
+   gameAudio = global.GameAudio,
+   fetchFn = null,
+   audioContextFactory = null,
+   pauseMs = 95,
+   crossfadeMs = 18,
+   rate = 1,
+   role = 'prompt',
+   timeoutMs,
+   setTimer = setTimeout,
+   clearTimer = clearTimeout,
+   onResult,
+   onDone
+  } = options;
+
+  stop('superseded');
+  gameAudio?.stop?.('superseded');
+
+  seq += 1;
+  const playId = 'phrase-' + seq;
   const plan = planPhrase(segments, {voiceKeys, pauseMs, crossfadeMs});
-  if(!plan.validKeys.length){
-   // If all requested keys are pending manifest entries, fall back gracefully to GameAudio queue (Web Speech).
-   const pendingFallback = (plan.missingKeys || []).filter(k => global.GameAudio?.isPending?.(k));
-   if(pendingFallback.length){
-    stop();
-    global.GameAudio?.stop?.();
-    playFallbackQueue(pendingFallback, onDone, rate);
-    return {mode: 'pending_tts', plan};
+  const required = plan.requiredKeys;
+
+  let settled = false;
+  let activeSource = null;
+  let runTimer = null;
+  let cancelled = false;
+  let resolvePromise;
+  const promise = new Promise(r => { resolvePromise = r; });
+
+  const settle = receipt => {
+   if(settled) return receipt;
+   settled = true;
+   if(runTimer){ clearTimer(runTimer); runTimer = null; }
+   if(activeRun?.playId === playId) activeRun = null;
+   if(activeSource){
+    try { activeSource.onended = null; activeSource.stop(); } catch {}
+    activeSource = null;
    }
-   onDone?.();
-   return {mode: 'empty', plan};
+   if(typeof document !== 'undefined' && document.body){
+    document.body.classList.remove('is-speaking');
+   }
+   global.GameSFX?.setDucking?.(false);
+   onResult?.(receipt);
+   onDone?.(receipt);
+   resolvePromise(receipt);
+   return receipt;
+  };
+
+  if(!required.length){
+   settle({
+    playId, role, mode: 'empty', source: 'none', status: 'error',
+    reason: 'empty_segments', requiredCount: 0, completedCount: 0, segments: [], missingKeys: [], plan
+   });
+   return Object.assign(promise, {playId});
   }
 
-  stop();
-  global.GameAudio?.stop?.();
-
-  // On file:// protocol browsers block fetch() for local MP3s; fall back directly to <audio> queue.
-  const canFetch = typeof fetch === 'function' && typeof location !== 'undefined' && location.protocol !== 'file:';
-  const ac = canFetch ? ensureContext() : null;
-  if(!ac || plan.validKeys.length === 1){
-   playFallbackQueue(plan.validKeys, onDone, rate);
-   return {mode: 'fallback', plan};
+  // Verify every required key is either a recorded MP3 or a known pending manifest key.
+  const unplayableMissing = plan.missingKeys.filter(k => !gameAudio?.isPending?.(k));
+  if(unplayableMissing.length){
+   const segs = required.map(k => ({
+    key: k,
+    status: unplayableMissing.includes(k) ? 'error' : 'skipped',
+    source: 'none',
+    reason: unplayableMissing.includes(k) ? 'missing_key' : 'aborted_missing_sibling'
+   }));
+   settle({
+    playId, role, mode: 'error', source: 'none', status: 'error',
+    reason: 'missing_required_segment', requiredCount: required.length, completedCount: 0,
+    segments: segs, missingKeys: unplayableMissing, plan
+   });
+   return Object.assign(promise, {playId});
   }
 
-  try {
-   const decoded = await Promise.all(plan.validKeys.map(k => fetchDecoded(ac, k)));
-   const stitched = stitchBuffers(ac, decoded, {pauseMs: plan.pauseMs, crossfadeMs: plan.crossfadeMs});
-   const src = ac.createBufferSource();
-   src.buffer = stitched;
-   if(rate && rate !== 1) src.playbackRate.value = rate;
-   src.connect(ac.destination);
-   activeSource = src;
-   if(typeof document !== 'undefined' && document.body) document.body.classList.add('is-speaking');
-   global.GameSFX?.setDucking?.(true);
-   src.onended = () => {
-    if(activeSource === src) activeSource = null;
-    if(typeof document !== 'undefined' && document.body) document.body.classList.remove('is-speaking');
-    global.GameSFX?.setDucking?.(false);
-    onDone?.();
-   };
-   src.start();
-   return {mode: 'webaudio', plan, duration: stitched.duration};
-  } catch {
-   playFallbackQueue(plan.validKeys, onDone, rate);
-   return {mode: 'fallback', plan};
+  const runObj = {
+   playId,
+   cancel(reason = 'stopped'){
+    cancelled = true;
+    gameAudio?.stop?.(reason);
+    settle({
+     playId, role, mode: 'cancelled', source: 'none', status: 'cancelled',
+     reason, requiredCount: required.length, completedCount: 0, segments: [], missingKeys: [], plan
+    });
+   }
+  };
+  activeRun = runObj;
+
+  function runSequentialQueue(modeLabel){
+   const segReceipts = [];
+   let idx = 0;
+   function step(){
+    if(settled || cancelled) return;
+    if(idx >= required.length){
+     const agg = summarizeQueueStatus(segReceipts, required.length);
+     settle({
+      playId, role, mode: modeLabel, source: agg.source, status: agg.status,
+      reason: agg.status === 'completed' ? null : (segReceipts.find(r => r.status !== 'completed')?.reason || agg.status),
+      requiredCount: required.length, completedCount: agg.completedCount,
+      segments: segReceipts, missingKeys: [], plan
+     });
+     return;
+    }
+    const key = required[idx++];
+    if(!gameAudio?.play){
+     segReceipts.push({key, role, source: 'none', status: 'no_engine', started: false, reason: 'no_audio_api'});
+     step();
+     return;
+    }
+    gameAudio.play(key, null, null, {
+     rate,
+     role,
+     timeoutMs,
+     onResult: rec => {
+      if(settled) return;
+      segReceipts.push(rec);
+      if(rec.status === 'cancelled' || cancelled){
+       settle({
+        playId, role, mode: modeLabel, source: 'none', status: 'cancelled',
+        reason: rec.reason || 'cancelled',
+        requiredCount: required.length,
+        completedCount: segReceipts.filter(r => r.status === 'completed').length,
+        segments: segReceipts, missingKeys: [], plan
+       });
+       return;
+      }
+      if(rec.status !== 'completed'){
+       const agg = summarizeQueueStatus(segReceipts, required.length);
+       settle({
+        playId, role, mode: modeLabel, source: agg.source, status: agg.status,
+        reason: rec.reason || rec.status,
+        requiredCount: required.length, completedCount: agg.completedCount,
+        segments: segReceipts, missingKeys: [], plan
+       });
+       return;
+      }
+      step();
+     }
+    });
+   }
+   step();
   }
+
+  const allRecorded = plan.missingKeys.length === 0;
+  const canFetch = (typeof fetchFn === 'function')
+   || (typeof global.fetch === 'function' && (typeof location === 'undefined' || location.protocol !== 'file:'));
+  const ac = (allRecorded && required.length > 1 && canFetch) ? ensureContext(audioContextFactory) : null;
+
+  if(!ac){
+   runSequentialQueue(allRecorded ? 'fallback' : 'pending_tts');
+   return Object.assign(promise, {playId});
+  }
+
+  // Attempt seamless WebAudio stitching; fall back to sequential queue on any fetch/decode error.
+  Promise.all(required.map(k => fetchDecoded(ac, k, fetchFn, gameAudio)))
+   .then(decoded => {
+    if(settled || cancelled) return;
+    const stitched = stitchBuffers(ac, decoded, {pauseMs: plan.pauseMs, crossfadeMs: plan.crossfadeMs});
+    const src = ac.createBufferSource();
+    src.buffer = stitched;
+    if(rate && rate !== 1 && src.playbackRate) src.playbackRate.value = rate;
+    src.connect(ac.destination);
+    activeSource = src;
+    if(typeof document !== 'undefined' && document.body) document.body.classList.add('is-speaking');
+    global.GameSFX?.setDucking?.(true);
+    const guardMs = Number.isFinite(timeoutMs) ? timeoutMs : Math.max(8000, Math.ceil((stitched.duration || 4) * 1000 / Math.max(0.5, rate)) + 3000);
+    runTimer = setTimer(() => {
+     settle({
+      playId, role, mode: 'webaudio', source: 'webaudio', status: 'timeout',
+      reason: 'webaudio_timeout', requiredCount: required.length, completedCount: 0,
+      segments: required.map(k => ({key: k, role, source: 'webaudio', status: 'timeout', reason: 'webaudio_timeout'})),
+      missingKeys: [], plan
+     });
+    }, guardMs);
+    src.onended = () => {
+     if(settled || cancelled) return;
+     settle({
+      playId, role, mode: 'webaudio', source: 'webaudio', status: 'completed',
+      reason: null, requiredCount: required.length, completedCount: required.length,
+      segments: required.map(k => ({key: k, role, source: 'webaudio', status: 'completed', started: true, reason: null})),
+      missingKeys: [], plan
+     });
+    };
+    src.start();
+   })
+   .catch(() => {
+    if(settled || cancelled) return;
+    runSequentialQueue('fallback');
+   });
+
+  return Object.assign(promise, {playId});
  }
 
  const api = {trimSilenceBounds, planPhrase, playKeys, stop};

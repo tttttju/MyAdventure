@@ -121,18 +121,24 @@ function markLoadOperationHelp(){
  if(!state.operationHelp) state.operationHelp = {};
  if(state.sender) state.operationHelp[state.sender] = true;
 }
-function saySequence(keys, done){
+function saySequence(keys, done, role = 'guide'){
  const queue = [...keys].filter(Boolean);
  (function next(){
   const key = queue.shift();
   if(!key) return done?.();
-  say(key, null, next);
+  say(key, null, next, 1, role);
  })();
 }
-function say(key, failed, finished, rate = 1){
- GameAudio.play(key, () => {
-  failed?.(); note = '声音未能播放。请检查扬声器后重听。'; store(); render();
- }, finished, {rate});
+function say(key, failed, finished, rate = 1, role = 'guide', onResult = null){
+ return GameAudio.play(key, receipt => {
+  failed?.(receipt);
+  if(role === 'prompt' || receipt?.status !== 'no_engine'){
+   note = receipt?.status === 'no_engine'
+    ? '当前设备暂无合成语音，可看文字继续或点击重听。'
+    : '声音未能播放。请检查扬声器后重听。';
+   store(); render();
+  }
+ }, finished, {rate, role, ...(onResult ? {onResult} : {})});
 }
 function requestVoice(person, mismatch = false){
  const handler = modeOf();
@@ -208,35 +214,80 @@ function sayThanksFlow(residentVoice, followGuide = false, contentAfter = null){
  say(residentVoice);
 }
 function playLetter(person, repeat = false, resume = false, rate = 1, skipGuide = false){
+ stopSound();
  state.sender = person;
  state.played ??= {};
  if(!resume && (repeat || state.played[person])) state.help[person] = Math.max(1, state.help[person] || 0);
  state.played[person] = true;
  const request = state.requests[person], quest = state.questId;
+ const tId = GameState.trialKey(state, questData, person);
  state.playbackFailed ??= {};
  state.playbackFailed[person] = false;
+
+ const handlePromptReceipt = receipt => {
+  if(state.questId !== quest || state.requests[person] !== request) return;
+  if(GameState.trialKey(state, questData, person) !== tId) return;
+  const settled = GameState.settlePromptPlay(state, tId, receipt);
+  if(!settled.applied) return;
+  const rec = settled.record;
+  if(receipt.status === 'completed'){
+   state.playbackFailed[person] = false;
+   if(!rec.frozen || rec.frozen.completed) state.heard[person] = true;
+   store();
+   if(state.phase === 'load' && state.sender === person && !skipGuide) sayDefaultGuidance();
+  } else if(receipt.status === 'no_engine'){
+   state.playbackFailed[person] = true;
+   note = '当前设备暂无合成语音，可看文字继续，或点击重听再试。';
+   store(); render();
+  } else if(receipt.status === 'error' || receipt.status === 'timeout'){
+   state.playbackFailed[person] = true;
+   note = '声音未能完整播放，请检查扬声器后点重听。';
+   store(); render();
+  } else if(receipt.status === 'cancelled'){
+   store();
+  }
+ };
+
  if(multiBasket()){
   const round = basketRound(person);
   const voices = round?.voices || [];
-  const finish = () => {
-   if(state.questId === quest && state.sender === person){
-    state.heard[person] = true; store();
-    if(state.phase === 'load' && !skipGuide) sayDefaultGuidance();
-   }
-  };
   if(window.PhraseAudio && voices.length){
-   PhraseAudio.playKeys(voices, {rate, onDone: finish});
+   let syncReceipt = null;
+   const handle = PhraseAudio.playKeys(voices, {
+    rate,
+    role: 'prompt',
+    onResult: receipt => {
+     if(GameState.ensureTrialPlayback(state, tId).activePlayId === receipt.playId){
+      handlePromptReceipt(receipt);
+     } else {
+      syncReceipt = receipt;
+     }
+    }
+   });
+   GameState.beginPromptPlay(state, tId, handle.playId, 'prompt');
+   if(syncReceipt) handlePromptReceipt(syncReceipt);
   } else {
-   saySequence(voices, finish);
+   const playId = 'empty-' + Date.now();
+   GameState.beginPromptPlay(state, tId, playId, 'prompt');
+   handlePromptReceipt({playId, role: 'prompt', source: 'none', status: 'error', reason: 'no_voices'});
   }
   return;
  }
- say(requestVoice(person), () => { state.playbackFailed[person] = true; }, () => {
-  if(state.questId === quest && state.requests[person] === request){
-   state.heard[person] = true; store();
-   if(state.phase === 'load' && !skipGuide) sayDefaultGuidance();
+ const key = requestVoice(person);
+ let syncReceipt = null;
+ const playId = GameAudio.play(key, null, null, {
+  rate,
+  role: 'prompt',
+  onResult: receipt => {
+   if(GameState.ensureTrialPlayback(state, tId).activePlayId === receipt.playId){
+    handlePromptReceipt(receipt);
+   } else {
+    syncReceipt = receipt;
+   }
   }
- }, rate);
+ });
+ GameState.beginPromptPlay(state, tId, playId, 'prompt');
+ if(syncReceipt) handlePromptReceipt(syncReceipt);
 }
 // Animate only the event, never a render, a replayed voice or a restored save.
 // Individual rotate/translate tracks leave the boat's floating transform intact.
@@ -311,6 +362,7 @@ function noteActivity(){
 }
 function selectLetter(person){
  if(!available(person)) return;
+ stopSound();
  if(combo() && state.sender !== person) state.cargo = null;
  if(multiBasket() && state.sender !== person){ state.basket = []; state.cargo = null; state.basketFeedback = null; }
  sfx('letter');
@@ -321,7 +373,7 @@ function selectLetter(person){
  if(first){
   say('zh-load', null, () => {
    if(state.phase === 'load' && state.sender === person) playLetter(person, false, false, 1, true);
-  });
+  }, 1, 'guide');
  } else playLetter(person);
  gesture('letter');
 }
@@ -348,10 +400,15 @@ function commitComboCargo(){
  const person = state.sender;
  const reviewRun = state.dailyReview?.questId === state.questId ? state.dailyReview.runId : null;
  const challengeId = reviewRun ? person + ':review:' + reviewRun : person;
+ const tId = GameState.trialKey(state, questData, person);
+ const frozen = GameState.freezeTrialChoice(state, tId);
+ const pb = GameState.trialPlaybackStatus(state, tId);
+ const heardOk = state.trialPlayback?.[tId] ? pb.heardComplete : !!state.heard[person];
  const trial = {
-  person, questId:state.questId, challengeId, ...(reviewRun ? {reviewRun} : {}),
+  person, questId:state.questId, challengeId, trialId: tId, ...(reviewRun ? {reviewRun} : {}),
   target:candidate(state.requests[person]),
-  selected:candidate(state.cargo), candidates:state.comboChoices[person], heard:!!state.heard[person],
+  selected:candidate(state.cargo), candidates:state.comboChoices[person], heard: heardOk,
+  audioStatus: frozen?.status || pb.status, audioSource: frozen?.source || pb.source,
   repeat:!!state.help[person], operationHelp:!!state.operationHelp[person], playbackFailed:!!state.playbackFailed[person],
   answerShown:!!(state.exposed[person] || state.corrected[person]), listenOnly:Boolean(state.listenOnly), time:new Date().toISOString()
  };
@@ -365,9 +422,14 @@ function commitCargo(person){
  const legacy = activeQuest().legacyCommitment === true;
  const key = legacy ? state.item + '-' + person : state.questId + ':' + person;
  if(state.commitments[key]) return;
+ const tId = GameState.trialKey(state, questData, person);
+ const frozen = GameState.freezeTrialChoice(state, tId);
+ const pb = GameState.trialPlaybackStatus(state, tId);
+ const heardOk = state.trialPlayback?.[tId] ? pb.heardComplete : !!state.heard[person];
  const trial = {
-  person, item: state.item, color: state.cargo, requested: state.requests[person],
-  heard: !!state.heard[person], repeat: (state.help[person] || 0) > 0,
+  person, item: state.item, color: state.cargo, requested: state.requests[person], trialId: tId,
+  heard: heardOk, audioStatus: frozen?.status || pb.status, audioSource: frozen?.source || pb.source,
+  repeat: (state.help[person] || 0) > 0,
   answerShown: !!(state.corrected[person] || state.exposed[person]),
   listenOnly: Boolean(state.listenOnly),
   time: new Date().toISOString()
@@ -379,6 +441,7 @@ function commitCargo(person){
 }
 function addBasketItem(itemId){
  if(state.phase !== 'load' || !multiBasket()) return;
+ if(state.sender) GameState.freezeTrialChoice(state, GameState.trialKey(state, questData, state.sender));
  state.basket = BasketBuilder.addItem(state.basket || [], itemId, 5);
  state.cargo = state.basket[0] || null;
  state.basketFeedback = null;
@@ -410,12 +473,17 @@ function commitBasketCargo(person, result){
  if(!round) return;
  const key = state.questId + ':' + person;
  if(state.commitments[key]) return;
+ const tId = GameState.trialKey(state, questData, person);
+ const frozen = GameState.freezeTrialChoice(state, tId);
+ const pb = GameState.trialPlaybackStatus(state, tId);
+ const heardOk = state.trialPlayback?.[tId] ? pb.heardComplete : !!state.heard[person];
  const orderText = BasketBuilder.formatOrderEn(round.order, questData).replace(/, please\.$/i, '').toLowerCase();
  const trial = {
-  person, questId: state.questId, challengeId: round.id,
+  person, questId: state.questId, challengeId: round.id, trialId: tId,
   order: round.order, orderText, basket: [...(state.basket || [])],
   exact: Boolean(result?.exact), missing: result?.missing || [], extra: result?.extra || [],
-  heard: !!state.heard[person], repeat: !!state.help[person],
+  heard: heardOk, audioStatus: frozen?.status || pb.status, audioSource: frozen?.source || pb.source,
+  repeat: !!state.help[person],
   answerShown: !!(state.exposed[person] || state.corrected[person]),
   playbackFailed: !!state.playbackFailed[person],
   listenOnly: Boolean(state.listenOnly),
@@ -429,6 +497,7 @@ function loadCargo(id){
  if(state.phase !== 'load') return;
  const choices = modeOf()?.cargoChoices?.(activeQuest(), state) || (combo() ? state.comboChoices[state.sender].map(c => c.id) : state.order);
  if(!choices.includes(id)) return;
+ if(state.sender) GameState.freezeTrialChoice(state, GameState.trialKey(state, questData, state.sender));
  sfx('load');
  state.cargo = id; note = 'On board: ' + cargoLabel(id); update();
  gesture('cargo');

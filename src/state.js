@@ -114,6 +114,95 @@
   return null;
  }
 
+ function trialKey(state, questData, person){
+  const q = activeQuest(state, questData);
+  const runId = (state?.dailyReview?.questId === q.id ? state.dailyReview.runId : null)
+   || (state?.bagRun?.questId === q.id ? state.bagRun.runId : null)
+   || 'main';
+  const req = person ? (state?.requests?.[person] || q.item || 'item') : (q.item || 'item');
+  return q.id + ':' + runId + ':' + (person || 'scene') + ':' + req;
+ }
+
+ function ensureTrialPlayback(state, trialId){
+  if(!state || !trialId) return null;
+  state.trialPlayback ??= {};
+  if(!state.trialPlayback[trialId]){
+   state.trialPlayback[trialId] = {
+    trialId,
+    activePlayId: null,
+    attempts: 0,
+    completed: false,
+    lastStatus: 'idle',
+    lastSource: 'none',
+    frozen: null
+   };
+  }
+  return state.trialPlayback[trialId];
+ }
+
+ function beginPromptPlay(state, trialId, playId, role = 'prompt'){
+  if(!state || !trialId || !playId || role !== 'prompt') return null;
+  const rec = ensureTrialPlayback(state, trialId);
+  rec.activePlayId = playId;
+  rec.attempts += 1;
+  rec.lastStatus = 'playing';
+  return rec;
+ }
+
+ function settlePromptPlay(state, trialId, receipt){
+  if(!state || !trialId || !receipt || receipt.role !== 'prompt'){
+   return {applied: false, reason: 'non_prompt_or_missing', record: null};
+  }
+  const rec = state.trialPlayback?.[trialId];
+  if(!rec || !receipt.playId || rec.activePlayId !== receipt.playId){
+   return {applied: false, reason: 'stale_or_wrong_trial', record: rec || null};
+  }
+  rec.activePlayId = null;
+  rec.lastStatus = receipt.status || 'error';
+  rec.lastSource = receipt.source || 'none';
+  if(receipt.status === 'completed'){
+   // Late callbacks after an early first choice can update replay state,
+   // but NEVER retroactively flip frozen.completed from false to true.
+   if(!rec.frozen || rec.frozen.completed){
+    rec.completed = true;
+   }
+  }
+  return {applied: true, reason: null, record: rec};
+ }
+
+ function freezeTrialChoice(state, trialId, nowIso){
+  const rec = ensureTrialPlayback(state, trialId);
+  if(!rec) return null;
+  if(rec.frozen) return rec.frozen;
+  rec.frozen = {
+   completed: Boolean(rec.completed),
+   status: rec.lastStatus,
+   source: rec.lastSource,
+   playId: rec.activePlayId,
+   frozenAt: nowIso || new Date().toISOString()
+  };
+  return rec.frozen;
+ }
+
+ function trialPlaybackStatus(state, trialId){
+  const rec = state?.trialPlayback?.[trialId];
+  if(!rec) return {heardComplete: false, status: 'idle', source: 'none', frozen: false};
+  if(rec.frozen){
+   return {
+    heardComplete: Boolean(rec.frozen.completed),
+    status: rec.frozen.status,
+    source: rec.frozen.source,
+    frozen: true
+   };
+  }
+  return {
+   heardComplete: Boolean(rec.completed),
+   status: rec.lastStatus,
+   source: rec.lastSource,
+   frozen: false
+  };
+ }
+
  function fresh(questData = DEFAULT_QUESTS, englishLevel = 'zero', learningTier){
   const firstQuest = startQuest(questData);
   const requests = Object.fromEntries(firstQuest.residents.map(p => [p, drawFrom(firstQuest.colors)]));
@@ -129,7 +218,7 @@
    listenOnly: tier === 'challenge',
    basket: [],
    sender: null, dest: null, cargo: null, help: emptyHelp(questData),
-   heard: {}, exposed: {}, corrected: {}, speechHelp: 0,
+   heard: {}, exposed: {}, corrected: {}, speechHelp: 0, trialPlayback: {},
    item: firstQuest.item, lit: [], stamp: false, memories: [], observations: [], commitments: {},
    legacyLamp: false, legacyReview: false, reviewPerson: null, reviewDone: false, crossing: null,
    completedQuests: [], unlockedResidents:[...firstQuest.residents], comboChoices:{}, birdInvited:false,
@@ -155,7 +244,7 @@
    unlockedResidents:[...new Set([...state.unlockedResidents, ...quest.residents])],
    sender:null, dest:parcel ? quest.residents[0] : null, cargo:parcel ? quest.item : null,
    phase:parcel ? 'bridge' : prepSearch ? 'search' : 'mail', crossing:null, bagRun:null, dailyReview:null,
-   heard:{}, played:{}, help:{}, exposed:{}, corrected:{}, playbackFailed:{}, operationHelp:{}, speechHelp:0};
+   heard:{}, played:{}, help:{}, exposed:{}, corrected:{}, playbackFailed:{}, operationHelp:{}, trialPlayback:{}, speechHelp:0};
  }
 
  function startReplayBag(state, quest){
@@ -465,7 +554,8 @@
   const learningTier = tierOr(saved.learningTier, englishLevel === 'basic' ? 'challenge' : (listenOnly ? 'standard' : 'starter'));
   const basket = Array.isArray(saved.basket) ? saved.basket : [];
   const searchRound = Number.isInteger(saved.searchRound) ? saved.searchRound : 0;
-  if(saved.version === 3) return {...base, ...saved, englishLevel, learningTier, listenOnly, basket, searchRound, questId:quest.id, item:quest.item};
+  const trialPlayback = saved.trialPlayback && typeof saved.trialPlayback === 'object' ? saved.trialPlayback : {};
+  if(saved.version === 3) return {...base, ...saved, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, questId:quest.id, item:quest.item};
   const firstQuest = startQuest(questData);
   const mappedRequests = {};
   for(const [k, v] of Object.entries(saved.requests)) mappedRequests[migrateResident(k)] = v;
@@ -577,6 +667,7 @@
   reviewPlan, startDailyReview,
   scaffoldConfig, operationStreaks, scaffoldStatus,
   LEARNING_TIERS, tierOr, tierConfig, applyTier, recommendTier,
+  trialKey, ensureTrialPlayback, beginPromptPlay, settlePromptPlay, freezeTrialChoice, trialPlaybackStatus,
   newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState
  };
 

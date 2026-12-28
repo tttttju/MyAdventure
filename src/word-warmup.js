@@ -200,7 +200,7 @@
     btn.onclick = () => {
      sfx?.('tap');
      heard.add(card.id);
-     global.GameAudio?.speakPhrase?.(card.speak || card.word, {rate: 0.88});
+     global.GameAudio?.speakPhrase?.(card.speak || card.word, {rate: 0.88, role: 'warmup'});
      paint();
     };
     row.append(btn);
