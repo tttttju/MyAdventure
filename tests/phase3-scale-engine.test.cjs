@@ -118,7 +118,7 @@ const voiceKeys = new Set(voiceManifest.lines.filter(l => !l.pending).map(l => l
   assert.ok(voiceKeys.has(built.adaptiveQuest.voices.messages[person][req]), 'valid message voice for ' + person);
   assert.ok(voiceKeys.has(built.adaptiveQuest.voices.answers[req]), 'valid answer voice for ' + req);
   assert.ok(voiceKeys.has(built.adaptiveQuest.voices.thanks[person]), 'valid thanks voice for ' + person);
-  assert.equal(built.comboChoices[person].length, 3, 'Each stop keeps 3 contrast choices');
+  assert.equal(built.comboChoices[person].length, 4, 'Each stop keeps complete 2x2 four-choice grid');
  }
 
  // Starting express saves adaptiveQuest so reload restores cleanly

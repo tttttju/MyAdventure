@@ -133,7 +133,13 @@ window.ReedCove = (() => {
     const boat = spot('boat', 'Board the boat', 15, 84);
     picture(boat, 'boat');
     const finds = items.map((item, index) => {
-      const x = items.length === 1 ? 65 : 36 + index * 49 / (items.length - 1);
+      const x = items.length === 1
+        ? 65
+        : items.length === 2
+          ? 44 + index * 32
+          : items.length === 4
+            ? 34 + index * 17
+            : 36 + index * 49 / (items.length - 1);
       const b = spot('find-' + item.id, 'Look for ' + item.color + ' ' + item.item, x, 47);
       itemPicture(b, item);
       reeds(b);

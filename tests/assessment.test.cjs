@@ -64,7 +64,8 @@ const coveTrial = {
  candidates:[
   {id:'red-bag',color:'red',item:'bag'},
   {id:'blue-bag',color:'blue',item:'bag'},
-  {id:'red-hat',color:'red',item:'hat'}
+  {id:'red-hat',color:'red',item:'hat'},
+  {id:'blue-hat',color:'blue',item:'hat'}
  ], heard:true, repeat:false, answerShown:false, time:'2026-11-30T00:00:00.000Z'
 };
 const coveObservation = Assessment.evaluateCoveTrial(coveTrial, null);
@@ -162,7 +163,8 @@ const wrongDress = Assessment.evaluateComboTrial({
  candidates: [
   {id: 'pink-dress', color: 'pink', item: 'dress'},
   {id: 'pink-shirt', color: 'pink', item: 'shirt'},
-  {id: 'purple-dress', color: 'purple', item: 'dress'}
+  {id: 'purple-dress', color: 'purple', item: 'dress'},
+  {id: 'purple-shirt', color: 'purple', item: 'shirt'}
  ],
  heard: true
 });
@@ -173,7 +175,8 @@ const goodDress1 = Assessment.evaluateComboTrial({
  candidates: [
   {id: 'pink-dress', color: 'pink', item: 'dress'},
   {id: 'pink-shirt', color: 'pink', item: 'shirt'},
-  {id: 'purple-dress', color: 'purple', item: 'dress'}
+  {id: 'purple-dress', color: 'purple', item: 'dress'},
+  {id: 'purple-shirt', color: 'purple', item: 'shirt'}
  ],
  heard: true
 });
@@ -187,7 +190,8 @@ assert.ok(!Assessment.diagnoseErrors([wrongDress, goodDress1, goodDress2]).weakW
  const baseCandidates = [
   {id: 'yellow-jacket', color: 'yellow', item: 'jacket'},
   {id: 'green-jacket', color: 'green', item: 'jacket'},
-  {id: 'yellow-bag', color: 'yellow', item: 'bag'}
+  {id: 'yellow-bag', color: 'yellow', item: 'bag'},
+  {id: 'green-bag', color: 'green', item: 'bag'}
  ];
  const baseTarget = baseCandidates[0];
  const mkTrial = (id, overrides = {}) => ({

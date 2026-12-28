@@ -70,9 +70,10 @@
    .sort((a, b) => b.score - a.score || a.word.localeCompare(b.word));
  }
 
- function buildContrastChoices(sourceQuest, target, shuffle, draw){
-  if(global.Mailbag?.choices){
-   try { return global.Mailbag.choices(sourceQuest, target, shuffle, draw); } catch {}
+ function buildContrastChoices(sourceQuest, target, shuffle, draw, person = null){
+  const mb = typeof require === 'function' ? (() => { try { return require('./mailbag.js'); } catch { return global.Mailbag; } })() : global.Mailbag;
+  if(mb?.choices){
+   try { return mb.choices(sourceQuest, target, shuffle, draw, {person}); } catch {}
   }
   const otherItem = (sourceQuest.candidates || []).filter(c => c.color === target.color && c.item !== target.item);
   const otherAttr = (sourceQuest.candidates || []).filter(c => c.item === target.item && c.color !== target.color);
@@ -82,13 +83,22 @@
   return shuffle(pool);
  }
 
+ function randomShuffle(arr){
+  const list = [...arr];
+  for(let i = list.length - 1; i > 0; i--){
+   const j = Math.floor(Math.random() * (i + 1));
+   [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+ }
+
  function buildMixedExpress(state, questData, options = {}){
   const {
    diag = null,
    today = dateKey(),
    maxStops = 3,
-   shuffle = arr => [...arr],
-   draw = arr => arr[0]
+   shuffle = randomShuffle,
+   draw = arr => arr[Math.floor(Math.random() * arr.length)]
   } = options;
 
   const done = new Set(state?.completedQuests || []);
@@ -151,7 +161,7 @@
 
   for(const [idx, stop] of chosen.entries()){
    const {quest: q, person, cand} = stop;
-   const choices = buildContrastChoices(q, cand, shuffle, draw);
+   const choices = buildContrastChoices(q, cand, shuffle, draw, person);
    requests[person] = cand.id;
    comboChoices[person] = choices;
    messages[person] = {};

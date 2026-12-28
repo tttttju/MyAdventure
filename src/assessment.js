@@ -272,6 +272,21 @@
   return cls.level;
  }
 
+ function isCompleteComboGrid(candidates){
+  if(!Array.isArray(candidates) || candidates.length !== 4) return false;
+  const ids = new Set(candidates.map(c => c?.id).filter(Boolean));
+  if(ids.size !== 4) return false;
+  const colors = [...new Set(candidates.map(c => c?.color).filter(Boolean))];
+  const items = [...new Set(candidates.map(c => c?.item).filter(Boolean))];
+  if(colors.length !== 2 || items.length !== 2) return false;
+  for(const color of colors){
+   for(const item of items){
+    if(!candidates.some(c => c.color === color && c.item === item)) return false;
+   }
+  }
+  return true;
+ }
+
  function evaluateComboTrial(trial, priorCommitment){
   if(!trial?.questId || !trial?.challengeId || priorCommitment) return null;
   const target = trial.target || {};
@@ -284,9 +299,14 @@
   const selectedIsCandidate = candidates.some(candidate => candidate.id === selected.id);
   const targetIsCandidate = candidates.some(candidate => candidate.id === target.id);
   const hasValidContrast = enoughChoices && hasColorContrast && hasItemContrast && selectedIsCandidate && targetIsCandidate;
+  const completeGrid = isCompleteComboGrid(candidates);
   const exact = selected.color === target.color && selected.item === target.item;
+  // B01/B02: Incomplete/leaky 3-choice grids (e.g. restored old saves or custom quests lacking a 4th corner)
+  // remain playable but downgrade to practice instead of inflating independent mastery!
+  const downgradedToPractice = hasValidContrast && (!completeGrid || trial.nonTestableGrid === true);
   const cls = classifyListeningTrial({
    ...trial,
+   pairedContext: Boolean(trial.pairedContext || downgradedToPractice),
    hasValidContrast,
    exact
   });
@@ -303,7 +323,9 @@
    heard:trial.heard === true, repeat:trial.repeat === true,
    slowPlay:trial.slowPlay === true,
    answerShown:trial.answerShown === true, textRevealed:trial.textRevealed === true,
-   operationHelp:trial.operationHelp === true, pairedContext:trial.pairedContext === true,
+   operationHelp:trial.operationHelp === true,
+   pairedContext: Boolean(trial.pairedContext || downgradedToPractice),
+   ...(downgradedToPractice ? {practiceReason: trial.practiceReason || 'incomplete_grid'} : {}),
    playbackFailed:trial.playbackFailed === true,
    ...(trial.audioStatus ? {audioStatus: trial.audioStatus} : {}),
    ...(trial.audioSource ? {audioSource: trial.audioSource} : {}),
@@ -752,6 +774,7 @@
   isQualifiedEvidence,
   splitByEvidenceVersion,
   isInStarters,
+  isCompleteComboGrid,
   wordThemes,
   analyzeWordEvidence,
   extractWords,

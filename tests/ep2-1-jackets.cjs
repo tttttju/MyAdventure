@@ -52,13 +52,13 @@ async function voyage(browser, url, mobile){
   await click('Bird’s letter'); await heard('bird');
   const initial = await read();
   const choices = initial.comboChoices.bird, target = initial.requests.bird;
-  assert.equal(choices.length,3);
+  assert.equal(choices.length,4);
   assert(choices.some(c => c.id === target));
   const good = choices.find(c => c.id === target);
   const wrong = choices.find(c => mobile ? c.item !== good.item : c.color !== good.color);
   const load = c => click('Load ' + c.color + ' ' + c.item + ' at the dock');
   const dock = page.locator('#dockGoods button');
-  assert.equal(await dock.locator('.direct').count(),3);
+  assert.equal(await dock.locator('.direct').count(),4);
   for(const button of await dock.all()) await button.click({trial:true});
   await load(good); await load(wrong);
   await page.reload(); await click('Play');

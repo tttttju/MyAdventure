@@ -30,7 +30,8 @@
  function startQuest(data){ return data.quests.find(q => q.id === data.startQuest) || data.quests.find(q => q.mode === 'all_residents'); }
 
  const mailbag = global.Mailbag || require('./mailbag.js');
- const buildComboChoices = (quest, target) => mailbag.choices(quest, target, shuffle, drawFrom);
+ const buildComboChoices = (quest, target, options = {}) => mailbag.choices(quest, target, shuffle, drawFrom, options);
+ const buildPairChoices = (quest, target, options = {}) => mailbag.choices(quest, target, shuffle, drawFrom, {...options, mode: 'pair'});
 
  function activeQuest(state, questData){
   if(state?.adaptiveQuest && state.questId === state.adaptiveQuest.id) return state.adaptiveQuest;
@@ -449,22 +450,25 @@
   const {q:best,focusWords,challenge} = plan;
   const next = startDelivery(state, best);
   const focus = new Set(focusWords);
+  const reqPool = mailbag.requestableCandidates ? mailbag.requestableCandidates(best) : (best.candidates || []);
   const matches = c => focus.has(c.color) || focus.has(c.item);
   if(focus.size && !best.targetItems){
-   const preferred = shuffle(best.candidates.filter(matches));
-   const rest = shuffle(best.candidates.filter(c=>!matches(c)));
+   const preferred = shuffle(reqPool.filter(matches));
+   const rest = shuffle(reqPool.filter(c=>!matches(c)));
    const deck = [...preferred,...rest];
    for(const [i,p] of best.residents.entries()){
     const target = deck[i % deck.length];
     next.requests[p] = target.id;
-    next.comboChoices[p] = buildComboChoices(best,target);
+    next.comboChoices[p] = buildComboChoices(best, target, {person: p});
    }
   }
+  // B01/B02: Complete 2x2 four-choice grids are now standard; challenge mode advances via reduced text
+  // support (listenOnly) and fresh shuffling rather than appending a leaky non-requestable 5th distractor.
   if(challenge){
+   next.listenOnly = true;
    for(const p of best.residents){
-    const choices = next.comboChoices[p];
-    const extra = best.candidates.filter(c=>!choices.some(o=>o.id===c.id));
-    if(extra.length) next.comboChoices[p] = shuffle([...choices,drawFrom(extra)]);
+    const target = reqPool.find(c => c.id === next.requests[p]) || best.candidates.find(c => c.id === next.requests[p]);
+    if(target) next.comboChoices[p] = buildComboChoices(best, target, {person: p});
    }
   }
   const prevId = Math.max(state.bagRun?.runId || 0, state.dailyReview?.runId || 0);
@@ -563,7 +567,7 @@
 
  function newCove(quest, scene, color = drawFrom(quest.colors)){
   const target = quest.candidates.find(obj => obj.color === color && obj.item === quest.item);
-  const candidates = shuffle(quest.candidates.filter(obj => obj.item === quest.item || obj.color === color));
+  const candidates = buildComboChoices(quest, target);
   return {challengeId:quest.challengeId || 'frog-bag-1', target, candidates, scene,
    plays:0, heard:false, answerShown:false, operationHelp:false, returned:false, playbackFailed:false};
  }
@@ -709,7 +713,7 @@
 
  const api = {
   SAVE_KEY, DEFAULT_QUESTS, DEFAULT_STORY, DEFAULT_VOCAB,
-  dateKey, shuffle, drawFrom, startQuest, buildComboChoices, emptyHelp, activeQuest, cargoName, cargoZh,
+  dateKey, shuffle, drawFrom, startQuest, buildComboChoices, buildPairChoices, emptyHelp, activeQuest, cargoName, cargoZh,
   fresh, newTrip, startDelivery, startReplayBag, questChain, frontierQuestId, isQuestUnlocked, jumpToQuest,
   reviewPlan, startDailyReview,
   scaffoldConfig, operationStreaks, scaffoldStatus,

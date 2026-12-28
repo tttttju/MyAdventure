@@ -65,7 +65,8 @@ const Wordbook = require('../src/wordbook.js');
  const cands = [
   {id: 'yellow-jacket', color: 'yellow', item: 'jacket'},
   {id: 'yellow-bag', color: 'yellow', item: 'bag'},
-  {id: 'green-jacket', color: 'green', item: 'jacket'}
+  {id: 'green-jacket', color: 'green', item: 'jacket'},
+  {id: 'green-bag', color: 'green', item: 'bag'}
  ];
  const obsItemWrong = Assessment.evaluateComboTrial({
   questId: 'voyage-5-jackets', challengeId: 'bird', trialId: 'a07-item-only', person: 'bird',
@@ -84,7 +85,8 @@ const Wordbook = require('../src/wordbook.js');
  const qCands = [
   {id: 'two-apple', color: 'two', item: 'apple'},
   {id: 'one-apple', color: 'one', item: 'apple'},
-  {id: 'two-banana', color: 'two', item: 'banana'}
+  {id: 'two-banana', color: 'two', item: 'banana'},
+  {id: 'one-banana', color: 'one', item: 'banana'}
  ];
  const obsQtyCombo = Assessment.evaluateComboTrial({
   questId: 'voyage-14-fruit', challengeId: 'monkey', trialId: 'a07-qty-combo', person: 'monkey',
@@ -178,7 +180,8 @@ const Wordbook = require('../src/wordbook.js');
  const cands = [
   {id: 'yellow-jacket', color: 'yellow', item: 'jacket'},
   {id: 'yellow-bag', color: 'yellow', item: 'bag'},
-  {id: 'green-jacket', color: 'green', item: 'jacket'}
+  {id: 'green-jacket', color: 'green', item: 'jacket'},
+  {id: 'green-bag', color: 'green', item: 'bag'}
  ];
  const mk = (id, overrides = {}) => ({
   questId: 'voyage-5-jackets', challengeId: id, trialId: 'a09:' + id, person: 'bird',

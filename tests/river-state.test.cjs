@@ -41,7 +41,7 @@ const comboQuest = {candidates: ['yellow','green'].flatMap(color =>
  ['jacket','bag'].map(item => ({id:color + '-' + item, color, item})))};
 for(const target of comboQuest.candidates){
  const choices = require('../src/state.js').buildComboChoices(comboQuest, target);
- assert.equal(choices.length, 3);
+ assert.equal(choices.length, 4);
  assert(choices.includes(target));
  assert(choices.some(c => c.item !== target.item && c.color === target.color));
  assert(choices.some(c => c.item === target.item && c.color !== target.color));
@@ -71,7 +71,7 @@ try {
   pairs.add(run.requests.bird + '/' + run.requests.frog);
   assert.deepEqual(resume(JSON.parse(JSON.stringify(run))).comboChoices,run.comboChoices);
   for(const person of jackets.residents){
-   assert.equal(run.comboChoices[person].length,3);
+   assert.equal(run.comboChoices[person].length,4);
    assert(run.comboChoices[person].some(c=>c.id === run.requests[person]));
   }
  }

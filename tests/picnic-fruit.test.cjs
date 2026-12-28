@@ -22,13 +22,13 @@ for(const bag of bags){
   taught.add(target.color); taught.add(target.item);
   assert(Object.hasOwn(vocab.words,target.color) && Object.hasOwn(vocab.words,target.item));
   const choices = trip.comboChoices[p];
-  assert.equal(choices.length,3);
+  assert.equal(choices.length,4);
   assert(choices.some(c=>c.color===target.color && c.item!==target.item),'Same count, other food');
   assert(choices.some(c=>c.item===target.item && c.color!==target.color),'Same food, other count');
   assert.equal(voices.get(bag.voices.messages[p][target.id]),said(target.color,target.item,data.residents[p].name));
   assert.equal(voices.get(bag.voices.answers[target.id]),'信里要' + cargoZh(data,target.color,target.item) + '。');
  }
- for(const target of bag.candidates) assert.equal(buildComboChoices(bag,target).length,3);
+ for(const target of bag.candidates) assert.equal(buildComboChoices(bag,target).length,4);
  assert.deepEqual(migrateSaved(JSON.parse(JSON.stringify(trip)),data),trip);
 }
 // Only the words this episode teaches are listed as new; the rest wait for the lunch episode.

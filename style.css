@@ -4701,6 +4701,48 @@ dialog:has(.journal-body) {
   padding: 6px 10px;
   border-radius: 6px;
 }
+
+/* B03: Balanced 2-choice pair & 4-choice complete grid layout across desktop and 320px */
+#dockGoods[data-choice-count="4"] {
+  max-width: calc(100% - 12px);
+  gap: 3px;
+  padding: 4px 6px;
+}
+#dockGoods[data-choice-count="4"] button {
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 510px) {
+  #dockGoods[data-choice-count="4"] {
+    left: 2%;
+    gap: 2px;
+    padding: 3px 5px;
+  }
+  #dockGoods[data-choice-count="4"] button {
+    min-width: 42px;
+    min-height: 44px;
+    padding: 2px;
+  }
+  #choices[data-choice-count="4"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  #choices[data-choice-count="4"] .action:not(:has(.cargo-art)) {
+    grid-column: span 1;
+  }
+  #choices[data-choice-count="4"] .action.primary {
+    grid-column: 1 / -1;
+  }
+  #choices[data-choice-count="2"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #choices[data-choice-count="2"] .action.primary {
+    grid-column: 1 / -1;
+  }
+}
 .warmup-art {
   width: 28px;
   height: 28px;

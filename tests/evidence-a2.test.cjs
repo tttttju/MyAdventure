@@ -121,7 +121,8 @@ assert.equal(totalSearchRounds, 12, '12 total search rounds across Ch5-Ch8');
  const candidates = [
   {id: 'yellow-jacket', color: 'yellow', item: 'jacket'},
   {id: 'green-jacket', color: 'green', item: 'jacket'},
-  {id: 'yellow-bag', color: 'yellow', item: 'bag'}
+  {id: 'yellow-bag', color: 'yellow', item: 'bag'},
+  {id: 'green-bag', color: 'green', item: 'bag'}
  ];
  const trial1 = {
   recordVersion: 2,

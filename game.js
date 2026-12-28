@@ -444,6 +444,10 @@ function commitComboCargo(){
   const remainingChoices = candidates.filter(c => !deliveredIds.has(c.id));
   if(remainingChoices.length <= 1) trial.pairedContext = true;
  }
+ if(window.Mailbag?.isTestableCombo && !Mailbag.isTestableCombo(candidates, activeQuest(), person)){
+  trial.nonTestableGrid = true;
+  trial.practiceReason = candidates.length === 4 ? 'non_requestable_choice' : 'incomplete_grid';
+ }
  Mailbag.record(state, trial, Assessment.evaluateComboTrial);
 }
 function commitCargo(person){
@@ -1338,6 +1342,8 @@ function render(){
   if(span) span.textContent = state.listenOnly ? '纯听辨·开' : '纯听辨';
  }
  $('choices').classList.toggle('mail-ready', !protoMode && state.phase === 'mail');
+ delete $('choices').dataset.choiceCount;
+ delete $('dockGoods').dataset.choiceCount;
  $('dockGoods').hidden = Boolean(protoMode) || state.phase !== 'load' || multiBasket();
  $('world').dataset.phase = protoMode ? 'proto' : state.phase;
  syncProtoStage();
@@ -1502,6 +1508,8 @@ function render(){
   const goods = order.map(c => ({
    id:c, label:cargoLabel(c), art:cargoArt(c), revealed:state.exposed[state.sender] && state.requests[state.sender] === c
   }));
+  $('choices').dataset.choiceCount = String(goods.length);
+  $('dockGoods').dataset.choiceCount = String(goods.length);
   WorldView.dock($('dockGoods'), goods, loadCargo);
   for(const {id:c, label:name, art, revealed} of goods){
    const label = name[0].toUpperCase() + name.slice(1);

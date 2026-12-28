@@ -30,7 +30,8 @@ for(const bag of bags){
     assert(choices.some(c=>c.id === target.id));
     assert(choices.some(c=>c.color === target.color && c.item !== target.item));
     assert(choices.some(c=>c.item === target.item && c.color !== target.color));
-    assert.equal(choices.length,3);
+    assert.equal(choices.length,4);
+    assert.equal(choices.every(c => bag.colors.includes(c.color)), true, 'Only requestable colors appear in 2x2 grid');
     const display = data.items[target.item].name;
     const phrase = target.color + ' ' + display;
     const request = voices.get(bag.voices.messages[person][target.id]);
@@ -42,7 +43,7 @@ for(const bag of bags){
   } finally { Math.random = rng; }
  }
  assert.equal(outcomes.size,4);
- for(const target of bag.candidates) assert.equal(buildComboChoices(bag,target).length,3);
+ for(const target of bag.candidates) assert.equal(buildComboChoices(bag,target).length,4);
 }
 assert.deepEqual(taught,new Set(episode.newVocab));
 const start = newTrip(data,bags[0].id);
