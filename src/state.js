@@ -297,7 +297,7 @@
    listenOnly: tier === 'challenge',
    basket: [],
    sender: null, dest: null, cargo: null, help: emptyHelp(questData),
-   slowHelp: {}, firstChoice: {}, searchProgress: {},
+   slowHelp: {}, firstChoice: {}, firstChoiceSnapshot: {}, basketTextRevealed: {}, searchProgress: {},
    heard: {}, exposed: {}, corrected: {}, speechHelp: 0, trialPlayback: {},
    item: firstQuest.item, lit: [], stamp: false, memories: [], observations: [], commitments: {},
    legacyLamp: false, legacyReview: false, reviewPerson: null, reviewDone: false, crossing: null,
@@ -325,7 +325,7 @@
    unlockedResidents:[...new Set([...state.unlockedResidents, ...quest.residents])],
    sender:null, dest:parcel ? quest.residents[0] : null, cargo:parcel ? quest.item : null,
    phase:parcel ? 'bridge' : prepSearch ? 'search' : 'mail', crossing:null, bagRun:null, dailyReview:null,
-   heard:{}, played:{}, help:{}, slowHelp:{}, firstChoice:{}, searchProgress:{}, exposed:{}, corrected:{}, playbackFailed:{}, operationHelp:{}, trialPlayback:{}, speechHelp:0};
+   heard:{}, played:{}, help:{}, slowHelp:{}, firstChoice:{}, firstChoiceSnapshot:{}, basketTextRevealed:{}, searchProgress:{}, exposed:{}, corrected:{}, playbackFailed:{}, operationHelp:{}, trialPlayback:{}, speechHelp:0};
  }
 
  function startReplayBag(state, quest){
@@ -397,6 +397,8 @@
    help: emptyHelp(questData),
    slowHelp: {},
    firstChoice: {},
+   firstChoiceSnapshot: {},
+   basketTextRevealed: {},
    searchProgress: {},
    exposed: {},
    corrected: {},
@@ -785,6 +787,8 @@
    help: {},
    slowHelp: {},
    firstChoice: {},
+   firstChoiceSnapshot: {},
+   basketTextRevealed: {},
    exposed: {},
    corrected: {},
    playbackFailed: {},
@@ -939,6 +943,8 @@
    help: {},
    slowHelp: {},
    firstChoice: {},
+   firstChoiceSnapshot: {},
+   basketTextRevealed: {},
    exposed: {},
    corrected: {},
    playbackFailed: {},
@@ -1212,6 +1218,8 @@
   const searchRound = Number.isInteger(saved.searchRound) ? saved.searchRound : 0;
   const trialPlayback = saved.trialPlayback && typeof saved.trialPlayback === 'object' ? saved.trialPlayback : {};
   const firstChoice = saved.firstChoice && typeof saved.firstChoice === 'object' ? saved.firstChoice : {};
+  const firstChoiceSnapshot = saved.firstChoiceSnapshot && typeof saved.firstChoiceSnapshot === 'object' ? saved.firstChoiceSnapshot : {};
+  const basketTextRevealed = saved.basketTextRevealed && typeof saved.basketTextRevealed === 'object' ? saved.basketTextRevealed : {};
   const slowHelp = saved.slowHelp && typeof saved.slowHelp === 'object' ? saved.slowHelp : {};
   const searchProgress = saved.searchProgress && typeof saved.searchProgress === 'object' ? saved.searchProgress : {};
   const familyHoldout = Array.isArray(saved.familyHoldout) ? saved.familyHoldout : [];
@@ -1223,9 +1231,15 @@
    if(Number(row.recordVersion) >= 2) return row;
    return {...row, legacyEvidence: true};
   };
+  const tagLegacyCommit = row => {
+   if(!row || typeof row !== 'object') return row;
+   if(Number(row.recordVersion) >= 2) return row;
+   return {...row, legacyEvidence: true};
+  };
   if(saved.version === 3){
    const observations = (saved.observations || []).map(tagLegacyObs);
-   return {...base, ...saved, observations, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, firstChoice, slowHelp, searchProgress, familyHoldout, reviewSkippedDate, parentTierOverride, reverseOrderDone, questId:quest.id, item:quest.item};
+   const commitments = Object.fromEntries(Object.entries(saved.commitments || {}).map(([k, v]) => [k, tagLegacyCommit(v)]));
+   return {...base, ...saved, observations, commitments, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, firstChoice, firstChoiceSnapshot, basketTextRevealed, slowHelp, searchProgress, familyHoldout, reviewSkippedDate, parentTierOverride, reverseOrderDone, questId:quest.id, item:quest.item};
   }
   const firstQuest = startQuest(questData);
   const mappedRequests = {};
@@ -1245,7 +1259,7 @@
   };
   const commitments = {};
   for(const [key, row] of Object.entries(saved.commitments || {})){
-   const mapped = mapRecord(row);
+   const mapped = tagLegacyCommit(mapRecord(row));
    const mappedKey = key === row.item + '-' + row.person ? mapped.item + '-' + mapped.person : key;
    commitments[mappedKey] = mapped;
   }

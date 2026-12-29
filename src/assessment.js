@@ -4,6 +4,7 @@
 
  const LEVEL_LABELS = {
   independent: '首次无帮助',
+  self_corrected: '自主纠正',
   complete: '独立说完整',
   item_only: '只说物品',
   attribute_only: '只说属性',
@@ -34,7 +35,7 @@
  ]);
 
  const ELIGIBLE_LISTEN_LEVELS = new Set([
-  'independent', 'incorrect', 'after_repeat', 'after_slow', 'after_hint', 'text_assisted'
+  'independent', 'self_corrected', 'incorrect', 'after_repeat', 'after_slow', 'after_hint', 'text_assisted'
  ]);
 
  const SPEECH_LEVELS = ['independent', 'complete', 'item_only', 'after_followup', 'after_repeat', 'after_hint', 'after_model', 'imitation', 'gesture', 'unconfirmed'];
@@ -363,21 +364,34 @@
   if(trial.hasValidContrast === false) return {eligible: false, level: 'excluded', reason: 'invalid_contrast'};
 
   const exact = trial.exact !== undefined ? Boolean(trial.exact) : true;
+  const firstExact = trial.firstExact !== undefined ? Boolean(trial.firstExact) : exact;
   if(!exact) return {eligible: true, level: 'incorrect', reason: null};
   if(trial.answerShown || trial.clueRevealed) return {eligible: true, level: 'after_hint', reason: null};
   if(trial.textRevealed) return {eligible: true, level: 'text_assisted', reason: null};
   if(trial.slowPlay) return {eligible: true, level: 'after_slow', reason: null};
   if(trial.repeat) return {eligible: true, level: 'after_repeat', reason: null};
+  if(!firstExact){
+   if(trial.helpAfterFirst === 'hint') return {eligible: true, level: 'after_hint', reason: null};
+   if(trial.helpAfterFirst === 'slow') return {eligible: true, level: 'after_slow', reason: null};
+   if(trial.helpAfterFirst === 'repeat') return {eligible: true, level: 'after_repeat', reason: null};
+   if(trial.pairedContext) return {eligible: false, level: 'paired_practice', reason: 'paired_context'};
+   return {eligible: true, level: 'self_corrected', reason: null};
+  }
   if(trial.pairedContext) return {eligible: false, level: 'paired_practice', reason: 'paired_context'};
   return {eligible: true, level: 'independent', reason: null};
  }
 
  function evaluateListeningTrial(trial, isLegacy = false){
   if(!trial) return null;
+  const exact = trial.color === trial.requested;
+  const firstExact = trial.firstChoice !== undefined && trial.firstChoice !== null
+   ? trial.firstChoice === trial.requested
+   : exact;
   const cls = classifyListeningTrial({
    ...trial,
    isLegacy,
-   exact: trial.color === trial.requested
+   exact,
+   firstExact
   });
   if(cls.level === 'excluded') return null;
   return cls.level;
@@ -412,6 +426,14 @@
   const hasValidContrast = enoughChoices && hasColorContrast && hasItemContrast && selectedIsCandidate && targetIsCandidate;
   const completeGrid = isCompleteComboGrid(candidates);
   const exact = selected.color === target.color && selected.item === target.item;
+  let firstExact = exact;
+  if(trial.firstChoice !== undefined && trial.firstChoice !== null){
+   if(typeof trial.firstChoice === 'object'){
+    firstExact = trial.firstChoice.color === target.color && trial.firstChoice.item === target.item;
+   } else {
+    firstExact = String(trial.firstChoice) === String(target.id || (target.color + '-' + target.item));
+   }
+  }
   // B01/B02: Incomplete/leaky 3-choice grids (e.g. restored old saves or custom quests lacking a 4th corner)
   // remain playable but downgrade to practice instead of inflating independent mastery!
   const downgradedToPractice = hasValidContrast && (!completeGrid || trial.nonTestableGrid === true);
@@ -419,7 +441,8 @@
    ...trial,
    pairedContext: Boolean(trial.pairedContext || downgradedToPractice),
    hasValidContrast,
-   exact
+   exact,
+   firstExact
   });
   if(cls.level === 'excluded') return null;
   const obs = {
@@ -572,13 +595,30 @@
     : (trial.target && trial.selected)
      ? (trial.selected.color === trial.target.color && trial.selected.item === trial.target.item)
      : (trial.requested !== undefined ? trial.color === trial.requested : true);
-   const cls = classifyListeningTrial({...trial, exact});
+   let firstExact = exact;
+   if(trial.firstChoice !== undefined && trial.firstChoice !== null){
+    if(trial.target){
+     firstExact = typeof trial.firstChoice === 'object'
+      ? (trial.firstChoice.color === trial.target.color && trial.firstChoice.item === trial.target.item)
+      : String(trial.firstChoice) === String(trial.target.id || (trial.target.color + '-' + trial.target.item));
+    } else if(trial.requested !== undefined){
+     firstExact = trial.firstChoice === trial.requested;
+    }
+   }
+   const legacyIncompleteGrid = Array.isArray(trial.candidates) && trial.candidates.length > 0 && !isCompleteComboGrid(trial.candidates);
+   const cls = classifyListeningTrial({
+    ...trial,
+    pairedContext: Boolean(trial.pairedContext || legacyIncompleteGrid),
+    exact,
+    firstExact
+   });
    seen.set(baseKey, {level: cls.level, reason: trial.exclusionReason || cls.reason});
    seenBaseKeys.add(baseKey);
   }
 
   const counts = {
    independent: 0,
+   self_corrected: 0,
    incorrect: 0,
    after_repeat: 0,
    after_slow: 0,
@@ -599,7 +639,7 @@
   }
 
   const numerator = counts.independent;
-  const denominator = counts.independent + counts.incorrect + counts.after_repeat + counts.after_slow + counts.after_hint + counts.text_assisted;
+  const denominator = counts.independent + counts.self_corrected + counts.incorrect + counts.after_repeat + counts.after_slow + counts.after_hint + counts.text_assisted;
   const rate = denominator > 0 ? numerator / denominator : null;
   const ratePct = rate !== null ? Math.round(rate * 100) : null;
   const headline = denominator === 0

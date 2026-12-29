@@ -228,8 +228,9 @@ function playLetter(person, repeat = false, resume = false, rate = 1, skipGuide 
  const handlePromptReceipt = receipt => {
   if(state.questId !== quest || state.requests[person] !== request) return;
   if(GameState.trialKey(state, questData, person) !== tId) return;
-  // If the child has already left the active load task for this sender, treat non-cancel callbacks as stale/cancelled.
-  const stillActive = state.phase === 'load' && state.sender === person;
+  // If the child has already left the active task for this sender, treat non-cancel callbacks as stale/cancelled.
+  // Allow sealed-letter replay during route selection as an active in-trial play (P1-1).
+  const stillActive = (state.phase === 'load' || (state.phase === 'route' && Boolean(activeQuest().sealed))) && state.sender === person;
   const effectiveReceipt = (!stillActive && receipt.status !== 'cancelled')
    ? {...receipt, status: 'cancelled', reason: 'left_task'}
    : receipt;
@@ -243,7 +244,7 @@ function playLetter(person, repeat = false, resume = false, rate = 1, skipGuide 
     state.heard[person] = true;
    }
    store();
-   if(stillActive && !skipGuide) sayDefaultGuidance();
+   if(state.phase === 'load' && stillActive && !skipGuide) sayDefaultGuidance();
   } else if(effectiveReceipt.status === 'no_engine'){
    if(!preserveFrozen) state.playbackFailed[person] = true;
    note = '当前设备暂无合成语音，可看文字继续，或点击重听再试。';
@@ -414,23 +415,38 @@ function commitComboCargo(){
  const frozen = GameState.freezeTrialChoice(state, tId);
  const pb = GameState.trialPlaybackStatus(state, tId);
  const hasTracked = Boolean(state.trialPlayback?.[tId]);
- const heardOk = hasTracked ? pb.heardComplete : !!state.heard[person];
- const failedOk = hasTracked ? pb.playbackFailed : !!state.playbackFailed[person];
- const firstChoiceId = state.firstChoice?.[person] || state.cargo;
+ const snap = state.firstChoiceSnapshot?.[person] || null;
+ const heardOk = snap ? Boolean(snap.heard) : (hasTracked ? pb.heardComplete : !!state.heard[person]);
+ const failedOk = snap ? Boolean(snap.playbackFailed) : (hasTracked ? pb.playbackFailed : !!state.playbackFailed[person]);
+ const firstChoiceId = snap?.choiceId || state.firstChoice?.[person] || state.cargo;
  const firstChoiceObj = candidate(firstChoiceId);
  const selectedObj = candidate(state.cargo);
  const candidates = state.comboChoices[person] || [];
+ const swappedBeforeCommit = Boolean(firstChoiceId && firstChoiceId !== state.cargo);
+ const repeatAtFirst = snap ? Boolean(snap.repeat) : !!state.help[person];
+ const slowAtFirst = snap ? Boolean(snap.slowPlay) : !!state.slowHelp?.[person];
+ const answerAtFirst = snap ? Boolean(snap.answerShown) : !!(state.exposed[person] || state.corrected[person]);
+ const opHelpAtFirst = snap ? Boolean(snap.operationHelp) : !!state.operationHelp[person];
+ let helpAfterFirst = null;
+ if(swappedBeforeCommit && snap){
+  if((state.exposed[person] || state.corrected[person]) && !answerAtFirst) helpAfterFirst = 'hint';
+  else if(state.slowHelp?.[person] && !slowAtFirst) helpAfterFirst = 'slow';
+  else if(state.help?.[person] && !repeatAtFirst) helpAfterFirst = 'repeat';
+ }
  const trial = {
   recordVersion: 2,
   person, questId:state.questId, challengeId, trialId: tId, ...(reviewRun ? {reviewRun} : {}),
   target:candidate(state.requests[person]),
   firstChoice: firstChoiceObj ? {...firstChoiceObj} : firstChoiceId,
   selected:selectedObj,
-  swappedBeforeCommit: Boolean(firstChoiceId && firstChoiceId !== state.cargo),
+  swappedBeforeCommit,
+  ...(helpAfterFirst ? {helpAfterFirst} : {}),
   candidates, heard: heardOk,
-  audioStatus: frozen?.status || pb.status, audioSource: frozen?.source || pb.source, audioPlayId: frozen?.playId || pb.playId,
-  repeat:!!state.help[person], slowPlay:!!state.slowHelp?.[person], operationHelp:!!state.operationHelp[person], playbackFailed: failedOk,
-  answerShown:!!(state.exposed[person] || state.corrected[person]), listenOnly:Boolean(state.listenOnly), time:new Date().toISOString()
+  audioStatus: snap?.audioStatus || frozen?.status || pb.status,
+  audioSource: snap?.audioSource || frozen?.source || pb.source,
+  audioPlayId: snap?.audioPlayId || frozen?.playId || pb.playId,
+  repeat: repeatAtFirst, slowPlay: slowAtFirst, operationHelp: opHelpAtFirst, playbackFailed: failedOk,
+  answerShown: answerAtFirst, listenOnly:Boolean(state.listenOnly), time:new Date().toISOString()
  };
  if(activeQuest().targetItems){
   trial.pairedContext = peopleList().some(p => p !== person &&
@@ -460,18 +476,33 @@ function commitCargo(person){
  const frozen = GameState.freezeTrialChoice(state, tId);
  const pb = GameState.trialPlaybackStatus(state, tId);
  const hasTracked = Boolean(state.trialPlayback?.[tId]);
- const heardOk = hasTracked ? pb.heardComplete : !!state.heard[person];
- const failedOk = hasTracked ? pb.playbackFailed : !!state.playbackFailed[person];
- const firstChoiceId = state.firstChoice?.[person] || state.cargo;
+ const snap = state.firstChoiceSnapshot?.[person] || null;
+ const heardOk = snap ? Boolean(snap.heard) : (hasTracked ? pb.heardComplete : !!state.heard[person]);
+ const failedOk = snap ? Boolean(snap.playbackFailed) : (hasTracked ? pb.playbackFailed : !!state.playbackFailed[person]);
+ const firstChoiceId = snap?.choiceId || state.firstChoice?.[person] || state.cargo;
+ const swappedBeforeCommit = Boolean(firstChoiceId && firstChoiceId !== state.cargo);
+ const repeatAtFirst = snap ? Boolean(snap.repeat) : (state.help[person] || 0) > 0;
+ const slowAtFirst = snap ? Boolean(snap.slowPlay) : (state.slowHelp?.[person] || 0) > 0;
+ const answerAtFirst = snap ? Boolean(snap.answerShown) : !!(state.corrected[person] || state.exposed[person]);
+ let helpAfterFirst = null;
+ if(swappedBeforeCommit && snap){
+  if((state.corrected[person] || state.exposed[person]) && !answerAtFirst) helpAfterFirst = 'hint';
+  else if((state.slowHelp?.[person] || 0) > 0 && !slowAtFirst) helpAfterFirst = 'slow';
+  else if((state.help?.[person] || 0) > 0 && !repeatAtFirst) helpAfterFirst = 'repeat';
+ }
  const trial = {
   recordVersion: 2,
   person, item: state.item, color: state.cargo, requested: state.requests[person], trialId: tId,
   firstChoice: firstChoiceId,
-  swappedBeforeCommit: Boolean(firstChoiceId && firstChoiceId !== state.cargo),
-  heard: heardOk, playbackFailed: failedOk, audioStatus: frozen?.status || pb.status, audioSource: frozen?.source || pb.source, audioPlayId: frozen?.playId || pb.playId,
-  repeat: (state.help[person] || 0) > 0,
-  slowPlay: (state.slowHelp?.[person] || 0) > 0,
-  answerShown: !!(state.corrected[person] || state.exposed[person]),
+  swappedBeforeCommit,
+  ...(helpAfterFirst ? {helpAfterFirst} : {}),
+  heard: heardOk, playbackFailed: failedOk,
+  audioStatus: snap?.audioStatus || frozen?.status || pb.status,
+  audioSource: snap?.audioSource || frozen?.source || pb.source,
+  audioPlayId: snap?.audioPlayId || frozen?.playId || pb.playId,
+  repeat: repeatAtFirst,
+  slowPlay: slowAtFirst,
+  answerShown: answerAtFirst,
   listenOnly: Boolean(state.listenOnly),
   time: new Date().toISOString()
  };
@@ -552,7 +583,8 @@ function commitBasketCargo(person, result, destination){
   help: {
    repeat: !!state.help[person],
    slowPlay: !!state.slowHelp?.[person],
-   answerShown: !!(state.exposed[person] || state.corrected[person])
+   answerShown: !!(state.exposed[person] || state.corrected[person]),
+   textRevealed: Boolean(state.basketTextRevealed?.[person])
   },
   listenOnly: Boolean(state.listenOnly)
  });
@@ -571,9 +603,27 @@ function loadCargo(id){
  const choices = modeOf()?.cargoChoices?.(activeQuest(), state) || (combo() ? state.comboChoices[state.sender].map(c => c.id) : state.order);
  if(!choices.includes(id)) return;
  if(state.sender){
-  GameState.freezeTrialChoice(state, GameState.trialKey(state, questData, state.sender));
+  const tId = GameState.trialKey(state, questData, state.sender);
+  const frozenPb = GameState.freezeTrialChoice(state, tId);
+  const pb = GameState.trialPlaybackStatus(state, tId);
+  const hasTracked = Boolean(state.trialPlayback?.[tId]);
   state.firstChoice ??= {};
-  if(!state.firstChoice[state.sender]) state.firstChoice[state.sender] = id;
+  state.firstChoiceSnapshot ??= {};
+  if(!state.firstChoice[state.sender]){
+   state.firstChoice[state.sender] = id;
+   state.firstChoiceSnapshot[state.sender] = {
+    choiceId: id,
+    repeat: Boolean(state.help?.[state.sender]),
+    slowPlay: Boolean(state.slowHelp?.[state.sender]),
+    answerShown: Boolean(state.exposed?.[state.sender] || state.corrected?.[state.sender]),
+    operationHelp: Boolean(state.operationHelp?.[state.sender]),
+    heard: hasTracked ? pb.heardComplete : Boolean(state.heard?.[state.sender]),
+    playbackFailed: hasTracked ? pb.playbackFailed : Boolean(state.playbackFailed?.[state.sender]),
+    audioStatus: frozenPb?.status || pb.status,
+    audioSource: frozenPb?.source || pb.source,
+    audioPlayId: frozenPb?.playId || pb.playId
+   };
+  }
  }
  sfx('load');
  state.cargo = id; note = 'On board: ' + cargoLabel(id); update();
@@ -1570,21 +1620,48 @@ function render(){
   if(multiBasket() && window.BasketBuilder){
    const round = basketRound(state.sender);
    const basket = state.basket || [];
-   const maskedOrder = Boolean(state.listenOnly) && !state.exposed[state.sender];
+   const showOrderEn = Boolean(state.basketTextRevealed?.[state.sender] || state.exposed?.[state.sender]);
    const panel = document.createElement('div');
    panel.className = 'main-basket-panel';
    if(round){
     const orderBar = document.createElement('div');
     orderBar.className = 'mb-order';
-    const orderEn = BasketBuilder.formatOrderEn(round.order, questData);
+    const orderEn = BasketBuilder.formatNaturalOrderEn
+     ? BasketBuilder.formatNaturalOrderEn(round.order, questData)
+     : BasketBuilder.formatOrderEn(round.order, questData);
     const orderZh = BasketBuilder.formatOrderZh(round.order, questData);
     const showHintZh = Boolean(state.exposed[state.sender]);
     const subCopy = showHintZh
      ? '答案提示：' + orderZh
-     : '听一听要哪两样食物与数量，再点货架装进野餐篮（卡住可点底栏灯泡提示）。';
-    orderBar.innerHTML =
-     '<strong class="mb-order-en">' + (maskedOrder ? 'Listen to the lunch order…' : '“' + orderEn + '”') + '</strong>' +
-     (scaffoldOn() || showHintZh ? '<small class="mb-order-zh" lang="zh-CN">' + subCopy + '</small>' : '');
+     : '听一听要哪两样食物与数量，再点货架装进野餐篮（卡住可点「查看英文」或底栏灯泡提示）。';
+    const textWrap = document.createElement('div');
+    textWrap.className = 'mb-order-head';
+    const enStrong = document.createElement('strong');
+    enStrong.className = 'mb-order-en' + (showOrderEn ? '' : ' is-masked');
+    enStrong.textContent = showOrderEn ? ('“' + orderEn + '”') : 'Listen to the lunch order…';
+    textWrap.append(enStrong);
+    if(!showOrderEn){
+     const revealBtn = document.createElement('button');
+     revealBtn.type = 'button';
+     revealBtn.className = 'mb-show-text-btn';
+     revealBtn.textContent = scaffoldOn() ? 'Show text · 查看英文' : 'Show text';
+     revealBtn.onclick = () => {
+      state.basketTextRevealed ??= {};
+      state.basketTextRevealed[state.sender] = true;
+      sfx('tap');
+      store();
+      render();
+     };
+     textWrap.append(revealBtn);
+    }
+    orderBar.append(textWrap);
+    if(scaffoldOn() || showHintZh){
+     const zhSmall = document.createElement('small');
+     zhSmall.className = 'mb-order-zh';
+     zhSmall.lang = 'zh-CN';
+     zhSmall.textContent = subCopy;
+     orderBar.append(zhSmall);
+    }
     panel.append(orderBar);
 
     const basketRow = document.createElement('div');

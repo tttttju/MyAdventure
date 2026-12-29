@@ -27,7 +27,7 @@ const hat = resume(fixtures.hatMidway);
 assert.equal(hat.phase, 'load');
 assert.equal(hat.cargo, 'blue');
 assert.deepEqual(hat.memories, fixtures.hatMidway.memories);
-assert.deepEqual(hat.commitments, fixtures.hatMidway.commitments);
+assert.deepEqual(hat.commitments, {'lamp-duck': {...fixtures.hatMidway.commitments['lamp-duck'], legacyEvidence: true}});
 
 const shared = {...quests, quests:[{...quests.quests[1], id:'another-hat'}, ...quests.quests]};
 for(const questId of ['voyage-2-hats','another-hat']){

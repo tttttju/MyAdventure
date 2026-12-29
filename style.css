@@ -4121,6 +4121,29 @@ dialog:has(.journal-body) {
   border-color: #14392f;
   color: #fff6dc;
 }
+.mb-order {
+  display: grid;
+  gap: 4px;
+}
+.mb-order-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.mb-show-text-btn {
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(154, 118, 66, 0.55);
+  background: #fff9eb;
+  color: #3f4b3c;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mb-show-text-btn:hover {
+  background: #f5ebd2;
+}
 .echo-feedback {
   font-size: 13.5px;
   font-weight: 700;

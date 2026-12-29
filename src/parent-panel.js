@@ -95,6 +95,7 @@
    const detail = [];
    const replayed = (c.after_repeat || 0) + (c.after_slow || 0);
    const assisted = (c.after_hint || 0) + (c.text_assisted || 0);
+   if(c.self_corrected) detail.push('自主纠正 ' + c.self_corrected + ' 次');
    if(replayed) detail.push('重听/慢听后会做 ' + replayed + ' 次');
    if(assisted) detail.push('提示/看文字后答对 ' + assisted + ' 次');
    if(c.incorrect) detail.push('首错 ' + c.incorrect + ' 次');

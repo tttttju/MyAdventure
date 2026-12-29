@@ -144,6 +144,11 @@ assert.equal(totalSearchRounds, 12, '12 total search rounds across Ch5-Ch8');
  assert.equal(st.observations.length, 1);
  assert.equal(st.commitments['voyage-5-jackets:bird'].firstChoice.id, 'green-jacket');
  assert.equal(st.commitments['voyage-5-jackets:bird'].swappedBeforeCommit, true);
+ assert.equal(st.observations[0].level, 'self_corrected', 'Wrong firstChoice swapped without help classifies as self_corrected (P0-5), not independent');
+ const swapEv = Assessment.summarizeListeningEvidence({observations: st.observations, commitments: st.commitments});
+ assert.equal(swapEv.numerator, 0, 'self_corrected does not inflate first-try independent numerator');
+ assert.equal(swapEv.denominator, 1);
+ assert.equal(swapEv.counts.self_corrected, 1);
 
  // Second submission on same key OR different key with same trialId must NOT add another observation!
  const r2 = Mailbag.record(st, {...trial1, selected: candidates[1]}, Assessment.evaluateComboTrial);

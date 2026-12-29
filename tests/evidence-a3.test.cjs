@@ -270,6 +270,38 @@ const Wordbook = require('../src/wordbook.js');
  assert.deepEqual(silent12Rep.progress.singleListen, [], '0 single-context independent words from 12 silent search rounds');
  assert.equal(silent12Wb.masteredCount, 0, 'Wordbook masteredCount is strictly 0 on 12 silent search rounds');
  assert.equal(GameState.recommendTier(silent12State), null, '12 silent search rounds never recommend tier upgrade');
+
+ // P1-3: Legacy v3 save with old 3-choice commitment (no recordVersion) MUST NOT yield 1/1 independent!
+ const legacy3Choice = {
+  version: 3,
+  questId: 'voyage-5-jackets',
+  item: 'jacket',
+  requests: {duck: 'yellow-jacket', bear: 'green-bag'},
+  observations: [
+   {skill: 'listen', word: 'yellow jacket', level: 'independent', questId: 'voyage-5-jackets', challengeId: 'duck', time: '2025-10-01T10:00:00Z'}
+  ],
+  commitments: {
+   'voyage-5-jackets:duck': {
+    questId: 'voyage-5-jackets',
+    challengeId: 'duck',
+    person: 'duck',
+    target: {id: 'yellow-jacket', color: 'yellow', item: 'jacket'},
+    selected: {id: 'yellow-jacket', color: 'yellow', item: 'jacket'},
+    candidates: [
+     {id: 'yellow-jacket', color: 'yellow', item: 'jacket'},
+     {id: 'green-jacket', color: 'green', item: 'jacket'},
+     {id: 'yellow-bag', color: 'yellow', item: 'bag'}
+    ],
+    heard: true,
+    time: '2025-10-01T10:00:00Z'
+   }
+  }
+ };
+ const mig3 = GameState.migrateSaved(legacy3Choice, quests);
+ assert.equal(mig3.commitments['voyage-5-jackets:duck'].legacyEvidence, true);
+ const mig3Ev = Assessment.summarizeListeningEvidence({observations: mig3.observations, commitments: mig3.commitments});
+ assert.equal(mig3Ev.numerator, 0, 'Legacy 3-choice commitment must NOT yield 1/1 independent');
+ assert.equal(mig3Ev.denominator, 0);
 }
 
 console.log('PASS: A07 contrast/error attribution, A08 legacy/preview isolation & tier upgrade, A09 shared stats/export & Checkpoint A3');
