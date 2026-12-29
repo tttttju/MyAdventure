@@ -853,17 +853,21 @@
   const focusWords = [];
   const sourceQuests = new Set();
 
+  const overflowItems = [];
   for(let idx = 0; idx < comboItems.length; idx++){
    const entry = comboItems[idx];
    const qst = entry.question;
    const srcQ = qst.quest || (questData?.quests || []).find(x => x.id === qst.questId);
    if(!srcQ || !qst.cand) continue;
-   // Pick a resident not already used in this review bag
+   // Pick a resident from srcQ not already used in this review bag; overflow remaining targets into queue (never drop!)
    let person = qst.person;
-   if(!person || residents.includes(person)){
-    person = (srcQ.residents || []).find(p => !residents.includes(p)) || person || 'duck';
+   if(!person || residents.includes(person) || !srcQ.voices?.messages?.[person]?.[qst.cand.id]){
+    person = (srcQ.residents || []).find(p => !residents.includes(p) && Boolean(srcQ.voices?.messages?.[p]?.[qst.cand.id]));
    }
-   if(residents.includes(person)) continue;
+   if(!person || residents.includes(person)){
+    overflowItems.push(entry);
+    continue;
+   }
    residents.push(person);
    sourceQuests.add(srcQ.id);
    requests[person] = qst.cand.id;
@@ -875,17 +879,21 @@
     if(srcQ.voices?.messages?.[person]?.[c.id]) messages[person][c.id] = srcQ.voices.messages[person][c.id];
     if(srcQ.voices?.answers?.[c.id]) answers[c.id] = srcQ.voices.answers[c.id];
    }
-   if(qst.msgKey) messages[person][qst.cand.id] = qst.msgKey;
-   if(qst.ansKey) answers[qst.cand.id] = qst.ansKey;
+   // P0-2: ALWAYS bind the reassigned resident's own voice key (never Frog playing Bird's audio!)
+   const ownMsgKey = srcQ.voices?.messages?.[person]?.[qst.cand.id];
+   if(ownMsgKey) messages[person][qst.cand.id] = ownMsgKey;
+   else if(qst.msgKey && person === qst.person) messages[person][qst.cand.id] = qst.msgKey;
+   const ownAnsKey = srcQ.voices?.answers?.[qst.cand.id] || qst.ansKey;
+   if(ownAnsKey) answers[qst.cand.id] = ownAnsKey;
    destinations[person] = srcQ.voices?.destinations?.[person] || person;
    thanks[person] = srcQ.voices?.thanks?.[person] || (person + '-thanks');
-   dockMap[person] = dockSlots[idx % dockSlots.length];
+   dockMap[person] = dockSlots[(residents.length - 1) % dockSlots.length];
    if(entry.word && !focusWords.includes(entry.word)) focusWords.push(entry.word);
   }
   if(!residents.length) return null;
 
   const firstCand = comboItems[0].question.cand;
-  const focusText = focusWords.join(', ');
+  const nextQueue = [...overflowItems, ...(meta.queue || [])];
   const reviewQuest = {
    id: 'target-review-combo',
    name: 'Daily Post · Target Review',
@@ -911,15 +919,16 @@
     complete: 'dock-0-done',
     zhComplete: 'zh-dock-0-done'
    },
+   // P0-2: Child-facing copy must NEVER reveal target review words before listening!
    mailCopy: [
     'Daily Post · Target Review',
-    'Focused cross-day review: ' + (focusText || residents.join(', ')) + '.',
-    '今日按词跨日复习：重点巩固 ' + (focusText || residents.join('、')) + '。'
+    'A fresh review mailbag is ready! Open a letter and listen closely.',
+    '今日跨日复习邮袋准备好啦！拆开一封信，仔细听听朋友需要什么。'
    ],
    completeCopy: [
     'Target Review Complete!',
     'Great cross-day memory check!',
-    '今日按词跨日复习完成！'
+    '今日跨日复习完成！'
    ]
   };
   return {
@@ -959,7 +968,7 @@
     adaptive: true,
     focusWords,
     targetIds: meta.targetIds || comboItems.map(i => i.targetId),
-    queue: meta.queue || [],
+    queue: nextQueue,
     returnQuest: meta.returnSnapshot.returnQuest,
     returnPhase: meta.returnSnapshot.returnPhase,
     returnSearchRound: meta.returnSnapshot.returnSearchRound,
@@ -1239,7 +1248,11 @@
   if(saved.version === 3){
    const observations = (saved.observations || []).map(tagLegacyObs);
    const commitments = Object.fromEntries(Object.entries(saved.commitments || {}).map(([k, v]) => [k, tagLegacyCommit(v)]));
-   return {...base, ...saved, observations, commitments, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, firstChoice, firstChoiceSnapshot, basketTextRevealed, slowHelp, searchProgress, familyHoldout, reviewSkippedDate, parentTierOverride, reverseOrderDone, questId:quest.id, item:quest.item};
+   const knownQuestIds = new Set((questData?.quests || []).map(q => q.id));
+   const completedQuests = Array.isArray(saved.completedQuests)
+    ? saved.completedQuests.filter(id => knownQuestIds.has(id))
+    : base.completedQuests;
+   return {...base, ...saved, completedQuests, observations, commitments, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, firstChoice, firstChoiceSnapshot, basketTextRevealed, slowHelp, searchProgress, familyHoldout, reviewSkippedDate, parentTierOverride, reverseOrderDone, questId:quest.id, item:quest.item};
   }
   const firstQuest = startQuest(questData);
   const mappedRequests = {};

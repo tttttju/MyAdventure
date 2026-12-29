@@ -415,7 +415,8 @@ function commitComboCargo(){
  const frozen = GameState.freezeTrialChoice(state, tId);
  const pb = GameState.trialPlaybackStatus(state, tId);
  const hasTracked = Boolean(state.trialPlayback?.[tId]);
- const snap = state.firstChoiceSnapshot?.[person] || null;
+ const rawSnap = state.firstChoiceSnapshot?.[person] || null;
+ const snap = rawSnap && (!rawSnap.trialId || rawSnap.trialId === tId) ? rawSnap : null;
  const heardOk = snap ? Boolean(snap.heard) : (hasTracked ? pb.heardComplete : !!state.heard[person]);
  const failedOk = snap ? Boolean(snap.playbackFailed) : (hasTracked ? pb.playbackFailed : !!state.playbackFailed[person]);
  const firstChoiceId = snap?.choiceId || state.firstChoice?.[person] || state.cargo;
@@ -476,7 +477,8 @@ function commitCargo(person){
  const frozen = GameState.freezeTrialChoice(state, tId);
  const pb = GameState.trialPlaybackStatus(state, tId);
  const hasTracked = Boolean(state.trialPlayback?.[tId]);
- const snap = state.firstChoiceSnapshot?.[person] || null;
+ const rawSnap = state.firstChoiceSnapshot?.[person] || null;
+ const snap = rawSnap && (!rawSnap.trialId || rawSnap.trialId === tId) ? rawSnap : null;
  const heardOk = snap ? Boolean(snap.heard) : (hasTracked ? pb.heardComplete : !!state.heard[person]);
  const failedOk = snap ? Boolean(snap.playbackFailed) : (hasTracked ? pb.playbackFailed : !!state.playbackFailed[person]);
  const firstChoiceId = snap?.choiceId || state.firstChoice?.[person] || state.cargo;
@@ -609,9 +611,11 @@ function loadCargo(id){
   const hasTracked = Boolean(state.trialPlayback?.[tId]);
   state.firstChoice ??= {};
   state.firstChoiceSnapshot ??= {};
-  if(!state.firstChoice[state.sender]){
+  const existingSnap = state.firstChoiceSnapshot[state.sender];
+  if(!existingSnap || (existingSnap.trialId && existingSnap.trialId !== tId)){
    state.firstChoice[state.sender] = id;
    state.firstChoiceSnapshot[state.sender] = {
+    trialId: tId,
     choiceId: id,
     repeat: Boolean(state.help?.[state.sender]),
     slowPlay: Boolean(state.slowHelp?.[state.sender]),
@@ -832,8 +836,8 @@ function startDailyReview(){
    const targetQuest = next.adaptiveQuest || questData.quests.find(q => q.id === next.questId);
    if(targetQuest) preloadFor(targetQuest);
    state = next;
-   const focus = state.dailyReview?.focusWords || [];
-   note = focus.length ? 'Daily Post target review: ' + focus.join(', ') : 'Daily Post target review is ready!';
+   // P0-2: Never spoil target review words on the child screen before listening!
+   note = 'Daily Post is ready! Open a letter and listen closely.';
    update();
    if(state.phase !== 'search') sayDefaultGuidance();
    return true;
@@ -850,9 +854,7 @@ function startDailyReview(){
  const reviewQuest = questData.quests.find(q => q.id === next.questId);
  preloadFor(reviewQuest);
  state = next;
- const {focusWords,challenge} = state.dailyReview;
- note = focusWords.length ? 'Daily Post focus: ' + focusWords.join(', ') :
-  challenge ? 'Daily Post: four choices!' : 'Daily Post is ready!';
+ note = 'Daily Post is ready! Open a letter and listen closely.';
  update();
  sayDefaultGuidance();
  return true;
@@ -881,13 +883,15 @@ function startAdaptiveExpress(){
  stopSound();
  preloadFor(next.adaptiveQuest);
  state = next;
- const focus = state.dailyReview?.focusWords || [];
- note = focus.length ? 'Daily Express 2.0 focus: ' + focus.join(', ') : 'Daily Express 2.0 is ready!';
+ note = 'Daily Express 2.0 is ready! Open a letter and listen closely.';
  update();
  sayDefaultGuidance();
 }
 function finishQuest(){
- if(activeQuest().mode === 'adaptive_mix') return;
+ const q = activeQuest();
+ if(!q || q.mode === 'adaptive_mix' || q.mode === 'search_review') return;
+ if(state.dailyReview?.questId === state.questId) return;
+ if(!questData.quests.some(item => item.id === state.questId)) return;
  if(!state.completedQuests.includes(state.questId)) state.completedQuests.push(state.questId);
 }
 function unlock(quest){
@@ -910,7 +914,7 @@ function home(){
   state = GameState.advanceTargetReview(state, questData, {today: GameState.dateKey()});
   mountedProto = null;
   note = hasMore
-   ? ('下一项跨日复习：' + (state.dailyReview?.focusWords?.join('、') || ''))
+   ? '下一项跨日复习准备好啦，仔细听一听再选吧！'
    : '今日跨日复习完成，已回到主线航程！';
   const nextQ = activeQuest();
   if(nextQ) preloadFor(nextQ);
@@ -937,6 +941,14 @@ function review(){
  state.order = GameState.shuffle(reviewQuest.colors);
  state.phase = 'mail';
  state.help = GameState.emptyHelp(questData);
+ state.slowHelp = {};
+ state.firstChoice = {};
+ state.firstChoiceSnapshot = {};
+ state.basketTextRevealed = {};
+ state.playbackFailed = {};
+ state.operationHelp = {};
+ state.trialPlayback = {};
+ state.speechHelp = 0;
  state.heard = {}; state.played = {}; state.exposed = {}; state.corrected = {};
  state.sender = null; state.dest = null; state.cargo = null; note = ''; update(); sayDefaultGuidance();
 }
@@ -1449,7 +1461,7 @@ function syncProtoStage(){
      state = GameState.advanceTargetReview ? GameState.advanceTargetReview(state, questData, {today: GameState.dateKey()}) : GameState.returnToMainTrip(state, questData);
      mountedProto = null;
      note = hasMore
-      ? ('下一项跨日复习：' + (state.dailyReview?.focusWords?.join('、') || ''))
+      ? '下一项跨日复习准备好啦，仔细听一听再选吧！'
       : '单题寻物复习完成，已回到主线航程！';
      update();
      if(state.phase !== 'search') sayDefaultGuidance();

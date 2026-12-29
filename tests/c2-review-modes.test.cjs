@@ -264,4 +264,93 @@ const pendingVoiceKeys = new Set(voiceManifest.lines.filter(l => l.pending).map(
  assert.equal(sDone.dailyReview, null);
 }
 
+// ==========================================================================
+// Final Polish Regressions: P0-2 (dedupe, overflow, voice match, no spoiler),
+// P1-1 (full-question holdout across Daily Express / basket / search),
+// P1-2 (variant & multi-basket utilization), P1-3 (completedQuests self-heal)
+// ==========================================================================
+{
+ // P0-2: dress + pink + purple all due -> 3 distinct orders, Bird & Frog use OWN voices, 3rd overflows to queue, ZERO spoilers!
+ const costumeSt = {
+  ...GameState.fresh(quests, 'zero'),
+  questId: 'voyage-6-costumes',
+  phase: 'complete',
+  completedQuests: ['voyage-6-costumes']
+ };
+ const due3 = {};
+ for(const [i, id] of ['listen:dress:noun', 'listen:pink:color', 'listen:purple:color'].entries()){
+  const t = quests.learningTargets.find(x => x.id === id);
+  due3[id] = {targetId: id, skill: 'listen', word: t.word, due: true, overdueDays: 5 - i, needsClearerContrast: false, validContexts: [], lastTestDate: '2026-12-01', isHoldout: false, status: 'learning'};
+ }
+ const built3 = AdaptivePost.buildTargetReviewSession(costumeSt, quests, {
+  today: '2026-12-29', maxTargets: 3, schedules: due3, voiceKeys, requireRecordedVoice: false
+ });
+ assert.equal(built3.session.items.length, 3, 'All 3 due targets selected');
+ const orderIds = built3.session.items.map(x => x.question.cand.id);
+ assert.equal(new Set(orderIds).size, 3, 'All 3 orders are distinct (no duplicate pink-dress!): ' + JSON.stringify(orderIds));
+
+ const run1 = GameState.startTargetReview(costumeSt, quests, built3.session, {today: '2026-12-29'});
+ assert.equal(run1.adaptiveQuest.residents.length, 2, 'Bag 1 fits 2 residents (bird + frog)');
+ assert.equal(run1.dailyReview.queue.length, 1, '3rd target overflows into queue instead of being dropped!');
+ for(const p of run1.adaptiveQuest.residents){
+  const reqId = run1.requests[p];
+  const msgKey = run1.adaptiveQuest.voices.messages[p][reqId];
+  assert.ok(msgKey.startsWith(p + '-'), 'Resident ' + p + ' MUST play own voice, got ' + msgKey);
+ }
+ const childCopy = run1.adaptiveQuest.mailCopy.join(' ').toLowerCase();
+ assert.ok(!childCopy.includes('dress') && !childCopy.includes('pink') && !childCopy.includes('purple'), 'No target word spoilers on child screen: ' + childCopy);
+
+ const run2 = GameState.advanceTargetReview(run1, quests, {today: '2026-12-29'});
+ assert.equal(run2.adaptiveQuest.residents.length, 1, 'Overflow 3rd target launches cleanly in bag 2');
+ assert.equal(run2.dailyReview.queue.length, 0);
+
+ // P1-1: Holdout isolation across Daily Express 2.0, multi_basket, and preposition_search
+ const fullDone = {
+  ...GameState.fresh(quests, 'zero'),
+  questId: 'voyage-24-festival-finale',
+  phase: 'complete',
+  completedQuests: quests.quests.map(q => q.id)
+ };
+ const expHoldout = AdaptivePost.buildMixedExpress({...fullDone, familyHoldout: ['bag', 'jacket']}, quests);
+ assert.ok(expHoldout, 'Daily Express 2.0 still builds from other chapters');
+ for(const reqId of Object.values(expHoldout.requests)){
+  assert.ok(!reqId.includes('bag') && !reqId.includes('jacket'), 'Daily Express 2.0 must never schedule holdout bag/jacket: ' + reqId);
+ }
+
+ const oneTarget = quests.learningTargets.find(t => t.id === 'listen:one:quantity');
+ const oneRes = AdaptivePost.findQuestionForTarget(oneTarget, {...fullDone, familyHoldout: ['apple', 'banana']}, quests, {
+  requireRecordedVoice: false, voiceKeys
+ });
+ assert.equal(oneRes.ok, true);
+ assert.equal(oneRes.question.kind, 'multi_basket');
+ assert.equal(oneRes.question.roundId, 'lunch-elephant', 'Reviewing one with apple/banana held out picks lunch-elephant (bread+milk), NOT lunch-monkey!');
+
+ const morningTarget = quests.learningTargets.find(t => t.id === 'listen:morning:time');
+ const morningRes = AdaptivePost.findQuestionForTarget(morningTarget, {...fullDone, familyHoldout: ['shop']}, quests, {
+  requireRecordedVoice: false, voiceKeys
+ });
+ assert.equal(morningRes.ok, true);
+ assert.equal(morningRes.question.roundId, 'street-park-morning', 'Reviewing morning with shop held out skips street-shop-morning and picks street-park-morning!');
+
+ // P1-2: Variant & multi_basket utilization across all 57 targets
+ const kinds = {combo_delivery: 0, preposition_search: 0, multi_basket: 0};
+ const variantHits = new Set();
+ for(const t of quests.learningTargets){
+  const qRes = AdaptivePost.findQuestionForTarget(t, fullDone, quests, {requireRecordedVoice: false, voiceKeys});
+  if(qRes.ok){
+   kinds[qRes.question.kind]++;
+   if(qRes.question.isVariant) variantHits.add(qRes.question.roundId);
+  }
+ }
+ assert.ok(kinds.multi_basket >= 4, 'multi_basket actively selected for fruit/number targets: ' + kinds.multi_basket);
+ assert.ok(variantHits.size >= 12, 'Search variants actively utilized (>=12/14): ' + variantHits.size);
+
+ // P1-3: Migration strips any temporary review IDs from completedQuests
+ const polluted = GameState.migrateSaved({
+  version: 3, questId: 'voyage-16-lunch', item: 'bread', requests: {}, observations: [],
+  completedQuests: ['voyage-16-lunch', 'basket-review:lunch-monkey', 'search-review:voyage-18-cottage-search:cottage-clock', 'target-review-combo']
+ }, quests);
+ assert.deepEqual(polluted.completedQuests, ['voyage-16-lunch'], 'Temporary review IDs never stay in completedQuests');
+}
+
 console.log('PASS: C04 4-clue search review, C05 basket/qty review & test-before-warmup, C06 8/10 cross-day/override/single-var & Checkpoint C2 coverage audit');

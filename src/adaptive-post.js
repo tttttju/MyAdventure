@@ -92,6 +92,32 @@
   return list;
  }
 
+ function buildHoldoutSet(state, options = {}){
+  return new Set([
+   ...(Array.isArray(state?.familyHoldout) ? state.familyHoldout : []),
+   ...(Array.isArray(options.holdoutWords) ? options.holdoutWords : [])
+  ].map(x => String(x || '').toLowerCase().trim()).filter(Boolean));
+ }
+
+ function wordHitsHoldout(word, holdoutSet){
+  if(!holdoutSet?.size || !word) return false;
+  const w = String(word).toLowerCase().trim().replace(/_/g, ' ');
+  if(!w) return false;
+  if(holdoutSet.has(w)) return true;
+  for(const h of holdoutSet){
+   if(h === w) return true;
+   const parts = h.split(':');
+   if(parts.length === 3 && parts[1] === w) return true;
+  }
+  return false;
+ }
+
+ function anyHitsHoldout(words, holdoutSet){
+  if(!holdoutSet?.size) return false;
+  for(const w of words || []) if(wordHitsHoldout(w, holdoutSet)) return true;
+  return false;
+ }
+
  function buildMixedExpress(state, questData, options = {}){
   const {
    diag = null,
@@ -105,15 +131,18 @@
   const eligible = (questData?.quests || []).filter(q => q.mode === 'combo_delivery' && done.has(q.id));
   if(eligible.length < 2) return null;
 
+  const holdoutSet = buildHoldoutSet(state, options);
   const priorities = rankWordPriorities(state, questData, diag, today);
   const scoreMap = new Map(priorities.map(p => [p.word, p.score]));
 
-  // Score every (quest, resident, candidate) stop so we pick diverse chapters & residents
+  // Score every (quest, resident, candidate) stop, strictly excluding any familyHoldout word (P1-1)
   const stopPool = [];
   for(const q of eligible){
    for(const person of q.residents || []){
+    if(wordHitsHoldout(person, holdoutSet)) continue;
     const requestable = (q.candidates || []).filter(c => !q.targetItems || (q.colors || []).includes(c.color));
     for(const cand of requestable){
+     if(anyHitsHoldout([cand.id, cand.item, cand.color], holdoutSet)) continue;
      const msgKey = q.voices?.messages?.[person]?.[cand.id];
      const ansKey = q.voices?.answers?.[cand.id];
      if(!msgKey || !ansKey) continue;
@@ -210,8 +239,8 @@
    },
    mailCopy: [
     'Daily Express 2.0',
-    'A custom cross-chapter bag just for you! Focus: ' + focusText + '.',
-    '跨章节定制急件来啦！本趟重点巩固：' + focusText + '。'
+    'A custom cross-chapter mailbag is ready! Open a letter and listen closely.',
+    '跨章节定制急件来啦！拆开一封信，仔细听听朋友需要什么。'
    ],
    completeCopy: [
     'Daily Express delivered!',
@@ -278,8 +307,30 @@
    voiceKeys = null,
    shuffle = randomShuffle,
    draw = arr => arr[Math.floor(Math.random() * arr.length)],
-   usedResidents = new Set()
+   usedResidents = new Set(),
+   usedOrders = new Set(),
+   seenContexts = null,
+   sched = null,
+   today = dateKey()
   } = options;
+  const holdoutSet = options.holdoutSet instanceof Set ? options.holdoutSet : buildHoldoutSet(state, options);
+
+  // Build seen semantic contexts from prior independent/recent observations for P1-2 novel-context preference
+  const knownContexts = new Set(seenContexts || []);
+  if(!seenContexts && Array.isArray(state?.observations)){
+   for(const obs of state.observations){
+    if(!obs || obs.skill !== 'listen' || obs.legacyEvidence || obs.isPreview || obs.isReplay) continue;
+    if(obs.target?.id) knownContexts.add('combo_delivery:' + String(obs.target.id).toLowerCase());
+    if(obs.target?.guest && obs.target?.trait) knownContexts.add('preposition_search:' + obs.target.guest + ':' + obs.target.trait);
+    else if(obs.target?.place && obs.target?.timeSlot) knownContexts.add('preposition_search:' + obs.target.place + ':' + obs.target.timeSlot);
+    else if(obs.target?.resident && obs.target?.action) knownContexts.add('preposition_search:' + obs.target.resident + ':' + obs.target.action);
+    else if(obs.target?.spotId && obs.target?.item) knownContexts.add('preposition_search:' + obs.target.item + '@' + obs.target.spotId);
+    if(obs.mode === 'multi_basket' && obs.challengeId) knownContexts.add('multi_basket:' + String(obs.challengeId).split(':')[0]);
+   }
+  }
+  if(Array.isArray(sched?.validContexts)){
+   for(const c of sched.validContexts) knownContexts.add(c);
+  }
 
   const isVoicePlayable = key => {
    if(!key) return false;
@@ -290,6 +341,10 @@
 
   let hadUnlockedQuest = false;
   let sawMissingVoice = false;
+  const candidates = [];
+  const daySeed = Number(String(today || '').replace(/\D/g, '').slice(-4)) || 0;
+  const traitWordMap = {three_eyes: 'eye', big_ears: 'ear', long_hair: 'hair', big_nose: 'nose'};
+  const countWordMap = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five'};
 
   for(const qid of target.contexts || []){
    const q = (questData?.quests || []).find(item => item.id === qid);
@@ -299,10 +354,9 @@
    hadUnlockedQuest = true;
 
    if(q.mode === 'combo_delivery'){
-    const reqPool = (mb?.requestableCandidates ? mb.requestableCandidates(q) : (q.candidates || [])).filter(c => {
-     if(!options.holdoutSet?.size) return true;
-     return !options.holdoutSet.has(c.item) && !options.holdoutSet.has(c.color) && !options.holdoutSet.has(c.id);
-    });
+    const reqPool = (mb?.requestableCandidates ? mb.requestableCandidates(q) : (q.candidates || [])).filter(c =>
+     !anyHitsHoldout([c.id, c.item, c.color], holdoutSet)
+    );
     const isAttrSense = ['color', 'dimension', 'quantity'].includes(target.sense);
     const isItemSense = ['noun', 'fruit'].includes(target.sense);
     const matching = reqPool.filter(c => {
@@ -310,8 +364,8 @@
      if(isItemSense) return c.item === target.baseWord;
      return c.color === target.baseWord || c.item === target.baseWord;
     });
-    const residents = (q.residents || []).filter(p => !usedResidents.has(p));
-    for(const person of residents.length ? residents : (q.residents || [])){
+    const residents = (q.residents || []).filter(p => !wordHitsHoldout(p, holdoutSet));
+    for(const person of residents){
      for(const cand of matching){
       const msgKey = q.voices?.messages?.[person]?.[cand.id];
       const ansKey = q.voices?.answers?.[cand.id];
@@ -321,8 +375,25 @@
       }
       const choices = buildContrastChoices(q, cand, shuffle, draw, person);
       if(mb?.isTestableCombo && !mb.isTestableCombo(choices, q, person)) continue;
-      return {
-       ok: true,
+      // Prefer grids whose distractors also avoid holdout words, while strictly excluding holdout from the spoken/tested target itself (P1-1).
+      const distractorHasHoldout = choices.some(ch => ch.id !== cand.id && anyHitsHoldout([ch.id, ch.item, ch.color], holdoutSet));
+      const orderKey = 'combo:' + q.id + ':' + cand.id;
+      const ctxKey = 'combo_delivery:' + cand.id.toLowerCase();
+      const isNovelContext = !knownContexts.has(ctxKey);
+      const isUnusedOrder = !usedOrders.has(orderKey);
+      const isUnusedResident = !usedResidents.has(person);
+      const isSecondPairing = q.id !== target.firstQuest || (target.knownPairings || []).indexOf(cand.id) > 0;
+      const score =
+       (isUnusedOrder ? 100 : -100) +
+       (isNovelContext ? 40 : 0) +
+       (isSecondPairing ? 10 : 0) +
+       (isUnusedResident ? 12 : 0) +
+       (distractorHasHoldout ? -6 : 5) +
+       (((daySeed + candidates.length) % 7) * 0.1);
+      candidates.push({
+       score,
+       orderKey,
+       ctxKey,
        question: {
         kind: 'combo_delivery',
         targetId: target.id,
@@ -332,22 +403,40 @@
         cand,
         choices,
         msgKey,
-        ansKey
+        ansKey,
+        orderKey,
+        contextKey: ctxKey
        }
-      };
+      });
      }
     }
    } else if(q.mode === 'multi_basket'){
     for(const round of q.rounds || []){
-     const matches = (round.order || []).some(o => o.item === target.baseWord || ({1: 'one', 2: 'two', 3: 'three'}[o.count]) === target.baseWord);
+     const orderWords = (round.order || []).flatMap(o => [o.item, countWordMap[o.count]].filter(Boolean));
+     const matches = orderWords.includes(target.baseWord);
      if(!matches) continue;
+     // P1-1: Reject basket round if ANY spoken/ordered food, quantity, or resident in round.order is a family holdout word!
+     if(anyHitsHoldout([...orderWords, round.resident], holdoutSet)) continue;
      const voices = round.voices || [];
      if(!voices.length || !voices.every(isVoicePlayable)){
       sawMissingVoice = true;
       continue;
      }
-     return {
-      ok: true,
+     const orderKey = 'basket:' + q.id + ':' + round.id;
+     const ctxKey = 'multi_basket:' + round.id;
+     const isNovelContext = !knownContexts.has(ctxKey);
+     const isUnusedOrder = !usedOrders.has(orderKey);
+     const isUnusedResident = !usedResidents.has(round.resident);
+     // P1-2: Multi-basket is a genuine cross-mode transfer context for fruit & numbers (1/2) -> bonus over repeating combo!
+     const score =
+      (isUnusedOrder ? 100 : -100) +
+      (isNovelContext ? 40 : 0) +
+      16 +
+      (isUnusedResident ? 12 : 0);
+     candidates.push({
+      score,
+      orderKey,
+      ctxKey,
       question: {
        kind: 'multi_basket',
        targetId: target.id,
@@ -356,12 +445,13 @@
        person: round.resident,
        roundId: round.id,
        round,
-       voices
+       voices,
+       orderKey,
+       contextKey: ctxKey
       }
-     };
+     });
     }
    } else if(q.mode === 'preposition_search'){
-    const traitWordMap = {three_eyes: 'eye', big_ears: 'ear', long_hair: 'hair', big_nose: 'nose'};
     const variantIds = new Set((q.variants || []).map(v => v.id));
     const allRounds = [...(q.rounds || []), ...(q.variants || [])];
     for(const round of allRounds){
@@ -369,6 +459,7 @@
      const spot = (q.spots || []).find(s => s.id === round.targetSpotId);
      const prep = String(spot?.preposition || tgt?.preposition || '').replace(/_/g, ' ');
      const traitWord = tgt?.trait ? (traitWordMap[tgt.trait] || '') : '';
+     const targetWords = [tgt?.item, prep, spot?.landmark, tgt?.action, tgt?.resident, tgt?.place, tgt?.timeSlot, tgt?.guest, traitWord].filter(Boolean);
      const matched = Boolean(tgt) && (
       tgt.item === target.baseWord ||
       prep === target.baseWord ||
@@ -379,13 +470,42 @@
       traitWord === target.baseWord
      );
      if(!matched) continue;
+     // P1-1: Reject search round if ANY spoken/tested word in the target clue hits family holdout!
+     if(anyHitsHoldout(targetWords, holdoutSet)) continue;
+     const placementWords = (round.placements || []).flatMap(p => {
+      const sp = (q.spots || []).find(s => s.id === p.spotId);
+      const pr = String(sp?.preposition || p.preposition || '').replace(/_/g, ' ');
+      const tw = p.trait ? (traitWordMap[p.trait] || '') : '';
+      return [p.item, pr, sp?.landmark, p.action, p.resident, p.place, p.timeSlot, p.guest, tw].filter(Boolean);
+     });
+     const distractorHasHoldout = anyHitsHoldout(placementWords, holdoutSet);
      if(!isVoicePlayable(round.voiceKey)){
       sawMissingVoice = true;
       continue;
      }
      if(ss?.validateRound && !ss.validateRound(round, q, questData).valid) continue;
-     return {
-      ok: true,
+     const isVariant = variantIds.has(round.id);
+     const orderKey = 'search:' + q.id + ':' + round.id;
+     const ctxKey = tgt.guest && tgt.trait
+      ? ('preposition_search:' + tgt.guest + ':' + tgt.trait)
+      : tgt.place && tgt.timeSlot
+       ? ('preposition_search:' + tgt.place + ':' + tgt.timeSlot)
+       : tgt.resident && tgt.action
+        ? ('preposition_search:' + tgt.resident + ':' + tgt.action)
+        : ('preposition_search:' + tgt.item + '@' + tgt.spotId);
+     const isNovelContext = !knownContexts.has(ctxKey);
+     const isUnusedOrder = !usedOrders.has(orderKey);
+     // P1-2: Prefer transferable variants (new pairing/context) over repeating the base mainline round!
+     const score =
+      (isUnusedOrder ? 100 : -100) +
+      (isNovelContext ? 40 : 0) +
+      (isVariant ? 20 : 0) +
+      (distractorHasHoldout ? -6 : 5) +
+      (((daySeed + candidates.length) % 5) * 0.1);
+     candidates.push({
+      score,
+      orderKey,
+      ctxKey,
       question: {
        kind: 'preposition_search',
        targetId: target.id,
@@ -393,14 +513,20 @@
        quest: q,
        roundId: round.id,
        round,
-       isVariant: variantIds.has(round.id),
-       voiceKey: round.voiceKey
+       isVariant,
+       voiceKey: round.voiceKey,
+       orderKey,
+       contextKey: ctxKey
       }
-     };
+     });
     }
    }
   }
 
+  if(candidates.length){
+   candidates.sort((a, b) => b.score - a.score);
+   return {ok: true, question: candidates[0].question};
+  }
   if(!hadUnlockedQuest) return {ok: false, reason: 'locked'};
   if(sawMissingVoice) return {ok: false, reason: 'missing_voice'};
   return {ok: false, reason: 'no_valid_question'};
@@ -412,14 +538,10 @@
   const maxTargets = Math.max(1, Math.min(3, Number(options.maxTargets) || 3));
   const schedules = options.schedules || (gs?.computeTargetSchedules ? gs.computeTargetSchedules(state, questData, today, options) : {});
   const catalog = Array.isArray(questData?.learningTargets) ? questData.learningTargets : [];
-  const holdoutSet = new Set([
-   ...(Array.isArray(state?.familyHoldout) ? state.familyHoldout : []),
-   ...(Array.isArray(options.holdoutWords) ? options.holdoutWords : [])
-  ].map(x => String(x || '').toLowerCase().trim()).filter(Boolean));
-  const findOpts = {...options, holdoutSet};
+  const holdoutSet = buildHoldoutSet(state, options);
 
-  const eligible = [];
-  const fallbackEligible = [];
+  const dueEntries = [];
+  const fallbackEntries = [];
   const skipped = [];
 
   for(const target of catalog){
@@ -428,7 +550,7 @@
     skipped.push({targetId: target.id, word: target.word, reason: 'unscheduled'});
     continue;
    }
-   if(sched.isHoldout || holdoutSet.has(target.id.toLowerCase()) || holdoutSet.has(target.word.toLowerCase())){
+   if(sched.isHoldout || wordHitsHoldout(target.id, holdoutSet) || wordHitsHoldout(target.word, holdoutSet)){
     skipped.push({targetId: target.id, word: target.word, reason: 'holdout'});
     continue;
    }
@@ -437,28 +559,20 @@
      const completedSet = new Set(state?.completedQuests || []);
      const hasCompletedCtx = (target.contexts || []).some(cid => completedSet.has(cid));
      if(hasCompletedCtx){
-      const foundFb = findQuestionForTarget(target, state, questData, findOpts);
-      if(foundFb.ok){
-       fallbackEligible.push({target, sched, question: foundFb.question, isFallback: true});
-       continue;
-      }
+      fallbackEntries.push({target, sched, isFallback: true});
+      continue;
      }
     }
     skipped.push({targetId: target.id, word: target.word, reason: 'not_due'});
     continue;
    }
-   const found = findQuestionForTarget(target, state, questData, findOpts);
-   if(!found.ok){
-    skipped.push({targetId: target.id, word: target.word, reason: found.reason});
-    continue;
-   }
-   eligible.push({target, sched, question: found.question});
+   dueEntries.push({target, sched});
   }
 
-  const pool = eligible.length ? eligible : (options.allowUnlockedFallback ? fallbackEligible : []);
+  const orderedPool = dueEntries.length ? dueEntries : (options.allowUnlockedFallback ? fallbackEntries : []);
 
   // Priority: 1. needsClearerContrast (recent help/error), 2. overdueDays desc, 3. fewer validContexts, 4. rotation fairness
-  pool.sort((a, b) =>
+  orderedPool.sort((a, b) =>
    Number(b.sched.needsClearerContrast) - Number(a.sched.needsClearerContrast) ||
    (b.sched.overdueDays - a.sched.overdueDays) ||
    (a.sched.validContexts.length - b.sched.validContexts.length) ||
@@ -466,14 +580,39 @@
    a.target.id.localeCompare(b.target.id)
   );
 
-  // Pick up to 2-3 distinct targets (at most 1 question per target; remaining due targets stay untouched)
+  // P0-2: Sequentially assign DISTINCT non-duplicate orders & residents across selected targets!
   const selected = [];
   const seenTargets = new Set();
-  for(const item of pool){
-   if(selected.length >= maxTargets) break;
+  const usedOrders = new Set();
+  const usedResidents = new Set();
+  let totalValidPool = 0;
+
+  for(const item of orderedPool){
    if(seenTargets.has(item.target.id)) continue;
-   seenTargets.add(item.target.id);
-   selected.push(item);
+   const found = findQuestionForTarget(item.target, state, questData, {
+    ...options,
+    today,
+    holdoutSet,
+    sched: item.sched,
+    usedOrders,
+    usedResidents
+   });
+   if(!found.ok){
+    skipped.push({targetId: item.target.id, word: item.target.word, reason: found.reason});
+    continue;
+   }
+   // If every candidate for this target is already used in this review bag, defer rather than duplicating an identical order!
+   if(found.question.orderKey && usedOrders.has(found.question.orderKey)){
+    skipped.push({targetId: item.target.id, word: item.target.word, reason: 'duplicate_order_deferred'});
+    continue;
+   }
+   totalValidPool++;
+   if(selected.length < maxTargets){
+    seenTargets.add(item.target.id);
+    if(found.question.orderKey) usedOrders.add(found.question.orderKey);
+    if(found.question.person) usedResidents.add(found.question.person);
+    selected.push({target: item.target, sched: item.sched, question: found.question});
+   }
   }
 
   if(!selected.length){
@@ -490,7 +629,7 @@
   return {
    selected,
    skipped,
-   deferredDueCount: Math.max(0, pool.length - selected.length),
+   deferredDueCount: Math.max(0, totalValidPool - selected.length),
    emptyReason: null,
    fallbackAction: null,
    message: '今日推荐复习 ' + selected.length + ' 项：' + selected.map(s => s.target.word).join('、')
