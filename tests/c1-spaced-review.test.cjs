@@ -43,18 +43,18 @@ function mkComboObs(id, {questId = 'voyage-5-jackets', target, selected = target
 // C01: 12 pilot learningTargets, sense/form/phrase normalization & distractor exclusion
 // ==========================================================================
 {
- const targets = quests.learningTargets;
- assert.equal(targets.length, 12, '12 pilot learningTargets defined in quests.json');
+ const targets = quests.learningTargets.filter(t => t.pilot);
+ assert.equal(targets.length, 12, '12 pilot learningTargets tagged in quests.json');
+ assert.ok(quests.learningTargets.length >= 12, 'Expanded chapter learningTargets present');
  const expectedWords = ['bag','hat','red','blue','one','two','apple','banana','in','under','run','jump'];
  assert.deepEqual(targets.map(t => t.word), expectedWords);
 
- // Honest gap disclosure for single-context / pending-voice targets
+ // Honest gap disclosure: C07 closed single_context gaps for in & run; pending_voice stays explicit until B3 recording
  for(const w of ['in', 'under', 'run', 'jump']){
   const t = targets.find(x => x.word === w);
   assert.ok(t.gaps.includes('pending_voice'), w + ' declares pending_voice gap');
+  assert.ok(t.variants.length >= 1, w + ' has >=1 testable variant');
  }
- assert.ok(targets.find(x => x.word === 'in').gaps.includes('single_context'));
- assert.ok(targets.find(x => x.word === 'run').gaps.includes('single_context'));
 
  // Sense disambiguation: orange (color) vs orange (fruit)
  assert.equal(Assessment.normalizeTargetWord('orange', {part: 'color'}).senseKey, 'orange:color');

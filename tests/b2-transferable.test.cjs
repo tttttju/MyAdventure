@@ -45,7 +45,7 @@ for(const qid of searchQuestIds){
 
 assert.equal(totalAuditedRounds, 12, 'All 12 mainline search rounds audited clean');
 assert.ok(totalAuditedVariants >= 9, 'All transferable variants audited clean');
-assert.equal(totalPendingVoicesReported, 12, 'Audit accurately flags all 12 pending search voice clips awaiting B3');
+assert.equal(totalPendingVoicesReported, totalAuditedRounds + totalAuditedVariants, 'Audit accurately flags all mainline + variant pending search voice clips awaiting B3');
 assert.ok(totalSharedArtGapsReported > 0, 'Audit accurately surfaces shared pose art gaps for action/guest/street rounds');
 
 // B04 negative guard: invalid physical spot (e.g. unknown under-shelf) rejected cleanly!

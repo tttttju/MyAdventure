@@ -174,9 +174,10 @@ for (const quest of data.quests) {
   }
  }
 }
-// C01: Validate learningTargets curriculum map (vocab alignment, valid contexts, voices & honest gap disclosure).
+// C01/C07: Validate learningTargets curriculum map (vocab alignment, valid contexts, voices & >=2 semantic contexts).
 if (Array.isArray(data.learningTargets)) {
  const seenTargetIds = new Set();
+ const questById = new Map(data.quests.map(q => [q.id, q]));
  for (const target of data.learningTargets) {
   if (!target.id || seenTargetIds.has(target.id)) errors.push('Duplicate or missing learningTarget id: ' + target.id);
   seenTargetIds.add(target.id);
@@ -187,9 +188,19 @@ if (Array.isArray(data.learningTargets)) {
    if (!questIds.has(cid)) errors.push('learningTarget unknown context quest: ' + target.id + '/' + cid);
   }
   for (const vk of target.reusableVoices || []) checkVoice(vk);
-  const hasMultipleContexts = (target.contexts || []).length >= 2 || (target.variants || []).length >= 1;
+  const hasMultipleContexts = (target.contexts || []).length >= 2 || (target.variants || []).length >= 1 || (target.knownPairings || []).length >= 2;
   if (!hasMultipleContexts && !(target.gaps || []).includes('single_context')) {
    errors.push('learningTarget has only 1 context without declaring single_context gap: ' + target.id);
+  }
+  // Verify search variant references exist in their context quests
+  for (const cid of target.contexts || []) {
+   const cq = questById.get(cid);
+   if (cq?.mode === 'preposition_search') {
+    const validIds = new Set([...(cq.rounds || []), ...(cq.variants || [])].map(r => r.id));
+    for (const vid of target.variants || []) {
+     if (!validIds.has(vid)) errors.push('learningTarget unknown search variant: ' + target.id + '/' + vid);
+    }
+   }
   }
  }
 }

@@ -300,7 +300,13 @@
 
    if(q.mode === 'combo_delivery'){
     const reqPool = mb?.requestableCandidates ? mb.requestableCandidates(q) : (q.candidates || []);
-    const matching = reqPool.filter(c => c.color === target.baseWord || c.item === target.baseWord);
+    const isAttrSense = ['color', 'dimension', 'quantity'].includes(target.sense);
+    const isItemSense = ['noun', 'fruit'].includes(target.sense);
+    const matching = reqPool.filter(c => {
+     if(isAttrSense) return c.color === target.baseWord;
+     if(isItemSense) return c.item === target.baseWord;
+     return c.color === target.baseWord || c.item === target.baseWord;
+    });
     const residents = (q.residents || []).filter(p => !usedResidents.has(p));
     for(const person of residents.length ? residents : (q.residents || [])){
      for(const cand of matching){
@@ -352,12 +358,24 @@
      };
     }
    } else if(q.mode === 'preposition_search'){
+    const traitWordMap = {three_eyes: 'eye', big_ears: 'ear', long_hair: 'hair', big_nose: 'nose'};
+    const variantIds = new Set((q.variants || []).map(v => v.id));
     const allRounds = [...(q.rounds || []), ...(q.variants || [])];
     for(const round of allRounds){
      const tgt = (round.placements || []).find(p => p.spotId === round.targetSpotId);
      const spot = (q.spots || []).find(s => s.id === round.targetSpotId);
-     const prep = spot?.preposition || tgt?.preposition;
-     if(!tgt || (tgt.item !== target.baseWord && prep !== target.baseWord && tgt.action !== target.baseWord)) continue;
+     const prep = String(spot?.preposition || tgt?.preposition || '').replace(/_/g, ' ');
+     const traitWord = tgt?.trait ? (traitWordMap[tgt.trait] || '') : '';
+     const matched = Boolean(tgt) && (
+      tgt.item === target.baseWord ||
+      prep === target.baseWord ||
+      tgt.action === target.baseWord ||
+      tgt.place === target.baseWord ||
+      tgt.timeSlot === target.baseWord ||
+      tgt.guest === target.baseWord ||
+      traitWord === target.baseWord
+     );
+     if(!matched) continue;
      if(!isVoicePlayable(round.voiceKey)){
       sawMissingVoice = true;
       continue;
@@ -372,6 +390,7 @@
        quest: q,
        roundId: round.id,
        round,
+       isVariant: variantIds.has(round.id),
        voiceKey: round.voiceKey
       }
      };
@@ -493,17 +512,41 @@
    ...(Array.isArray(options.holdoutWords) ? options.holdoutWords : [])
   ].map(x => String(x || '').toLowerCase().trim()).filter(Boolean));
 
-  // 1. Audit the 12 pilot learningTargets
-  const pilotTargets = (questData?.learningTargets || []).map(t => {
+  // 1. Audit all learningTargets (separating the 12 pilot targets + full Ch1-Ch8 catalog)
+  const auditTarget = t => {
    const isHoldout = holdout.has(t.id.toLowerCase()) || holdout.has(t.word.toLowerCase());
    const unlockedContexts = (t.contexts || []).filter(qid => gs?.isQuestUnlocked ? gs.isQuestUnlocked(state, questData, qid) : true);
    const found = isHoldout
     ? {ok: false, reason: 'holdout'}
     : findQuestionForTarget(t, state, questData, {voiceKeys, pendingVoiceKeys, requireRecordedVoice});
-   const hasVariant = (t.contexts || []).length >= 2 || (t.variants || []).length >= 1;
+   const hasVariant = (t.contexts || []).length >= 2 || (t.variants || []).length >= 1 || (t.knownPairings || []).length >= 2;
    const status = isHoldout ? 'holdout' : !unlockedContexts.length ? 'locked' : !found.ok ? found.reason : !hasVariant ? 'missing_variant' : 'ready';
-   return {id: t.id, word: t.word, status, hasVariant, unlockedCount: unlockedContexts.length, gaps: t.gaps || []};
-  });
+   return {
+    id: t.id,
+    word: t.word,
+    sense: t.sense || 'noun',
+    chapter: t.chapter || 1,
+    pilot: Boolean(t.pilot),
+    status,
+    hasVariant,
+    contextCount: Math.max((t.knownPairings || []).length, (t.contexts || []).length + (t.variants || []).length),
+    unlockedCount: unlockedContexts.length,
+    gaps: t.gaps || []
+   };
+  };
+  const allTargets = (questData?.learningTargets || []).map(auditTarget);
+  const pilotTargets = allTargets.some(t => t.pilot) ? allTargets.filter(t => t.pilot) : allTargets;
+  const byChapter = {};
+  for(const row of allTargets){
+   const ch = 'ch' + row.chapter;
+   byChapter[ch] ??= {total: 0, ready: 0, missingVoice: 0, missingVariant: 0, locked: 0, holdout: 0};
+   byChapter[ch].total++;
+   if(row.status === 'ready') byChapter[ch].ready++;
+   else if(row.status === 'missing_voice') byChapter[ch].missingVoice++;
+   else if(row.status === 'missing_variant') byChapter[ch].missingVariant++;
+   else if(row.status === 'locked') byChapter[ch].locked++;
+   else if(row.status === 'holdout') byChapter[ch].holdout++;
+  }
 
   // 2. Audit every combo candidate ID across all 15 combo quests (highlight the 27 single-voyage IDs!)
   const comboMap = new Map();
@@ -557,10 +600,12 @@
 
   return {
    pilotTargets,
+   allTargets,
+   byChapter,
    comboIds,
    singleVoyageComboIds,
    searchCategories,
-   recommendedIds: pilotTargets.filter(t => t.status === 'ready').map(t => t.id)
+   recommendedIds: allTargets.filter(t => t.status === 'ready').map(t => t.id)
   };
  }
 

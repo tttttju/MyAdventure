@@ -40,6 +40,12 @@
  const SPEECH_LEVELS = ['independent', 'complete', 'item_only', 'after_followup', 'after_repeat', 'after_hint', 'after_model', 'imitation', 'gesture', 'unconfirmed'];
  const SPEECH_HELP_ORDER = ['independent', 'after_repeat', 'after_hint', 'after_model'];
  const QUANTITY_WORDS = new Set(['one', 'two', 'three', 'four', 'five']);
+ const DIMENSION_WORDS = new Set(['big', 'small', 'long', 'short']);
+ const PLACE_WORDS = new Set(['shop', 'park', 'house']);
+ const TIME_WORDS = new Set(['morning', 'afternoon', 'evening']);
+ const GUEST_WORDS = new Set(['monster', 'alien']);
+ const TRAIT_WORDS = new Set(['eye', 'ear', 'hair', 'nose']);
+ const TRAIT_KEY_TO_WORD = {three_eyes: 'eye', big_ears: 'ear', long_hair: 'hair', big_nose: 'nose'};
  const NUMBER_TO_WORD = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five'};
  const WORD_FORM_BASE = {
   running: 'run', jumping: 'jump', swimming: 'swim', singing: 'sing', painting: 'paint',
@@ -47,17 +53,23 @@
   bags: 'bag', hats: 'hat', jackets: 'jacket', dresses: 'dress', shirts: 'shirt',
   shoes: 'shoe', socks: 'sock', skirts: 'skirt', books: 'book', rulers: 'ruler',
   kites: 'kite', guitars: 'guitar', buses: 'bus', trains: 'train', balloons: 'balloon', robots: 'robot',
-  eyes: 'eye', ears: 'ear', next_to: 'next to'
+  eyes: 'eye', ears: 'ear', next_to: 'next to',
+  three_eyes: 'eye', big_ears: 'ear', long_hair: 'hair', big_nose: 'nose'
  };
 
  function normalizeTargetWord(raw, context = {}){
   const clean = String(raw || '').toLowerCase().trim().replace(/_/g, ' ');
-  const baseWord = WORD_FORM_BASE[clean] || clean;
+  const baseWord = WORD_FORM_BASE[String(raw || '').toLowerCase().trim()] || WORD_FORM_BASE[clean] || clean;
   let sense = context.sense || null;
   if(!sense){
    const part = context.part || '';
    if(baseWord === 'orange') sense = part === 'color' ? 'color' : 'fruit';
    else if(QUANTITY_WORDS.has(baseWord) || part === 'quantity') sense = 'quantity';
+   else if(DIMENSION_WORDS.has(baseWord) || part === 'dimension') sense = 'dimension';
+   else if(PLACE_WORDS.has(baseWord) || part === 'place') sense = 'place';
+   else if(TIME_WORDS.has(baseWord) || part === 'time') sense = 'time';
+   else if(GUEST_WORDS.has(baseWord) || part === 'guest') sense = 'guest';
+   else if(TRAIT_WORDS.has(baseWord) || part === 'trait') sense = 'trait';
    else if(part === 'color') sense = 'color';
    else if(part === 'preposition' || ['in', 'on', 'under', 'next to'].includes(baseWord)) sense = 'preposition';
    else if(part === 'action' || ['run', 'jump', 'swim', 'sing', 'paint'].includes(baseWord)) sense = 'action';
@@ -212,9 +224,16 @@
     const hasGuestContrast = pl.some(p => p.spotId !== t.spotId && p.trait === t.trait && p.guest !== t.guest);
     if(t.item) pushWord(t.item, 'item', s.item === t.item, itemContrasted);
     pushWord(t.guest, 'guest', s.guest === t.guest, hasGuestContrast);
+    const pushedTraits = new Set();
+    if(t.trait && TRAIT_KEY_TO_WORD[t.trait]){
+     const tw = TRAIT_KEY_TO_WORD[t.trait];
+     pushedTraits.add(tw);
+     pushWord(tw, 'trait', s.trait === t.trait, hasTraitContrast);
+    }
     for(const tw of (obs.searchWords || [])){
-     const norm = String(tw || '').toLowerCase().trim();
-     if(norm && norm !== String(t.item || '').toLowerCase() && norm !== String(t.guest || '').toLowerCase()){
+     const norm = WORD_FORM_BASE[String(tw || '').toLowerCase().trim()] || String(tw || '').toLowerCase().trim();
+     if(norm && !pushedTraits.has(norm) && norm !== String(t.item || '').toLowerCase() && norm !== String(t.guest || '').toLowerCase()){
+      pushedTraits.add(norm);
       pushWord(norm, 'trait', s.trait === t.trait, hasTraitContrast);
      }
     }

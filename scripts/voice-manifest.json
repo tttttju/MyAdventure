@@ -2,7 +2,10 @@
   "version": 1,
   "default_provider": "openai",
   "default_accent": "en-GB",
-  "supported_accents": ["en-GB", "en-US"],
+  "supported_accents": [
+    "en-GB",
+    "en-US"
+  ],
   "audio": {
     "sample_rate": 24000,
     "channels": 1,
@@ -103,41 +106,81 @@
       "rate": 0.92,
       "style": "Warm, clear, gentle children's picture-book storyteller, speaking slightly slowly for a 6-year-old English learner.",
       "providers": {
-        "openai": { "model": "gpt-4o-mini-tts", "voice": "sage" },
+        "openai": {
+          "model": "gpt-4o-mini-tts",
+          "voice": "sage"
+        },
         "azure": {
-          "en-GB": { "voice": "en-GB-MaisieNeural", "rate": "-10%" },
-          "en-US": { "voice": "en-US-AnaNeural", "rate": "-10%" }
+          "en-GB": {
+            "voice": "en-GB-MaisieNeural",
+            "rate": "-10%"
+          },
+          "en-US": {
+            "voice": "en-US-AnaNeural",
+            "rate": "-10%"
+          }
         },
         "elevenlabs": {
           "model": "eleven_multilingual_v2",
-          "en-GB": { "voice_id": "Xb7hH8MSUJpSbSDYk0k2" },
-          "en-US": { "voice_id": "EXAVITQu4vr4xnSDxMaL" }
+          "en-GB": {
+            "voice_id": "Xb7hH8MSUJpSbSDYk0k2"
+          },
+          "en-US": {
+            "voice_id": "EXAVITQu4vr4xnSDxMaL"
+          }
         },
         "google": {
-          "en-GB": { "voice": "en-GB-Neural2-A", "language_code": "en-GB" },
-          "en-US": { "voice": "en-US-Neural2-F", "language_code": "en-US" }
+          "en-GB": {
+            "voice": "en-GB-Neural2-A",
+            "language_code": "en-GB"
+          },
+          "en-US": {
+            "voice": "en-US-Neural2-F",
+            "language_code": "en-US"
+          }
         }
       }
     },
     "duck_en": {
       "description": "Cheerful, bright, polite little duck resident.",
       "lang": "en",
-      "rate": 0.90,
+      "rate": 0.9,
       "style": "Cheerful, bright, polite little duck in a cozy storybook, clear pronunciation for a 6-year-old child.",
       "providers": {
-        "openai": { "model": "gpt-4o-mini-tts", "voice": "coral" },
+        "openai": {
+          "model": "gpt-4o-mini-tts",
+          "voice": "coral"
+        },
         "azure": {
-          "en-GB": { "voice": "en-GB-LibbyNeural", "rate": "-12%", "pitch": "+4%" },
-          "en-US": { "voice": "en-US-JennyNeural", "rate": "-12%", "pitch": "+4%" }
+          "en-GB": {
+            "voice": "en-GB-LibbyNeural",
+            "rate": "-12%",
+            "pitch": "+4%"
+          },
+          "en-US": {
+            "voice": "en-US-JennyNeural",
+            "rate": "-12%",
+            "pitch": "+4%"
+          }
         },
         "elevenlabs": {
           "model": "eleven_multilingual_v2",
-          "en-GB": { "voice_id": "pFZP5JQG7iQjIQuC4Bku" },
-          "en-US": { "voice_id": "jBpfuIE2acCO8z3wKNLl" }
+          "en-GB": {
+            "voice_id": "pFZP5JQG7iQjIQuC4Bku"
+          },
+          "en-US": {
+            "voice_id": "jBpfuIE2acCO8z3wKNLl"
+          }
         },
         "google": {
-          "en-GB": { "voice": "en-GB-Neural2-C", "language_code": "en-GB" },
-          "en-US": { "voice": "en-US-Neural2-C", "language_code": "en-US" }
+          "en-GB": {
+            "voice": "en-GB-Neural2-C",
+            "language_code": "en-GB"
+          },
+          "en-US": {
+            "voice": "en-US-Neural2-C",
+            "language_code": "en-US"
+          }
         }
       }
     },
@@ -147,41 +190,81 @@
       "rate": 0.88,
       "style": "Gentle, kind, warm deep-voiced storybook bear, calm and unhurried, clear pronunciation for a 6-year-old child.",
       "providers": {
-        "openai": { "model": "gpt-4o-mini-tts", "voice": "onyx" },
+        "openai": {
+          "model": "gpt-4o-mini-tts",
+          "voice": "onyx"
+        },
         "azure": {
-          "en-GB": { "voice": "en-GB-ThomasNeural", "rate": "-12%", "pitch": "-4%" },
-          "en-US": { "voice": "en-US-DavisNeural", "rate": "-12%", "pitch": "-4%" }
+          "en-GB": {
+            "voice": "en-GB-ThomasNeural",
+            "rate": "-12%",
+            "pitch": "-4%"
+          },
+          "en-US": {
+            "voice": "en-US-DavisNeural",
+            "rate": "-12%",
+            "pitch": "-4%"
+          }
         },
         "elevenlabs": {
           "model": "eleven_multilingual_v2",
-          "en-GB": { "voice_id": "onwK4e9ZLuTAKqWW03F9" },
-          "en-US": { "voice_id": "pNInz6obpgDQGcFmaJgB" }
+          "en-GB": {
+            "voice_id": "onwK4e9ZLuTAKqWW03F9"
+          },
+          "en-US": {
+            "voice_id": "pNInz6obpgDQGcFmaJgB"
+          }
         },
         "google": {
-          "en-GB": { "voice": "en-GB-Neural2-B", "language_code": "en-GB" },
-          "en-US": { "voice": "en-US-Neural2-D", "language_code": "en-US" }
+          "en-GB": {
+            "voice": "en-GB-Neural2-B",
+            "language_code": "en-GB"
+          },
+          "en-US": {
+            "voice": "en-US-Neural2-D",
+            "language_code": "en-US"
+          }
         }
       }
     },
     "captain_en": {
       "description": "Friendly, steady riverboat captain.",
       "lang": "en",
-      "rate": 0.90,
+      "rate": 0.9,
       "style": "Friendly, steady, encouraging riverboat captain speaking to a young helper.",
       "providers": {
-        "openai": { "model": "gpt-4o-mini-tts", "voice": "ash" },
+        "openai": {
+          "model": "gpt-4o-mini-tts",
+          "voice": "ash"
+        },
         "azure": {
-          "en-GB": { "voice": "en-GB-RyanNeural", "rate": "-10%" },
-          "en-US": { "voice": "en-US-GuyNeural", "rate": "-10%" }
+          "en-GB": {
+            "voice": "en-GB-RyanNeural",
+            "rate": "-10%"
+          },
+          "en-US": {
+            "voice": "en-US-GuyNeural",
+            "rate": "-10%"
+          }
         },
         "elevenlabs": {
           "model": "eleven_multilingual_v2",
-          "en-GB": { "voice_id": "JBFqnCBsd6RMkjVDRZzb" },
-          "en-US": { "voice_id": "TxGEqnHWrfWFTfGW9XjX" }
+          "en-GB": {
+            "voice_id": "JBFqnCBsd6RMkjVDRZzb"
+          },
+          "en-US": {
+            "voice_id": "TxGEqnHWrfWFTfGW9XjX"
+          }
         },
         "google": {
-          "en-GB": { "voice": "en-GB-Neural2-D", "language_code": "en-GB" },
-          "en-US": { "voice": "en-US-Neural2-A", "language_code": "en-US" }
+          "en-GB": {
+            "voice": "en-GB-Neural2-D",
+            "language_code": "en-GB"
+          },
+          "en-US": {
+            "voice": "en-US-Neural2-A",
+            "language_code": "en-US"
+          }
         }
       }
     },
@@ -191,19 +274,38 @@
       "rate": 0.85,
       "style": "Friendly, clear kitten companion modelling a single English word gently for a 6-year-old child.",
       "providers": {
-        "openai": { "model": "gpt-4o-mini-tts", "voice": "shimmer" },
+        "openai": {
+          "model": "gpt-4o-mini-tts",
+          "voice": "shimmer"
+        },
         "azure": {
-          "en-GB": { "voice": "en-GB-MaisieNeural", "rate": "-15%" },
-          "en-US": { "voice": "en-US-AnaNeural", "rate": "-15%" }
+          "en-GB": {
+            "voice": "en-GB-MaisieNeural",
+            "rate": "-15%"
+          },
+          "en-US": {
+            "voice": "en-US-AnaNeural",
+            "rate": "-15%"
+          }
         },
         "elevenlabs": {
           "model": "eleven_multilingual_v2",
-          "en-GB": { "voice_id": "Xb7hH8MSUJpSbSDYk0k2" },
-          "en-US": { "voice_id": "EXAVITQu4vr4xnSDxMaL" }
+          "en-GB": {
+            "voice_id": "Xb7hH8MSUJpSbSDYk0k2"
+          },
+          "en-US": {
+            "voice_id": "EXAVITQu4vr4xnSDxMaL"
+          }
         },
         "google": {
-          "en-GB": { "voice": "en-GB-Neural2-F", "language_code": "en-GB" },
-          "en-US": { "voice": "en-US-Neural2-H", "language_code": "en-US" }
+          "en-GB": {
+            "voice": "en-GB-Neural2-F",
+            "language_code": "en-GB"
+          },
+          "en-US": {
+            "voice": "en-US-Neural2-H",
+            "language_code": "en-US"
+          }
         }
       }
     },
@@ -213,152 +315,671 @@
       "rate": 0.95,
       "style": "温柔活泼的小猫伙伴，用亲切自然的普通话对6岁小朋友轻声提示，语速稍慢。",
       "providers": {
-        "openai": { "model": "gpt-4o-mini-tts", "voice": "shimmer" },
+        "openai": {
+          "model": "gpt-4o-mini-tts",
+          "voice": "shimmer"
+        },
         "azure": {
-          "zh": { "voice": "zh-CN-XiaoyiNeural", "rate": "-5%" }
+          "zh": {
+            "voice": "zh-CN-XiaoyiNeural",
+            "rate": "-5%"
+          }
         },
         "elevenlabs": {
           "model": "eleven_multilingual_v2",
-          "zh": { "voice_id": "EXAVITQu4vr4xnSDxMaL" }
+          "zh": {
+            "voice_id": "EXAVITQu4vr4xnSDxMaL"
+          }
         },
         "google": {
-          "zh": { "voice": "cmn-CN-Wavenet-A", "language_code": "cmn-CN" }
+          "zh": {
+            "voice": "cmn-CN-Wavenet-A",
+            "language_code": "cmn-CN"
+          }
         }
       }
     }
   },
   "lines": [
-    { "key": "duck-blue-lamp",    "role": "duck_en",     "text": "A blue lamp, please." },
-    { "key": "duck-red-lamp",     "role": "duck_en",     "text": "A red lamp, please." },
-    { "key": "duck-blue-hat",     "role": "duck_en",     "text": "A blue hat, please." },
-    { "key": "duck-red-hat",      "role": "duck_en",     "text": "A red hat, please." },
-    { "key": "duck-blue",         "role": "duck_en",     "text": "Blue, please.", "rate": 0.85 },
-    { "key": "duck-red",          "role": "duck_en",     "text": "Red, please.", "rate": 0.85 },
-    { "key": "duck-thanks",       "role": "duck_en",     "text": "Thank you, little postman!" },
-
-    { "key": "bear-blue-lamp",    "role": "bear_en",     "text": "A blue lamp, please." },
-    { "key": "bear-red-lamp",     "role": "bear_en",     "text": "A red lamp, please." },
-    { "key": "bear-blue-hat",     "role": "bear_en",     "text": "A blue hat, please." },
-    { "key": "bear-red-hat",      "role": "bear_en",     "text": "A red hat, please." },
-    { "key": "bear-blue",         "role": "bear_en",     "text": "Blue, please.", "rate": 0.85 },
-    { "key": "bear-red",          "role": "bear_en",     "text": "Red, please.", "rate": 0.85 },
-    { "key": "bear-thanks",       "role": "bear_en",     "text": "Thank you, little postman!" },
-
-    { "key": "where",             "role": "captain_en",  "text": "Where to?" },
-    { "key": "duck",              "role": "tangtang_en", "text": "Duck." },
-    { "key": "bear",              "role": "tangtang_en", "text": "Bear." },
-
-    { "key": "guide-mail",        "role": "narrator_en", "text": "Open a letter and listen." },
-    { "key": "guide-load",        "role": "narrator_en", "text": "Tap one to put it on the boat." },
-    { "key": "guide-route",       "role": "narrator_en", "text": "Say where you want to go, or tap a friend." },
-    { "key": "guide-bridge",      "role": "narrator_en", "text": "Tap a place to walk there." },
-    { "key": "guide-shore",       "role": "narrator_en", "text": "Walk along the bank to meet Tangtang." },
-    { "key": "guide-under",       "role": "narrator_en", "text": "Look around. Tap the far dock to sail on." },
-    { "key": "guide-near",        "role": "narrator_en", "text": "Tap it again." },
-    { "key": "guide-deliver",     "role": "narrator_en", "text": "Give it to your friend." },
-    { "key": "guide-mismatch",    "role": "narrator_en", "text": "Go back, or try another dock." },
-    { "key": "guide-thanks",      "role": "narrator_en", "text": "There's a letter for you." },
-    { "key": "guide-complete",    "role": "narrator_en", "text": "Both lights are on. Come back tomorrow!" },
-
-    { "key": "zh-invite",         "role": "tangtang_zh", "text": "今晚灯塔熄了，小鸭和小熊在等邮差。你愿意帮我送信吗？" },
-    { "key": "zh-mail",           "role": "tangtang_zh", "text": "选一封信，听听居民需要什么。" },
-    { "key": "zh-load",           "role": "tangtang_zh", "text": "点货物装船，再点另一件可以换货。" },
-    { "key": "zh-route",          "role": "tangtang_zh", "text": "说出目的地，由家长确认，也可以直接点头像指路。" },
-    { "key": "zh-bridge",         "role": "tangtang_zh", "text": "点岸边或甲板让邮差走过去，靠近机关再点一下。" },
-    { "key": "zh-shore",          "role": "tangtang_zh", "text": "沿着河岸，去右边的码头和糖糖会合。" },
-    { "key": "zh-under",          "role": "tangtang_zh", "text": "看看桥下有什么。点右边码头继续航行。" },
-    { "key": "zh-deliver",        "role": "tangtang_zh", "text": "点交付，看看居民的反应。" },
-    { "key": "zh-mismatch",       "role": "tangtang_zh", "text": "可以返回换货，也可以把货送去另一家。" },
-    { "key": "zh-thanks",         "role": "tangtang_zh", "text": "居民给你寄了一封回信。" },
-    { "key": "zh-complete",       "role": "tangtang_zh", "text": "本趟邮路已完成，可以查看手帐。" },
-    { "key": "zh-blue-lamp",      "role": "tangtang_zh", "text": "糖糖说，信里要蓝色的灯。" },
-    { "key": "zh-red-lamp",       "role": "tangtang_zh", "text": "糖糖说，信里要红色的灯。" },
-    { "key": "zh-blue-hat",       "role": "tangtang_zh", "text": "糖糖说，信里要蓝色的帽子。" },
-    { "key": "zh-red-hat",        "role": "tangtang_zh", "text": "糖糖说，信里要红色的帽子。" },
-    {"key": "river-night", "role": "tangtang_en", "text": "Look! The light is on our sail! Shall we stop by the reeds, or go home?"},
-    {"key": "reed-peek", "role": "tangtang_en", "text": "A little moon on a strap! What's down there?"},
-    {"key": "duck-intro-frog", "role": "duck_en", "text": "I swam past Frog. He lost his bag! There's a surprise inside."},
-    {"key": "bear-intro-frog", "role": "bear_en", "text": "Frog came to my door. He can't find his bag! What's inside?"},
-    {"key": "frog-red-bag", "role": "frog_en", "text": "My red bag!"},
-    {"key": "frog-blue-bag", "role": "frog_en", "text": "My blue bag!"},
-    {"key": "cove-approach", "role": "narrator_en", "text": "Tap the bank or the boat. Go to the reeds."},
-    {"key": "cove-pickup", "role": "narrator_en", "text": "Come close. Tap one to pick it up."},
-    {"key": "cove-return", "role": "narrator_en", "text": "Go back to Frog. Tap to give it to him."},
-    {"key": "zh-cove-approach", "role": "tangtang_zh", "text": "点岸边或小船，靠近芦苇。"},
-    {"key": "zh-cove-pickup", "role": "tangtang_zh", "text": "走近，点一下拿起来。也可以换一件。"},
-    {"key": "zh-cove-return", "role": "tangtang_zh", "text": "回到青蛙身边，点交还，把手里的东西给他。"},
-    {"key": "zh-red-bag", "role": "tangtang_zh", "text": "青蛙要找红色的包。"},
-    {"key": "zh-blue-bag", "role": "tangtang_zh", "text": "青蛙要找蓝色的包。"},
-    {"key": "bird-letter", "role": "frog_en", "text": "A birthday letter for Bird! Can we take it to her?"},
-    {"key": "bird-yellow-jacket", "role": "bird_en", "text": "A yellow jacket, please."},
-    {"key": "bird-green-jacket", "role": "bird_en", "text": "A green jacket, please."},
-    {"key": "bird-yellow-bag", "role": "bird_en", "text": "A yellow bag, please."},
-    {"key": "bird-green-bag", "role": "bird_en", "text": "A green bag, please."},
-    {"key": "frog-yellow-jacket", "role": "frog_en", "text": "A yellow jacket, please."},
-    {"key": "frog-green-jacket", "role": "frog_en", "text": "A green jacket, please."},
-    {"key": "frog-yellow-bag", "role": "frog_en", "text": "A yellow bag, please."},
-    {"key": "frog-green-bag", "role": "frog_en", "text": "A green bag, please."},
-    {"key": "zh-yellow-jacket", "role": "tangtang_zh", "text": "信里要黄色的外套。"},
-    {"key": "zh-green-jacket", "role": "tangtang_zh", "text": "信里要绿色的外套。"},
-    {"key": "zh-yellow-bag", "role": "tangtang_zh", "text": "信里要黄色的书包。"},
-    {"key": "zh-green-bag", "role": "tangtang_zh", "text": "信里要绿色的书包。"},
-    {"key": "bird", "role": "tangtang_en", "text": "Bird."},
-    {"key": "frog", "role": "tangtang_en", "text": "Frog."},
-    {"key": "bird-invited", "role": "bird_en", "text": "A birthday invitation! Thank you! Oh, the wind blew our jackets and bags away!"},
-    {"key": "bird-thanks", "role": "bird_en", "text": "Thank you! I am ready for the festival."},
-    {"key": "frog-thanks", "role": "frog_en", "text": "Just what I needed. Thank you!"},
-    {"key": "combo-load", "role": "narrator_en", "text": "Listen for the colour and the thing. Which one goes on the boat?"},
-    {"key": "zh-combo-load", "role": "tangtang_zh", "text": "听听颜色和物品。点一件装船，还可以换。"},
-    {"key": "jackets-complete", "role": "tangtang_en", "text": "All the parcels are here. See you at the birthday festival!"},
-    {"key": "zh-jackets-complete", "role": "tangtang_zh", "text": "两位朋友都收到包裹了。打开手帐看看吧。"},
-    {"key": "bird-pink-dress", "role": "bird_en", "text": "A pink dress, please."},
-    {"key": "frog-pink-dress", "role": "frog_en", "text": "A pink dress, please."},
-    {"key": "zh-pink-dress", "role": "tangtang_zh", "text": "信里要粉色的连衣裙。"},
-    {"key": "bird-pink-shirt", "role": "bird_en", "text": "A pink shirt, please."},
-    {"key": "frog-pink-shirt", "role": "frog_en", "text": "A pink shirt, please."},
-    {"key": "zh-pink-shirt", "role": "tangtang_zh", "text": "信里要粉色的衬衫。"},
-    {"key": "bird-purple-dress", "role": "bird_en", "text": "A purple dress, please."},
-    {"key": "frog-purple-dress", "role": "frog_en", "text": "A purple dress, please."},
-    {"key": "zh-purple-dress", "role": "tangtang_zh", "text": "信里要紫色的连衣裙。"},
-    {"key": "bird-purple-shirt", "role": "bird_en", "text": "A purple shirt, please."},
-    {"key": "frog-purple-shirt", "role": "frog_en", "text": "A purple shirt, please."},
-    {"key": "zh-purple-shirt", "role": "tangtang_zh", "text": "信里要紫色的衬衫。"},
-    {"key": "costumes-mail", "role": "tangtang_en", "text": "Bird and Frog need clothes for the festival show."},
-    {"key": "zh-costumes-mail", "role": "tangtang_zh", "text": "小鸟和青蛙要为庆典表演准备衣服。"},
-    {"key": "costumes-complete", "role": "tangtang_en", "text": "The costumes are packed! Next we need shoes and socks."},
-    {"key": "zh-costumes-complete", "role": "tangtang_zh", "text": "演出服装好了，再给朋友们送鞋袜吧。"},
-    {"key": "bird-orange-shoe", "role": "bird_en", "text": "Orange shoes, please."},
-    {"key": "frog-orange-shoe", "role": "frog_en", "text": "Orange shoes, please."},
-    {"key": "zh-orange-shoe", "role": "tangtang_zh", "text": "信里要橙色的鞋。"},
-    {"key": "bird-orange-sock", "role": "bird_en", "text": "Orange socks, please."},
-    {"key": "frog-orange-sock", "role": "frog_en", "text": "Orange socks, please."},
-    {"key": "zh-orange-sock", "role": "tangtang_zh", "text": "信里要橙色的袜子。"},
-    {"key": "bird-brown-shoe", "role": "bird_en", "text": "Brown shoes, please."},
-    {"key": "frog-brown-shoe", "role": "frog_en", "text": "Brown shoes, please."},
-    {"key": "zh-brown-shoe", "role": "tangtang_zh", "text": "信里要棕色的鞋。"},
-    {"key": "bird-brown-sock", "role": "bird_en", "text": "Brown socks, please."},
-    {"key": "frog-brown-sock", "role": "frog_en", "text": "Brown socks, please."},
-    {"key": "zh-brown-sock", "role": "tangtang_zh", "text": "信里要棕色的袜子。"},
-    {"key": "dance-shoes-mail", "role": "tangtang_en", "text": "Our dancers need their shoes and socks."},
-    {"key": "zh-dance-shoes-mail", "role": "tangtang_zh", "text": "舞会要开始了，听听两位朋友各缺什么。"},
-    {"key": "dance-shoes-complete", "role": "tangtang_en", "text": "Our feet are ready to dance! One last mailbag."},
-    {"key": "zh-dance-shoes-complete", "role": "tangtang_zh", "text": "鞋袜齐了，还有最后一袋信。"},
-    {"key": "bird-black-skirt", "role": "bird_en", "text": "A black skirt, please."},
-    {"key": "frog-black-skirt", "role": "frog_en", "text": "A black skirt, please."},
-    {"key": "zh-black-skirt", "role": "tangtang_zh", "text": "信里要黑色的半身裙。"},
-    {"key": "bird-black-glasses", "role": "bird_en", "text": "Black glasses, please."},
-    {"key": "frog-black-glasses", "role": "frog_en", "text": "Black glasses, please."},
-    {"key": "zh-black-glasses", "role": "tangtang_zh", "text": "信里要黑色的眼镜。"},
-    {"key": "bird-white-skirt", "role": "bird_en", "text": "A white skirt, please."},
-    {"key": "frog-white-skirt", "role": "frog_en", "text": "A white skirt, please."},
-    {"key": "zh-white-skirt", "role": "tangtang_zh", "text": "信里要白色的半身裙。"},
-    {"key": "bird-white-glasses", "role": "bird_en", "text": "White glasses, please."},
-    {"key": "frog-white-glasses", "role": "frog_en", "text": "White glasses, please."},
-    {"key": "zh-white-glasses", "role": "tangtang_zh", "text": "信里要白色的眼镜。"},
-    {"key": "festival-finale-mail", "role": "tangtang_en", "text": "Two letters left before the festival."},
-    {"key": "zh-festival-finale-mail", "role": "tangtang_zh", "text": "庆典前还有两封信，听一听要送什么。"},
-    {"key": "festival-finale-complete", "role": "tangtang_en", "text": "Now we are ready for the festival! Friends are waving upriver."},
-    {"key": "zh-festival-finale-complete", "role": "tangtang_zh", "text": "庆典服饰送齐了！看，上游的朋友在招手。"},
+    {
+      "key": "duck-blue-lamp",
+      "role": "duck_en",
+      "text": "A blue lamp, please."
+    },
+    {
+      "key": "duck-red-lamp",
+      "role": "duck_en",
+      "text": "A red lamp, please."
+    },
+    {
+      "key": "duck-blue-hat",
+      "role": "duck_en",
+      "text": "A blue hat, please."
+    },
+    {
+      "key": "duck-red-hat",
+      "role": "duck_en",
+      "text": "A red hat, please."
+    },
+    {
+      "key": "duck-blue",
+      "role": "duck_en",
+      "text": "Blue, please.",
+      "rate": 0.85
+    },
+    {
+      "key": "duck-red",
+      "role": "duck_en",
+      "text": "Red, please.",
+      "rate": 0.85
+    },
+    {
+      "key": "duck-thanks",
+      "role": "duck_en",
+      "text": "Thank you, little postman!"
+    },
+    {
+      "key": "bear-blue-lamp",
+      "role": "bear_en",
+      "text": "A blue lamp, please."
+    },
+    {
+      "key": "bear-red-lamp",
+      "role": "bear_en",
+      "text": "A red lamp, please."
+    },
+    {
+      "key": "bear-blue-hat",
+      "role": "bear_en",
+      "text": "A blue hat, please."
+    },
+    {
+      "key": "bear-red-hat",
+      "role": "bear_en",
+      "text": "A red hat, please."
+    },
+    {
+      "key": "bear-blue",
+      "role": "bear_en",
+      "text": "Blue, please.",
+      "rate": 0.85
+    },
+    {
+      "key": "bear-red",
+      "role": "bear_en",
+      "text": "Red, please.",
+      "rate": 0.85
+    },
+    {
+      "key": "bear-thanks",
+      "role": "bear_en",
+      "text": "Thank you, little postman!"
+    },
+    {
+      "key": "where",
+      "role": "captain_en",
+      "text": "Where to?"
+    },
+    {
+      "key": "duck",
+      "role": "tangtang_en",
+      "text": "Duck."
+    },
+    {
+      "key": "bear",
+      "role": "tangtang_en",
+      "text": "Bear."
+    },
+    {
+      "key": "guide-mail",
+      "role": "narrator_en",
+      "text": "Open a letter and listen."
+    },
+    {
+      "key": "guide-load",
+      "role": "narrator_en",
+      "text": "Tap one to put it on the boat."
+    },
+    {
+      "key": "guide-route",
+      "role": "narrator_en",
+      "text": "Say where you want to go, or tap a friend."
+    },
+    {
+      "key": "guide-bridge",
+      "role": "narrator_en",
+      "text": "Tap a place to walk there."
+    },
+    {
+      "key": "guide-shore",
+      "role": "narrator_en",
+      "text": "Walk along the bank to meet Tangtang."
+    },
+    {
+      "key": "guide-under",
+      "role": "narrator_en",
+      "text": "Look around. Tap the far dock to sail on."
+    },
+    {
+      "key": "guide-near",
+      "role": "narrator_en",
+      "text": "Tap it again."
+    },
+    {
+      "key": "guide-deliver",
+      "role": "narrator_en",
+      "text": "Give it to your friend."
+    },
+    {
+      "key": "guide-mismatch",
+      "role": "narrator_en",
+      "text": "Go back, or try another dock."
+    },
+    {
+      "key": "guide-thanks",
+      "role": "narrator_en",
+      "text": "There's a letter for you."
+    },
+    {
+      "key": "guide-complete",
+      "role": "narrator_en",
+      "text": "Both lights are on. Come back tomorrow!"
+    },
+    {
+      "key": "zh-invite",
+      "role": "tangtang_zh",
+      "text": "今晚灯塔熄了，小鸭和小熊在等邮差。你愿意帮我送信吗？"
+    },
+    {
+      "key": "zh-mail",
+      "role": "tangtang_zh",
+      "text": "选一封信，听听居民需要什么。"
+    },
+    {
+      "key": "zh-load",
+      "role": "tangtang_zh",
+      "text": "点货物装船，再点另一件可以换货。"
+    },
+    {
+      "key": "zh-route",
+      "role": "tangtang_zh",
+      "text": "说出目的地，由家长确认，也可以直接点头像指路。"
+    },
+    {
+      "key": "zh-bridge",
+      "role": "tangtang_zh",
+      "text": "点岸边或甲板让邮差走过去，靠近机关再点一下。"
+    },
+    {
+      "key": "zh-shore",
+      "role": "tangtang_zh",
+      "text": "沿着河岸，去右边的码头和糖糖会合。"
+    },
+    {
+      "key": "zh-under",
+      "role": "tangtang_zh",
+      "text": "看看桥下有什么。点右边码头继续航行。"
+    },
+    {
+      "key": "zh-deliver",
+      "role": "tangtang_zh",
+      "text": "点交付，看看居民的反应。"
+    },
+    {
+      "key": "zh-mismatch",
+      "role": "tangtang_zh",
+      "text": "可以返回换货，也可以把货送去另一家。"
+    },
+    {
+      "key": "zh-thanks",
+      "role": "tangtang_zh",
+      "text": "居民给你寄了一封回信。"
+    },
+    {
+      "key": "zh-complete",
+      "role": "tangtang_zh",
+      "text": "本趟邮路已完成，可以查看手帐。"
+    },
+    {
+      "key": "zh-blue-lamp",
+      "role": "tangtang_zh",
+      "text": "糖糖说，信里要蓝色的灯。"
+    },
+    {
+      "key": "zh-red-lamp",
+      "role": "tangtang_zh",
+      "text": "糖糖说，信里要红色的灯。"
+    },
+    {
+      "key": "zh-blue-hat",
+      "role": "tangtang_zh",
+      "text": "糖糖说，信里要蓝色的帽子。"
+    },
+    {
+      "key": "zh-red-hat",
+      "role": "tangtang_zh",
+      "text": "糖糖说，信里要红色的帽子。"
+    },
+    {
+      "key": "river-night",
+      "role": "tangtang_en",
+      "text": "Look! The light is on our sail! Shall we stop by the reeds, or go home?"
+    },
+    {
+      "key": "reed-peek",
+      "role": "tangtang_en",
+      "text": "A little moon on a strap! What's down there?"
+    },
+    {
+      "key": "duck-intro-frog",
+      "role": "duck_en",
+      "text": "I swam past Frog. He lost his bag! There's a surprise inside."
+    },
+    {
+      "key": "bear-intro-frog",
+      "role": "bear_en",
+      "text": "Frog came to my door. He can't find his bag! What's inside?"
+    },
+    {
+      "key": "frog-red-bag",
+      "role": "frog_en",
+      "text": "My red bag!"
+    },
+    {
+      "key": "frog-blue-bag",
+      "role": "frog_en",
+      "text": "My blue bag!"
+    },
+    {
+      "key": "cove-approach",
+      "role": "narrator_en",
+      "text": "Tap the bank or the boat. Go to the reeds."
+    },
+    {
+      "key": "cove-pickup",
+      "role": "narrator_en",
+      "text": "Come close. Tap one to pick it up."
+    },
+    {
+      "key": "cove-return",
+      "role": "narrator_en",
+      "text": "Go back to Frog. Tap to give it to him."
+    },
+    {
+      "key": "zh-cove-approach",
+      "role": "tangtang_zh",
+      "text": "点岸边或小船，靠近芦苇。"
+    },
+    {
+      "key": "zh-cove-pickup",
+      "role": "tangtang_zh",
+      "text": "走近，点一下拿起来。也可以换一件。"
+    },
+    {
+      "key": "zh-cove-return",
+      "role": "tangtang_zh",
+      "text": "回到青蛙身边，点交还，把手里的东西给他。"
+    },
+    {
+      "key": "zh-red-bag",
+      "role": "tangtang_zh",
+      "text": "青蛙要找红色的包。"
+    },
+    {
+      "key": "zh-blue-bag",
+      "role": "tangtang_zh",
+      "text": "青蛙要找蓝色的包。"
+    },
+    {
+      "key": "bird-letter",
+      "role": "frog_en",
+      "text": "A birthday letter for Bird! Can we take it to her?"
+    },
+    {
+      "key": "bird-yellow-jacket",
+      "role": "bird_en",
+      "text": "A yellow jacket, please."
+    },
+    {
+      "key": "bird-green-jacket",
+      "role": "bird_en",
+      "text": "A green jacket, please."
+    },
+    {
+      "key": "bird-yellow-bag",
+      "role": "bird_en",
+      "text": "A yellow bag, please."
+    },
+    {
+      "key": "bird-green-bag",
+      "role": "bird_en",
+      "text": "A green bag, please."
+    },
+    {
+      "key": "frog-yellow-jacket",
+      "role": "frog_en",
+      "text": "A yellow jacket, please."
+    },
+    {
+      "key": "frog-green-jacket",
+      "role": "frog_en",
+      "text": "A green jacket, please."
+    },
+    {
+      "key": "frog-yellow-bag",
+      "role": "frog_en",
+      "text": "A yellow bag, please."
+    },
+    {
+      "key": "frog-green-bag",
+      "role": "frog_en",
+      "text": "A green bag, please."
+    },
+    {
+      "key": "zh-yellow-jacket",
+      "role": "tangtang_zh",
+      "text": "信里要黄色的外套。"
+    },
+    {
+      "key": "zh-green-jacket",
+      "role": "tangtang_zh",
+      "text": "信里要绿色的外套。"
+    },
+    {
+      "key": "zh-yellow-bag",
+      "role": "tangtang_zh",
+      "text": "信里要黄色的书包。"
+    },
+    {
+      "key": "zh-green-bag",
+      "role": "tangtang_zh",
+      "text": "信里要绿色的书包。"
+    },
+    {
+      "key": "bird",
+      "role": "tangtang_en",
+      "text": "Bird."
+    },
+    {
+      "key": "frog",
+      "role": "tangtang_en",
+      "text": "Frog."
+    },
+    {
+      "key": "bird-invited",
+      "role": "bird_en",
+      "text": "A birthday invitation! Thank you! Oh, the wind blew our jackets and bags away!"
+    },
+    {
+      "key": "bird-thanks",
+      "role": "bird_en",
+      "text": "Thank you! I am ready for the festival."
+    },
+    {
+      "key": "frog-thanks",
+      "role": "frog_en",
+      "text": "Just what I needed. Thank you!"
+    },
+    {
+      "key": "combo-load",
+      "role": "narrator_en",
+      "text": "Listen for the colour and the thing. Which one goes on the boat?"
+    },
+    {
+      "key": "zh-combo-load",
+      "role": "tangtang_zh",
+      "text": "听听颜色和物品。点一件装船，还可以换。"
+    },
+    {
+      "key": "jackets-complete",
+      "role": "tangtang_en",
+      "text": "All the parcels are here. See you at the birthday festival!"
+    },
+    {
+      "key": "zh-jackets-complete",
+      "role": "tangtang_zh",
+      "text": "两位朋友都收到包裹了。打开手帐看看吧。"
+    },
+    {
+      "key": "bird-pink-dress",
+      "role": "bird_en",
+      "text": "A pink dress, please."
+    },
+    {
+      "key": "frog-pink-dress",
+      "role": "frog_en",
+      "text": "A pink dress, please."
+    },
+    {
+      "key": "zh-pink-dress",
+      "role": "tangtang_zh",
+      "text": "信里要粉色的连衣裙。"
+    },
+    {
+      "key": "bird-pink-shirt",
+      "role": "bird_en",
+      "text": "A pink shirt, please."
+    },
+    {
+      "key": "frog-pink-shirt",
+      "role": "frog_en",
+      "text": "A pink shirt, please."
+    },
+    {
+      "key": "zh-pink-shirt",
+      "role": "tangtang_zh",
+      "text": "信里要粉色的衬衫。"
+    },
+    {
+      "key": "bird-purple-dress",
+      "role": "bird_en",
+      "text": "A purple dress, please."
+    },
+    {
+      "key": "frog-purple-dress",
+      "role": "frog_en",
+      "text": "A purple dress, please."
+    },
+    {
+      "key": "zh-purple-dress",
+      "role": "tangtang_zh",
+      "text": "信里要紫色的连衣裙。"
+    },
+    {
+      "key": "bird-purple-shirt",
+      "role": "bird_en",
+      "text": "A purple shirt, please."
+    },
+    {
+      "key": "frog-purple-shirt",
+      "role": "frog_en",
+      "text": "A purple shirt, please."
+    },
+    {
+      "key": "zh-purple-shirt",
+      "role": "tangtang_zh",
+      "text": "信里要紫色的衬衫。"
+    },
+    {
+      "key": "costumes-mail",
+      "role": "tangtang_en",
+      "text": "Bird and Frog need clothes for the festival show."
+    },
+    {
+      "key": "zh-costumes-mail",
+      "role": "tangtang_zh",
+      "text": "小鸟和青蛙要为庆典表演准备衣服。"
+    },
+    {
+      "key": "costumes-complete",
+      "role": "tangtang_en",
+      "text": "The costumes are packed! Next we need shoes and socks."
+    },
+    {
+      "key": "zh-costumes-complete",
+      "role": "tangtang_zh",
+      "text": "演出服装好了，再给朋友们送鞋袜吧。"
+    },
+    {
+      "key": "bird-orange-shoe",
+      "role": "bird_en",
+      "text": "Orange shoes, please."
+    },
+    {
+      "key": "frog-orange-shoe",
+      "role": "frog_en",
+      "text": "Orange shoes, please."
+    },
+    {
+      "key": "zh-orange-shoe",
+      "role": "tangtang_zh",
+      "text": "信里要橙色的鞋。"
+    },
+    {
+      "key": "bird-orange-sock",
+      "role": "bird_en",
+      "text": "Orange socks, please."
+    },
+    {
+      "key": "frog-orange-sock",
+      "role": "frog_en",
+      "text": "Orange socks, please."
+    },
+    {
+      "key": "zh-orange-sock",
+      "role": "tangtang_zh",
+      "text": "信里要橙色的袜子。"
+    },
+    {
+      "key": "bird-brown-shoe",
+      "role": "bird_en",
+      "text": "Brown shoes, please."
+    },
+    {
+      "key": "frog-brown-shoe",
+      "role": "frog_en",
+      "text": "Brown shoes, please."
+    },
+    {
+      "key": "zh-brown-shoe",
+      "role": "tangtang_zh",
+      "text": "信里要棕色的鞋。"
+    },
+    {
+      "key": "bird-brown-sock",
+      "role": "bird_en",
+      "text": "Brown socks, please."
+    },
+    {
+      "key": "frog-brown-sock",
+      "role": "frog_en",
+      "text": "Brown socks, please."
+    },
+    {
+      "key": "zh-brown-sock",
+      "role": "tangtang_zh",
+      "text": "信里要棕色的袜子。"
+    },
+    {
+      "key": "dance-shoes-mail",
+      "role": "tangtang_en",
+      "text": "Our dancers need their shoes and socks."
+    },
+    {
+      "key": "zh-dance-shoes-mail",
+      "role": "tangtang_zh",
+      "text": "舞会要开始了，听听两位朋友各缺什么。"
+    },
+    {
+      "key": "dance-shoes-complete",
+      "role": "tangtang_en",
+      "text": "Our feet are ready to dance! One last mailbag."
+    },
+    {
+      "key": "zh-dance-shoes-complete",
+      "role": "tangtang_zh",
+      "text": "鞋袜齐了，还有最后一袋信。"
+    },
+    {
+      "key": "bird-black-skirt",
+      "role": "bird_en",
+      "text": "A black skirt, please."
+    },
+    {
+      "key": "frog-black-skirt",
+      "role": "frog_en",
+      "text": "A black skirt, please."
+    },
+    {
+      "key": "zh-black-skirt",
+      "role": "tangtang_zh",
+      "text": "信里要黑色的半身裙。"
+    },
+    {
+      "key": "bird-black-glasses",
+      "role": "bird_en",
+      "text": "Black glasses, please."
+    },
+    {
+      "key": "frog-black-glasses",
+      "role": "frog_en",
+      "text": "Black glasses, please."
+    },
+    {
+      "key": "zh-black-glasses",
+      "role": "tangtang_zh",
+      "text": "信里要黑色的眼镜。"
+    },
+    {
+      "key": "bird-white-skirt",
+      "role": "bird_en",
+      "text": "A white skirt, please."
+    },
+    {
+      "key": "frog-white-skirt",
+      "role": "frog_en",
+      "text": "A white skirt, please."
+    },
+    {
+      "key": "zh-white-skirt",
+      "role": "tangtang_zh",
+      "text": "信里要白色的半身裙。"
+    },
+    {
+      "key": "bird-white-glasses",
+      "role": "bird_en",
+      "text": "White glasses, please."
+    },
+    {
+      "key": "frog-white-glasses",
+      "role": "frog_en",
+      "text": "White glasses, please."
+    },
+    {
+      "key": "zh-white-glasses",
+      "role": "tangtang_zh",
+      "text": "信里要白色的眼镜。"
+    },
+    {
+      "key": "festival-finale-mail",
+      "role": "tangtang_en",
+      "text": "Two letters left before the festival."
+    },
+    {
+      "key": "zh-festival-finale-mail",
+      "role": "tangtang_zh",
+      "text": "庆典前还有两封信，听一听要送什么。"
+    },
+    {
+      "key": "festival-finale-complete",
+      "role": "tangtang_en",
+      "text": "Now we are ready for the festival! Friends are waving upriver."
+    },
+    {
+      "key": "zh-festival-finale-complete",
+      "role": "tangtang_zh",
+      "text": "庆典服饰送齐了！看，上游的朋友在招手。"
+    },
     {
       "key": "dock-0-mail",
       "role": "narrator_en",
@@ -968,257 +1589,257 @@
       "key": "fruit-0-mail",
       "role": "narrator_en",
       "text": "Bear's kitchen is cooking! Listen for how many."
-          },
+    },
     {
       "key": "zh-fruit-0-mail",
       "role": "tangtang_zh",
       "text": "小熊的森林厨房开火啦！听听要几个水果。"
-          },
+    },
     {
       "key": "fruit-0-done",
       "role": "narrator_en",
       "text": "The fruit baskets are here. What a lovely picnic!"
-          },
+    },
     {
       "key": "zh-fruit-0-done",
       "role": "tangtang_zh",
       "text": "果篮都送到啦！好一顿丰盛的野餐。"
-          },
+    },
     {
       "key": "fruit-1-mail",
       "role": "narrator_en",
       "text": "Everyone wants more fruit. Listen for two or three."
-          },
+    },
     {
       "key": "zh-fruit-1-mail",
       "role": "tangtang_zh",
       "text": "大家还想再吃点水果。听听是两个还是三个。"
-          },
+    },
     {
       "key": "fruit-1-done",
       "role": "narrator_en",
       "text": "What a big picnic! Thank you, little postman!"
-          },
+    },
     {
       "key": "zh-fruit-1-done",
       "role": "tangtang_zh",
       "text": "好丰盛的野餐！谢谢你，小邮差。"
-          },
+    },
     {
       "key": "fruit-load",
       "role": "narrator_en",
       "text": "Listen for the number and the food. Which basket goes on the boat?"
-          },
+    },
     {
       "key": "zh-fruit-load",
       "role": "tangtang_zh",
       "text": "听听数量和食物。点一个果篮装船，还可以换。"
-          },
+    },
     {
       "key": "fruit-thanks",
       "role": "narrator_en",
       "text": "Yum! Sweet fruit! Thank you, little postman!"
-          },
+    },
     {
       "key": "monkey-one-apple",
       "role": "narrator_en",
       "text": "One apple for Monkey, please."
-          },
+    },
     {
       "key": "monkey-two-apple",
       "role": "narrator_en",
       "text": "Two apples for Monkey, please."
-          },
+    },
     {
       "key": "monkey-one-banana",
       "role": "narrator_en",
       "text": "One banana for Monkey, please."
-          },
+    },
     {
       "key": "monkey-two-banana",
       "role": "narrator_en",
       "text": "Two bananas for Monkey, please."
-          },
+    },
     {
       "key": "elephant-one-apple",
       "role": "narrator_en",
       "text": "One apple for Elephant, please."
-          },
+    },
     {
       "key": "elephant-two-apple",
       "role": "narrator_en",
       "text": "Two apples for Elephant, please."
-          },
+    },
     {
       "key": "elephant-one-banana",
       "role": "narrator_en",
       "text": "One banana for Elephant, please."
-          },
+    },
     {
       "key": "elephant-two-banana",
       "role": "narrator_en",
       "text": "Two bananas for Elephant, please."
-          },
+    },
     {
       "key": "giraffe-one-apple",
       "role": "narrator_en",
       "text": "One apple for Giraffe, please."
-          },
+    },
     {
       "key": "giraffe-two-apple",
       "role": "narrator_en",
       "text": "Two apples for Giraffe, please."
-          },
+    },
     {
       "key": "giraffe-one-banana",
       "role": "narrator_en",
       "text": "One banana for Giraffe, please."
-          },
+    },
     {
       "key": "giraffe-two-banana",
       "role": "narrator_en",
       "text": "Two bananas for Giraffe, please."
-          },
+    },
     {
       "key": "dog-one-apple",
       "role": "narrator_en",
       "text": "One apple for Dog, please."
-          },
+    },
     {
       "key": "dog-two-apple",
       "role": "narrator_en",
       "text": "Two apples for Dog, please."
-          },
+    },
     {
       "key": "dog-one-banana",
       "role": "narrator_en",
       "text": "One banana for Dog, please."
-          },
+    },
     {
       "key": "dog-two-banana",
       "role": "narrator_en",
       "text": "Two bananas for Dog, please."
-          },
+    },
     {
       "key": "cow-two-orange",
       "role": "narrator_en",
       "text": "Two oranges for Cow, please."
-          },
+    },
     {
       "key": "cow-three-orange",
       "role": "narrator_en",
       "text": "Three oranges for Cow, please."
-          },
+    },
     {
       "key": "cow-two-pear",
       "role": "narrator_en",
       "text": "Two pears for Cow, please."
-          },
+    },
     {
       "key": "cow-three-pear",
       "role": "narrator_en",
       "text": "Three pears for Cow, please."
-          },
+    },
     {
       "key": "horse-two-orange",
       "role": "narrator_en",
       "text": "Two oranges for Horse, please."
-          },
+    },
     {
       "key": "horse-three-orange",
       "role": "narrator_en",
       "text": "Three oranges for Horse, please."
-          },
+    },
     {
       "key": "horse-two-pear",
       "role": "narrator_en",
       "text": "Two pears for Horse, please."
-          },
+    },
     {
       "key": "horse-three-pear",
       "role": "narrator_en",
       "text": "Three pears for Horse, please."
-          },
+    },
     {
       "key": "sheep-two-orange",
       "role": "narrator_en",
       "text": "Two oranges for Sheep, please."
-          },
+    },
     {
       "key": "sheep-three-orange",
       "role": "narrator_en",
       "text": "Three oranges for Sheep, please."
-          },
+    },
     {
       "key": "sheep-two-pear",
       "role": "narrator_en",
       "text": "Two pears for Sheep, please."
-          },
+    },
     {
       "key": "sheep-three-pear",
       "role": "narrator_en",
       "text": "Three pears for Sheep, please."
-          },
+    },
     {
       "key": "goat-two-orange",
       "role": "narrator_en",
       "text": "Two oranges for Goat, please."
-          },
+    },
     {
       "key": "goat-three-orange",
       "role": "narrator_en",
       "text": "Three oranges for Goat, please."
-          },
+    },
     {
       "key": "goat-two-pear",
       "role": "narrator_en",
       "text": "Two pears for Goat, please."
-          },
+    },
     {
       "key": "goat-three-pear",
       "role": "narrator_en",
       "text": "Three pears for Goat, please."
-          },
+    },
     {
       "key": "zh-one-apple",
       "role": "tangtang_zh",
       "text": "信里要一个苹果。"
-          },
+    },
     {
       "key": "zh-two-apple",
       "role": "tangtang_zh",
       "text": "信里要两个苹果。"
-          },
+    },
     {
       "key": "zh-one-banana",
       "role": "tangtang_zh",
       "text": "信里要一根香蕉。"
-          },
+    },
     {
       "key": "zh-two-banana",
       "role": "tangtang_zh",
       "text": "信里要两根香蕉。"
-          },
+    },
     {
       "key": "zh-two-orange",
       "role": "tangtang_zh",
       "text": "信里要两个橙子。"
-          },
+    },
     {
       "key": "zh-three-orange",
       "role": "tangtang_zh",
       "text": "信里要三个橙子。"
-          },
+    },
     {
       "key": "zh-two-pear",
       "role": "tangtang_zh",
       "text": "信里要两个梨。"
-          },
+    },
     {
       "key": "zh-three-pear",
       "role": "tangtang_zh",
       "text": "信里要三个梨。"
-          },
+    },
     {
       "key": "atom-one-bread",
       "role": "narrator_en",
@@ -1279,123 +1900,797 @@
       "text": "河岸午餐快递全部送到啦！第四章圆满完成！",
       "pending": true
     },
-    { "key": "monkey-green-book", "role": "narrator_en", "text": "A green book, please.", "pending": true },
-    { "key": "monkey-blue-book", "role": "narrator_en", "text": "A blue book, please.", "pending": true },
-    { "key": "monkey-green-ruler", "role": "narrator_en", "text": "A green ruler, please.", "pending": true },
-    { "key": "monkey-blue-ruler", "role": "narrator_en", "text": "A blue ruler, please.", "pending": true },
-    { "key": "elephant-green-book", "role": "narrator_en", "text": "A green book, please.", "pending": true },
-    { "key": "elephant-blue-book", "role": "narrator_en", "text": "A blue book, please.", "pending": true },
-    { "key": "elephant-green-ruler", "role": "narrator_en", "text": "A green ruler, please.", "pending": true },
-    { "key": "elephant-blue-ruler", "role": "narrator_en", "text": "A blue ruler, please.", "pending": true },
-    { "key": "giraffe-green-book", "role": "narrator_en", "text": "A green book, please.", "pending": true },
-    { "key": "giraffe-blue-book", "role": "narrator_en", "text": "A blue book, please.", "pending": true },
-    { "key": "giraffe-green-ruler", "role": "narrator_en", "text": "A green ruler, please.", "pending": true },
-    { "key": "giraffe-blue-ruler", "role": "narrator_en", "text": "A blue ruler, please.", "pending": true },
-    { "key": "dog-green-book", "role": "narrator_en", "text": "A green book, please.", "pending": true },
-    { "key": "dog-blue-book", "role": "narrator_en", "text": "A blue book, please.", "pending": true },
-    { "key": "dog-green-ruler", "role": "narrator_en", "text": "A green ruler, please.", "pending": true },
-    { "key": "dog-blue-ruler", "role": "narrator_en", "text": "A blue ruler, please.", "pending": true },
-    { "key": "zh-green-book", "role": "tangtang_zh", "text": "信里要绿色的书。", "pending": true },
-    { "key": "zh-blue-book", "role": "tangtang_zh", "text": "信里要蓝色的书。", "pending": true },
-    { "key": "zh-green-ruler", "role": "tangtang_zh", "text": "信里要绿色的尺子。", "pending": true },
-    { "key": "zh-blue-ruler", "role": "tangtang_zh", "text": "信里要蓝色的尺子。", "pending": true },
-    { "key": "school-mail", "role": "tangtang_en", "text": "Forest School needs books and rulers for the festival posters!", "pending": true },
-    { "key": "zh-school-mail", "role": "tangtang_zh", "text": "森林学校要画庆典海报啦！帮大家送去书和尺子吧。", "pending": true },
-    { "key": "school-done", "role": "tangtang_en", "text": "All school supplies delivered! Next, let us look inside the cottage!", "pending": true },
-    { "key": "zh-school-done", "role": "tangtang_zh", "text": "文具都送到森林学校啦！接下来一起去小屋找找小物件吧。", "pending": true },
-    { "key": "search-clock-under-table", "role": "tangtang_en", "text": "Find the clock under the table!", "pending": true },
-    { "key": "search-radio-in-box", "role": "tangtang_en", "text": "Find the radio in the box!", "pending": true },
-    { "key": "search-flower-next-to-box", "role": "tangtang_en", "text": "Find the flower next to the box!", "pending": true },
-    { "key": "guide-search", "role": "tangtang_en", "text": "Look in, on, under, and next to each spot!", "pending": true },
-    { "key": "zh-search", "role": "tangtang_zh", "text": "听线索，点点桌子下面、木箱里面、椅子上面或旁边找找看！", "pending": true },
-    { "key": "cottage-done", "role": "tangtang_en", "text": "You found the clock, radio and flower! Chapter five is complete!", "pending": true },
-    { "key": "zh-cottage-done", "role": "tangtang_zh", "text": "闹钟、收音机和花朵都找到啦！第五章圆满完成！", "pending": true },
-    { "key": "cow-blue-kite", "role": "narrator_en", "text": "A blue kite, please.", "pending": true },
-    { "key": "cow-yellow-kite", "role": "narrator_en", "text": "A yellow kite, please.", "pending": true },
-    { "key": "cow-blue-guitar", "role": "narrator_en", "text": "A blue guitar, please.", "pending": true },
-    { "key": "cow-yellow-guitar", "role": "narrator_en", "text": "A yellow guitar, please.", "pending": true },
-    { "key": "horse-blue-kite", "role": "narrator_en", "text": "A blue kite, please.", "pending": true },
-    { "key": "horse-yellow-kite", "role": "narrator_en", "text": "A yellow kite, please.", "pending": true },
-    { "key": "horse-blue-guitar", "role": "narrator_en", "text": "A blue guitar, please.", "pending": true },
-    { "key": "horse-yellow-guitar", "role": "narrator_en", "text": "A yellow guitar, please.", "pending": true },
-    { "key": "sheep-blue-kite", "role": "narrator_en", "text": "A blue kite, please.", "pending": true },
-    { "key": "sheep-yellow-kite", "role": "narrator_en", "text": "A yellow kite, please.", "pending": true },
-    { "key": "sheep-blue-guitar", "role": "narrator_en", "text": "A blue guitar, please.", "pending": true },
-    { "key": "sheep-yellow-guitar", "role": "narrator_en", "text": "A yellow guitar, please.", "pending": true },
-    { "key": "goat-blue-kite", "role": "narrator_en", "text": "A blue kite, please.", "pending": true },
-    { "key": "goat-yellow-kite", "role": "narrator_en", "text": "A yellow kite, please.", "pending": true },
-    { "key": "goat-blue-guitar", "role": "narrator_en", "text": "A blue guitar, please.", "pending": true },
-    { "key": "goat-yellow-guitar", "role": "narrator_en", "text": "A yellow guitar, please.", "pending": true },
-    { "key": "zh-blue-kite", "role": "tangtang_zh", "text": "信里要蓝色的风筝。", "pending": true },
-    { "key": "zh-yellow-kite", "role": "tangtang_zh", "text": "信里要黄色的风筝。", "pending": true },
-    { "key": "zh-blue-guitar", "role": "tangtang_zh", "text": "信里要蓝色的吉他。", "pending": true },
-    { "key": "zh-yellow-guitar", "role": "tangtang_zh", "text": "信里要黄色的吉他。", "pending": true },
-    { "key": "beach-mail", "role": "tangtang_en", "text": "Sunny Beach friends are waiting for kites and guitars!", "pending": true },
-    { "key": "zh-beach-mail", "role": "tangtang_zh", "text": "阳光海滩的小伙伴在等风筝和吉他啦！", "pending": true },
-    { "key": "beach-parcels-done", "role": "tangtang_en", "text": "All kites and guitars delivered! Let us meet friends on the sand!", "pending": true },
-    { "key": "zh-beach-parcels-done", "role": "tangtang_zh", "text": "风筝和吉他都送到啦！去沙滩上找正在玩耍的小伙伴吧。", "pending": true },
-    { "key": "beach-give-ball-dog-run", "role": "tangtang_en", "text": "Give the ball to the dog who is running!", "pending": true },
-    { "key": "beach-give-camera-duck-swim", "role": "tangtang_en", "text": "Give the camera to the duck who is swimming!", "pending": true },
-    { "key": "beach-give-shell-frog-jump", "role": "tangtang_en", "text": "Give the shell to the frog who is jumping!", "pending": true },
-    { "key": "beach-actions-done", "role": "tangtang_en", "text": "Sunny Beach is ready for the festival! Chapter six is complete!", "pending": true },
-    { "key": "zh-beach-actions-done", "role": "tangtang_zh", "text": "海滩上的小伙伴们都收到礼物啦！第六章圆满完成！", "pending": true },
-    { "key": "monkey-red-bus", "role": "narrator_en", "text": "A red bus, please.", "pending": true },
-    { "key": "monkey-blue-bus", "role": "narrator_en", "text": "A blue bus, please.", "pending": true },
-    { "key": "monkey-red-train", "role": "narrator_en", "text": "A red train, please.", "pending": true },
-    { "key": "monkey-blue-train", "role": "narrator_en", "text": "A blue train, please.", "pending": true },
-    { "key": "elephant-red-bus", "role": "narrator_en", "text": "A red bus, please.", "pending": true },
-    { "key": "elephant-blue-bus", "role": "narrator_en", "text": "A blue bus, please.", "pending": true },
-    { "key": "elephant-red-train", "role": "narrator_en", "text": "A red train, please.", "pending": true },
-    { "key": "elephant-blue-train", "role": "narrator_en", "text": "A blue train, please.", "pending": true },
-    { "key": "giraffe-red-bus", "role": "narrator_en", "text": "A red bus, please.", "pending": true },
-    { "key": "giraffe-blue-bus", "role": "narrator_en", "text": "A blue bus, please.", "pending": true },
-    { "key": "giraffe-red-train", "role": "narrator_en", "text": "A red train, please.", "pending": true },
-    { "key": "giraffe-blue-train", "role": "narrator_en", "text": "A blue train, please.", "pending": true },
-    { "key": "dog-red-bus", "role": "narrator_en", "text": "A red bus, please.", "pending": true },
-    { "key": "dog-blue-bus", "role": "narrator_en", "text": "A blue bus, please.", "pending": true },
-    { "key": "dog-red-train", "role": "narrator_en", "text": "A red train, please.", "pending": true },
-    { "key": "dog-blue-train", "role": "narrator_en", "text": "A blue train, please.", "pending": true },
-    { "key": "zh-red-bus", "role": "tangtang_zh", "text": "信里要红色的巴士。", "pending": true },
-    { "key": "zh-blue-bus", "role": "tangtang_zh", "text": "信里要蓝色的巴士。", "pending": true },
-    { "key": "zh-red-train", "role": "tangtang_zh", "text": "信里要红色的火车。", "pending": true },
-    { "key": "zh-blue-train", "role": "tangtang_zh", "text": "信里要蓝色的火车。", "pending": true },
-    { "key": "town-mail", "role": "tangtang_en", "text": "Town Pier is bustling! Pack the right buses and trains!", "pending": true },
-    { "key": "zh-town-mail", "role": "tangtang_zh", "text": "森林小镇的镇口码头通车啦！听听要什么颜色的巴士和火车。", "pending": true },
-    { "key": "town-vehicles-done", "role": "tangtang_en", "text": "All aboard! Now let us visit the shops and parks down the street!", "pending": true },
-    { "key": "zh-town-vehicles-done", "role": "tangtang_zh", "text": "巴士和火车都接驳好啦！接下来走一趟小镇街巷吧。", "pending": true },
-    { "key": "street-cake-shop-morning", "role": "tangtang_en", "text": "Bring the cake from the shop in the morning!", "pending": true },
-    { "key": "street-book-park-afternoon", "role": "tangtang_en", "text": "Bring the book from the park in the afternoon!", "pending": true },
-    { "key": "street-flower-house-evening", "role": "tangtang_en", "text": "Bring the flower from the house in the evening!", "pending": true },
-    { "key": "street-errands-done", "role": "tangtang_en", "text": "The street is glowing for tonight! Sail to Moonlight Island!", "pending": true },
-    { "key": "zh-street-errands-done", "role": "tangtang_zh", "text": "森林小镇的街灯全部点亮！准备去星光生日庆典吧！", "pending": true },
-    { "key": "cow-red-balloon", "role": "narrator_en", "text": "A red balloon, please.", "pending": true },
-    { "key": "cow-blue-balloon", "role": "narrator_en", "text": "A blue balloon, please.", "pending": true },
-    { "key": "cow-red-robot", "role": "narrator_en", "text": "A red robot, please.", "pending": true },
-    { "key": "cow-blue-robot", "role": "narrator_en", "text": "A blue robot, please.", "pending": true },
-    { "key": "horse-red-balloon", "role": "narrator_en", "text": "A red balloon, please.", "pending": true },
-    { "key": "horse-blue-balloon", "role": "narrator_en", "text": "A blue balloon, please.", "pending": true },
-    { "key": "horse-red-robot", "role": "narrator_en", "text": "A red robot, please.", "pending": true },
-    { "key": "horse-blue-robot", "role": "narrator_en", "text": "A blue robot, please.", "pending": true },
-    { "key": "sheep-red-balloon", "role": "narrator_en", "text": "A red balloon, please.", "pending": true },
-    { "key": "sheep-blue-balloon", "role": "narrator_en", "text": "A blue balloon, please.", "pending": true },
-    { "key": "sheep-red-robot", "role": "narrator_en", "text": "A red robot, please.", "pending": true },
-    { "key": "sheep-blue-robot", "role": "narrator_en", "text": "A blue robot, please.", "pending": true },
-    { "key": "goat-red-balloon", "role": "narrator_en", "text": "A red balloon, please.", "pending": true },
-    { "key": "goat-blue-balloon", "role": "narrator_en", "text": "A blue balloon, please.", "pending": true },
-    { "key": "goat-red-robot", "role": "narrator_en", "text": "A red robot, please.", "pending": true },
-    { "key": "goat-blue-robot", "role": "narrator_en", "text": "A blue robot, please.", "pending": true },
-    { "key": "zh-red-balloon", "role": "tangtang_zh", "text": "信里要红色的气球。", "pending": true },
-    { "key": "zh-blue-balloon", "role": "tangtang_zh", "text": "信里要蓝色的气球。", "pending": true },
-    { "key": "zh-red-robot", "role": "tangtang_zh", "text": "信里要红色的机器人。", "pending": true },
-    { "key": "zh-blue-robot", "role": "tangtang_zh", "text": "信里要蓝色的机器人。", "pending": true },
-    { "key": "birthday-mail", "role": "tangtang_en", "text": "Happy Birthday Festival! Deliver balloons and robots for the party!", "pending": true },
-    { "key": "zh-birthday-mail", "role": "tangtang_zh", "text": "满月生日庆典开始啦！把气球和机器人送给朋友们吧。", "pending": true },
-    { "key": "birthday-gifts-done", "role": "tangtang_en", "text": "All birthday gifts delivered! Let us welcome our funny guests!", "pending": true },
-    { "key": "zh-birthday-gifts-done", "role": "tangtang_zh", "text": "生日礼物全都送到啦！一起迎接月光岛上的奇幻来宾吧！", "pending": true },
-    { "key": "finale-robot-monster-eyes", "role": "tangtang_en", "text": "Give the robot to the monster with three eyes!", "pending": true },
-    { "key": "finale-balloon-alien-ears", "role": "tangtang_en", "text": "Give the balloon to the alien with big ears!", "pending": true },
-    { "key": "finale-cake-monster-hair", "role": "tangtang_en", "text": "Give the cake to the monster with long hair!", "pending": true },
-    { "key": "festival-finale-done", "role": "tangtang_en", "text": "Happy Moonlight Birthday! All eight chapters along the river are lit up!", "pending": true },
-    { "key": "zh-festival-finale-done", "role": "tangtang_zh", "text": "星光生日庆典大圆满！整条月光河八大章节全部点亮！你是最棒的小小邮差！", "pending": true }
+    {
+      "key": "monkey-green-book",
+      "role": "narrator_en",
+      "text": "A green book, please.",
+      "pending": true
+    },
+    {
+      "key": "monkey-blue-book",
+      "role": "narrator_en",
+      "text": "A blue book, please.",
+      "pending": true
+    },
+    {
+      "key": "monkey-green-ruler",
+      "role": "narrator_en",
+      "text": "A green ruler, please.",
+      "pending": true
+    },
+    {
+      "key": "monkey-blue-ruler",
+      "role": "narrator_en",
+      "text": "A blue ruler, please.",
+      "pending": true
+    },
+    {
+      "key": "elephant-green-book",
+      "role": "narrator_en",
+      "text": "A green book, please.",
+      "pending": true
+    },
+    {
+      "key": "elephant-blue-book",
+      "role": "narrator_en",
+      "text": "A blue book, please.",
+      "pending": true
+    },
+    {
+      "key": "elephant-green-ruler",
+      "role": "narrator_en",
+      "text": "A green ruler, please.",
+      "pending": true
+    },
+    {
+      "key": "elephant-blue-ruler",
+      "role": "narrator_en",
+      "text": "A blue ruler, please.",
+      "pending": true
+    },
+    {
+      "key": "giraffe-green-book",
+      "role": "narrator_en",
+      "text": "A green book, please.",
+      "pending": true
+    },
+    {
+      "key": "giraffe-blue-book",
+      "role": "narrator_en",
+      "text": "A blue book, please.",
+      "pending": true
+    },
+    {
+      "key": "giraffe-green-ruler",
+      "role": "narrator_en",
+      "text": "A green ruler, please.",
+      "pending": true
+    },
+    {
+      "key": "giraffe-blue-ruler",
+      "role": "narrator_en",
+      "text": "A blue ruler, please.",
+      "pending": true
+    },
+    {
+      "key": "dog-green-book",
+      "role": "narrator_en",
+      "text": "A green book, please.",
+      "pending": true
+    },
+    {
+      "key": "dog-blue-book",
+      "role": "narrator_en",
+      "text": "A blue book, please.",
+      "pending": true
+    },
+    {
+      "key": "dog-green-ruler",
+      "role": "narrator_en",
+      "text": "A green ruler, please.",
+      "pending": true
+    },
+    {
+      "key": "dog-blue-ruler",
+      "role": "narrator_en",
+      "text": "A blue ruler, please.",
+      "pending": true
+    },
+    {
+      "key": "zh-green-book",
+      "role": "tangtang_zh",
+      "text": "信里要绿色的书。",
+      "pending": true
+    },
+    {
+      "key": "zh-blue-book",
+      "role": "tangtang_zh",
+      "text": "信里要蓝色的书。",
+      "pending": true
+    },
+    {
+      "key": "zh-green-ruler",
+      "role": "tangtang_zh",
+      "text": "信里要绿色的尺子。",
+      "pending": true
+    },
+    {
+      "key": "zh-blue-ruler",
+      "role": "tangtang_zh",
+      "text": "信里要蓝色的尺子。",
+      "pending": true
+    },
+    {
+      "key": "school-mail",
+      "role": "tangtang_en",
+      "text": "Forest School needs books and rulers for the festival posters!",
+      "pending": true
+    },
+    {
+      "key": "zh-school-mail",
+      "role": "tangtang_zh",
+      "text": "森林学校要画庆典海报啦！帮大家送去书和尺子吧。",
+      "pending": true
+    },
+    {
+      "key": "school-done",
+      "role": "tangtang_en",
+      "text": "All school supplies delivered! Next, let us look inside the cottage!",
+      "pending": true
+    },
+    {
+      "key": "zh-school-done",
+      "role": "tangtang_zh",
+      "text": "文具都送到森林学校啦！接下来一起去小屋找找小物件吧。",
+      "pending": true
+    },
+    {
+      "key": "search-clock-under-table",
+      "role": "tangtang_en",
+      "text": "Find the clock under the table!",
+      "pending": true
+    },
+    {
+      "key": "search-radio-in-box",
+      "role": "tangtang_en",
+      "text": "Find the radio in the box!",
+      "pending": true
+    },
+    {
+      "key": "search-flower-next-to-box",
+      "role": "tangtang_en",
+      "text": "Find the flower next to the box!",
+      "pending": true
+    },
+    {
+      "key": "guide-search",
+      "role": "tangtang_en",
+      "text": "Look in, on, under, and next to each spot!",
+      "pending": true
+    },
+    {
+      "key": "zh-search",
+      "role": "tangtang_zh",
+      "text": "听线索，点点桌子下面、木箱里面、椅子上面或旁边找找看！",
+      "pending": true
+    },
+    {
+      "key": "cottage-done",
+      "role": "tangtang_en",
+      "text": "You found the clock, radio and flower! Chapter five is complete!",
+      "pending": true
+    },
+    {
+      "key": "zh-cottage-done",
+      "role": "tangtang_zh",
+      "text": "闹钟、收音机和花朵都找到啦！第五章圆满完成！",
+      "pending": true
+    },
+    {
+      "key": "cow-blue-kite",
+      "role": "narrator_en",
+      "text": "A blue kite, please.",
+      "pending": true
+    },
+    {
+      "key": "cow-yellow-kite",
+      "role": "narrator_en",
+      "text": "A yellow kite, please.",
+      "pending": true
+    },
+    {
+      "key": "cow-blue-guitar",
+      "role": "narrator_en",
+      "text": "A blue guitar, please.",
+      "pending": true
+    },
+    {
+      "key": "cow-yellow-guitar",
+      "role": "narrator_en",
+      "text": "A yellow guitar, please.",
+      "pending": true
+    },
+    {
+      "key": "horse-blue-kite",
+      "role": "narrator_en",
+      "text": "A blue kite, please.",
+      "pending": true
+    },
+    {
+      "key": "horse-yellow-kite",
+      "role": "narrator_en",
+      "text": "A yellow kite, please.",
+      "pending": true
+    },
+    {
+      "key": "horse-blue-guitar",
+      "role": "narrator_en",
+      "text": "A blue guitar, please.",
+      "pending": true
+    },
+    {
+      "key": "horse-yellow-guitar",
+      "role": "narrator_en",
+      "text": "A yellow guitar, please.",
+      "pending": true
+    },
+    {
+      "key": "sheep-blue-kite",
+      "role": "narrator_en",
+      "text": "A blue kite, please.",
+      "pending": true
+    },
+    {
+      "key": "sheep-yellow-kite",
+      "role": "narrator_en",
+      "text": "A yellow kite, please.",
+      "pending": true
+    },
+    {
+      "key": "sheep-blue-guitar",
+      "role": "narrator_en",
+      "text": "A blue guitar, please.",
+      "pending": true
+    },
+    {
+      "key": "sheep-yellow-guitar",
+      "role": "narrator_en",
+      "text": "A yellow guitar, please.",
+      "pending": true
+    },
+    {
+      "key": "goat-blue-kite",
+      "role": "narrator_en",
+      "text": "A blue kite, please.",
+      "pending": true
+    },
+    {
+      "key": "goat-yellow-kite",
+      "role": "narrator_en",
+      "text": "A yellow kite, please.",
+      "pending": true
+    },
+    {
+      "key": "goat-blue-guitar",
+      "role": "narrator_en",
+      "text": "A blue guitar, please.",
+      "pending": true
+    },
+    {
+      "key": "goat-yellow-guitar",
+      "role": "narrator_en",
+      "text": "A yellow guitar, please.",
+      "pending": true
+    },
+    {
+      "key": "zh-blue-kite",
+      "role": "tangtang_zh",
+      "text": "信里要蓝色的风筝。",
+      "pending": true
+    },
+    {
+      "key": "zh-yellow-kite",
+      "role": "tangtang_zh",
+      "text": "信里要黄色的风筝。",
+      "pending": true
+    },
+    {
+      "key": "zh-blue-guitar",
+      "role": "tangtang_zh",
+      "text": "信里要蓝色的吉他。",
+      "pending": true
+    },
+    {
+      "key": "zh-yellow-guitar",
+      "role": "tangtang_zh",
+      "text": "信里要黄色的吉他。",
+      "pending": true
+    },
+    {
+      "key": "beach-mail",
+      "role": "tangtang_en",
+      "text": "Sunny Beach friends are waiting for kites and guitars!",
+      "pending": true
+    },
+    {
+      "key": "zh-beach-mail",
+      "role": "tangtang_zh",
+      "text": "阳光海滩的小伙伴在等风筝和吉他啦！",
+      "pending": true
+    },
+    {
+      "key": "beach-parcels-done",
+      "role": "tangtang_en",
+      "text": "All kites and guitars delivered! Let us meet friends on the sand!",
+      "pending": true
+    },
+    {
+      "key": "zh-beach-parcels-done",
+      "role": "tangtang_zh",
+      "text": "风筝和吉他都送到啦！去沙滩上找正在玩耍的小伙伴吧。",
+      "pending": true
+    },
+    {
+      "key": "beach-give-ball-dog-run",
+      "role": "tangtang_en",
+      "text": "Give the ball to the dog who is running!",
+      "pending": true
+    },
+    {
+      "key": "beach-give-camera-duck-swim",
+      "role": "tangtang_en",
+      "text": "Give the camera to the duck who is swimming!",
+      "pending": true
+    },
+    {
+      "key": "beach-give-shell-frog-jump",
+      "role": "tangtang_en",
+      "text": "Give the shell to the frog who is jumping!",
+      "pending": true
+    },
+    {
+      "key": "beach-actions-done",
+      "role": "tangtang_en",
+      "text": "Sunny Beach is ready for the festival! Chapter six is complete!",
+      "pending": true
+    },
+    {
+      "key": "zh-beach-actions-done",
+      "role": "tangtang_zh",
+      "text": "海滩上的小伙伴们都收到礼物啦！第六章圆满完成！",
+      "pending": true
+    },
+    {
+      "key": "monkey-red-bus",
+      "role": "narrator_en",
+      "text": "A red bus, please.",
+      "pending": true
+    },
+    {
+      "key": "monkey-blue-bus",
+      "role": "narrator_en",
+      "text": "A blue bus, please.",
+      "pending": true
+    },
+    {
+      "key": "monkey-red-train",
+      "role": "narrator_en",
+      "text": "A red train, please.",
+      "pending": true
+    },
+    {
+      "key": "monkey-blue-train",
+      "role": "narrator_en",
+      "text": "A blue train, please.",
+      "pending": true
+    },
+    {
+      "key": "elephant-red-bus",
+      "role": "narrator_en",
+      "text": "A red bus, please.",
+      "pending": true
+    },
+    {
+      "key": "elephant-blue-bus",
+      "role": "narrator_en",
+      "text": "A blue bus, please.",
+      "pending": true
+    },
+    {
+      "key": "elephant-red-train",
+      "role": "narrator_en",
+      "text": "A red train, please.",
+      "pending": true
+    },
+    {
+      "key": "elephant-blue-train",
+      "role": "narrator_en",
+      "text": "A blue train, please.",
+      "pending": true
+    },
+    {
+      "key": "giraffe-red-bus",
+      "role": "narrator_en",
+      "text": "A red bus, please.",
+      "pending": true
+    },
+    {
+      "key": "giraffe-blue-bus",
+      "role": "narrator_en",
+      "text": "A blue bus, please.",
+      "pending": true
+    },
+    {
+      "key": "giraffe-red-train",
+      "role": "narrator_en",
+      "text": "A red train, please.",
+      "pending": true
+    },
+    {
+      "key": "giraffe-blue-train",
+      "role": "narrator_en",
+      "text": "A blue train, please.",
+      "pending": true
+    },
+    {
+      "key": "dog-red-bus",
+      "role": "narrator_en",
+      "text": "A red bus, please.",
+      "pending": true
+    },
+    {
+      "key": "dog-blue-bus",
+      "role": "narrator_en",
+      "text": "A blue bus, please.",
+      "pending": true
+    },
+    {
+      "key": "dog-red-train",
+      "role": "narrator_en",
+      "text": "A red train, please.",
+      "pending": true
+    },
+    {
+      "key": "dog-blue-train",
+      "role": "narrator_en",
+      "text": "A blue train, please.",
+      "pending": true
+    },
+    {
+      "key": "zh-red-bus",
+      "role": "tangtang_zh",
+      "text": "信里要红色的巴士。",
+      "pending": true
+    },
+    {
+      "key": "zh-blue-bus",
+      "role": "tangtang_zh",
+      "text": "信里要蓝色的巴士。",
+      "pending": true
+    },
+    {
+      "key": "zh-red-train",
+      "role": "tangtang_zh",
+      "text": "信里要红色的火车。",
+      "pending": true
+    },
+    {
+      "key": "zh-blue-train",
+      "role": "tangtang_zh",
+      "text": "信里要蓝色的火车。",
+      "pending": true
+    },
+    {
+      "key": "town-mail",
+      "role": "tangtang_en",
+      "text": "Town Pier is bustling! Pack the right buses and trains!",
+      "pending": true
+    },
+    {
+      "key": "zh-town-mail",
+      "role": "tangtang_zh",
+      "text": "森林小镇的镇口码头通车啦！听听要什么颜色的巴士和火车。",
+      "pending": true
+    },
+    {
+      "key": "town-vehicles-done",
+      "role": "tangtang_en",
+      "text": "All aboard! Now let us visit the shops and parks down the street!",
+      "pending": true
+    },
+    {
+      "key": "zh-town-vehicles-done",
+      "role": "tangtang_zh",
+      "text": "巴士和火车都接驳好啦！接下来走一趟小镇街巷吧。",
+      "pending": true
+    },
+    {
+      "key": "street-cake-shop-morning",
+      "role": "tangtang_en",
+      "text": "Bring the cake from the shop in the morning!",
+      "pending": true
+    },
+    {
+      "key": "street-book-park-afternoon",
+      "role": "tangtang_en",
+      "text": "Bring the book from the park in the afternoon!",
+      "pending": true
+    },
+    {
+      "key": "street-flower-house-evening",
+      "role": "tangtang_en",
+      "text": "Bring the flower from the house in the evening!",
+      "pending": true
+    },
+    {
+      "key": "street-errands-done",
+      "role": "tangtang_en",
+      "text": "The street is glowing for tonight! Sail to Moonlight Island!",
+      "pending": true
+    },
+    {
+      "key": "zh-street-errands-done",
+      "role": "tangtang_zh",
+      "text": "森林小镇的街灯全部点亮！准备去星光生日庆典吧！",
+      "pending": true
+    },
+    {
+      "key": "cow-red-balloon",
+      "role": "narrator_en",
+      "text": "A red balloon, please.",
+      "pending": true
+    },
+    {
+      "key": "cow-blue-balloon",
+      "role": "narrator_en",
+      "text": "A blue balloon, please.",
+      "pending": true
+    },
+    {
+      "key": "cow-red-robot",
+      "role": "narrator_en",
+      "text": "A red robot, please.",
+      "pending": true
+    },
+    {
+      "key": "cow-blue-robot",
+      "role": "narrator_en",
+      "text": "A blue robot, please.",
+      "pending": true
+    },
+    {
+      "key": "horse-red-balloon",
+      "role": "narrator_en",
+      "text": "A red balloon, please.",
+      "pending": true
+    },
+    {
+      "key": "horse-blue-balloon",
+      "role": "narrator_en",
+      "text": "A blue balloon, please.",
+      "pending": true
+    },
+    {
+      "key": "horse-red-robot",
+      "role": "narrator_en",
+      "text": "A red robot, please.",
+      "pending": true
+    },
+    {
+      "key": "horse-blue-robot",
+      "role": "narrator_en",
+      "text": "A blue robot, please.",
+      "pending": true
+    },
+    {
+      "key": "sheep-red-balloon",
+      "role": "narrator_en",
+      "text": "A red balloon, please.",
+      "pending": true
+    },
+    {
+      "key": "sheep-blue-balloon",
+      "role": "narrator_en",
+      "text": "A blue balloon, please.",
+      "pending": true
+    },
+    {
+      "key": "sheep-red-robot",
+      "role": "narrator_en",
+      "text": "A red robot, please.",
+      "pending": true
+    },
+    {
+      "key": "sheep-blue-robot",
+      "role": "narrator_en",
+      "text": "A blue robot, please.",
+      "pending": true
+    },
+    {
+      "key": "goat-red-balloon",
+      "role": "narrator_en",
+      "text": "A red balloon, please.",
+      "pending": true
+    },
+    {
+      "key": "goat-blue-balloon",
+      "role": "narrator_en",
+      "text": "A blue balloon, please.",
+      "pending": true
+    },
+    {
+      "key": "goat-red-robot",
+      "role": "narrator_en",
+      "text": "A red robot, please.",
+      "pending": true
+    },
+    {
+      "key": "goat-blue-robot",
+      "role": "narrator_en",
+      "text": "A blue robot, please.",
+      "pending": true
+    },
+    {
+      "key": "zh-red-balloon",
+      "role": "tangtang_zh",
+      "text": "信里要红色的气球。",
+      "pending": true
+    },
+    {
+      "key": "zh-blue-balloon",
+      "role": "tangtang_zh",
+      "text": "信里要蓝色的气球。",
+      "pending": true
+    },
+    {
+      "key": "zh-red-robot",
+      "role": "tangtang_zh",
+      "text": "信里要红色的机器人。",
+      "pending": true
+    },
+    {
+      "key": "zh-blue-robot",
+      "role": "tangtang_zh",
+      "text": "信里要蓝色的机器人。",
+      "pending": true
+    },
+    {
+      "key": "birthday-mail",
+      "role": "tangtang_en",
+      "text": "Happy Birthday Festival! Deliver balloons and robots for the party!",
+      "pending": true
+    },
+    {
+      "key": "zh-birthday-mail",
+      "role": "tangtang_zh",
+      "text": "满月生日庆典开始啦！把气球和机器人送给朋友们吧。",
+      "pending": true
+    },
+    {
+      "key": "birthday-gifts-done",
+      "role": "tangtang_en",
+      "text": "All birthday gifts delivered! Let us welcome our funny guests!",
+      "pending": true
+    },
+    {
+      "key": "zh-birthday-gifts-done",
+      "role": "tangtang_zh",
+      "text": "生日礼物全都送到啦！一起迎接月光岛上的奇幻来宾吧！",
+      "pending": true
+    },
+    {
+      "key": "finale-robot-monster-eyes",
+      "role": "tangtang_en",
+      "text": "Give the robot to the monster with three eyes!",
+      "pending": true
+    },
+    {
+      "key": "finale-balloon-alien-ears",
+      "role": "tangtang_en",
+      "text": "Give the balloon to the alien with big ears!",
+      "pending": true
+    },
+    {
+      "key": "finale-cake-monster-hair",
+      "role": "tangtang_en",
+      "text": "Give the cake to the monster with long hair!",
+      "pending": true
+    },
+    {
+      "key": "festival-finale-done",
+      "role": "tangtang_en",
+      "text": "Happy Moonlight Birthday! All eight chapters along the river are lit up!",
+      "pending": true
+    },
+    {
+      "key": "zh-festival-finale-done",
+      "role": "tangtang_zh",
+      "text": "星光生日庆典大圆满！整条月光河八大章节全部点亮！你是最棒的小小邮差！",
+      "pending": true
+    },
+    {
+      "key": "search-clock-on-table",
+      "role": "tangtang_en",
+      "text": "Find the clock on the table!",
+      "pending": true
+    },
+    {
+      "key": "search-radio-next-to-box",
+      "role": "tangtang_en",
+      "text": "Find the radio next to the box!",
+      "pending": true
+    },
+    {
+      "key": "search-flower-under-table",
+      "role": "tangtang_en",
+      "text": "Find the flower under the table!",
+      "pending": true
+    },
+    {
+      "key": "search-clock-in-box",
+      "role": "tangtang_en",
+      "text": "Find the clock in the box!",
+      "pending": true
+    },
+    {
+      "key": "search-flower-on-table",
+      "role": "tangtang_en",
+      "text": "Find the flower on the table!",
+      "pending": true
+    },
+    {
+      "key": "beach-give-ball-dog-jump",
+      "role": "tangtang_en",
+      "text": "Give the ball to the dog who is jumping!",
+      "pending": true
+    },
+    {
+      "key": "beach-give-camera-frog-swim",
+      "role": "tangtang_en",
+      "text": "Give the camera to the frog who is swimming!",
+      "pending": true
+    },
+    {
+      "key": "beach-give-ball-monkey-run",
+      "role": "tangtang_en",
+      "text": "Give the ball to the monkey who is running!",
+      "pending": true
+    },
+    {
+      "key": "street-cake-park-morning",
+      "role": "tangtang_en",
+      "text": "Bring the cake from the park in the morning!",
+      "pending": true
+    },
+    {
+      "key": "street-flower-shop-evening",
+      "role": "tangtang_en",
+      "text": "Bring the flower from the shop in the evening!",
+      "pending": true
+    },
+    {
+      "key": "street-book-house-afternoon",
+      "role": "tangtang_en",
+      "text": "Bring the book from the house in the afternoon!",
+      "pending": true
+    },
+    {
+      "key": "finale-robot-alien-eyes",
+      "role": "tangtang_en",
+      "text": "Give the robot to the alien with three eyes!",
+      "pending": true
+    },
+    {
+      "key": "finale-balloon-monster-ears",
+      "role": "tangtang_en",
+      "text": "Give the balloon to the monster with big ears!",
+      "pending": true
+    },
+    {
+      "key": "finale-cake-alien-hair",
+      "role": "tangtang_en",
+      "text": "Give the cake to the alien with long hair!",
+      "pending": true
+    }
   ]
 }

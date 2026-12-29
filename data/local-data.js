@@ -48,7 +48,9 @@ window.MoonlightData = {
      "voyage-9-docks",
      "voyage-11-docks"
     ],
-    "gaps": []
+    "gaps": [],
+    "pilot": true,
+    "chapter": 1
    },
    {
     "id": "listen:hat:noun",
@@ -88,7 +90,9 @@ window.MoonlightData = {
      "voyage-9-docks",
      "voyage-11-docks"
     ],
-    "gaps": []
+    "gaps": [],
+    "pilot": true,
+    "chapter": 1
    },
    {
     "id": "listen:red:color",
@@ -133,7 +137,9 @@ window.MoonlightData = {
      "voyage-11-docks",
      "voyage-21-town-vehicles"
     ],
-    "gaps": []
+    "gaps": [],
+    "pilot": true,
+    "chapter": 1
    },
    {
     "id": "listen:blue:color",
@@ -183,7 +189,9 @@ window.MoonlightData = {
      "voyage-11-docks",
      "voyage-17-school"
     ],
-    "gaps": []
+    "gaps": [],
+    "pilot": true,
+    "chapter": 1
    },
    {
     "id": "listen:one:quantity",
@@ -217,7 +225,9 @@ window.MoonlightData = {
     "variants": [
      "voyage-16-lunch"
     ],
-    "gaps": []
+    "gaps": [],
+    "pilot": true,
+    "chapter": 4
    },
    {
     "id": "listen:two:quantity",
@@ -257,7 +267,9 @@ window.MoonlightData = {
      "voyage-15-fruit",
      "voyage-16-lunch"
     ],
-    "gaps": []
+    "gaps": [],
+    "pilot": true,
+    "chapter": 4
    },
    {
     "id": "listen:apple:fruit",
@@ -290,7 +302,9 @@ window.MoonlightData = {
     "variants": [
      "voyage-16-lunch"
     ],
-    "gaps": []
+    "gaps": [],
+    "pilot": true,
+    "chapter": 4
    },
    {
     "id": "listen:banana:fruit",
@@ -323,7 +337,9 @@ window.MoonlightData = {
     "variants": [
      "voyage-16-lunch"
     ],
-    "gaps": []
+    "gaps": [],
+    "pilot": true,
+    "chapter": 4
    },
    {
     "id": "listen:in:preposition",
@@ -340,7 +356,8 @@ window.MoonlightData = {
      "voyage-18-cottage-search"
     ],
     "knownPairings": [
-     "in-box"
+     "in-box:radio",
+     "in-box:clock"
     ],
     "contrasts": [
      "next to",
@@ -348,13 +365,17 @@ window.MoonlightData = {
      "under"
     ],
     "reusableVoices": [
-     "search-radio-in-box"
+     "search-radio-in-box",
+     "search-clock-in-box"
     ],
-    "variants": [],
+    "variants": [
+     "cottage-clock-in-box"
+    ],
     "gaps": [
-     "single_context",
      "pending_voice"
-    ]
+    ],
+    "pilot": true,
+    "chapter": 5
    },
    {
     "id": "listen:under:preposition",
@@ -371,7 +392,8 @@ window.MoonlightData = {
      "voyage-18-cottage-search"
     ],
     "knownPairings": [
-     "under-table"
+     "under-table:clock",
+     "under-table:flower"
     ],
     "contrasts": [
      "on",
@@ -379,15 +401,17 @@ window.MoonlightData = {
      "next to"
     ],
     "reusableVoices": [
-     "search-clock-under-table"
+     "search-clock-under-table",
+     "search-flower-under-table"
     ],
     "variants": [
      "cottage-flower-under-table"
     ],
     "gaps": [
-     "pending_voice",
-     "variant_voice_missing"
-    ]
+     "pending_voice"
+    ],
+    "pilot": true,
+    "chapter": 5
    },
    {
     "id": "listen:run:action",
@@ -414,13 +438,17 @@ window.MoonlightData = {
      "sing"
     ],
     "reusableVoices": [
-     "beach-give-ball-dog-run"
+     "beach-give-ball-dog-run",
+     "beach-give-ball-monkey-run"
     ],
-    "variants": [],
+    "variants": [
+     "beach-monkey-run"
+    ],
     "gaps": [
-     "single_context",
      "pending_voice"
-    ]
+    ],
+    "pilot": true,
+    "chapter": 6
    },
    {
     "id": "listen:jump:action",
@@ -447,14 +475,1589 @@ window.MoonlightData = {
      "swim"
     ],
     "reusableVoices": [
-     "beach-give-shell-frog-jump"
+     "beach-give-shell-frog-jump",
+     "beach-give-ball-dog-jump"
     ],
     "variants": [
      "beach-dog-jump"
     ],
     "gaps": [
-     "pending_voice",
-     "variant_voice_missing"
+     "pending_voice"
+    ],
+    "pilot": true,
+    "chapter": 6
+   },
+   {
+    "id": "listen:jacket:noun",
+    "word": "jacket",
+    "baseWord": "jacket",
+    "sense": "noun",
+    "forms": [
+     "jacket",
+     "jackets"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 2,
+    "pilot": false,
+    "firstQuest": "voyage-5-jackets",
+    "contexts": [
+     "voyage-5-jackets"
+    ],
+    "knownPairings": [
+     "yellow-jacket",
+     "green-jacket"
+    ],
+    "contrasts": [
+     "bag"
+    ],
+    "reusableVoices": [
+     "bird-yellow-jacket",
+     "bird-green-jacket"
+    ],
+    "variants": [
+     "green-jacket"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:yellow:color",
+    "word": "yellow",
+    "baseWord": "yellow",
+    "sense": "color",
+    "forms": [
+     "yellow"
+    ],
+    "skill": "listen",
+    "category": "color",
+    "chapter": 2,
+    "pilot": false,
+    "firstQuest": "voyage-5-jackets",
+    "contexts": [
+     "voyage-5-jackets",
+     "voyage-19-beach-parcels"
+    ],
+    "knownPairings": [
+     "yellow-jacket",
+     "yellow-bag",
+     "yellow-kite",
+     "yellow-guitar"
+    ],
+    "contrasts": [
+     "green",
+     "blue"
+    ],
+    "reusableVoices": [
+     "bird-yellow-jacket",
+     "bird-yellow-bag",
+     "cow-yellow-kite",
+     "cow-yellow-guitar"
+    ],
+    "variants": [
+     "yellow-bag",
+     "yellow-kite",
+     "yellow-guitar"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:green:color",
+    "word": "green",
+    "baseWord": "green",
+    "sense": "color",
+    "forms": [
+     "green"
+    ],
+    "skill": "listen",
+    "category": "color",
+    "chapter": 2,
+    "pilot": false,
+    "firstQuest": "voyage-5-jackets",
+    "contexts": [
+     "voyage-5-jackets",
+     "voyage-17-school"
+    ],
+    "knownPairings": [
+     "green-jacket",
+     "green-bag",
+     "green-book",
+     "green-ruler"
+    ],
+    "contrasts": [
+     "yellow",
+     "blue"
+    ],
+    "reusableVoices": [
+     "bird-green-jacket",
+     "bird-green-bag",
+     "monkey-green-book",
+     "monkey-green-ruler"
+    ],
+    "variants": [
+     "green-bag",
+     "green-book",
+     "green-ruler"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:dress:noun",
+    "word": "dress",
+    "baseWord": "dress",
+    "sense": "noun",
+    "forms": [
+     "dress",
+     "dresses"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 2,
+    "pilot": false,
+    "firstQuest": "voyage-6-costumes",
+    "contexts": [
+     "voyage-6-costumes"
+    ],
+    "knownPairings": [
+     "pink-dress",
+     "purple-dress",
+     "yellow-dress"
+    ],
+    "contrasts": [
+     "shirt"
+    ],
+    "reusableVoices": [
+     "bird-pink-dress",
+     "bird-purple-dress"
+    ],
+    "variants": [
+     "purple-dress",
+     "yellow-dress"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:shirt:noun",
+    "word": "shirt",
+    "baseWord": "shirt",
+    "sense": "noun",
+    "forms": [
+     "shirt",
+     "shirts"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 2,
+    "pilot": false,
+    "firstQuest": "voyage-6-costumes",
+    "contexts": [
+     "voyage-6-costumes"
+    ],
+    "knownPairings": [
+     "pink-shirt",
+     "purple-shirt",
+     "yellow-shirt"
+    ],
+    "contrasts": [
+     "dress"
+    ],
+    "reusableVoices": [
+     "bird-pink-shirt",
+     "bird-purple-shirt"
+    ],
+    "variants": [
+     "purple-shirt",
+     "yellow-shirt"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:pink:color",
+    "word": "pink",
+    "baseWord": "pink",
+    "sense": "color",
+    "forms": [
+     "pink"
+    ],
+    "skill": "listen",
+    "category": "color",
+    "chapter": 2,
+    "pilot": false,
+    "firstQuest": "voyage-6-costumes",
+    "contexts": [
+     "voyage-6-costumes"
+    ],
+    "knownPairings": [
+     "pink-dress",
+     "pink-shirt"
+    ],
+    "contrasts": [
+     "purple",
+     "yellow"
+    ],
+    "reusableVoices": [
+     "bird-pink-dress",
+     "bird-pink-shirt"
+    ],
+    "variants": [
+     "pink-shirt"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:purple:color",
+    "word": "purple",
+    "baseWord": "purple",
+    "sense": "color",
+    "forms": [
+     "purple"
+    ],
+    "skill": "listen",
+    "category": "color",
+    "chapter": 2,
+    "pilot": false,
+    "firstQuest": "voyage-6-costumes",
+    "contexts": [
+     "voyage-6-costumes"
+    ],
+    "knownPairings": [
+     "purple-dress",
+     "purple-shirt"
+    ],
+    "contrasts": [
+     "pink",
+     "yellow"
+    ],
+    "reusableVoices": [
+     "bird-purple-dress",
+     "bird-purple-shirt"
+    ],
+    "variants": [
+     "purple-shirt"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:shoe:noun",
+    "word": "shoe",
+    "baseWord": "shoe",
+    "sense": "noun",
+    "forms": [
+     "shoe",
+     "shoes"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 2,
+    "pilot": false,
+    "firstQuest": "voyage-7-dance-shoes",
+    "contexts": [
+     "voyage-7-dance-shoes"
+    ],
+    "knownPairings": [
+     "orange-shoe",
+     "brown-shoe",
+     "green-shoe"
+    ],
+    "contrasts": [
+     "sock"
+    ],
+    "reusableVoices": [
+     "bird-orange-shoe",
+     "bird-brown-shoe"
+    ],
+    "variants": [
+     "brown-shoe",
+     "green-shoe"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:sock:noun",
+    "word": "sock",
+    "baseWord": "sock",
+    "sense": "noun",
+    "forms": [
+     "sock",
+     "socks"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 2,
+    "pilot": false,
+    "firstQuest": "voyage-7-dance-shoes",
+    "contexts": [
+     "voyage-7-dance-shoes",
+     "voyage-10-docks"
+    ],
+    "knownPairings": [
+     "orange-sock",
+     "brown-sock",
+     "green-sock",
+     "long-sock",
+     "short-sock"
+    ],
+    "contrasts": [
+     "shoe",
+     "tail"
+    ],
+    "reusableVoices": [
+     "bird-orange-sock",
+     "bird-brown-sock",
+     "monkey-long-sock",
+     "monkey-short-sock"
+    ],
+    "variants": [
+     "brown-sock",
+     "green-sock",
+     "long-sock",
+     "short-sock"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:orange:color",
+    "word": "orange",
+    "baseWord": "orange",
+    "sense": "color",
+    "forms": [
+     "orange"
+    ],
+    "skill": "listen",
+    "category": "color",
+    "chapter": 2,
+    "pilot": false,
+    "firstQuest": "voyage-7-dance-shoes",
+    "contexts": [
+     "voyage-7-dance-shoes"
+    ],
+    "knownPairings": [
+     "orange-shoe",
+     "orange-sock"
+    ],
+    "contrasts": [
+     "brown",
+     "green"
+    ],
+    "reusableVoices": [
+     "bird-orange-shoe",
+     "bird-orange-sock"
+    ],
+    "variants": [
+     "orange-sock"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:brown:color",
+    "word": "brown",
+    "baseWord": "brown",
+    "sense": "color",
+    "forms": [
+     "brown"
+    ],
+    "skill": "listen",
+    "category": "color",
+    "chapter": 2,
+    "pilot": false,
+    "firstQuest": "voyage-7-dance-shoes",
+    "contexts": [
+     "voyage-7-dance-shoes"
+    ],
+    "knownPairings": [
+     "brown-shoe",
+     "brown-sock"
+    ],
+    "contrasts": [
+     "orange",
+     "green"
+    ],
+    "reusableVoices": [
+     "bird-brown-shoe",
+     "bird-brown-sock"
+    ],
+    "variants": [
+     "brown-sock"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:skirt:noun",
+    "word": "skirt",
+    "baseWord": "skirt",
+    "sense": "noun",
+    "forms": [
+     "skirt",
+     "skirts"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 2,
+    "pilot": false,
+    "firstQuest": "voyage-8-festival-finale",
+    "contexts": [
+     "voyage-8-festival-finale"
+    ],
+    "knownPairings": [
+     "black-skirt",
+     "white-skirt",
+     "yellow-skirt"
+    ],
+    "contrasts": [
+     "glasses"
+    ],
+    "reusableVoices": [
+     "bird-black-skirt",
+     "bird-white-skirt"
+    ],
+    "variants": [
+     "white-skirt",
+     "yellow-skirt"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:glasses:noun",
+    "word": "glasses",
+    "baseWord": "glasses",
+    "sense": "noun",
+    "forms": [
+     "glasses"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 2,
+    "pilot": false,
+    "firstQuest": "voyage-8-festival-finale",
+    "contexts": [
+     "voyage-8-festival-finale"
+    ],
+    "knownPairings": [
+     "black-glasses",
+     "white-glasses",
+     "yellow-glasses"
+    ],
+    "contrasts": [
+     "skirt"
+    ],
+    "reusableVoices": [
+     "bird-black-glasses",
+     "bird-white-glasses"
+    ],
+    "variants": [
+     "white-glasses",
+     "yellow-glasses"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:black:color",
+    "word": "black",
+    "baseWord": "black",
+    "sense": "color",
+    "forms": [
+     "black"
+    ],
+    "skill": "listen",
+    "category": "color",
+    "chapter": 2,
+    "pilot": false,
+    "firstQuest": "voyage-8-festival-finale",
+    "contexts": [
+     "voyage-8-festival-finale"
+    ],
+    "knownPairings": [
+     "black-skirt",
+     "black-glasses"
+    ],
+    "contrasts": [
+     "white",
+     "yellow"
+    ],
+    "reusableVoices": [
+     "bird-black-skirt",
+     "bird-black-glasses"
+    ],
+    "variants": [
+     "black-glasses"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:white:color",
+    "word": "white",
+    "baseWord": "white",
+    "sense": "color",
+    "forms": [
+     "white"
+    ],
+    "skill": "listen",
+    "category": "color",
+    "chapter": 2,
+    "pilot": false,
+    "firstQuest": "voyage-8-festival-finale",
+    "contexts": [
+     "voyage-8-festival-finale"
+    ],
+    "knownPairings": [
+     "white-skirt",
+     "white-glasses"
+    ],
+    "contrasts": [
+     "black",
+     "yellow"
+    ],
+    "reusableVoices": [
+     "bird-white-skirt",
+     "bird-white-glasses"
+    ],
+    "variants": [
+     "white-glasses"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:big:dimension",
+    "word": "big",
+    "baseWord": "big",
+    "sense": "dimension",
+    "forms": [
+     "big"
+    ],
+    "skill": "listen",
+    "category": "dimension",
+    "chapter": 3,
+    "pilot": false,
+    "firstQuest": "voyage-9-docks",
+    "contexts": [
+     "voyage-9-docks",
+     "voyage-12-docks"
+    ],
+    "knownPairings": [
+     "big-bag",
+     "big-hat"
+    ],
+    "contrasts": [
+     "small"
+    ],
+    "reusableVoices": [
+     "monkey-big-bag",
+     "monkey-big-hat",
+     "tiger-big-hat",
+     "tiger-big-bag"
+    ],
+    "variants": [
+     "big-hat"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:small:dimension",
+    "word": "small",
+    "baseWord": "small",
+    "sense": "dimension",
+    "forms": [
+     "small"
+    ],
+    "skill": "listen",
+    "category": "dimension",
+    "chapter": 3,
+    "pilot": false,
+    "firstQuest": "voyage-9-docks",
+    "contexts": [
+     "voyage-9-docks",
+     "voyage-12-docks"
+    ],
+    "knownPairings": [
+     "small-bag",
+     "small-hat"
+    ],
+    "contrasts": [
+     "big"
+    ],
+    "reusableVoices": [
+     "monkey-small-bag",
+     "monkey-small-hat",
+     "tiger-small-hat",
+     "tiger-small-bag"
+    ],
+    "variants": [
+     "small-hat"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:long:dimension",
+    "word": "long",
+    "baseWord": "long",
+    "sense": "dimension",
+    "forms": [
+     "long"
+    ],
+    "skill": "listen",
+    "category": "dimension",
+    "chapter": 3,
+    "pilot": false,
+    "firstQuest": "voyage-10-docks",
+    "contexts": [
+     "voyage-10-docks"
+    ],
+    "knownPairings": [
+     "long-tail",
+     "long-sock"
+    ],
+    "contrasts": [
+     "short"
+    ],
+    "reusableVoices": [
+     "monkey-long-tail",
+     "monkey-long-sock"
+    ],
+    "variants": [
+     "long-sock"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:short:dimension",
+    "word": "short",
+    "baseWord": "short",
+    "sense": "dimension",
+    "forms": [
+     "short"
+    ],
+    "skill": "listen",
+    "category": "dimension",
+    "chapter": 3,
+    "pilot": false,
+    "firstQuest": "voyage-10-docks",
+    "contexts": [
+     "voyage-10-docks"
+    ],
+    "knownPairings": [
+     "short-tail",
+     "short-sock"
+    ],
+    "contrasts": [
+     "long"
+    ],
+    "reusableVoices": [
+     "monkey-short-tail",
+     "monkey-short-sock"
+    ],
+    "variants": [
+     "short-sock"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:tail:noun",
+    "word": "tail",
+    "baseWord": "tail",
+    "sense": "noun",
+    "forms": [
+     "tail",
+     "tails"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 3,
+    "pilot": false,
+    "firstQuest": "voyage-10-docks",
+    "contexts": [
+     "voyage-10-docks"
+    ],
+    "knownPairings": [
+     "long-tail",
+     "short-tail"
+    ],
+    "contrasts": [
+     "sock"
+    ],
+    "reusableVoices": [
+     "monkey-long-tail",
+     "monkey-short-tail"
+    ],
+    "variants": [
+     "short-tail"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:three:quantity",
+    "word": "three",
+    "baseWord": "three",
+    "sense": "quantity",
+    "forms": [
+     "three"
+    ],
+    "skill": "listen",
+    "category": "quantity",
+    "chapter": 4,
+    "pilot": false,
+    "firstQuest": "voyage-15-fruit",
+    "contexts": [
+     "voyage-15-fruit"
+    ],
+    "knownPairings": [
+     "three-orange",
+     "three-pear"
+    ],
+    "contrasts": [
+     "two"
+    ],
+    "reusableVoices": [
+     "cow-three-orange",
+     "cow-three-pear"
+    ],
+    "variants": [
+     "three-pear"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:orange:fruit",
+    "word": "orange",
+    "baseWord": "orange",
+    "sense": "fruit",
+    "forms": [
+     "orange",
+     "oranges"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 4,
+    "pilot": false,
+    "firstQuest": "voyage-15-fruit",
+    "contexts": [
+     "voyage-15-fruit"
+    ],
+    "knownPairings": [
+     "two-orange",
+     "three-orange"
+    ],
+    "contrasts": [
+     "pear"
+    ],
+    "reusableVoices": [
+     "cow-two-orange",
+     "cow-three-orange"
+    ],
+    "variants": [
+     "three-orange"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:pear:fruit",
+    "word": "pear",
+    "baseWord": "pear",
+    "sense": "fruit",
+    "forms": [
+     "pear",
+     "pears"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 4,
+    "pilot": false,
+    "firstQuest": "voyage-15-fruit",
+    "contexts": [
+     "voyage-15-fruit"
+    ],
+    "knownPairings": [
+     "two-pear",
+     "three-pear"
+    ],
+    "contrasts": [
+     "orange"
+    ],
+    "reusableVoices": [
+     "cow-two-pear",
+     "cow-three-pear"
+    ],
+    "variants": [
+     "three-pear"
+    ],
+    "gaps": []
+   },
+   {
+    "id": "listen:book:noun",
+    "word": "book",
+    "baseWord": "book",
+    "sense": "noun",
+    "forms": [
+     "book",
+     "books"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 5,
+    "pilot": false,
+    "firstQuest": "voyage-17-school",
+    "contexts": [
+     "voyage-17-school"
+    ],
+    "knownPairings": [
+     "green-book",
+     "blue-book"
+    ],
+    "contrasts": [
+     "ruler"
+    ],
+    "reusableVoices": [
+     "monkey-green-book",
+     "monkey-blue-book"
+    ],
+    "variants": [
+     "blue-book"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:ruler:noun",
+    "word": "ruler",
+    "baseWord": "ruler",
+    "sense": "noun",
+    "forms": [
+     "ruler",
+     "rulers"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 5,
+    "pilot": false,
+    "firstQuest": "voyage-17-school",
+    "contexts": [
+     "voyage-17-school"
+    ],
+    "knownPairings": [
+     "green-ruler",
+     "blue-ruler"
+    ],
+    "contrasts": [
+     "book"
+    ],
+    "reusableVoices": [
+     "monkey-green-ruler",
+     "monkey-blue-ruler"
+    ],
+    "variants": [
+     "blue-ruler"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:on:preposition",
+    "word": "on",
+    "baseWord": "on",
+    "sense": "preposition",
+    "forms": [
+     "on"
+    ],
+    "skill": "listen",
+    "category": "preposition",
+    "chapter": 5,
+    "pilot": false,
+    "firstQuest": "voyage-18-cottage-search",
+    "contexts": [
+     "voyage-18-cottage-search"
+    ],
+    "knownPairings": [
+     "on-table:clock",
+     "on-table:flower"
+    ],
+    "contrasts": [
+     "under",
+     "in",
+     "next to"
+    ],
+    "reusableVoices": [
+     "search-clock-on-table",
+     "search-flower-on-table"
+    ],
+    "variants": [
+     "cottage-clock-on-table",
+     "cottage-flower-on-table"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:next_to:preposition",
+    "word": "next to",
+    "baseWord": "next to",
+    "sense": "preposition",
+    "forms": [
+     "next to"
+    ],
+    "skill": "listen",
+    "category": "preposition",
+    "chapter": 5,
+    "pilot": false,
+    "firstQuest": "voyage-18-cottage-search",
+    "contexts": [
+     "voyage-18-cottage-search"
+    ],
+    "knownPairings": [
+     "next-to-box:flower",
+     "next-to-box:radio"
+    ],
+    "contrasts": [
+     "in",
+     "on",
+     "under"
+    ],
+    "reusableVoices": [
+     "search-flower-next-to-box",
+     "search-radio-next-to-box"
+    ],
+    "variants": [
+     "cottage-radio-next-to-box"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:kite:noun",
+    "word": "kite",
+    "baseWord": "kite",
+    "sense": "noun",
+    "forms": [
+     "kite",
+     "kites"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 6,
+    "pilot": false,
+    "firstQuest": "voyage-19-beach-parcels",
+    "contexts": [
+     "voyage-19-beach-parcels"
+    ],
+    "knownPairings": [
+     "blue-kite",
+     "yellow-kite"
+    ],
+    "contrasts": [
+     "guitar"
+    ],
+    "reusableVoices": [
+     "cow-blue-kite",
+     "cow-yellow-kite"
+    ],
+    "variants": [
+     "yellow-kite"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:guitar:noun",
+    "word": "guitar",
+    "baseWord": "guitar",
+    "sense": "noun",
+    "forms": [
+     "guitar",
+     "guitars"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 6,
+    "pilot": false,
+    "firstQuest": "voyage-19-beach-parcels",
+    "contexts": [
+     "voyage-19-beach-parcels"
+    ],
+    "knownPairings": [
+     "blue-guitar",
+     "yellow-guitar"
+    ],
+    "contrasts": [
+     "kite"
+    ],
+    "reusableVoices": [
+     "cow-blue-guitar",
+     "cow-yellow-guitar"
+    ],
+    "variants": [
+     "yellow-guitar"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:swim:action",
+    "word": "swim",
+    "baseWord": "swim",
+    "sense": "action",
+    "forms": [
+     "swim",
+     "swimming"
+    ],
+    "skill": "listen",
+    "category": "action",
+    "chapter": 6,
+    "pilot": false,
+    "firstQuest": "voyage-20-beach-actions",
+    "contexts": [
+     "voyage-20-beach-actions"
+    ],
+    "knownPairings": [
+     "duck-swim",
+     "frog-swim"
+    ],
+    "contrasts": [
+     "run",
+     "jump",
+     "sing"
+    ],
+    "reusableVoices": [
+     "beach-give-camera-duck-swim",
+     "beach-give-camera-frog-swim"
+    ],
+    "variants": [
+     "beach-frog-swim"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:bus:noun",
+    "word": "bus",
+    "baseWord": "bus",
+    "sense": "noun",
+    "forms": [
+     "bus",
+     "buses"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 7,
+    "pilot": false,
+    "firstQuest": "voyage-21-town-vehicles",
+    "contexts": [
+     "voyage-21-town-vehicles"
+    ],
+    "knownPairings": [
+     "red-bus",
+     "blue-bus"
+    ],
+    "contrasts": [
+     "train"
+    ],
+    "reusableVoices": [
+     "monkey-red-bus",
+     "monkey-blue-bus"
+    ],
+    "variants": [
+     "blue-bus"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:train:noun",
+    "word": "train",
+    "baseWord": "train",
+    "sense": "noun",
+    "forms": [
+     "train",
+     "trains"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 7,
+    "pilot": false,
+    "firstQuest": "voyage-21-town-vehicles",
+    "contexts": [
+     "voyage-21-town-vehicles"
+    ],
+    "knownPairings": [
+     "red-train",
+     "blue-train"
+    ],
+    "contrasts": [
+     "bus"
+    ],
+    "reusableVoices": [
+     "monkey-red-train",
+     "monkey-blue-train"
+    ],
+    "variants": [
+     "blue-train"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:shop:place",
+    "word": "shop",
+    "baseWord": "shop",
+    "sense": "place",
+    "forms": [
+     "shop"
+    ],
+    "skill": "listen",
+    "category": "place",
+    "chapter": 7,
+    "pilot": false,
+    "firstQuest": "voyage-22-street-errands",
+    "contexts": [
+     "voyage-22-street-errands"
+    ],
+    "knownPairings": [
+     "shop-morning",
+     "shop-evening"
+    ],
+    "contrasts": [
+     "park",
+     "house"
+    ],
+    "reusableVoices": [
+     "street-cake-shop-morning",
+     "street-flower-shop-evening"
+    ],
+    "variants": [
+     "street-shop-evening"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:park:place",
+    "word": "park",
+    "baseWord": "park",
+    "sense": "place",
+    "forms": [
+     "park"
+    ],
+    "skill": "listen",
+    "category": "place",
+    "chapter": 7,
+    "pilot": false,
+    "firstQuest": "voyage-22-street-errands",
+    "contexts": [
+     "voyage-22-street-errands"
+    ],
+    "knownPairings": [
+     "park-afternoon",
+     "park-morning"
+    ],
+    "contrasts": [
+     "shop",
+     "house"
+    ],
+    "reusableVoices": [
+     "street-book-park-afternoon",
+     "street-cake-park-morning"
+    ],
+    "variants": [
+     "street-park-morning"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:house:place",
+    "word": "house",
+    "baseWord": "house",
+    "sense": "place",
+    "forms": [
+     "house"
+    ],
+    "skill": "listen",
+    "category": "place",
+    "chapter": 7,
+    "pilot": false,
+    "firstQuest": "voyage-22-street-errands",
+    "contexts": [
+     "voyage-22-street-errands"
+    ],
+    "knownPairings": [
+     "house-evening",
+     "house-afternoon"
+    ],
+    "contrasts": [
+     "shop",
+     "park"
+    ],
+    "reusableVoices": [
+     "street-flower-house-evening",
+     "street-book-house-afternoon"
+    ],
+    "variants": [
+     "street-house-afternoon"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:morning:time",
+    "word": "morning",
+    "baseWord": "morning",
+    "sense": "time",
+    "forms": [
+     "morning"
+    ],
+    "skill": "listen",
+    "category": "time",
+    "chapter": 7,
+    "pilot": false,
+    "firstQuest": "voyage-22-street-errands",
+    "contexts": [
+     "voyage-22-street-errands"
+    ],
+    "knownPairings": [
+     "shop-morning",
+     "park-morning"
+    ],
+    "contrasts": [
+     "afternoon",
+     "evening"
+    ],
+    "reusableVoices": [
+     "street-cake-shop-morning",
+     "street-cake-park-morning"
+    ],
+    "variants": [
+     "street-park-morning"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:afternoon:time",
+    "word": "afternoon",
+    "baseWord": "afternoon",
+    "sense": "time",
+    "forms": [
+     "afternoon"
+    ],
+    "skill": "listen",
+    "category": "time",
+    "chapter": 7,
+    "pilot": false,
+    "firstQuest": "voyage-22-street-errands",
+    "contexts": [
+     "voyage-22-street-errands"
+    ],
+    "knownPairings": [
+     "park-afternoon",
+     "house-afternoon"
+    ],
+    "contrasts": [
+     "morning",
+     "evening"
+    ],
+    "reusableVoices": [
+     "street-book-park-afternoon",
+     "street-book-house-afternoon"
+    ],
+    "variants": [
+     "street-house-afternoon"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:evening:time",
+    "word": "evening",
+    "baseWord": "evening",
+    "sense": "time",
+    "forms": [
+     "evening"
+    ],
+    "skill": "listen",
+    "category": "time",
+    "chapter": 7,
+    "pilot": false,
+    "firstQuest": "voyage-22-street-errands",
+    "contexts": [
+     "voyage-22-street-errands"
+    ],
+    "knownPairings": [
+     "house-evening",
+     "shop-evening"
+    ],
+    "contrasts": [
+     "morning",
+     "afternoon"
+    ],
+    "reusableVoices": [
+     "street-flower-house-evening",
+     "street-flower-shop-evening"
+    ],
+    "variants": [
+     "street-shop-evening"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:balloon:noun",
+    "word": "balloon",
+    "baseWord": "balloon",
+    "sense": "noun",
+    "forms": [
+     "balloon",
+     "balloons"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 8,
+    "pilot": false,
+    "firstQuest": "voyage-23-birthday-gifts",
+    "contexts": [
+     "voyage-23-birthday-gifts"
+    ],
+    "knownPairings": [
+     "red-balloon",
+     "blue-balloon"
+    ],
+    "contrasts": [
+     "robot"
+    ],
+    "reusableVoices": [
+     "cow-red-balloon",
+     "cow-blue-balloon"
+    ],
+    "variants": [
+     "blue-balloon"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:robot:noun",
+    "word": "robot",
+    "baseWord": "robot",
+    "sense": "noun",
+    "forms": [
+     "robot",
+     "robots"
+    ],
+    "skill": "listen",
+    "category": "item",
+    "chapter": 8,
+    "pilot": false,
+    "firstQuest": "voyage-23-birthday-gifts",
+    "contexts": [
+     "voyage-23-birthday-gifts"
+    ],
+    "knownPairings": [
+     "red-robot",
+     "blue-robot"
+    ],
+    "contrasts": [
+     "balloon"
+    ],
+    "reusableVoices": [
+     "cow-red-robot",
+     "cow-blue-robot"
+    ],
+    "variants": [
+     "blue-robot"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:monster:guest",
+    "word": "monster",
+    "baseWord": "monster",
+    "sense": "guest",
+    "forms": [
+     "monster"
+    ],
+    "skill": "listen",
+    "category": "guest",
+    "chapter": 8,
+    "pilot": false,
+    "firstQuest": "voyage-24-festival-finale",
+    "contexts": [
+     "voyage-24-festival-finale"
+    ],
+    "knownPairings": [
+     "monster-three_eyes",
+     "monster-big_ears",
+     "monster-long_hair"
+    ],
+    "contrasts": [
+     "alien"
+    ],
+    "reusableVoices": [
+     "finale-robot-monster-eyes",
+     "finale-balloon-monster-ears",
+     "finale-cake-monster-hair"
+    ],
+    "variants": [
+     "finale-monster-ears"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:alien:guest",
+    "word": "alien",
+    "baseWord": "alien",
+    "sense": "guest",
+    "forms": [
+     "alien"
+    ],
+    "skill": "listen",
+    "category": "guest",
+    "chapter": 8,
+    "pilot": false,
+    "firstQuest": "voyage-24-festival-finale",
+    "contexts": [
+     "voyage-24-festival-finale"
+    ],
+    "knownPairings": [
+     "alien-big_ears",
+     "alien-three_eyes",
+     "alien-long_hair"
+    ],
+    "contrasts": [
+     "monster"
+    ],
+    "reusableVoices": [
+     "finale-balloon-alien-ears",
+     "finale-robot-alien-eyes",
+     "finale-cake-alien-hair"
+    ],
+    "variants": [
+     "finale-alien-eyes",
+     "finale-alien-hair"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:eye:trait",
+    "word": "eye",
+    "baseWord": "eye",
+    "sense": "trait",
+    "forms": [
+     "eye",
+     "eyes"
+    ],
+    "skill": "listen",
+    "category": "trait",
+    "chapter": 8,
+    "pilot": false,
+    "firstQuest": "voyage-24-festival-finale",
+    "contexts": [
+     "voyage-24-festival-finale"
+    ],
+    "knownPairings": [
+     "monster-three_eyes",
+     "alien-three_eyes"
+    ],
+    "contrasts": [
+     "ear",
+     "hair"
+    ],
+    "reusableVoices": [
+     "finale-robot-monster-eyes",
+     "finale-robot-alien-eyes"
+    ],
+    "variants": [
+     "finale-alien-eyes"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:ear:trait",
+    "word": "ear",
+    "baseWord": "ear",
+    "sense": "trait",
+    "forms": [
+     "ear",
+     "ears"
+    ],
+    "skill": "listen",
+    "category": "trait",
+    "chapter": 8,
+    "pilot": false,
+    "firstQuest": "voyage-24-festival-finale",
+    "contexts": [
+     "voyage-24-festival-finale"
+    ],
+    "knownPairings": [
+     "alien-big_ears",
+     "monster-big_ears"
+    ],
+    "contrasts": [
+     "eye",
+     "hair"
+    ],
+    "reusableVoices": [
+     "finale-balloon-alien-ears",
+     "finale-balloon-monster-ears"
+    ],
+    "variants": [
+     "finale-monster-ears"
+    ],
+    "gaps": [
+     "pending_voice"
+    ]
+   },
+   {
+    "id": "listen:hair:trait",
+    "word": "hair",
+    "baseWord": "hair",
+    "sense": "trait",
+    "forms": [
+     "hair"
+    ],
+    "skill": "listen",
+    "category": "trait",
+    "chapter": 8,
+    "pilot": false,
+    "firstQuest": "voyage-24-festival-finale",
+    "contexts": [
+     "voyage-24-festival-finale"
+    ],
+    "knownPairings": [
+     "monster-long_hair",
+     "alien-long_hair"
+    ],
+    "contrasts": [
+     "eye",
+     "ear"
+    ],
+    "reusableVoices": [
+     "finale-cake-monster-hair",
+     "finale-cake-alien-hair"
+    ],
+    "variants": [
+     "finale-alien-hair"
+    ],
+    "gaps": [
+     "pending_voice"
     ]
    }
   ],
@@ -3197,7 +4800,8 @@ window.MoonlightData = {
         "item": "flower",
         "art": "assets/art/flower.webp"
        }
-      ]
+      ],
+      "voiceKey": "search-clock-on-table"
      },
      {
       "id": "cottage-radio-next-to-box",
@@ -3223,7 +4827,8 @@ window.MoonlightData = {
         "item": "flower",
         "art": "assets/art/flower.webp"
        }
-      ]
+      ],
+      "voiceKey": "search-radio-next-to-box"
      },
      {
       "id": "cottage-flower-under-table",
@@ -3236,6 +4841,61 @@ window.MoonlightData = {
        },
        {
         "spotId": "on-table",
+        "item": "flower",
+        "art": "assets/art/flower.webp"
+       },
+       {
+        "spotId": "in-box",
+        "item": "clock",
+        "art": "assets/art/clock.webp"
+       },
+       {
+        "spotId": "next-to-box",
+        "item": "radio",
+        "art": "assets/art/radio.webp"
+       }
+      ],
+      "voiceKey": "search-flower-under-table"
+     },
+     {
+      "id": "cottage-clock-in-box",
+      "targetSpotId": "in-box",
+      "voiceKey": "search-clock-in-box",
+      "placements": [
+       {
+        "spotId": "in-box",
+        "item": "clock",
+        "art": "assets/art/clock.webp"
+       },
+       {
+        "spotId": "on-table",
+        "item": "clock",
+        "art": "assets/art/clock.webp"
+       },
+       {
+        "spotId": "next-to-box",
+        "item": "radio",
+        "art": "assets/art/radio.webp"
+       },
+       {
+        "spotId": "under-table",
+        "item": "flower",
+        "art": "assets/art/flower.webp"
+       }
+      ]
+     },
+     {
+      "id": "cottage-flower-on-table",
+      "targetSpotId": "on-table",
+      "voiceKey": "search-flower-on-table",
+      "placements": [
+       {
+        "spotId": "on-table",
+        "item": "flower",
+        "art": "assets/art/flower.webp"
+       },
+       {
+        "spotId": "under-table",
         "item": "flower",
         "art": "assets/art/flower.webp"
        },
@@ -3571,7 +5231,8 @@ window.MoonlightData = {
         "action": "run",
         "art": "assets/art/monkey.webp"
        }
-      ]
+      ],
+      "voiceKey": "beach-give-ball-dog-jump"
      },
      {
       "id": "beach-frog-swim",
@@ -3604,6 +5265,42 @@ window.MoonlightData = {
         "resident": "duck",
         "action": "sing",
         "art": "assets/art/duck.webp"
+       }
+      ],
+      "voiceKey": "beach-give-camera-frog-swim"
+     },
+     {
+      "id": "beach-monkey-run",
+      "targetSpotId": "sand-center",
+      "voiceKey": "beach-give-ball-monkey-run",
+      "placements": [
+       {
+        "spotId": "sand-center",
+        "item": "ball",
+        "resident": "monkey",
+        "action": "run",
+        "art": "assets/art/monkey.webp"
+       },
+       {
+        "spotId": "sand-mid",
+        "item": "ball",
+        "resident": "monkey",
+        "action": "jump",
+        "art": "assets/art/monkey.webp"
+       },
+       {
+        "spotId": "sand-left",
+        "item": "ball",
+        "resident": "dog",
+        "action": "run",
+        "art": "assets/art/dog.webp"
+       },
+       {
+        "spotId": "sand-right",
+        "item": "ball",
+        "resident": "dog",
+        "action": "jump",
+        "art": "assets/art/dog.webp"
        }
       ]
      }
@@ -3943,7 +5640,8 @@ window.MoonlightData = {
         "timeSlot": "evening",
         "art": "assets/art/one-cake.webp"
        }
-      ]
+      ],
+      "voiceKey": "street-cake-park-morning"
      },
      {
       "id": "street-shop-evening",
@@ -3976,6 +5674,42 @@ window.MoonlightData = {
         "place": "house",
         "timeSlot": "afternoon",
         "art": "assets/art/flower.webp"
+       }
+      ],
+      "voiceKey": "street-flower-shop-evening"
+     },
+     {
+      "id": "street-house-afternoon",
+      "targetSpotId": "house-afternoon",
+      "voiceKey": "street-book-house-afternoon",
+      "placements": [
+       {
+        "spotId": "house-afternoon",
+        "item": "book",
+        "place": "house",
+        "timeSlot": "afternoon",
+        "art": "assets/art/green-book.webp"
+       },
+       {
+        "spotId": "house-morning",
+        "item": "book",
+        "place": "house",
+        "timeSlot": "morning",
+        "art": "assets/art/green-book.webp"
+       },
+       {
+        "spotId": "park-afternoon",
+        "item": "book",
+        "place": "park",
+        "timeSlot": "afternoon",
+        "art": "assets/art/green-book.webp"
+       },
+       {
+        "spotId": "park-morning",
+        "item": "book",
+        "place": "park",
+        "timeSlot": "morning",
+        "art": "assets/art/green-book.webp"
        }
       ]
      }
@@ -4285,7 +6019,8 @@ window.MoonlightData = {
         "trait": "long_hair",
         "art": "assets/art/monster.webp"
        }
-      ]
+      ],
+      "voiceKey": "finale-robot-alien-eyes"
      },
      {
       "id": "finale-monster-ears",
@@ -4318,6 +6053,42 @@ window.MoonlightData = {
         "guest": "alien",
         "trait": "big_nose",
         "art": "assets/art/alien.webp"
+       }
+      ],
+      "voiceKey": "finale-balloon-monster-ears"
+     },
+     {
+      "id": "finale-alien-hair",
+      "targetSpotId": "guest-mid-right",
+      "voiceKey": "finale-cake-alien-hair",
+      "placements": [
+       {
+        "spotId": "guest-mid-right",
+        "item": "cake",
+        "guest": "alien",
+        "trait": "long_hair",
+        "art": "assets/art/alien.webp"
+       },
+       {
+        "spotId": "guest-right",
+        "item": "cake",
+        "guest": "alien",
+        "trait": "big_nose",
+        "art": "assets/art/alien.webp"
+       },
+       {
+        "spotId": "guest-mid-left",
+        "item": "cake",
+        "guest": "monster",
+        "trait": "long_hair",
+        "art": "assets/art/monster.webp"
+       },
+       {
+        "spotId": "guest-left",
+        "item": "cake",
+        "guest": "monster",
+        "trait": "big_nose",
+        "art": "assets/art/monster.webp"
        }
       ]
      }
@@ -6433,7 +8204,21 @@ window.MoonlightData = {
    "finale-balloon-alien-ears",
    "finale-cake-monster-hair",
    "festival-finale-done",
-   "zh-festival-finale-done"
+   "zh-festival-finale-done",
+   "search-clock-on-table",
+   "search-radio-next-to-box",
+   "search-flower-under-table",
+   "search-clock-in-box",
+   "search-flower-on-table",
+   "beach-give-ball-dog-jump",
+   "beach-give-camera-frog-swim",
+   "beach-give-ball-monkey-run",
+   "street-cake-park-morning",
+   "street-flower-shop-evening",
+   "street-book-house-afternoon",
+   "finale-robot-alien-eyes",
+   "finale-balloon-monster-ears",
+   "finale-cake-alien-hair"
   ],
   "pendingTexts": {
    "atom-one-bread": "One bread, please.",
@@ -6563,7 +8348,21 @@ window.MoonlightData = {
    "finale-balloon-alien-ears": "Give the balloon to the alien with big ears!",
    "finale-cake-monster-hair": "Give the cake to the monster with long hair!",
    "festival-finale-done": "Happy Moonlight Birthday! All eight chapters along the river are lit up!",
-   "zh-festival-finale-done": "星光生日庆典大圆满！整条月光河八大章节全部点亮！你是最棒的小小邮差！"
+   "zh-festival-finale-done": "星光生日庆典大圆满！整条月光河八大章节全部点亮！你是最棒的小小邮差！",
+   "search-clock-on-table": "Find the clock on the table!",
+   "search-radio-next-to-box": "Find the radio next to the box!",
+   "search-flower-under-table": "Find the flower under the table!",
+   "search-clock-in-box": "Find the clock in the box!",
+   "search-flower-on-table": "Find the flower on the table!",
+   "beach-give-ball-dog-jump": "Give the ball to the dog who is jumping!",
+   "beach-give-camera-frog-swim": "Give the camera to the frog who is swimming!",
+   "beach-give-ball-monkey-run": "Give the ball to the monkey who is running!",
+   "street-cake-park-morning": "Bring the cake from the park in the morning!",
+   "street-flower-shop-evening": "Bring the flower from the shop in the evening!",
+   "street-book-house-afternoon": "Bring the book from the house in the afternoon!",
+   "finale-robot-alien-eyes": "Give the robot to the alien with three eyes!",
+   "finale-balloon-monster-ears": "Give the balloon to the monster with big ears!",
+   "finale-cake-alien-hair": "Give the cake to the alien with long hair!"
   },
   "keys": [
    "duck-blue-lamp",

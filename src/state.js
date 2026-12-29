@@ -514,10 +514,14 @@
 
  function semanticContextKey(obs){
   const mode = obs.mode || (obs.target?.color ? 'combo' : 'single');
-  if(obs.target?.id) return mode + ':' + String(obs.target.id).toLowerCase();
-  if(obs.target?.spotId && obs.target?.item) return mode + ':' + obs.target.item + '@' + obs.target.spotId;
-  if(obs.word) return mode + ':' + String(obs.word).toLowerCase().trim();
-  return mode + ':' + (obs.questId || 'unknown') + ':' + (obs.item || '');
+  const normMode = mode === 'search_review' ? 'preposition_search' : mode;
+  if(obs.target?.id) return normMode + ':' + String(obs.target.id).toLowerCase();
+  if(obs.target?.guest && obs.target?.trait) return normMode + ':' + obs.target.guest + ':' + obs.target.trait;
+  if(obs.target?.place && obs.target?.timeSlot) return normMode + ':' + obs.target.place + ':' + obs.target.timeSlot;
+  if(obs.target?.resident && obs.target?.action) return normMode + ':' + obs.target.resident + ':' + obs.target.action;
+  if(obs.target?.spotId && obs.target?.item) return normMode + ':' + obs.target.item + '@' + obs.target.spotId;
+  if(obs.word) return normMode + ':' + String(obs.word).toLowerCase().trim();
+  return normMode + ':' + (obs.questId || 'unknown') + ':' + (obs.item || '');
  }
 
  function computeTargetSchedules(state, questData = DEFAULT_QUESTS, today = dateKey(), options = {}){
