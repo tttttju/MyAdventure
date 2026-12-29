@@ -48,6 +48,7 @@ let inviteSpoken = false;
 let peekZh = false;
 let zhCopyKey = '';
 let echoOpen = false;
+let reverseOrderOpen = false;
 let mountedEchoKey = '';
 let mountedProto = null;
 Object.defineProperties(window, {
@@ -69,10 +70,10 @@ function storeNow(){
 // Flush a pending batched save if the tab is closed or reloaded mid-walk.
 window.addEventListener('pagehide', () => { if(storeTimer) storeNow(); });
 function event(type, details = {}){ state.memories.push({type, ...details, time: new Date().toISOString()}); }
-function observe(skill, word, level, person){
+function observe(skill, word, level, person, source){
  state.observations.push(Assessment.createObservation({
   skill, word, level, person, item: (combo() && candidate(state.cargo)?.item) || state.item,
-  questId: state.questId || activeQuest().id, startersVocab
+  questId: state.questId || activeQuest().id, startersVocab, source
  }));
 }
 const stopSound = () => { GameAudio.stop(); window.PhraseAudio?.stop?.(); };
@@ -586,7 +587,7 @@ function sail(){
  if(pending.length === 1){ depart(pending[0], 'only_route'); return; }
  sayDefaultGuidance(); update();
 }
-function depart(person, method){
+function depart(person, method, source = null){
  if(!available(person) || !state.cargo) return;
  const choosing = state.phase === 'route';
  if(choosing && activeQuest().sealed && !state.routeAttempts[state.sender]){
@@ -646,7 +647,7 @@ function depart(person, method){
  }
  else if(choosing && person === state.sender) commitCargo(person);
  if(choosing && peopleList().filter(available).length > 1 && !['gesture','only_route'].includes(method)){
-  observe('speak', person, method, person);
+  observe('speak', person, method, person, source || 'parent_confirm');
  }
  event('depart', {cargo: state.cargo, destination: person, method});
  sfx('sail');
@@ -1120,22 +1121,87 @@ function renderPhaseCopy(){
 }
 function toggleEcho(){
  echoOpen = !echoOpen;
+ if(echoOpen) reverseOrderOpen = false;
+ sfx('tap');
+ render();
+}
+function toggleReverseOrder(){
+ reverseOrderOpen = !reverseOrderOpen;
+ if(reverseOrderOpen) echoOpen = false;
  sfx('tap');
  render();
 }
 function syncEcho(){
  const host = $('echoHost');
  if(!host || !window.EchoSpeak) return;
- const allowed = !protoMode && (state.phase === 'thanks' || (state.phase === 'load' && Boolean(state.cargo)));
- const key = allowed ? [state.questId, state.phase, state.dest || state.sender || '', state.cargo || ''].join('|') : '';
- if(!allowed){
+ const q = activeQuest();
+ const rScope = typeof EchoSpeak.reverseScopeKey === 'function' ? EchoSpeak.reverseScopeKey(q, state) : '';
+ const rKey = rScope ? 'reverse|' + rScope : '';
+ const keepingDoneReverse = reverseOrderOpen && state.phase === 'thanks' && mountedEchoKey === rKey && Boolean(host.querySelector('.reverse-card[data-step="done"]'));
+ const canReverse = !protoMode && state.phase === 'thanks' &&
+  typeof EchoSpeak.canInviteReverseOrder === 'function' &&
+  EchoSpeak.canInviteReverseOrder(q, state, questData);
+ if(!canReverse && !keepingDoneReverse && reverseOrderOpen){
+  reverseOrderOpen = false;
+ }
+ const allowedEcho = !protoMode && (state.phase === 'thanks' || (state.phase === 'load' && Boolean(state.cargo)));
+ if(!allowedEcho && !canReverse && !keepingDoneReverse){
   echoOpen = false;
+  reverseOrderOpen = false;
   mountedEchoKey = '';
   EchoSpeak.dispose();
   host.hidden = true;
   return;
  }
- if(!echoOpen){
+ if(keepingDoneReverse){
+  host.hidden = false;
+  return;
+ }
+ if(reverseOrderOpen && canReverse){
+  host.hidden = false;
+  if(mountedEchoKey === rKey) return;
+  mountedEchoKey = rKey;
+  const orderSpec = EchoSpeak.buildReverseOrder({
+   quest: q,
+   state,
+   questData,
+   voiceKeys: window.MoonlightData?.voiceIndex?.keys || null
+  });
+  if(!orderSpec){ host.hidden = true; return; }
+  EchoSpeak.mountReverseDelegate(host, {
+   orderSpec,
+   scaffoldOn: scaffoldOn(),
+   say,
+   sfx,
+   onCheer: () => gesture('thanks'),
+   onComplete: result => {
+    state.reverseOrderDone = {
+     ...(state.reverseOrderDone || {}),
+     [result.scopeKey]: {outcome: result.outcome, source: result.source, time: result.time}
+    };
+    const obs = Assessment.createSpeakingObservation
+     ? Assessment.createSpeakingObservation(result, startersVocab)
+     : null;
+    if(obs) state.observations.push(obs);
+    event('reverse_order', {
+     questId: result.questId,
+     scopeKey: result.scopeKey,
+     kind: result.kind,
+     item: result.item,
+     attribute: result.attribute,
+     outcome: result.outcome,
+     source: result.source,
+     polite: result.polite,
+     skipped: result.skipped
+    });
+    store();
+    render();
+   }
+  });
+  return;
+ }
+ const key = allowedEcho ? ['echo', state.questId, state.phase, state.dest || state.sender || '', state.cargo || ''].join('|') : '';
+ if(!echoOpen || !allowedEcho){
   mountedEchoKey = '';
   EchoSpeak.dispose();
   host.hidden = true;
@@ -1145,7 +1211,7 @@ function syncEcho(){
  if(mountedEchoKey === key) return;
  mountedEchoKey = key;
  const prompt = EchoSpeak.buildPrompt({
-  quest: activeQuest(),
+  quest: q,
   state,
   questData,
   voiceKeys: window.MoonlightData?.voiceIndex?.keys || null
@@ -1555,10 +1621,10 @@ function render(){
      candidates: pending,
      lang: GameAudio.accent(),
      onState: on => { micListening = on; render(); },
-     onMatch: (person, heardText) => {
+     onMatch: (person) => {
       const level = Assessment.SPEECH_HELP_ORDER[Math.min(state.speechHelp || 0, Assessment.SPEECH_HELP_ORDER.length - 1)] || 'independent';
-      note = 'Captain heard "' + heardText + '" → ' + residentName(person) + '!';
-      depart(person, level);
+      note = 'Captain heard ' + residentName(person) + '!';
+      depart(person, level, 'auto_match');
      },
      onNoMatch: () => {
       note = 'Captain didn’t quite catch that — try again or tap a friend!';
@@ -1590,6 +1656,9 @@ function render(){
   choose('Slow', () => say(requestVoice(activeQuest().uniqueOrders ? state.sender : state.dest, true), null, null, 0.8));
  } else if(state.phase === 'thanks'){
   choose('Read your letter', journal);
+  if(window.EchoSpeak?.canInviteReverseOrder?.(activeQuest(), state, questData)){
+   choose(reverseOrderOpen ? 'Hide tell' : 'Tell Tangtang', toggleReverseOrder, 'reverse-trigger' + (reverseOrderOpen ? ' is-open' : ''));
+  }
   choose(echoOpen ? 'Hide echo' : 'Echo with Tangtang', toggleEcho, 'echo-trigger' + (echoOpen ? ' is-open' : ''));
   if(activeQuest().lightsHouses && coveQuest() && state.lit.length === totalHouses && !state.strapSeen){
    choose('Look in the reeds', inspectStrap);
@@ -1729,7 +1798,7 @@ function renderCoplayBar(){
    b.className = 'coplay-tag';
    b.textContent = '✓ 说了' + residentZh(p);
    b.title = '家长 1-Tap 确认孩子口语表达';
-   b.onclick = () => { sfx('tap'); depart(p, level); };
+   b.onclick = () => { sfx('tap'); depart(p, level, 'parent_confirm'); };
    wrap.append(b);
   }
  } else if((state.phase === 'bridge' && pending.length === 1) || (state.phase === 'thanks' && activeQuest().mode === 'fixed_parcel')){

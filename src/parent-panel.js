@@ -80,12 +80,12 @@
    for(const p of pending){
     body.append(ctx.action('船长确认' + ctx.residentZh(p), () => {
      ctx.closeDialog();
-     ctx.depart(p, select.value);
+     ctx.depart(p, select.value, 'parent_confirm');
     }));
    }
   }
 
-  const {evidence, progress, diag, themeRows, recent} = report;
+  const {evidence, speaking, progress, diag, themeRows, recent} = report;
 
   const evBox = document.createElement('div');
   evBox.className = 'parent-evidence-summary';
@@ -103,6 +103,17 @@
   }
   evBox.textContent = evParts.join(' ');
   body.append(evBox);
+
+  const speakSummary = speaking || (assessment.summarizeSpeakingEvidence ? assessment.summarizeSpeakingEvidence(state.observations, state.memories) : null);
+  if(speakSummary){
+   const spBox = document.createElement('div');
+   spBox.className = 'parent-speaking-summary';
+   const lines = [speakSummary.headline];
+   if(speakSummary.sourceHeadline) lines.push(speakSummary.sourceHeadline + '。');
+   lines.push('隐私说明：仅保存结构化结果字段，不保存原始录音或逐字转写。');
+   spBox.textContent = lines.join(' ');
+   body.append(spBox);
+  }
 
   const progHeading = document.createElement('p');
   progHeading.textContent = 'Starters 词表进度：本轮涉及 ' + progress.seenCount + ' / ' + progress.plannedCount + ' 词（总词表 ' + progress.totalStarters + ' 词）';
@@ -194,7 +205,10 @@
   for(const r of state.observations.slice(-8)){
    if(r.challengeId && r.target?.color && r.selected?.color) continue;
    const li = document.createElement('li');
-   li.textContent = ctx.residentZh(r.person) + ' · ' + r.word + ' · ' + (r.skill === 'listen' ? '听辨' : '口语') + ' · ' + (assessment.LEVEL_LABELS[r.level] || r.level);
+   const srcLabel = r.skill === 'speak' && r.source && assessment.SPEAKING_SOURCE_LABELS?.[r.source]
+    ? '（' + assessment.SPEAKING_SOURCE_LABELS[r.source] + '）'
+    : '';
+   li.textContent = ctx.residentZh(r.person) + ' · ' + r.word + ' · ' + (r.skill === 'listen' ? '听辨' : '口语') + ' · ' + (assessment.LEVEL_LABELS[r.level] || r.level) + srcLabel;
    list.append(li);
   }
   body.append(list);

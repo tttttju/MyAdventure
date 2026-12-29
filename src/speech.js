@@ -52,10 +52,74 @@
   return fuzzyHits.length === 1 ? fuzzyHits[0] : null;
  }
 
- const Recognition = global.SpeechRecognition || global.webkitSpeechRecognition || null;
+ const PRIVACY_NOTICE = {
+  zh: '提示：浏览器语音识别可能会联网处理声音。本游戏默认关闭麦克风，不会保存原始录音或逐字转写；拒绝授权、离线或不支持时均可直接用“家长确认”、指图、跟读或跳过完成全部内容。',
+  en: 'Note: Browser speech recognition may send audio over the network. Mic stays off by default and no raw audio or verbatim transcripts are stored. Parent confirmation, pointing, imitation, or skip always work offline.'
+ };
+
+ function classifyError(code){
+  const c = String(code || 'error').toLowerCase();
+  if(c === 'not-allowed' || c === 'service-not-allowed' || c === 'permission-denied'){
+   return {
+    code: c,
+    reason: 'denied',
+    recoverable: true,
+    zh: '未开启麦克风权限，可直接用家长确认、指图或听示范跟读继续，不影响通关。',
+    en: 'Microphone permission not granted — use parent confirm, point, or hear model to continue.'
+   };
+  }
+  if(c === 'network' || c === 'offline'){
+   return {
+    code: c,
+    reason: 'offline',
+    recoverable: true,
+    zh: '当前处于离线或语音服务不可用状态，已切换为免麦方式，可直接继续。',
+    en: 'Speech service offline — continue right away without a microphone.'
+   };
+  }
+  if(c === 'unsupported' || c === 'audio-capture'){
+   return {
+    code: c,
+    reason: 'unsupported',
+    recoverable: true,
+    zh: '当前设备暂不支持浏览器语音识别，可直接用家长确认、指图或跟读完成。',
+    en: 'Browser speech recognition is unavailable here — use parent confirm, point, or model.'
+   };
+  }
+  if(c === 'no-speech' || c === 'no-match'){
+   return {
+    code: c,
+    reason: 'no_speech',
+    recoverable: true,
+    zh: '糖糖刚才没听清，可以再说一遍，或直接点家长确认 / 指图。',
+    en: 'Tangtang didn’t quite catch that — try again, point, or tap parent confirm.'
+   };
+  }
+  if(c === 'aborted' || c === 'cancelled'){
+   return {
+    code: c,
+    reason: 'cancelled',
+    recoverable: true,
+    zh: '已停止收音。',
+    en: 'Listening stopped.'
+   };
+  }
+  return {
+   code: c,
+   reason: 'error',
+   recoverable: true,
+   zh: '语音识别暂时不可用，可直接用家长确认、指图或跳过继续。',
+   en: 'Speech recognition unavailable — continue with parent confirm, point, or skip.'
+  };
+ }
+
+ function getRecognitionCtor(){
+  return global.SpeechRecognition || global.webkitSpeechRecognition || null;
+ }
+
  let active = null;
 
- function isSupported(){ return Boolean(Recognition); }
+ function isSupported(){ return Boolean(getRecognitionCtor()); }
 
  function stop(){
   if(!active) return;
@@ -64,9 +128,14 @@
  }
 
  function listen({candidates, lang = 'en-GB', onMatch, onNoMatch, onError, onState}){
-  if(!Recognition){ onError?.('unsupported'); return false; }
+  const Rec = getRecognitionCtor();
+  if(!Rec){ onError?.('unsupported'); return false; }
+  if(typeof navigator !== 'undefined' && navigator.onLine === false){
+   onError?.('network');
+   return false;
+  }
   stop();
-  const rec = new Recognition();
+  const rec = new Rec();
   active = rec;
   rec.lang = lang;
   rec.interimResults = false;
@@ -119,7 +188,76 @@
   }
  }
 
- const api = {isSupported, matchDestination, registerAliases, listen, stop};
+ function listenUtterance({lang = 'en-GB', onResult, onNoMatch, onError, onState} = {}){
+  const Rec = getRecognitionCtor();
+  if(!Rec){
+   onError?.(classifyError('unsupported'));
+   return false;
+  }
+  if(typeof navigator !== 'undefined' && navigator.onLine === false){
+   onError?.(classifyError('network'));
+   return false;
+  }
+  stop();
+  const rec = new Rec();
+  active = rec;
+  rec.lang = lang;
+  rec.interimResults = false;
+  rec.maxAlternatives = 3;
+  let settled = false;
+  onState?.(true);
+  rec.onresult = event => {
+   if(settled) return;
+   const results = event.results?.[0];
+   const alternatives = [];
+   if(results){
+    for(let i = 0; i < results.length; i++){
+     const t = String(results[i]?.transcript || '').trim();
+     if(t) alternatives.push(t);
+    }
+   }
+   settled = true;
+   active = null;
+   onState?.(false);
+   if(alternatives.length) onResult?.(alternatives);
+   else onNoMatch?.(classifyError('no-match'));
+  };
+  rec.onerror = event => {
+   if(settled) return;
+   settled = true;
+   active = null;
+   onState?.(false);
+   onError?.(classifyError(event?.error || 'error'));
+  };
+  rec.onend = () => {
+   if(active === rec) active = null;
+   onState?.(false);
+   if(!settled){
+    settled = true;
+    onNoMatch?.(classifyError('no-speech'));
+   }
+  };
+  try {
+   rec.start();
+   return true;
+  } catch {
+   active = null;
+   onState?.(false);
+   onError?.(classifyError('start_failed'));
+   return false;
+  }
+ }
+
+ const api = {
+  PRIVACY_NOTICE,
+  classifyError,
+  isSupported,
+  matchDestination,
+  registerAliases,
+  listen,
+  listenUtterance,
+  stop
+ };
  if(typeof module !== 'undefined' && module.exports) module.exports = api;
  global.CaptainSpeech = api;
 })(typeof window !== 'undefined' ? window : globalThis);

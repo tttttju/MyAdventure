@@ -4127,6 +4127,172 @@ dialog:has(.journal-body) {
   color: #4f402a;
 }
 
+.reverse-card {
+  gap: 12px;
+}
+.reverse-mic-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(28, 63, 54, 0.1);
+  color: #1c4a3e;
+}
+.reverse-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.reverse-picture {
+  flex: 0 0 auto;
+  min-width: 112px;
+  min-height: 86px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 2px dashed rgba(173, 126, 61, 0.65);
+  background: #fffdf7;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 140ms ease, border-color 140ms ease;
+}
+.reverse-picture:hover,
+.reverse-picture:focus-visible {
+  transform: translateY(-2px);
+  border-color: #2b6b59;
+}
+.reverse-visual-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.reverse-order-img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(45, 31, 14, 0.16));
+}
+.reverse-visual-row[data-count="3"] .reverse-order-img {
+  width: 44px;
+  height: 44px;
+}
+.reverse-bubble {
+  flex: 1 1 180px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(154, 118, 66, 0.35);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #1e3b32;
+  line-height: 1.45;
+}
+.reverse-parent-group {
+  display: grid;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(28, 63, 54, 0.05);
+  border: 1px solid rgba(28, 63, 54, 0.12);
+}
+.reverse-group-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #2f4f44;
+}
+.reverse-polite-toggle {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #5b4930;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.reverse-followup,
+.reverse-confirm-box {
+  display: grid;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fff9e8;
+  border: 1.5px solid rgba(204, 140, 56, 0.55);
+}
+.reverse-fu-prompt {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5a4220;
+}
+.reverse-fu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.reverse-fu-card {
+  padding: 10px 8px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(154, 118, 66, 0.5);
+  background: #fffdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  cursor: pointer;
+}
+.reverse-fu-card:hover,
+.reverse-fu-card:focus-visible {
+  border-color: #2b6b59;
+  background: #f5fbf7;
+}
+.reverse-mic-section {
+  display: grid;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(154, 118, 66, 0.35);
+}
+.reverse-mic-toggle {
+  justify-self: start;
+  font-size: 12.5px;
+  padding: 6px 11px;
+}
+.reverse-mic-panel {
+  display: grid;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(255, 245, 224, 0.85);
+  border: 1px solid rgba(182, 138, 72, 0.45);
+}
+.reverse-privacy-notice {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #5b4423;
+}
+.parent-speaking-summary {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f3f8f4;
+  border: 1px solid rgba(43, 107, 89, 0.28);
+  color: #1d4035;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+@media (max-width: 420px) {
+  .reverse-order-img {
+    width: 44px;
+    height: 44px;
+  }
+  .reverse-visual-row[data-count="3"] .reverse-order-img {
+    width: 34px;
+    height: 34px;
+  }
+}
+
 /* =========================================================
    Phase 2 Interactive Prototypes (#protoStage)
    ========================================================= */

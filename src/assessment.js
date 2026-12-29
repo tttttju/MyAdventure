@@ -4,6 +4,10 @@
 
  const LEVEL_LABELS = {
   independent: '首次无帮助',
+  complete: '独立说完整',
+  item_only: '只说物品',
+  attribute_only: '只说属性',
+  after_followup: '追问后补充',
   paired_practice: '同袋配套练习',
   after_repeat: '重听后',
   after_slow: '慢听后',
@@ -17,11 +21,23 @@
   excluded: '不计入测验'
  };
 
+ const SPEAKING_SOURCE_LABELS = {
+  auto_match: '自动匹配',
+  parent_confirm: '家长确认',
+  imitation: '示范跟读',
+  gesture: '指图',
+  none: '跳过/未确认'
+ };
+
+ const PRIVACY_STRIP_FIELDS = new Set([
+  'transcript', 'rawTranscript', 'heardText', 'audioBlob', 'blobUrl', 'audioData', 'recordingUrl', 'rawAudio'
+ ]);
+
  const ELIGIBLE_LISTEN_LEVELS = new Set([
   'independent', 'incorrect', 'after_repeat', 'after_slow', 'after_hint', 'text_assisted'
  ]);
 
- const SPEECH_LEVELS = ['independent', 'after_repeat', 'after_hint', 'after_model', 'imitation', 'unconfirmed'];
+ const SPEECH_LEVELS = ['independent', 'complete', 'item_only', 'after_followup', 'after_repeat', 'after_hint', 'after_model', 'imitation', 'gesture', 'unconfirmed'];
  const SPEECH_HELP_ORDER = ['independent', 'after_repeat', 'after_hint', 'after_model'];
  const QUANTITY_WORDS = new Set(['one', 'two', 'three', 'four', 'five']);
  const NUMBER_TO_WORD = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five'};
@@ -130,6 +146,29 @@
    if(startersVocab && !isInStarters(word, startersVocab)) return;
    raw.push({word, part, correct: Boolean(correct), tested: Boolean(tested), exposureOnly: !tested});
   };
+
+  // 0. Reverse-delegation speaking observations (D01-D03)
+  if(obs.skill === 'speak' && obs.mode === 'reverse_delegate'){
+   const lvl = obs.level || 'unconfirmed';
+   const attrPart = QUANTITY_WORDS.has(String(obs.attribute || '').toLowerCase()) ? 'quantity' : 'color';
+   if(lvl === 'complete'){
+    if(obs.attribute) pushWord(obs.attribute, attrPart, true, true);
+    if(obs.item) pushWord(obs.item, 'item', true, true);
+   } else if(lvl === 'item_only'){
+    if(obs.item) pushWord(obs.item, 'item', true, true);
+    if(obs.attribute) pushWord(obs.attribute, attrPart, false, false);
+   } else if(lvl === 'attribute_only'){
+    if(obs.attribute) pushWord(obs.attribute, attrPart, true, true);
+    if(obs.item) pushWord(obs.item, 'item', false, false);
+   } else if(lvl === 'after_followup'){
+    if(obs.attribute) pushWord(obs.attribute, attrPart, true, true);
+    if(obs.item) pushWord(obs.item, 'item', true, true);
+   } else {
+    if(obs.attribute) pushWord(obs.attribute, attrPart, false, false);
+    if(obs.item) pushWord(obs.item, 'item', false, false);
+   }
+   return {words: raw, errorAttribution};
+  }
 
   // 1. SceneSearch observations with placement contrasts (e.g. everyone holds a ball -> ball is exposureOnly!)
   if(Array.isArray(obs.placements) && obs.placements.length && obs.target){
@@ -562,18 +601,141 @@
   };
  }
 
- function createObservation({skill, word, level, person, item, questId, startersVocab, time, recordVersion}){
+ function createObservation({skill, word, level, person, item, questId, startersVocab, time, recordVersion, source}){
   const normalized = String(word || '').toLowerCase();
   return {
    recordVersion: recordVersion !== undefined ? recordVersion : EVIDENCE_VERSION,
    skill,
    word: normalized,
    level,
+   ...(source ? {source} : {}),
    person,
    item,
    questId,
    inStarters: isInStarters(normalized, startersVocab),
    time: time || new Date().toISOString()
+  };
+ }
+
+ function createSpeakingObservation(result, startersVocab){
+  if(!result) return null;
+  const item = String(result.item || '').toLowerCase().trim();
+  const attribute = String(result.attribute || '').toLowerCase().trim();
+  const word = [attribute, item].filter(Boolean).join(' ') || item || attribute;
+  const level = result.outcome || 'unconfirmed';
+  const source = result.source || (level === 'imitation' ? 'imitation' : level === 'gesture' ? 'gesture' : 'none');
+  return {
+   recordVersion: EVIDENCE_VERSION,
+   skill: 'speak',
+   mode: 'reverse_delegate',
+   kind: result.kind || 'clothing',
+   word,
+   item,
+   attribute,
+   ...(result.count ? {count: Number(result.count)} : {}),
+   level,
+   source,
+   polite: Boolean(result.polite),
+   skipped: Boolean(result.skipped),
+   ambiguous: Boolean(result.ambiguous),
+   person: result.person || '',
+   questId: result.questId || '',
+   ...(result.scopeKey ? {scopeKey: result.scopeKey} : {}),
+   inStarters: isInStarters(item, startersVocab) || isInStarters(attribute, startersVocab),
+   time: result.time || new Date().toISOString()
+  };
+ }
+
+ function stripPrivacyFields(value){
+  if(Array.isArray(value)) return value.map(stripPrivacyFields);
+  if(value && typeof value === 'object'){
+   const out = {};
+   for(const [k, v] of Object.entries(value)){
+    if(PRIVACY_STRIP_FIELDS.has(k)) continue;
+    out[k] = stripPrivacyFields(v);
+   }
+   return out;
+  }
+  return value;
+ }
+
+ function summarizeSpeakingEvidence(observations, memories = []){
+  const counts = {
+   independentComplete: 0,
+   itemOnly: 0,
+   attributeOnly: 0,
+   afterFollowup: 0,
+   imitation: 0,
+   gesture: 0,
+   unconfirmed: 0,
+   skipped: 0,
+   politeCount: 0
+  };
+  const sources = {
+   auto_match: 0,
+   parent_confirm: 0,
+   imitation: 0,
+   gesture: 0,
+   none: 0
+  };
+  let reverseInvitations = 0;
+
+  for(const obs of observations || []){
+   if(!obs || obs.skill !== 'speak' || obs.isPreview || obs.isReplay) continue;
+   if(obs.mode === 'reverse_delegate') reverseInvitations++;
+   const lvl = obs.level || 'unconfirmed';
+   if(lvl === 'complete' || lvl === 'independent') counts.independentComplete++;
+   else if(lvl === 'item_only') counts.itemOnly++;
+   else if(lvl === 'attribute_only') counts.attributeOnly++;
+   else if(lvl === 'after_followup') counts.afterFollowup++;
+   else if(lvl === 'imitation' || lvl === 'after_model') counts.imitation++;
+   else if(lvl === 'gesture') counts.gesture++;
+   else {
+    counts.unconfirmed++;
+    if(obs.skipped) counts.skipped++;
+   }
+   if(obs.polite) counts.politeCount++;
+
+   const src = obs.source || (lvl === 'imitation' || lvl === 'after_model' ? 'imitation' : lvl === 'gesture' ? 'gesture' : lvl === 'unconfirmed' ? 'none' : 'parent_confirm');
+   if(Object.prototype.hasOwnProperty.call(sources, src)) sources[src]++;
+   else sources.none++;
+  }
+
+  // Count standalone EchoSpeak imitations recorded in memories when not already represented as reverse_delegate
+  const echoMemories = (memories || []).filter(m => m && m.type === 'echo_speak');
+  const echoCount = echoMemories.length;
+
+  const total = counts.independentComplete + counts.itemOnly + counts.attributeOnly +
+   counts.afterFollowup + counts.imitation + counts.gesture + counts.unconfirmed;
+
+  const parts = [];
+  if(counts.independentComplete) parts.push('独立说完整 ' + counts.independentComplete);
+  if(counts.itemOnly) parts.push('只说物品 ' + counts.itemOnly);
+  if(counts.attributeOnly) parts.push('只说颜色/数量 ' + counts.attributeOnly);
+  if(counts.afterFollowup) parts.push('追问后补充 ' + counts.afterFollowup);
+  if(counts.imitation) parts.push('跟读 ' + counts.imitation);
+  if(counts.gesture) parts.push('指图 ' + counts.gesture);
+  if(counts.unconfirmed) parts.push('未确认/跳过 ' + counts.unconfirmed);
+
+  const srcParts = [];
+  if(sources.auto_match) srcParts.push('自动匹配 ' + sources.auto_match);
+  if(sources.parent_confirm) srcParts.push('家长确认 ' + sources.parent_confirm);
+  if(sources.imitation) srcParts.push('示范跟读 ' + sources.imitation);
+  if(sources.gesture) srcParts.push('指图 ' + sources.gesture);
+
+  const headline = total > 0
+   ? '口语表达记录（' + total + ' 次）：' + parts.join(' · ') + (counts.politeCount ? '（含礼貌词 please ' + counts.politeCount + ' 次）' : '')
+   : '暂无口语表达记录（在服装或水果航程送达后可点“糖糖来送信”体验，全程免麦克风也可完成）。';
+  const sourceHeadline = srcParts.length ? ('确认来源：' + srcParts.join(' · ')) : '';
+
+  return {
+   total,
+   reverseInvitations,
+   echoCount,
+   counts,
+   sources,
+   headline,
+   sourceHeadline
   };
  }
 
@@ -599,7 +761,7 @@
      listenContexts[w] ??= new Set();
      listenContexts[w].add(ctxKey);
     }
-    if(obs.skill === 'speak' && obs.level === 'independent'){
+    if(obs.skill === 'speak' && (obs.level === 'independent' || obs.level === 'complete')){
      speakIndependent.add(w);
     }
    }
@@ -801,8 +963,10 @@
 
  function buildReportSummary(state, questData, startersVocab){
   const observations = Array.isArray(state?.observations) ? state.observations : [];
+  const memories = Array.isArray(state?.memories) ? state.memories : [];
   const commitments = state?.commitments && typeof state.commitments === 'object' ? state.commitments : {};
   const evidence = summarizeListeningEvidence({observations, commitments});
+  const speaking = summarizeSpeakingEvidence(observations, memories);
   const progress = summarizeStartersProgress(observations, questData, startersVocab);
   const diag = diagnoseErrors(observations, commitments);
   const recent = recentListening(observations);
@@ -813,6 +977,7 @@
   return {
    evidenceVersion: EVIDENCE_VERSION,
    evidence,
+   speaking,
    progress,
    diag,
    recent,
@@ -825,8 +990,9 @@
 
  function buildExportReport(state, questData, startersVocab, dateKey = ''){
   const summary = buildReportSummary(state, questData, startersVocab);
+  const cleanState = stripPrivacyFields(state || {});
   return {
-   ...state,
+   ...cleanState,
    reportMeta: {
     exportedAt: new Date().toISOString(),
     date: dateKey || new Date().toISOString().slice(0, 10),
@@ -837,6 +1003,17 @@
     excluded: summary.evidence.excluded,
     excludedByReason: summary.evidence.excludedByReason,
     headline: summary.evidence.headline,
+    speaking: {
+     total: summary.speaking.total,
+     reverseInvitations: summary.speaking.reverseInvitations,
+     counts: summary.speaking.counts,
+     sources: summary.speaking.sources,
+     headline: summary.speaking.headline
+    },
+    privacy: {
+     rawAudioStored: false,
+     verbatimTranscriptStored: false
+    },
     familiarity: summary.familiarity,
     legacyCount: summary.legacyCount,
     masteredListen: summary.progress.masteredListen,
@@ -850,6 +1027,8 @@
   EVIDENCE_VERSION,
   recentListening,
   LEVEL_LABELS,
+  SPEAKING_SOURCE_LABELS,
+  PRIVACY_STRIP_FIELDS,
   ELIGIBLE_LISTEN_LEVELS,
   SPEECH_LEVELS,
   SPEECH_HELP_ORDER,
@@ -869,10 +1048,13 @@
   evaluateBasketTrial,
   evaluateSearchTrial,
   summarizeListeningEvidence,
+  summarizeSpeakingEvidence,
   summarizeByFamiliarity,
+  stripPrivacyFields,
   buildReportSummary,
   buildExportReport,
   createObservation,
+  createSpeakingObservation,
   summarizeStartersProgress,
   diagnoseErrors,
   summarizeByTheme

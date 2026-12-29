@@ -1404,6 +1404,8 @@ window.MoonlightData = {
     "Listening…": "正在听…",
     "Echo with Tangtang": "跟糖糖说一句",
     "Hide echo": "收起跟读",
+    "Tell Tangtang": "糖糖来送信",
+    "Hide tell": "收起送信",
     "Change cargo": "换货",
     "Clear basket": "清空篮子",
     "Quick sail": "直接靠岸",

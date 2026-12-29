@@ -303,7 +303,7 @@
    legacyLamp: false, legacyReview: false, reviewPerson: null, reviewDone: false, crossing: null,
    completedQuests: [], unlockedResidents:[...firstQuest.residents], comboChoices:{}, birdInvited:false,
    strapSeen: false, cove: null, invitationOpened: false,
-   familyHoldout: [], reviewSkippedDate: null, parentTierOverride: null
+   familyHoldout: [], reviewSkippedDate: null, parentTierOverride: null, reverseOrderDone: {}
   };
  }
 
@@ -969,6 +969,7 @@
   const familyHoldout = Array.isArray(saved.familyHoldout) ? saved.familyHoldout : [];
   const reviewSkippedDate = typeof saved.reviewSkippedDate === 'string' ? saved.reviewSkippedDate : null;
   const parentTierOverride = saved.parentTierOverride && typeof saved.parentTierOverride === 'object' ? saved.parentTierOverride : null;
+  const reverseOrderDone = saved.reverseOrderDone && typeof saved.reverseOrderDone === 'object' ? saved.reverseOrderDone : {};
   const tagLegacyObs = row => {
    if(!row || row.skill !== 'listen') return row;
    if(Number(row.recordVersion) >= 2) return row;
@@ -976,7 +977,7 @@
   };
   if(saved.version === 3){
    const observations = (saved.observations || []).map(tagLegacyObs);
-   return {...base, ...saved, observations, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, firstChoice, slowHelp, searchProgress, familyHoldout, reviewSkippedDate, parentTierOverride, questId:quest.id, item:quest.item};
+   return {...base, ...saved, observations, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, firstChoice, slowHelp, searchProgress, familyHoldout, reviewSkippedDate, parentTierOverride, reverseOrderDone, questId:quest.id, item:quest.item};
   }
   const firstQuest = startQuest(questData);
   const mappedRequests = {};
