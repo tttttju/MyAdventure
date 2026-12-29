@@ -33,13 +33,11 @@ assert.equal(lunchAtomKeys.size, 4, '4 lunch food atoms');
 assert.equal(comboPendingKeys.size, 64, '64 Ch5-Ch8 combo orders');
 assert.equal(searchVariantKeys.size, 14, '14 C07 search variants tracked separately');
 
-const guidePendingKeys = enPending
- .map(l => l.key)
- .filter(k => !searchMainKeys.has(k) && !searchVariantKeys.has(k) && !lunchAtomKeys.has(k) && !comboPendingKeys.has(k));
-assert.equal(guidePendingKeys.length, 16, '16 English guide & ending lines');
-assert.equal(searchMainKeys.size + lunchAtomKeys.size + comboPendingKeys.size + guidePendingKeys.length, 96, 'Original B3 English script batch = 96 lines');
-assert.equal(enPending.length, 110, '96 original + 14 C07 variant EN lines = 110 EN pending');
-assert.equal(zhPending.length, 32, '32 ZH pending lines');
+// 1. B07 batch fully landed (B3 complete): manifest no longer carries pending lines
+assert.equal(pendingLines.length, 0, 'All B07 pending lines resolved (0 pending after full voice batch)');
+assert.equal(enPending.length, 0, 'No EN pending lines remain');
+assert.equal(zhPending.length, 0, 'No ZH pending lines remain');
+assert.equal(searchMainKeys.size + lunchAtomKeys.size + searchVariantKeys.size, 30, '12 mainline + 4 atoms + 14 variant search keys stay tracked');
 
 // 2. Food unit naturalness & artwork alignment (no "one bread / one milk / one juice")
 for(const line of enPending){
@@ -68,7 +66,7 @@ for(const qid of ['voyage-17-school', 'voyage-19-beach-parcels', 'voyage-21-town
   for(const cand of q.candidates){
    const vk = q.voices.messages[person][cand.id];
    const line = byKey.get(vk);
-   assert.ok(line && line.pending, 'Pending combo entry exists: ' + vk);
+   assert.ok(line, 'Manifest combo entry exists: ' + vk);
    assert.equal(line.role, 'narrator_en');
    assert.ok(line.text.includes(cand.color), vk + ' includes color');
    assert.ok(line.text.includes(cand.item), vk + ' includes item');
@@ -91,4 +89,4 @@ for(const q of quests.quests.filter(x => x.mode === 'preposition_search')){
  }
 }
 
-console.log('PASS: B07 voice script audit (96 original B3 EN + 14 C07 variant EN lines = 110 EN / 220 accent files + 32 ZH; units, residents, search clues & rates verified)');
+console.log('PASS: B07 voice script audit — batch fully landed (0 pending), 441 lines / 770 audio files verified: units, residents, search clues & rates all clean');

@@ -14,7 +14,7 @@
 
 ## 当前配音资源
 
-全量 518 条已录制完成：英式与美式各 219 条英文台词（旁白/糖糖/小鸭/小熊/小青蛙/小鸟/船长），另有 80 条糖糖中文提示（中英共用），清单中已无 `pending` 条目。2026-12 全量替换采用豆包内置 `audio_to_audio_plus`（Seed Audio 参考音频克隆）：以各角色既有样音为参考逐条克隆生成，再用 `scripts/voice-regen.cjs normalize`（ffmpeg silenceremove + loudnorm I=-16/TP=-1.5/LRA=11）归一到 24kHz/单声道/96kbps MP3。角色音色记录在构建锁 `.voice-lock.json`（provider: audio_to_audio_plus，含全部文件 SHA-256）。批量补录或重刷可运行 `node scripts/voice-regen.cjs plan --batch 6` 查看待生成清单；修改口音索引后运行 `node scripts/build-local-data.cjs` 同步离线入口。
+全量 770 个音频（对应 441 条台词）已录制完成：369 条英文台词（旁白/糖糖/小鸭/小熊/小青蛙/小鸟/船长）× 英式与美式双口音共 738 个，另有 32 条糖糖中文提示（中英共用），清单中已无 `pending` 条目。2026-12 两批全量替换采用豆包内置 `audio_to_audio_plus`（Seed Audio 参考音频克隆）：以各角色既有样音为参考逐条克隆生成，再用 `scripts/voice-regen.cjs normalize`（ffmpeg silenceremove + loudnorm I=-16/TP=-1.5/LRA=11）归一到 24kHz/单声道/96kbps MP3。角色音色记录在构建锁 `.voice-lock.json`（provider: audio_to_audio_plus，含全部文件 SHA-256）。批量补录或重刷可运行 `node scripts/voice-regen.cjs plan --batch 10` 查看待生成清单；修改口音索引后运行 `node scripts/build-local-data.cjs` 同步离线入口。
 
 ## 1. 横向试听对比不同付费 API
 

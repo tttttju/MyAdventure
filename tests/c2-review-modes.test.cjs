@@ -191,7 +191,7 @@ const pendingVoiceKeys = new Set(voiceManifest.lines.filter(l => l.pending).map(
  assert.ok(cov.singleVoyageComboIds.length >= 20, 'Audits single-voyage-only combo IDs (' + cov.singleVoyageComboIds.length + ')');
  assert.ok(!cov.recommendedIds.includes('listen:bag:noun') && !cov.recommendedIds.includes('listen:blue:color'), 'Holdout targets NEVER enter recommendedIds');
  assert.equal(cov.pilotTargets.find(t => t.word === 'bag').status, 'holdout');
- assert.equal(cov.pilotTargets.find(t => t.word === 'in').status, 'missing_voice');
+ assert.equal(cov.pilotTargets.find(t => t.word === 'in').status, 'ready', 'B3 complete: word "in" now fully voiced and ready');
 }
 
 // ==========================================================================

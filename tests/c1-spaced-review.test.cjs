@@ -269,11 +269,16 @@ function mkComboObs(id, {questId = 'voyage-5-jackets', target, selected = target
   };
  }
 
+ // B3 landed: manifest has no pending voices anymore — keep exercising the
+ // missing_voice filter path with a synthetic pending round key for word 'in'
+ const pendingVoiceKeysIn = new Set([...pendingVoiceKeys,
+  'search-clock-under-table', 'search-radio-in-box', 'search-flower-next-to-box',
+  'search-clock-in-box']);
  const plan10 = AdaptivePost.selectReviewTargets(st10, quests, {
   today: '2026-12-29',
   schedules: fakeSchedules,
   voiceKeys,
-  pendingVoiceKeys,
+  pendingVoiceKeys: pendingVoiceKeysIn,
   requireRecordedVoice: true // filters out pending-voice 'in' and 'run'!
  });
  assert.equal(plan10.selected.length, 3, 'C03: caps at 3 targets when 10 are due');
