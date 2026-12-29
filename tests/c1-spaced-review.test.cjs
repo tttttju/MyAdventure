@@ -280,8 +280,9 @@ function mkComboObs(id, {questId = 'voyage-5-jackets', target, selected = target
  assert.equal(plan10.selected[0].target.word, 'banana', 'Recent-help target ranks #1');
  assert.ok(!plan10.selected.some(s => s.target.word === 'bag'), 'Holdout target bag is NEVER selected');
  assert.ok(plan10.skipped.some(s => s.word === 'bag' && s.reason === 'holdout'));
+ assert.ok(plan10.skipped.some(s => s.word === 'hat' && s.reason === 'no_valid_question'), 'hat safely deferred when its contrast distractor bag is in holdout');
  assert.ok(plan10.skipped.some(s => s.word === 'in' && s.reason === 'missing_voice'));
- assert.ok(plan10.deferredDueCount >= 4, 'Unpicked due targets stay deferred without being postponed');
+ assert.ok(plan10.deferredDueCount >= 1, 'Unpicked due targets stay deferred without being postponed');
 
  // Locked quests: fresh Chapter 1 save with due targets from Ch5 (in/run) -> skipped as locked, returns clean empty fallback!
  const lockedSt = GameState.fresh(quests, 'zero');

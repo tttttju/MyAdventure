@@ -118,6 +118,24 @@
   return false;
  }
 
+ const TRAIT_ALL_WORDS = {
+  three_eyes: ['three', 'eye', 'eyes'],
+  big_ears: ['big', 'ear', 'ears'],
+  long_hair: ['long', 'hair'],
+  big_nose: ['big', 'nose']
+ };
+
+ function extractClueTokens(text){
+  const clean = String(text || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  if(!clean) return [];
+  const raw = clean.split(' ');
+  const out = new Set(raw);
+  for(const w of raw){
+   if(w.length > 3 && w.endsWith('s')) out.add(w.slice(0, -1));
+  }
+  return [...out];
+ }
+
  function buildMixedExpress(state, questData, options = {}){
   const {
    diag = null,
@@ -135,7 +153,7 @@
   const priorities = rankWordPriorities(state, questData, diag, today);
   const scoreMap = new Map(priorities.map(p => [p.word, p.score]));
 
-  // Score every (quest, resident, candidate) stop, strictly excluding any familyHoldout word (P1-1)
+  // Score every (quest, resident, candidate) stop, strictly excluding any familyHoldout word from target AND 4-choice grid!
   const stopPool = [];
   for(const q of eligible){
    for(const person of q.residents || []){
@@ -146,8 +164,10 @@
      const msgKey = q.voices?.messages?.[person]?.[cand.id];
      const ansKey = q.voices?.answers?.[cand.id];
      if(!msgKey || !ansKey) continue;
+     const choices = buildContrastChoices(q, cand, shuffle, draw, person);
+     if(choices.some(ch => anyHitsHoldout([ch.id, ch.item, ch.color], holdoutSet))) continue;
      const score = (scoreMap.get(cand.color) || 0) + (scoreMap.get(cand.item) || 0) + (scoreMap.get(person) || 0);
-     stopPool.push({quest: q, person, cand, score, msgKey, ansKey});
+     stopPool.push({quest: q, person, cand, choices, score, msgKey, ansKey});
     }
    }
   }
@@ -158,22 +178,25 @@
   const chosen = [];
   const usedResidents = new Set();
   const usedQuests = new Set();
+  const usedCandIds = new Set();
 
-  // Pass 1: prefer stops from distinct completed quests & distinct residents (true cross-chapter mix!)
+  // Pass 1: prefer stops from distinct completed quests, distinct residents, and NEVER duplicate the same exact order!
   for(const stop of stopPool){
    if(chosen.length >= maxStops) break;
-   if(usedResidents.has(stop.person) || usedQuests.has(stop.quest.id)) continue;
+   if(usedResidents.has(stop.person) || usedQuests.has(stop.quest.id) || usedCandIds.has(stop.cand.id)) continue;
    chosen.push(stop);
    usedResidents.add(stop.person);
    usedQuests.add(stop.quest.id);
+   usedCandIds.add(stop.cand.id);
   }
-  // Pass 2: fill remaining stops with distinct residents if needed
+  // Pass 2: fill remaining stops with distinct residents AND distinct orders (never Bird & Frog both requesting Pink dress!)
   for(const stop of stopPool){
    if(chosen.length >= maxStops) break;
-   if(usedResidents.has(stop.person)) continue;
+   if(usedResidents.has(stop.person) || usedCandIds.has(stop.cand.id)) continue;
    chosen.push(stop);
    usedResidents.add(stop.person);
    usedQuests.add(stop.quest.id);
+   usedCandIds.add(stop.cand.id);
   }
   if(chosen.length < 2) return null;
 
@@ -190,7 +213,7 @@
 
   for(const [idx, stop] of chosen.entries()){
    const {quest: q, person, cand} = stop;
-   const choices = buildContrastChoices(q, cand, shuffle, draw, person);
+   const choices = stop.choices || buildContrastChoices(q, cand, shuffle, draw, person);
    requests[person] = cand.id;
    comboChoices[person] = choices;
    messages[person] = {};
@@ -375,8 +398,8 @@
       }
       const choices = buildContrastChoices(q, cand, shuffle, draw, person);
       if(mb?.isTestableCombo && !mb.isTestableCombo(choices, q, person)) continue;
-      // Prefer grids whose distractors also avoid holdout words, while strictly excluding holdout from the spoken/tested target itself (P1-1).
-      const distractorHasHoldout = choices.some(ch => ch.id !== cand.id && anyHitsHoldout([ch.id, ch.item, ch.color], holdoutSet));
+      // Strictly exclude holdout words from ALL 4 grid choices so 7-day holdout words receive zero visual/label exposure!
+      if(choices.some(ch => anyHitsHoldout([ch.id, ch.item, ch.color], holdoutSet))) continue;
       const orderKey = 'combo:' + q.id + ':' + cand.id;
       const ctxKey = 'combo_delivery:' + cand.id.toLowerCase();
       const isNovelContext = !knownContexts.has(ctxKey);
@@ -388,7 +411,6 @@
        (isNovelContext ? 40 : 0) +
        (isSecondPairing ? 10 : 0) +
        (isUnusedResident ? 12 : 0) +
-       (distractorHasHoldout ? -6 : 5) +
        (((daySeed + candidates.length) % 7) * 0.1);
       candidates.push({
        score,
@@ -415,8 +437,8 @@
      const orderWords = (round.order || []).flatMap(o => [o.item, countWordMap[o.count]].filter(Boolean));
      const matches = orderWords.includes(target.baseWord);
      if(!matches) continue;
-     // P1-1: Reject basket round if ANY spoken/ordered food, quantity, or resident in round.order is a family holdout word!
-     if(anyHitsHoldout([...orderWords, round.resident], holdoutSet)) continue;
+     // Strictly reject basket round if ANY ordered food, shelf distractor, quantity, or resident hits family holdout!
+     if(anyHitsHoldout([...orderWords, ...(round.shelf || []), round.resident], holdoutSet)) continue;
      const voices = round.voices || [];
      if(!voices.length || !voices.every(isVoicePlayable)){
       sawMissingVoice = true;
@@ -459,7 +481,10 @@
      const spot = (q.spots || []).find(s => s.id === round.targetSpotId);
      const prep = String(spot?.preposition || tgt?.preposition || '').replace(/_/g, ' ');
      const traitWord = tgt?.trait ? (traitWordMap[tgt.trait] || '') : '';
-     const targetWords = [tgt?.item, prep, spot?.landmark, tgt?.action, tgt?.resident, tgt?.place, tgt?.timeSlot, tgt?.guest, traitWord].filter(Boolean);
+     const traitWords = tgt?.trait ? (TRAIT_ALL_WORDS[tgt.trait] || [traitWordMap[tgt.trait]].filter(Boolean)) : [];
+     const enrichedTgt = tgt ? {...tgt, landmark: spot?.landmark || tgt.landmark, preposition: spot?.preposition || tgt.preposition} : null;
+     const clueTokens = enrichedTgt && ss?.formatClueEn ? extractClueTokens(ss.formatClueEn(enrichedTgt, q, questData)) : [];
+     const targetWords = [tgt?.item, prep, spot?.landmark, tgt?.action, tgt?.resident, tgt?.place, tgt?.timeSlot, tgt?.guest, ...traitWords, ...clueTokens].filter(Boolean);
      const matched = Boolean(tgt) && (
       tgt.item === target.baseWord ||
       prep === target.baseWord ||
@@ -470,15 +495,14 @@
       traitWord === target.baseWord
      );
      if(!matched) continue;
-     // P1-1: Reject search round if ANY spoken/tested word in the target clue hits family holdout!
-     if(anyHitsHoldout(targetWords, holdoutSet)) continue;
+     // Strictly reject search round if ANY spoken clue token, compound modifier (three/long/big), OR scene placement hits family holdout!
      const placementWords = (round.placements || []).flatMap(p => {
       const sp = (q.spots || []).find(s => s.id === p.spotId);
       const pr = String(sp?.preposition || p.preposition || '').replace(/_/g, ' ');
-      const tw = p.trait ? (traitWordMap[p.trait] || '') : '';
-      return [p.item, pr, sp?.landmark, p.action, p.resident, p.place, p.timeSlot, p.guest, tw].filter(Boolean);
+      const tws = p.trait ? (TRAIT_ALL_WORDS[p.trait] || [traitWordMap[p.trait]].filter(Boolean)) : [];
+      return [p.item, pr, sp?.landmark, p.action, p.resident, p.place, p.timeSlot, p.guest, ...tws].filter(Boolean);
      });
-     const distractorHasHoldout = anyHitsHoldout(placementWords, holdoutSet);
+     if(anyHitsHoldout([...targetWords, ...placementWords], holdoutSet)) continue;
      if(!isVoicePlayable(round.voiceKey)){
       sawMissingVoice = true;
       continue;
@@ -500,7 +524,6 @@
       (isUnusedOrder ? 100 : -100) +
       (isNovelContext ? 40 : 0) +
       (isVariant ? 20 : 0) +
-      (distractorHasHoldout ? -6 : 5) +
       (((daySeed + candidates.length) % 5) * 0.1);
      candidates.push({
       score,

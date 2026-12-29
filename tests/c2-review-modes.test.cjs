@@ -329,8 +329,37 @@ const pendingVoiceKeys = new Set(voiceManifest.lines.filter(l => l.pending).map(
  const morningRes = AdaptivePost.findQuestionForTarget(morningTarget, {...fullDone, familyHoldout: ['shop']}, quests, {
   requireRecordedVoice: false, voiceKeys
  });
- assert.equal(morningRes.ok, true);
- assert.equal(morningRes.question.roundId, 'street-park-morning', 'Reviewing morning with shop held out skips street-shop-morning and picks street-park-morning!');
+ // Strict distractor holdout: both street-shop-morning and street-park-morning visually contrast shop vs park -> safely deferred!
+ assert.equal(morningRes.ok, false, 'When every morning scene includes holdout shop as contrast, safely defer');
+
+ // Compound trait modifier holdout: three/long/big MUST block three_eyes / long_hair / big_ears!
+ const eyeTarget = quests.learningTargets.find(t => t.id === 'listen:eye:trait');
+ const hairTarget = quests.learningTargets.find(t => t.id === 'listen:hair:trait');
+ const earTarget = quests.learningTargets.find(t => t.id === 'listen:ear:trait');
+ assert.equal(AdaptivePost.findQuestionForTarget(eyeTarget, {...fullDone, familyHoldout: ['three']}, quests, {requireRecordedVoice: false, voiceKeys}).ok, false, 'Holdout "three" blocks "three eyes"');
+ assert.equal(AdaptivePost.findQuestionForTarget(hairTarget, {...fullDone, familyHoldout: ['long']}, quests, {requireRecordedVoice: false, voiceKeys}).ok, false, 'Holdout "long" blocks "long hair"');
+ assert.equal(AdaptivePost.findQuestionForTarget(earTarget, {...fullDone, familyHoldout: ['big']}, quests, {requireRecordedVoice: false, voiceKeys}).ok, false, 'Holdout "big" blocks "big ears"');
+
+ // Distractor holdout on combo grid: holdout "bag" blocks green-jacket (whose 2x2 grid shows yellow/green bag!)
+ const greenTarget = quests.learningTargets.find(t => t.id === 'listen:green:color');
+ const greenNoBag = AdaptivePost.findQuestionForTarget(greenTarget, {...fullDone, familyHoldout: ['bag']}, quests, {requireRecordedVoice: false, voiceKeys});
+ assert.equal(greenNoBag.ok, true);
+ assert.equal(greenNoBag.question.questId, 'voyage-17-school', 'Switches green to school books/rulers grid without bag distractor');
+ assert.ok(!greenNoBag.question.choices.some(c => c.item === 'bag'), 'Zero bag distractors in chosen grid');
+
+ // Daily Express 2.0 order deduplication when only voyage-5 + voyage-6 are completed and bag/jacket are held out!
+ const ch2Done = {
+  ...GameState.fresh(quests, 'zero'),
+  questId: 'voyage-6-costumes',
+  phase: 'complete',
+  completedQuests: ['voyage-5-jackets', 'voyage-6-costumes'],
+  familyHoldout: ['bag', 'jacket']
+ };
+ const expCh2 = AdaptivePost.buildMixedExpress(ch2Done, quests);
+ assert.ok(expCh2, 'Daily Express 2.0 builds 2 distinct orders from voyage-6-costumes');
+ const expOrders = Object.values(expCh2.requests);
+ assert.equal(expOrders.length, 2);
+ assert.equal(new Set(expOrders).size, 2, 'Daily Express 2.0 NEVER duplicates identical order (e.g. two Pink dresses!): ' + JSON.stringify(expOrders));
 
  // P1-2: Variant & multi_basket utilization across all 57 targets
  const kinds = {combo_delivery: 0, preposition_search: 0, multi_basket: 0};
