@@ -8,8 +8,8 @@ const url = process.env.GAME_URL || 'http://127.0.0.1:8793/';
 const quest7 = data.quests.find(q => q.id === 'voyage-7-dance-shoes');
 const quest5 = data.quests.find(q => q.id === 'voyage-5-jackets');
 
-const listen = (level, questId = 'voyage-1-lamps') => ({skill:'listen', level, questId, word:'red'});
-const speak = (level, questId = 'voyage-1-lamps') => ({skill:'speak', level, questId, word:'duck'});
+const listen = (level, questId = 'voyage-1-lamps') => ({recordVersion: 2, skill:'listen', level, questId, word:'red'});
+const speak = (level, questId = 'voyage-1-lamps') => ({recordVersion: 2, skill:'speak', level, questId, word:'duck'});
 
 function fadedTrip(){
  const seed = engine.fresh(data);
@@ -21,9 +21,13 @@ function fadedTrip(){
 async function stubAudio(page){
  await page.evaluate(() => {
   window.__voiceLog = [];
-  GameAudio.play = function(key, failed, finished){
+  let stubId = 0;
+  GameAudio.play = function(key, failed, finished, opts = {}){
+   const playId = 'stub-' + (++stubId);
    window.__voiceLog.push(key);
    finished?.();
+   opts?.onResult?.({playId, role: opts?.role || 'prompt', source: 'mp3', status: 'completed'});
+   return playId;
   };
  });
 }

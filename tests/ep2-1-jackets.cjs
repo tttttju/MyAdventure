@@ -55,7 +55,7 @@ async function voyage(browser, url, mobile){
   assert.equal(choices.length,4);
   assert(choices.some(c => c.id === target));
   const good = choices.find(c => c.id === target);
-  const wrong = choices.find(c => mobile ? c.item !== good.item : c.color !== good.color);
+  const wrong = choices.find(c => mobile ? (c.item !== good.item && c.color === good.color) : (c.color !== good.color && c.item === good.item));
   const load = c => click('Load ' + c.color + ' ' + c.item + ' at the dock');
   const dock = page.locator('#dockGoods button');
   assert.equal(await dock.locator('.direct').count(),4);

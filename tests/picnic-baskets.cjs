@@ -38,7 +38,14 @@ const label = c => { const name = cargoName(data,c.color,c.item); return name[0]
   await page.reload();
   await page.evaluate(() => {
    window.__voiceLog = [];
-   GameAudio.play = function(key, failed, finished){ window.__voiceLog.push(key); finished?.(); };
+   let stubId = 0;
+   GameAudio.play = function(key, failed, finished, opts = {}){
+    const playId = 'stub-' + (++stubId);
+    window.__voiceLog.push(key);
+    finished?.();
+    opts?.onResult?.({playId, role: opts?.role || 'prompt', source: 'mp3', status: 'completed'});
+    return playId;
+   };
   });
   await click('Play');
   assert.equal((await read()).englishLevel,'zero');

@@ -445,7 +445,7 @@ function commitComboCargo(){
   audioStatus: snap?.audioStatus || frozen?.status || pb.status,
   audioSource: snap?.audioSource || frozen?.source || pb.source,
   audioPlayId: snap?.audioPlayId || frozen?.playId || pb.playId,
-  repeat: repeatAtFirst, slowPlay: slowAtFirst, operationHelp: opHelpAtFirst, playbackFailed: failedOk,
+  repeat: repeatAtFirst, slowPlay: slowAtFirst, operationHelp: Boolean(opHelpAtFirst || state.operationHelp[person]), playbackFailed: failedOk,
   answerShown: answerAtFirst, listenOnly:Boolean(state.listenOnly), time:new Date().toISOString()
  };
  if(activeQuest().targetItems){

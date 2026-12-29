@@ -87,7 +87,7 @@ async function play(browser, mobile){
   const challenge = (await read()).cove;
   const target = challenge.target.id;
   assert.equal(target,mobile?'blue-bag':'red-bag');
-  assert.deepEqual(new Set(challenge.candidates.map(i=>i.id)),new Set(['red-bag','blue-bag',challenge.target.color+'-hat']));
+  assert.deepEqual(new Set(challenge.candidates.map(i=>i.id)),new Set(['red-bag','blue-bag','red-hat','blue-hat']));
   const otherBag = mobile?'red-bag':'blue-bag';
   if(mobile){
    await spot('frog'); await click('Pause game');

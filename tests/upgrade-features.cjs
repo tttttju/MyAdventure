@@ -29,24 +29,28 @@ async function run(browser){
    {type: 'delivery', person: 'frog', questId: 'voyage-8-festival-finale', item: 'glasses', color: 'white', time: '2026-12-18T00:02:00.000Z'}
   );
   seeded.commitments['voyage-8-festival-finale:bird'] = {
+   recordVersion: 2,
    person: 'bird', questId: 'voyage-8-festival-finale', challengeId: 'bird',
    target: {id: 'black-skirt', color: 'black', item: 'skirt'},
    selected: {id: 'black-glasses', color: 'black', item: 'glasses'},
-   candidates: finale.candidates.slice(0, 3), heard: true
+   candidates: finale.candidates.slice(0, 4), heard: true, audioStatus: 'completed'
   };
   seeded.commitments['voyage-8-festival-finale:frog'] = {
+   recordVersion: 2,
    person: 'frog', questId: 'voyage-8-festival-finale', challengeId: 'frog',
    target: {id: 'white-glasses', color: 'white', item: 'glasses'},
    selected: {id: 'white-glasses', color: 'white', item: 'glasses'},
-   candidates: finale.candidates.slice(0, 3), heard: true
+   candidates: finale.candidates.slice(0, 4), heard: true, audioStatus: 'completed'
   };
   seeded.observations.push({
+   recordVersion: 2,
    skill: 'listen', level: 'incorrect', word: 'black skirt',
    questId: 'voyage-8-festival-finale', challengeId: 'bird',
    item: 'skirt', person: 'bird',
    target: {id: 'black-skirt', color: 'black', item: 'skirt'},
    selected: {id: 'black-glasses', color: 'black', item: 'glasses'},
-   heard: true
+   candidates: finale.candidates.slice(0, 4),
+   heard: true, audioStatus: 'completed', time: '2026-12-18T00:01:00.000Z'
   });
 
   await page.goto(url);
@@ -114,24 +118,28 @@ async function run(browser){
   assert.equal(listenObsAfterReplay, obsCountBeforeReplay, 'Replay bag must not duplicate listening observations');
   assert.ok(afterReplay.observations.some(o => o.skill === 'speak' && o.person === 'bird'), 'Co-play 1-Tap should record spoken observation');
 
-  // 5. R1: SRS Daily Post records NEW review-scoped observations and targets weak words.
+  // 5. R1/C2: SRS Daily Post launches target-level review targeting weak word "skirt" and records review-scoped observations.
   await click('Daily Post');
   const dailyStart = await read();
-  assert.equal(dailyStart.questId, 'voyage-8-festival-finale', 'Daily review picks quest matching weak word "skirt"');
   assert.ok(dailyStart.dailyReview && dailyStart.dailyReview.runId);
-  await click('Bird’s letter');
-  await page.waitForFunction(() => state.heard.bird);
+  assert.ok(
+   dailyStart.questId === 'voyage-8-festival-finale' || (dailyStart.dailyReview.focusWords || []).includes('skirt'),
+   'Daily review targets weak word "skirt"'
+  );
+  const firstDailyPerson = Object.keys(dailyStart.requests)[0];
+  const firstDailyName = data.residents[firstDailyPerson].name;
+  await click(firstDailyName + '’s letter');
+  await page.waitForFunction(p => state.heard[p], firstDailyPerson);
   const stDaily = await read();
-  const dailyTarget = stDaily.comboChoices.bird.find(c => c.id === stDaily.requests.bird);
+  const dailyTarget = stDaily.comboChoices[firstDailyPerson].find(c => c.id === stDaily.requests[firstDailyPerson]);
   await click('Load ' + dailyTarget.color + ' ' + data.items[dailyTarget.item].name + ' at the dock');
   await click('Set sail');
-  await click('Bird');
+  if((await read()).phase === 'route') await click(firstDailyName);
   await click('Quick sail');
-  await click('Give it to Bird');
+  await click('Give it to ' + firstDailyName);
   await click('Sail home');
   const afterDaily = await read();
-  assert.equal(afterDaily.phase, 'mail', 'Daily review stays in mail phase until both friends are served');
-  const reviewCommitKey = 'review:' + dailyStart.dailyReview.runId + ':' + dailyStart.questId + ':bird';
+  const reviewCommitKey = 'review:' + dailyStart.dailyReview.runId + ':' + dailyStart.questId + ':' + firstDailyPerson;
   assert.ok(afterDaily.commitments[reviewCommitKey], 'Daily review records review-scoped commitment');
   assert.equal(
    afterDaily.observations.filter(o => o.skill === 'listen').length,

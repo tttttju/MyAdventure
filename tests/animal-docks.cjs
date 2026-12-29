@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 const data = require('../data/quests.json');
 const {newTrip,SAVE_KEY,cargoName} = require('../src/state.js');
-const bags = data.quests.filter(q=>q.region === 'upriver');
+const bags = data.quests.filter(q=>q.region === 'upriver' && q.id.endsWith('-docks'));
 
 (async()=>{
  const browser = await chromium.launch({channel:'chrome'});

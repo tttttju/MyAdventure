@@ -19,9 +19,9 @@ async function run(browser){
   // Seed a Chapter 4 fruit-basket session with prior Ch1-Ch3 completion + observations.
   const seeded = engine.newTrip(data, 'voyage-14-fruit');
   seeded.observations.push(
-   {skill: 'listen', word: 'red', level: 'independent', person: 'duck', item: 'lamp', questId: 'voyage-1-lamps', time: '2026-12-20T08:00:00.000Z'},
-   {skill: 'listen', word: 'red', level: 'independent', person: 'bear', item: 'hat', questId: 'voyage-2-hats', time: '2026-12-21T08:00:00.000Z'},
-   {skill: 'speak', word: 'monkey', level: 'independent', person: 'monkey', item: 'apple', questId: 'voyage-14-fruit', time: '2026-12-22T08:00:00.000Z'}
+   {recordVersion: 2, skill: 'listen', word: 'red', level: 'independent', person: 'duck', item: 'lamp', questId: 'voyage-1-lamps', time: '2026-12-20T08:00:00.000Z'},
+   {recordVersion: 2, skill: 'listen', word: 'red', level: 'independent', person: 'bear', item: 'hat', questId: 'voyage-2-hats', time: '2026-12-21T08:00:00.000Z'},
+   {recordVersion: 2, skill: 'speak', word: 'monkey', level: 'independent', person: 'monkey', item: 'apple', questId: 'voyage-14-fruit', time: '2026-12-22T08:00:00.000Z'}
   );
   seeded.memories.push(
    {type: 'bridge', path: 'boat', time: '2026-12-20T08:01:00.000Z'},
