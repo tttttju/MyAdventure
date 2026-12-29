@@ -743,7 +743,9 @@
    questData,
    scaffoldOn = true,
    hideSpotLabels = false,
+   hideWarmup = false,
    warmupCollapsed = false,
+   onWarmupHeard,
    startRoundIndex = 0,
    isMainline = false,
    savedRounds = null,
@@ -931,12 +933,14 @@
    }
 
    // Non-blocking Pre-Voyage Discovery Cards for new grammar/vocab in this scene
-   if(global.WordWarmup){
+   // C05: Hide warmup before a review test ("先检验再热身"); allow after a miss or on normal voyages.
+   if(global.WordWarmup && (!hideWarmup || (session.misses || 0) > 0)){
     global.WordWarmup.renderBar(stage, {
      quest: {...sceneConfig, mode: 'preposition_search'},
      questData,
      scaffoldOn,
      defaultCollapsed: warmupCollapsed,
+     onCardHeard: onWarmupHeard,
      sfx
     });
    }

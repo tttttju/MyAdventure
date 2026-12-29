@@ -87,19 +87,59 @@
   return LEARNING_TIERS[tierOr(tier)];
  }
 
- function applyTier(state, tier){
+ function applyTier(state, tier, options = {}){
   const cfg = tierConfig(tier);
   return {
    ...state,
    learningTier: cfg.id,
    englishLevel: cfg.englishLevel,
-   listenOnly: cfg.listenOnly
+   listenOnly: cfg.listenOnly,
+   ...(options.manual ? {parentTierOverride: {tier: cfg.id, setAt: options.now || new Date().toISOString()}} : {})
   };
  }
 
- function recommendTier(state){
-  if(!state || tierOr(state.learningTier) !== 'starter') return null;
-  if(state.isPreview) return null;
+ function recommendSingleVariableSupport(state){
+  if(!state || state.isPreview) return null;
+  const assess = typeof require === 'function' ? (() => { try { return require('./assessment.js'); } catch { return global.Assessment; } })() : global.Assessment;
+  const byCategory = new Map();
+  const seen = new Set();
+  for(const o of state.observations || []){
+   if(!o || o.skill !== 'listen' || o.companion) continue;
+   const qualified = assess?.isQualifiedEvidence
+    ? assess.isQualifiedEvidence(o)
+    : (Number(o.recordVersion) >= 2 && !o.legacyEvidence && !o.isLegacy && !o.isPreview && !o.isReplay && o.level !== 'paired_practice' && o.level !== 'excluded');
+   if(!qualified) continue;
+   const key = o.trialId || (o.questId && o.challengeId ? o.questId + ':' + o.challengeId : null);
+   if(key){
+    if(seen.has(key)) continue;
+    seen.add(key);
+   }
+   const cat = o.mode || (o.target?.color ? 'combo_delivery' : 'single');
+   const list = byCategory.get(cat) || [];
+   list.push(o);
+   byCategory.set(cat, list);
+  }
+  const hardLevels = new Set(['incorrect', 'after_hint', 'text_assisted']);
+  for(const [category, list] of byCategory.entries()){
+   if(list.length < 2) continue;
+   const lastTwo = list.slice(-2);
+   if(lastTwo.every(o => hardLevels.has(o.level))){
+    return {
+     action: 'single_variable_practice',
+     category,
+     reason: '该题型（' + category + '）连续 2 次遇到困难，建议先用单变量两项练习巩固，答对后再回到原难度。'
+    };
+   }
+  }
+  return null;
+ }
+
+ function recommendTier(state, options = {}){
+  if(!state || state.isPreview) return null;
+  const curTier = tierOr(state.learningTier);
+  if(curTier === 'challenge') return null;
+  // C06: Respect explicit parent manual override unless caller passes ignoreOverride
+  if(!options.ignoreOverride && state.parentTierOverride?.tier === curTier) return null;
   const assess = typeof require === 'function' ? (() => { try { return require('./assessment.js'); } catch { return global.Assessment; } })() : global.Assessment;
   const raw = Array.isArray(state.observations) ? state.observations : [];
   const seen = new Set();
@@ -117,18 +157,24 @@
    }
    listenObs.push(o);
   }
-  if(listenObs.length < 6) return null;
+  // C06: Require >= 10 recent qualified trials with >= 8 independent AND spanning >= 2 distinct calendar days!
+  if(listenObs.length < 10) return null;
   const recent = listenObs.slice(-10);
   const independent = recent.filter(o => o.level === 'independent').length;
+  const days = new Set(recent.map(o => toDayKey(o.localDate || o.time)).filter(Boolean));
+  if(days.size < 2) return null;
   const rate = independent / recent.length;
-  if(rate >= 0.8){
+  if(independent >= 8 && rate >= 0.8){
+   const targetTier = curTier === 'starter' ? 'standard' : 'challenge';
+   const targetLabel = tierConfig(targetTier).label;
    return {
-    targetTier: 'standard',
+    targetTier,
     rate: Math.round(rate * 100),
     sampleSize: recent.length,
     numerator: independent,
     denominator: recent.length,
-    reason: '最近 ' + recent.length + ' 次合格听辨中独立答对 ' + independent + ' 次（' + Math.round(rate * 100) + '%），建议升级到「标准掌握」开启防抄词真听辨！'
+    distinctDays: days.size,
+    reason: '最近 ' + recent.length + ' 次合格听辨（跨 ' + days.size + ' 天）独立答对 ' + independent + ' 次（' + Math.round(rate * 100) + '%），建议升级到「' + targetLabel + '」适当减少提示！'
    };
   }
   return null;
@@ -257,7 +303,7 @@
    legacyLamp: false, legacyReview: false, reviewPerson: null, reviewDone: false, crossing: null,
    completedQuests: [], unlockedResidents:[...firstQuest.residents], comboChoices:{}, birdInvited:false,
    strapSeen: false, cove: null, invitationOpened: false,
-   familyHoldout: [], reviewSkippedDate: null
+   familyHoldout: [], reviewSkippedDate: null, parentTierOverride: null
   };
  }
 
@@ -636,21 +682,133 @@
   };
  }
 
+ function startSingleSearchReview(state, questData = DEFAULT_QUESTS, sourceQuestId, roundOrVariantId = null, options = {}){
+  const src = (questData?.quests || []).find(q => q.id === sourceQuestId && q.mode === 'preposition_search');
+  if(!src) return null;
+  const pool = [...(src.variants || []), ...(src.rounds || [])];
+  const chosen = roundOrVariantId
+   ? pool.find(r => r.id === roundOrVariantId)
+   : (src.variants?.[0] || src.rounds?.[0]);
+  if(!chosen) return null;
+  const prevId = Math.max(state.bagRun?.runId || 0, state.dailyReview?.runId || 0);
+  const runId = Math.max(Date.now(), prevId + 1);
+  const reviewQuest = {
+   id: 'search-review:' + src.id + ':' + chosen.id,
+   sourceQuestId: src.id,
+   name: (src.name || 'Search Review') + ' · Review',
+   mode: 'search_review',
+   sceneTheme: src.sceneTheme || 'cottage',
+   clueKind: src.clueKind || 'preposition',
+   item: src.item,
+   residents: [...(src.residents || ['duck'])],
+   landmarks: src.landmarks || null,
+   spots: src.spots || [],
+   rounds: [{...chosen, isVariant: (src.variants || []).some(v => v.id === chosen.id)}],
+   voices: src.voices || {}
+  };
+  return {
+   ...state,
+   questId: reviewQuest.id,
+   adaptiveQuest: reviewQuest,
+   item: reviewQuest.item,
+   phase: 'search',
+   searchRound: 0,
+   dailyReview: {
+    date: options.today || dateKey(),
+    runId,
+    questId: reviewQuest.id,
+    reviewKind: 'search_review',
+    sourceQuestId: src.id,
+    clueKind: reviewQuest.clueKind,
+    targetIds: Array.isArray(options.targetIds) ? [...options.targetIds] : [],
+    returnQuest: state.dailyReview?.returnQuest || state.questId,
+    returnPhase: state.dailyReview?.returnPhase || state.phase,
+    returnSearchRound: state.dailyReview?.returnSearchRound ?? (state.searchRound || 0),
+    returnItem: state.dailyReview?.returnItem || state.item,
+    returnSender: state.dailyReview?.returnSender ?? state.sender,
+    returnCargo: state.dailyReview?.returnCargo ?? state.cargo,
+    returnDest: state.dailyReview?.returnDest ?? state.dest
+   }
+  };
+ }
+
+ function startBasketReview(state, questData = DEFAULT_QUESTS, options = {}){
+  const src = (questData?.quests || []).find(q => q.mode === 'multi_basket');
+  if(!src) return null;
+  const round = options.round
+   || (options.roundId ? (src.rounds || []).find(r => r.id === options.roundId) : null)
+   || (options.targetWord ? (src.rounds || []).find(r => (r.order || []).some(o => o.item === options.targetWord || ({1:'one',2:'two',3:'three'}[o.count]) === options.targetWord)) : null)
+   || src.rounds?.[0];
+  if(!round) return null;
+  const prevId = Math.max(state.bagRun?.runId || 0, state.dailyReview?.runId || 0);
+  const runId = Math.max(Date.now(), prevId + 1);
+  const reviewQuest = {
+   ...src,
+   id: 'basket-review:' + round.id,
+   sourceQuestId: src.id,
+   residents: [round.resident || src.residents[0]],
+   rounds: [round]
+  };
+  const resident = reviewQuest.residents[0];
+  return {
+   ...state,
+   questId: reviewQuest.id,
+   adaptiveQuest: reviewQuest,
+   item: round.order?.[0]?.item || src.item,
+   requests: {[resident]: round.id},
+   basket: [],
+   basketFeedback: null,
+   cargo: null,
+   sender: null,
+   dest: null,
+   phase: 'mail',
+   heard: {},
+   played: {},
+   help: {},
+   slowHelp: {},
+   firstChoice: {},
+   exposed: {},
+   corrected: {},
+   playbackFailed: {},
+   operationHelp: {},
+   trialPlayback: {},
+   dailyReview: {
+    date: options.today || dateKey(),
+    runId,
+    questId: reviewQuest.id,
+    reviewKind: 'basket_review',
+    sourceQuestId: src.id,
+    testFirst: true,
+    practiceScope: (round.order || []).flatMap(o => [o.item, ({1:'one',2:'two',3:'three'}[o.count])].filter(Boolean)),
+    returnQuest: state.dailyReview?.returnQuest || state.questId,
+    returnPhase: state.dailyReview?.returnPhase || state.phase,
+    returnSearchRound: state.dailyReview?.returnSearchRound ?? (state.searchRound || 0),
+    returnItem: state.dailyReview?.returnItem || state.item
+   }
+  };
+ }
+
  function returnToMainTrip(state, questData = DEFAULT_QUESTS){
   if(!state) return state;
-  const targetQuestId = state.dailyReview?.returnQuest || state.revisitReturnQuest || frontierQuestId(state, questData);
+  const dr = state.dailyReview || null;
+  const targetQuestId = dr?.returnQuest || state.revisitReturnQuest || frontierQuestId(state, questData);
   if(!targetQuestId) return state;
   const q = (questData?.quests || []).find(item => item.id === targetQuestId);
   if(!q) return {...state, dailyReview: null, adaptiveQuest: null, revisitReturnQuest: null};
   const alreadyDone = (state.completedQuests || []).includes(q.id);
+  const restoredPhase = dr?.returnPhase || (alreadyDone ? 'complete' : (q.mode === 'preposition_search' ? 'search' : 'mail'));
   return {
    ...state,
    questId: q.id,
-   item: q.item,
+   item: dr?.returnItem || q.item,
+   searchRound: dr?.returnSearchRound ?? state.searchRound ?? 0,
+   sender: dr?.returnSender !== undefined ? dr.returnSender : null,
+   cargo: dr?.returnCargo !== undefined ? dr.returnCargo : null,
+   dest: dr?.returnDest !== undefined ? dr.returnDest : null,
    adaptiveQuest: null,
    dailyReview: null,
    revisitReturnQuest: null,
-   phase: alreadyDone ? 'complete' : (q.mode === 'preposition_search' ? 'search' : 'mail')
+   phase: restoredPhase
   };
  }
 
@@ -810,6 +968,7 @@
   const searchProgress = saved.searchProgress && typeof saved.searchProgress === 'object' ? saved.searchProgress : {};
   const familyHoldout = Array.isArray(saved.familyHoldout) ? saved.familyHoldout : [];
   const reviewSkippedDate = typeof saved.reviewSkippedDate === 'string' ? saved.reviewSkippedDate : null;
+  const parentTierOverride = saved.parentTierOverride && typeof saved.parentTierOverride === 'object' ? saved.parentTierOverride : null;
   const tagLegacyObs = row => {
    if(!row || row.skill !== 'listen') return row;
    if(Number(row.recordVersion) >= 2) return row;
@@ -817,7 +976,7 @@
   };
   if(saved.version === 3){
    const observations = (saved.observations || []).map(tagLegacyObs);
-   return {...base, ...saved, observations, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, firstChoice, slowHelp, searchProgress, familyHoldout, reviewSkippedDate, questId:quest.id, item:quest.item};
+   return {...base, ...saved, observations, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, firstChoice, slowHelp, searchProgress, familyHoldout, reviewSkippedDate, parentTierOverride, questId:quest.id, item:quest.item};
   }
   const firstQuest = startQuest(questData);
   const mappedRequests = {};
@@ -928,9 +1087,9 @@
   dateKey, shuffle, drawFrom, startQuest, buildComboChoices, buildPairChoices, emptyHelp, activeQuest, cargoName, cargoZh,
   fresh, newTrip, startDelivery, startReplayBag, questChain, frontierQuestId, isQuestUnlocked, jumpToQuest,
   reviewPlan, startDailyReview,
-  TARGET_INTERVALS, computeTargetSchedules, skipTargetReview, returnToMainTrip,
+  TARGET_INTERVALS, computeTargetSchedules, skipTargetReview, returnToMainTrip, startSingleSearchReview, startBasketReview,
   scaffoldConfig, operationStreaks, scaffoldStatus,
-  LEARNING_TIERS, tierOr, tierConfig, applyTier, recommendTier,
+  LEARNING_TIERS, tierOr, tierConfig, applyTier, recommendTier, recommendSingleVariableSupport,
   trialKey, ensureTrialPlayback, beginPromptPlay, settlePromptPlay, freezeTrialChoice, trialPlaybackStatus,
   newCove, migrateResident, migrateItem, migrateSaved, loadSave, saveState
  };

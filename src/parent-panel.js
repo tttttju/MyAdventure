@@ -244,11 +244,11 @@
    const curTier = ctx.learningTier();
    tierSel.value = tiers[curTier] ? curTier : 'starter';
    tierSel.onchange = () => {
-    ctx.setLearningTier(tierSel.value);
+    ctx.setLearningTier(tierSel.value, {manual: true});
     renderPanel(ctx);
    };
    const tierHint = document.createElement('small');
-   tierHint.textContent = ' ' + (tiers[tierSel.value]?.summary || '');
+   tierHint.textContent = ' ' + (tiers[tierSel.value]?.summary || '') + (state.parentTierOverride?.tier === tierSel.value ? '（已由家长手动锁定）' : '');
    tierRow.append(tierSel, tierHint);
    body.append(tierRow);
 
@@ -258,11 +258,18 @@
     recBox.className = 'parent-insight tier-suggestion';
     const text = document.createElement('span');
     text.textContent = '✦ 升档建议：' + rec.reason;
-    recBox.append(text, ctx.action('一键切至标准掌握', () => {
-     ctx.setLearningTier(rec.targetTier);
+    recBox.append(text, ctx.action('一键切至' + (tiers[rec.targetTier]?.label || rec.targetTier), () => {
+     ctx.setLearningTier(rec.targetTier, {manual: false});
      renderPanel(ctx);
     }, 'primary'));
     body.append(recBox);
+   }
+   const svRec = global.GameState?.recommendSingleVariableSupport?.(state);
+   if(svRec){
+    const svBox = document.createElement('div');
+    svBox.className = 'parent-insight parent-single-var-tip';
+    svBox.textContent = '✦ 减负建议：' + svRec.reason;
+    body.append(svBox);
    }
   }
 
@@ -363,6 +370,31 @@
     line.append(row.date + ' ', bar, ' ' + row.independent + ' / ' + row.total);
     body.append(line);
    }
+  }
+  const targetSchedules = global.GameState?.computeTargetSchedules?.(state, questData, ctx.dateKey()) || {};
+  const activeSchedules = Object.values(targetSchedules).filter(s => s.status !== 'unseen' || s.isHoldout);
+  if(activeSchedules.length){
+   const schedBox = document.createElement('div');
+   schedBox.className = 'parent-review-targets';
+   const sh = document.createElement('p');
+   sh.textContent = '跨日复习与目标证据（1 / 3 / 7 / 14 天间隔）';
+   schedBox.append(sh);
+   const ul = document.createElement('ul');
+   for(const s of activeSchedules.slice(0, 12)){
+    const li = document.createElement('li');
+    const dueReason = s.isHoldout
+     ? '家庭保留组（暂停推送）'
+     : s.needsClearerContrast
+      ? '近期曾求助/出错 · 建议明日清晰对比'
+      : s.due
+       ? (s.overdueDays > 0 ? '已逾期 ' + s.overdueDays + ' 天' : '今日到期')
+       : (s.nextDueDate ? '下次建议 ' + s.nextDueDate : '未排期');
+    li.textContent = s.word + ' · ' + s.statusLabel +
+     '（' + s.distinctIndependentDays.length + ' 天 / ' + s.validContexts.length + ' 情境） · ' + dueReason;
+    ul.append(li);
+   }
+   schedBox.append(ul);
+   body.append(schedBox);
   }
   const plan = GameState.reviewPlan(state,questData,diag.weakWords);
   const summary = document.createElement('p');

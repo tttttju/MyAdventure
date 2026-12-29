@@ -198,6 +198,39 @@
   return {exact, errorKind, missing, extra, zhHint, enHint, stepHints};
  }
 
+ function buildQuantityContrastPractice(itemId, missedCount = 2, questData, options = {}){
+  const item = String(itemId || 'apple').toLowerCase();
+  const baseCount = Math.max(1, Math.min(3, Math.floor(Number(missedCount) || 2)));
+  const altCount = baseCount === 1 ? 2 : (baseCount === 2 ? 1 : 2);
+  const counts = options.includeThree ? [1, 2, 3] : [Math.min(baseCount, altCount), Math.max(baseCount, altCount)];
+  const targetCount = options.targetCount || baseCount;
+  const order = [{item, count: targetCount}];
+  const resident = options.resident || 'monkey';
+  const countWords = counts.map(c => NUMBER_WORDS[c] || String(c));
+  const choices = counts.map(c => ({
+   id: (NUMBER_WORDS[c] || String(c)) + '-' + item,
+   color: NUMBER_WORDS[c] || String(c),
+   item,
+   count: c,
+   art: artFor(item, questData)
+  }));
+  return {
+   id: 'qty-practice-' + item + '-' + targetCount,
+   resident,
+   item,
+   targetCount,
+   contrastCounts: counts,
+   order,
+   shelf: [item],
+   choices,
+   practiceScope: [item, ...countWords],
+   orderEn: formatOrderEn(order, questData),
+   naturalOrderEn: formatNaturalOrderEn(order, questData),
+   orderZh: formatOrderZh(order, questData),
+   voiceKey: resident + '-' + (NUMBER_WORDS[targetCount] || String(targetCount)) + '-' + item
+  };
+ }
+
  function createSubmissionTrial({person, questId, challengeId, trialId, order, basket, firstChoice, destination, questData, audio = {}, help = {}, listenOnly = false, time}){
   const evalRes = evaluateBasket(basket || [], order || [], questData);
   const orderText = formatOrderEn(order || [], questData).replace(/, please\.$/i, '').toLowerCase();
@@ -527,6 +560,7 @@
   itemUnitHint,
   formatOrderZh,
   evaluateBasket,
+  buildQuantityContrastPractice,
   createSubmissionTrial,
   mount,
   close

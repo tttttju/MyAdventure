@@ -79,6 +79,12 @@
    ? assessment.buildReportSummary(state, questData, startersVocab)
    : {progress: assessment.summarizeStartersProgress(state?.observations || [], questData, startersVocab)};
   const progress = report.progress;
+  const gs = typeof require === 'function' ? (() => { try { return require('./state.js'); } catch { return global.GameState; } })() : global.GameState;
+  const schedules = gs?.computeTargetSchedules ? gs.computeTargetSchedules(state, questData) : {};
+  const schedByWord = new Map();
+  for(const s of Object.values(schedules)){
+   if(s.skill === 'listen' && !schedByWord.has(s.word)) schedByWord.set(s.word, s);
+  }
   const mastered = new Set(progress.masteredListen || []);
   const single = new Set(progress.singleListen || []);
   const spoken = new Set(progress.speakIndependent || []);
@@ -120,6 +126,8 @@
       : 'seen';
    const art = resolveArt(kind, id, raw, questData);
    const voice = resolveVoiceKey(kind, id, questData, keySet);
+   const sched = schedByWord.get(word) || null;
+   const dueReason = !sched ? null : sched.isHoldout ? '保留组' : sched.needsClearerContrast ? '需巩固对比' : sched.due ? '今日到期' : null;
    byWord.set(word, {
     word,
     id,
@@ -132,6 +140,12 @@
     collected,
     tier,
     spoken: spoken.has(word),
+    crossDayStatus: sched?.status || null,
+    crossDayLabel: sched?.status === 'cross_day_stable' ? '跨日听辨稳定' : sched?.status === 'needs_practice' ? '建议再练' : null,
+    distinctDays: sched?.distinctIndependentDays?.length || 0,
+    validContexts: sched?.validContexts?.length || 0,
+    dueReason,
+    isHoldout: Boolean(sched?.isHoldout),
     art,
     voice
    });
@@ -219,10 +233,13 @@
      const swatch = card.collected && card.pigment ? '<span class="wb-swatch" style="background:' + card.pigment + '" aria-hidden="true"></span>' : '';
      const artCls = 'wb-art ' + (card.art.direct ? 'direct' : (card.art.tint || ''));
      const zh = scaffoldOn && card.collected && card.zhName ? '<small lang="zh-CN">' + card.zhName + '</small>' : '';
+     const xday = card.collected && card.crossDayLabel
+      ? '<span class="wb-xday wb-xday-' + card.crossDayStatus + '" lang="zh-CN">' + (card.crossDayStatus === 'cross_day_stable' ? '跨日稳' : '再练') + '</span>'
+      : '';
      const wordText = card.collected ? card.word : '· · ·';
      btn.innerHTML =
       '<span class="wb-tier" aria-hidden="true">' + stars + '</span>' +
-      swatch +
+      swatch + xday +
       '<span class="wb-frame"><img class="' + artCls + '" src="' + card.art.src + '" alt=""></span>' +
       '<strong>' + wordText + '</strong>' + zh;
      if(card.collected){

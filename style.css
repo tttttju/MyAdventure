@@ -4701,6 +4701,36 @@ dialog:has(.journal-body) {
   padding: 6px 10px;
   border-radius: 6px;
 }
+.parent-review-targets {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f9f5ea;
+  border: 1px solid #dfd0b0;
+  font-size: 13px;
+}
+.parent-review-targets ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.wb-xday {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.wb-xday-cross_day_stable {
+  background: #2e7d5b;
+  color: #fff;
+}
+.wb-xday-needs_practice {
+  background: #c2643a;
+  color: #fff;
+}
 
 /* B03: Balanced 2-choice pair & 4-choice complete grid layout across desktop and 320px */
 #dockGoods[data-choice-count="4"] {

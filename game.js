@@ -33,7 +33,7 @@ const saveScope = protoMode || preview;
 const modeOf = (q = activeQuest()) => window.ChallengeModes ? ChallengeModes.resolve(q) : null;
 const combo = () => Boolean(modeOf()?.isComboLike);
 const multiBasket = () => activeQuest().mode === 'multi_basket';
-const prepSearch = () => activeQuest().mode === 'preposition_search';
+const prepSearch = () => ['preposition_search', 'search_review'].includes(activeQuest().mode);
 const basketRound = (person = state.sender || state.dest) => multiBasket() ? (activeQuest().rounds || []).find(r => r.resident === person) || null : null;
 const candidate = id => activeQuest().candidates?.find(c => c.id === id);
 function nextQuest(){
@@ -1205,7 +1205,9 @@ function syncProtoStage(){
    questData,
    scaffoldOn: scaffoldOn(),
    hideSpotLabels: Boolean(tierCfg.hideSpotLabels || state.listenOnly),
+   hideWarmup: Boolean(state.dailyReview),
    warmupCollapsed: !tierCfg.showWarmup,
+   onWarmupHeard: card => { event('warmup_heard', {word: card.word, cardId: card.id, questId: state.questId}); store(); },
    startRoundIndex: state.searchRound || 0,
    isMainline: true,
    savedRounds: state.searchProgress?.[scopeKey] || null,
@@ -1271,6 +1273,13 @@ function syncProtoStage(){
     store();
    },
    onAllDone: () => {
+    if(q.mode === 'search_review'){
+     state = GameState.returnToMainTrip(state, questData);
+     mountedProto = null;
+     note = '单题寻物复习完成，已回到主线航程！';
+     update();
+     return;
+    }
     const runId = activeRunId(state.questId);
     event('delivery', {
      person: q.residents?.[0] || 'duck', questId: state.questId, item: q.item,
@@ -1417,6 +1426,9 @@ function render(){
     questData,
     scaffoldOn: scaffoldOn(),
     defaultCollapsed: !tierCfg.showWarmup,
+    testFirst: Boolean(state.dailyReview),
+    testCompleted: Boolean(state.dailyReview && Object.keys(state.corrected || {}).length > 0),
+    onCardHeard: card => { event('warmup_heard', {word: card.word, cardId: card.id, questId: state.questId}); store(); },
     sfx
    });
   }
@@ -1746,10 +1758,10 @@ function openAdultPanel(){
   accentNames:GameAudio.accentNames, availableAccents:GameAudio.availableAccents,
   currentAccent:GameAudio.accent, setAccent:GameAudio.setAccent,
   learningTier: () => GameState.tierOr(state.learningTier),
-  setLearningTier: tier => {
+  setLearningTier: (tier, opts = {}) => {
    const cfg = GameState.tierConfig(tier);
    stopSound();
-   Object.assign(state, GameState.applyTier(state, cfg.id));
+   Object.assign(state, GameState.applyTier(state, cfg.id, {manual: Boolean(opts.manual)}));
    note = '已切换到「' + cfg.label + '」。';
    mountedProto = null;
    update();

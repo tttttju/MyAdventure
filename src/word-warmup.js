@@ -141,7 +141,9 @@
 
  function renderBar(container, options){
   if(!container) return null;
-  const {quest, questData, scaffoldOn = true, defaultCollapsed = false, sfx, audio = global.GameAudio} = options || {};
+  const {quest, questData, scaffoldOn = true, defaultCollapsed = false, testFirst = false, testCompleted = false, onCardHeard, sfx, audio = global.GameAudio} = options || {};
+  // C05: In test-before-warmup review mode, defer warmup cards until after the test attempt completes!
+  if(testFirst && !testCompleted) return null;
   const cards = cardsForQuest(quest, questData);
   if(!cards.length) return null;
 
@@ -229,6 +231,7 @@
        if(receipt?.status === 'completed'){
         heard.add(card.id);
         silentNotice = '';
+        onCardHeard?.(card, receipt);
        } else if(receipt?.status === 'no_engine'){
         silentNotice = scaffoldOn ? '当前设备暂无语音，可看图文认读' : 'No speech engine available';
        } else if(receipt?.status === 'error' || receipt?.status === 'timeout'){

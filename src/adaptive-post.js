@@ -484,6 +484,86 @@
   };
  }
 
+ function auditCurriculumCoverage(state, questData, options = {}){
+  const gs = typeof require === 'function' ? (() => { try { return require('./state.js'); } catch { return global.GameState; } })() : global.GameState;
+  const mb = typeof require === 'function' ? (() => { try { return require('./mailbag.js'); } catch { return global.Mailbag; } })() : global.Mailbag;
+  const {voiceKeys = null, pendingVoiceKeys = null, requireRecordedVoice = true} = options;
+  const holdout = new Set([
+   ...(Array.isArray(state?.familyHoldout) ? state.familyHoldout : []),
+   ...(Array.isArray(options.holdoutWords) ? options.holdoutWords : [])
+  ].map(x => String(x || '').toLowerCase().trim()).filter(Boolean));
+
+  // 1. Audit the 12 pilot learningTargets
+  const pilotTargets = (questData?.learningTargets || []).map(t => {
+   const isHoldout = holdout.has(t.id.toLowerCase()) || holdout.has(t.word.toLowerCase());
+   const unlockedContexts = (t.contexts || []).filter(qid => gs?.isQuestUnlocked ? gs.isQuestUnlocked(state, questData, qid) : true);
+   const found = isHoldout
+    ? {ok: false, reason: 'holdout'}
+    : findQuestionForTarget(t, state, questData, {voiceKeys, pendingVoiceKeys, requireRecordedVoice});
+   const hasVariant = (t.contexts || []).length >= 2 || (t.variants || []).length >= 1;
+   const status = isHoldout ? 'holdout' : !unlockedContexts.length ? 'locked' : !found.ok ? found.reason : !hasVariant ? 'missing_variant' : 'ready';
+   return {id: t.id, word: t.word, status, hasVariant, unlockedCount: unlockedContexts.length, gaps: t.gaps || []};
+  });
+
+  // 2. Audit every combo candidate ID across all 15 combo quests (highlight the 27 single-voyage IDs!)
+  const comboMap = new Map();
+  for(const q of (questData?.quests || []).filter(x => x.mode === 'combo_delivery')){
+   const reqs = mb?.requestableCandidates ? mb.requestableCandidates(q) : (q.candidates || []);
+   for(const c of reqs){
+    const list = comboMap.get(c.id) || [];
+    list.push({quest: q, cand: c});
+    comboMap.set(c.id, list);
+   }
+  }
+  const comboIds = [];
+  const singleVoyageComboIds = [];
+  for(const [id, entries] of comboMap.entries()){
+   const isHoldout = entries.some(({cand}) => holdout.has(cand.item) || holdout.has(cand.color) || holdout.has(id));
+   const unlocked = entries.filter(({quest}) => gs?.isQuestUnlocked ? gs.isQuestUnlocked(state, questData, quest.id) : true);
+   const hasRecordedVoice = entries.some(({quest, cand}) =>
+    (quest.residents || []).some(p => {
+     const vk = quest.voices?.messages?.[p]?.[cand.id];
+     return vk && (!voiceKeys || voiceKeys.has(vk)) && (!pendingVoiceKeys || !pendingVoiceKeys.has(vk));
+    })
+   );
+   const status = isHoldout
+    ? 'holdout'
+    : !unlocked.length
+     ? 'locked'
+     : !hasRecordedVoice && requireRecordedVoice
+      ? 'missing_voice'
+      : entries.length < 2
+       ? 'missing_variant'
+       : 'ready';
+   const row = {id, questCount: entries.length, quests: entries.map(e => e.quest.id), status};
+   comboIds.push(row);
+   if(entries.length === 1) singleVoyageComboIds.push(row);
+  }
+
+  // 3. Audit all 4 search clue categories
+  const searchCategories = (questData?.quests || []).filter(q => q.mode === 'preposition_search').map(q => {
+   const unlocked = gs?.isQuestUnlocked ? gs.isQuestUnlocked(state, questData, q.id) : true;
+   const recorded = (q.rounds || []).filter(r => r.voiceKey && (!pendingVoiceKeys || !pendingVoiceKeys.has(r.voiceKey))).length;
+   const variantsCount = (q.variants || []).length;
+   return {
+    questId: q.id,
+    clueKind: q.clueKind || 'preposition',
+    rounds: (q.rounds || []).length,
+    variants: variantsCount,
+    recordedVoices: recorded,
+    status: !unlocked ? 'locked' : recorded === 0 && requireRecordedVoice ? 'missing_voice' : variantsCount === 0 ? 'missing_variant' : 'ready'
+   };
+  });
+
+  return {
+   pilotTargets,
+   comboIds,
+   singleVoyageComboIds,
+   searchCategories,
+   recommendedIds: pilotTargets.filter(t => t.status === 'ready').map(t => t.id)
+  };
+ }
+
  const api = {
   DOCK_SLOTS,
   rankWordPriorities,
@@ -491,7 +571,8 @@
   startAdaptiveExpress,
   findQuestionForTarget,
   selectReviewTargets,
-  buildTargetReviewSession
+  buildTargetReviewSession,
+  auditCurriculumCoverage
  };
  if(typeof module !== 'undefined' && module.exports) module.exports = api;
  global.AdaptivePost = api;

@@ -181,6 +181,20 @@
    return done + ' / ' + total + ' found';
   }
  });
+ register('search_review', {
+  ...baseColorHandler,
+  isComboLike: false,
+  isPrepSearch: true,
+  isReview: true,
+  isDynamic: true,
+  supportsEcho: false,
+  usesPrototypeEngine: 'SceneSearch',
+  tally(quest, state){
+   const total = quest.rounds?.length || 1;
+   const done = state.phase === 'complete' ? total : Math.min(state.searchRound || 0, total);
+   return done + ' / ' + total + ' review';
+  }
+ });
 
  const api = {register, get, resolve, list};
  if(typeof module !== 'undefined' && module.exports) module.exports = api;

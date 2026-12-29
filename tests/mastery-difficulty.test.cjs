@@ -26,23 +26,32 @@ delete legacyBasic.learningTier;
 const migratedBasic = stateMod.migrateSaved(legacyBasic, quests);
 assert.equal(migratedBasic.learningTier, 'challenge');
 
-// 2. Smart tier upgrade recommendation fires only after >=6 qualified v2 observations at >=80% accuracy (never from legacy records!).
+// 2. Smart tier upgrade recommendation fires only after >=10 qualified v2 observations with >=8 independent across >=2 days!
 const lowObs = {...freshZero, observations: [
- {recordVersion: 2, skill: 'listen', level: 'independent'}, {recordVersion: 2, skill: 'listen', level: 'independent'}
+ {recordVersion: 2, skill: 'listen', level: 'independent', time: '2026-12-01T10:00:00Z'},
+ {recordVersion: 2, skill: 'listen', level: 'independent', time: '2026-12-02T10:00:00Z'}
 ]};
 assert.equal(stateMod.recommendTier(lowObs), null);
 
 const legacyOnly = {...freshZero, observations: Array.from({length: 10}, (_, i) => ({
- skill: 'listen', level: 'independent', word: 'red', questId: 'voyage-1-lamps', challengeId: 'old-' + i
+ skill: 'listen', level: 'independent', word: 'red', questId: 'voyage-1-lamps', challengeId: 'old-' + i,
+ time: i < 5 ? '2026-12-01T10:00:00Z' : '2026-12-02T10:00:00Z'
 }))};
 assert.equal(stateMod.recommendTier(legacyOnly), null, 'Legacy observations without recordVersion>=2 must NOT trigger tier upgrade');
 
-const readyObs = {...freshZero, observations: Array.from({length: 8}, (_, i) => ({
- recordVersion: 2, skill: 'listen', level: i < 7 ? 'independent' : 'incorrect', trialId: 'v2-trial-' + i
+const sameDay8of10 = {...freshZero, observations: Array.from({length: 10}, (_, i) => ({
+ recordVersion: 2, skill: 'listen', level: i < 8 ? 'independent' : 'incorrect', trialId: 'same-' + i,
+ time: '2026-12-01T1' + i + ':00:00Z'
+}))};
+assert.equal(stateMod.recommendTier(sameDay8of10), null, '8/10 on the SAME day must NOT trigger tier upgrade');
+
+const readyObs = {...freshZero, observations: Array.from({length: 10}, (_, i) => ({
+ recordVersion: 2, skill: 'listen', level: i < 8 ? 'independent' : 'incorrect', trialId: 'v2-trial-' + i,
+ time: i < 5 ? '2026-12-01T10:00:00Z' : '2026-12-02T10:00:00Z'
 }))};
 const rec = stateMod.recommendTier(readyObs);
-assert.ok(rec && rec.targetTier === 'standard' && rec.rate >= 80, 'Recommends upgrading to standard tier at >=80% accuracy');
-assert.equal(stateMod.recommendTier(stateMod.applyTier(readyObs, 'standard')), null, 'Does not re-recommend once already standard');
+assert.ok(rec && rec.targetTier === 'standard' && rec.rate >= 80 && rec.distinctDays >= 2, 'Recommends upgrading to standard tier at >=8/10 across >=2 days');
+assert.equal(stateMod.recommendTier(stateMod.applyTier(readyObs, 'standard', {manual: true})), null, 'Parent manual tier override suppresses nagging recommendation');
 
 // 3. Pre-Voyage Discovery Cards cover every quest archetype cleanly (2-4 cards, valid art/svg).
 for(const id of ['voyage-1-lamps', 'voyage-5-jackets', 'voyage-16-lunch', 'voyage-18-cottage-search', 'voyage-20-beach-actions', 'voyage-22-street-errands', 'voyage-24-festival-finale']){
