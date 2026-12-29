@@ -38,13 +38,13 @@
   juice: 'assets/art/one-juice.webp'
  };
 
- // B06: Natural countable phrasing & visual unit hints for uncountable/packaged foods
+ // B06/B07: Natural countable phrasing & visual unit hints aligned to actual felt artwork
  // so children do not overgeneralize "one bread / one milk" across all English contexts.
  const NATURAL_UNITS = {
-  bread: {singular: 'piece of bread', plural: 'pieces of bread', zhUnit: '1片'},
-  milk: {singular: 'carton of milk', plural: 'cartons of milk', zhUnit: '1盒'},
+  bread: {singular: 'loaf of bread', plural: 'loaves of bread', zhUnit: '1个'},
+  milk: {singular: 'bottle of milk', plural: 'bottles of milk', zhUnit: '1瓶'},
   juice: {singular: 'cup of juice', plural: 'cups of juice', zhUnit: '1杯'},
-  cake: {singular: 'piece of cake', plural: 'pieces of cake', zhUnit: '1块'}
+  cake: {singular: 'small cake', plural: 'small cakes', zhUnit: '1个'}
  };
 
  function itemUnitHint(itemId, questData){

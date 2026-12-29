@@ -134,13 +134,13 @@ assert.ok(totalSharedArtGapsReported > 0, 'Audit accurately surfaces shared pose
  assert.equal(overQty.extra[0].item, 'apple');
  assert.equal(overQty.extra[0].diff, 1);
 
- // 5. Natural unit expressions & visual unit hints for bread, milk, cake, juice
+ // 5. Natural unit expressions & visual unit hints for bread, milk, cake, juice (aligned to artwork)
  const eleOrder = q16.rounds.find(r => r.resident === 'elephant').order;
- assert.equal(BasketBuilder.formatNaturalOrderEn(eleOrder, quests), 'One piece of bread and one carton of milk, please.');
- assert.equal(BasketBuilder.itemUnitHint('bread', quests).zhLabel, '1片面包');
- assert.equal(BasketBuilder.itemUnitHint('milk', quests).zhLabel, '1盒牛奶');
+ assert.equal(BasketBuilder.formatNaturalOrderEn(eleOrder, quests), 'One loaf of bread and one bottle of milk, please.');
+ assert.equal(BasketBuilder.itemUnitHint('bread', quests).zhLabel, '1个面包');
+ assert.equal(BasketBuilder.itemUnitHint('milk', quests).zhLabel, '1瓶牛奶');
  assert.equal(BasketBuilder.itemUnitHint('juice', quests).enLabel, 'a cup of juice');
- assert.equal(BasketBuilder.itemUnitHint('cake', quests).enLabel, 'a piece of cake');
+ assert.equal(BasketBuilder.itemUnitHint('cake', quests).enLabel, 'a small cake');
 }
 
 // ==========================================================================

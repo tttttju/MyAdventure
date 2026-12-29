@@ -1843,26 +1843,30 @@
     {
       "key": "atom-one-bread",
       "role": "narrator_en",
-      "text": "One bread, please.",
-      "pending": true
+      "text": "One loaf of bread, please.",
+      "pending": true,
+      "rate": 0.88
     },
     {
       "key": "atom-one-milk",
       "role": "narrator_en",
-      "text": "And one milk, please.",
-      "pending": true
+      "text": "And one bottle of milk, please.",
+      "pending": true,
+      "rate": 0.88
     },
     {
       "key": "atom-two-cake",
       "role": "narrator_en",
       "text": "Two cakes, please.",
-      "pending": true
+      "pending": true,
+      "rate": 0.88
     },
     {
       "key": "atom-one-juice",
       "role": "narrator_en",
-      "text": "And one juice, please.",
-      "pending": true
+      "text": "And one cup of juice, please.",
+      "pending": true,
+      "rate": 0.88
     },
     {
       "key": "lunch-mail",
@@ -1903,98 +1907,114 @@
     {
       "key": "monkey-green-book",
       "role": "narrator_en",
-      "text": "A green book, please.",
-      "pending": true
+      "text": "A green book for Monkey, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "monkey-blue-book",
       "role": "narrator_en",
-      "text": "A blue book, please.",
-      "pending": true
+      "text": "A blue book for Monkey, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "monkey-green-ruler",
       "role": "narrator_en",
-      "text": "A green ruler, please.",
-      "pending": true
+      "text": "A green ruler for Monkey, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "monkey-blue-ruler",
       "role": "narrator_en",
-      "text": "A blue ruler, please.",
-      "pending": true
+      "text": "A blue ruler for Monkey, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "elephant-green-book",
       "role": "narrator_en",
-      "text": "A green book, please.",
-      "pending": true
+      "text": "A green book for Elephant, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "elephant-blue-book",
       "role": "narrator_en",
-      "text": "A blue book, please.",
-      "pending": true
+      "text": "A blue book for Elephant, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "elephant-green-ruler",
       "role": "narrator_en",
-      "text": "A green ruler, please.",
-      "pending": true
+      "text": "A green ruler for Elephant, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "elephant-blue-ruler",
       "role": "narrator_en",
-      "text": "A blue ruler, please.",
-      "pending": true
+      "text": "A blue ruler for Elephant, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "giraffe-green-book",
       "role": "narrator_en",
-      "text": "A green book, please.",
-      "pending": true
+      "text": "A green book for Giraffe, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "giraffe-blue-book",
       "role": "narrator_en",
-      "text": "A blue book, please.",
-      "pending": true
+      "text": "A blue book for Giraffe, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "giraffe-green-ruler",
       "role": "narrator_en",
-      "text": "A green ruler, please.",
-      "pending": true
+      "text": "A green ruler for Giraffe, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "giraffe-blue-ruler",
       "role": "narrator_en",
-      "text": "A blue ruler, please.",
-      "pending": true
+      "text": "A blue ruler for Giraffe, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "dog-green-book",
       "role": "narrator_en",
-      "text": "A green book, please.",
-      "pending": true
+      "text": "A green book for Dog, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "dog-blue-book",
       "role": "narrator_en",
-      "text": "A blue book, please.",
-      "pending": true
+      "text": "A blue book for Dog, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "dog-green-ruler",
       "role": "narrator_en",
-      "text": "A green ruler, please.",
-      "pending": true
+      "text": "A green ruler for Dog, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "dog-blue-ruler",
       "role": "narrator_en",
-      "text": "A blue ruler, please.",
-      "pending": true
+      "text": "A blue ruler for Dog, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "zh-green-book",
@@ -2035,7 +2055,7 @@
     {
       "key": "school-done",
       "role": "tangtang_en",
-      "text": "All school supplies delivered! Next, let us look inside the cottage!",
+      "text": "All school supplies delivered! Next, let's look inside the cottage!",
       "pending": true
     },
     {
@@ -2077,7 +2097,7 @@
     {
       "key": "cottage-done",
       "role": "tangtang_en",
-      "text": "You found the clock, radio and flower! Chapter five is complete!",
+      "text": "You found the clock, the radio, and the flower! Chapter five is complete!",
       "pending": true
     },
     {
@@ -2089,98 +2109,114 @@
     {
       "key": "cow-blue-kite",
       "role": "narrator_en",
-      "text": "A blue kite, please.",
-      "pending": true
+      "text": "A blue kite for Cow, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "cow-yellow-kite",
       "role": "narrator_en",
-      "text": "A yellow kite, please.",
-      "pending": true
+      "text": "A yellow kite for Cow, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "cow-blue-guitar",
       "role": "narrator_en",
-      "text": "A blue guitar, please.",
-      "pending": true
+      "text": "A blue guitar for Cow, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "cow-yellow-guitar",
       "role": "narrator_en",
-      "text": "A yellow guitar, please.",
-      "pending": true
+      "text": "A yellow guitar for Cow, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "horse-blue-kite",
       "role": "narrator_en",
-      "text": "A blue kite, please.",
-      "pending": true
+      "text": "A blue kite for Horse, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "horse-yellow-kite",
       "role": "narrator_en",
-      "text": "A yellow kite, please.",
-      "pending": true
+      "text": "A yellow kite for Horse, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "horse-blue-guitar",
       "role": "narrator_en",
-      "text": "A blue guitar, please.",
-      "pending": true
+      "text": "A blue guitar for Horse, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "horse-yellow-guitar",
       "role": "narrator_en",
-      "text": "A yellow guitar, please.",
-      "pending": true
+      "text": "A yellow guitar for Horse, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "sheep-blue-kite",
       "role": "narrator_en",
-      "text": "A blue kite, please.",
-      "pending": true
+      "text": "A blue kite for Sheep, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "sheep-yellow-kite",
       "role": "narrator_en",
-      "text": "A yellow kite, please.",
-      "pending": true
+      "text": "A yellow kite for Sheep, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "sheep-blue-guitar",
       "role": "narrator_en",
-      "text": "A blue guitar, please.",
-      "pending": true
+      "text": "A blue guitar for Sheep, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "sheep-yellow-guitar",
       "role": "narrator_en",
-      "text": "A yellow guitar, please.",
-      "pending": true
+      "text": "A yellow guitar for Sheep, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "goat-blue-kite",
       "role": "narrator_en",
-      "text": "A blue kite, please.",
-      "pending": true
+      "text": "A blue kite for Goat, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "goat-yellow-kite",
       "role": "narrator_en",
-      "text": "A yellow kite, please.",
-      "pending": true
+      "text": "A yellow kite for Goat, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "goat-blue-guitar",
       "role": "narrator_en",
-      "text": "A blue guitar, please.",
-      "pending": true
+      "text": "A blue guitar for Goat, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "goat-yellow-guitar",
       "role": "narrator_en",
-      "text": "A yellow guitar, please.",
-      "pending": true
+      "text": "A yellow guitar for Goat, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "zh-blue-kite",
@@ -2221,7 +2257,7 @@
     {
       "key": "beach-parcels-done",
       "role": "tangtang_en",
-      "text": "All kites and guitars delivered! Let us meet friends on the sand!",
+      "text": "All kites and guitars delivered! Let's meet our friends on the sand!",
       "pending": true
     },
     {
@@ -2263,98 +2299,114 @@
     {
       "key": "monkey-red-bus",
       "role": "narrator_en",
-      "text": "A red bus, please.",
-      "pending": true
+      "text": "A red bus for Monkey, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "monkey-blue-bus",
       "role": "narrator_en",
-      "text": "A blue bus, please.",
-      "pending": true
+      "text": "A blue bus for Monkey, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "monkey-red-train",
       "role": "narrator_en",
-      "text": "A red train, please.",
-      "pending": true
+      "text": "A red train for Monkey, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "monkey-blue-train",
       "role": "narrator_en",
-      "text": "A blue train, please.",
-      "pending": true
+      "text": "A blue train for Monkey, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "elephant-red-bus",
       "role": "narrator_en",
-      "text": "A red bus, please.",
-      "pending": true
+      "text": "A red bus for Elephant, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "elephant-blue-bus",
       "role": "narrator_en",
-      "text": "A blue bus, please.",
-      "pending": true
+      "text": "A blue bus for Elephant, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "elephant-red-train",
       "role": "narrator_en",
-      "text": "A red train, please.",
-      "pending": true
+      "text": "A red train for Elephant, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "elephant-blue-train",
       "role": "narrator_en",
-      "text": "A blue train, please.",
-      "pending": true
+      "text": "A blue train for Elephant, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "giraffe-red-bus",
       "role": "narrator_en",
-      "text": "A red bus, please.",
-      "pending": true
+      "text": "A red bus for Giraffe, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "giraffe-blue-bus",
       "role": "narrator_en",
-      "text": "A blue bus, please.",
-      "pending": true
+      "text": "A blue bus for Giraffe, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "giraffe-red-train",
       "role": "narrator_en",
-      "text": "A red train, please.",
-      "pending": true
+      "text": "A red train for Giraffe, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "giraffe-blue-train",
       "role": "narrator_en",
-      "text": "A blue train, please.",
-      "pending": true
+      "text": "A blue train for Giraffe, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "dog-red-bus",
       "role": "narrator_en",
-      "text": "A red bus, please.",
-      "pending": true
+      "text": "A red bus for Dog, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "dog-blue-bus",
       "role": "narrator_en",
-      "text": "A blue bus, please.",
-      "pending": true
+      "text": "A blue bus for Dog, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "dog-red-train",
       "role": "narrator_en",
-      "text": "A red train, please.",
-      "pending": true
+      "text": "A red train for Dog, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "dog-blue-train",
       "role": "narrator_en",
-      "text": "A blue train, please.",
-      "pending": true
+      "text": "A blue train for Dog, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "zh-red-bus",
@@ -2395,7 +2447,7 @@
     {
       "key": "town-vehicles-done",
       "role": "tangtang_en",
-      "text": "All aboard! Now let us visit the shops and parks down the street!",
+      "text": "All aboard! Now let's visit the shops and parks down the street!",
       "pending": true
     },
     {
@@ -2437,98 +2489,114 @@
     {
       "key": "cow-red-balloon",
       "role": "narrator_en",
-      "text": "A red balloon, please.",
-      "pending": true
+      "text": "A red balloon for Cow, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "cow-blue-balloon",
       "role": "narrator_en",
-      "text": "A blue balloon, please.",
-      "pending": true
+      "text": "A blue balloon for Cow, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "cow-red-robot",
       "role": "narrator_en",
-      "text": "A red robot, please.",
-      "pending": true
+      "text": "A red robot for Cow, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "cow-blue-robot",
       "role": "narrator_en",
-      "text": "A blue robot, please.",
-      "pending": true
+      "text": "A blue robot for Cow, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "horse-red-balloon",
       "role": "narrator_en",
-      "text": "A red balloon, please.",
-      "pending": true
+      "text": "A red balloon for Horse, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "horse-blue-balloon",
       "role": "narrator_en",
-      "text": "A blue balloon, please.",
-      "pending": true
+      "text": "A blue balloon for Horse, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "horse-red-robot",
       "role": "narrator_en",
-      "text": "A red robot, please.",
-      "pending": true
+      "text": "A red robot for Horse, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "horse-blue-robot",
       "role": "narrator_en",
-      "text": "A blue robot, please.",
-      "pending": true
+      "text": "A blue robot for Horse, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "sheep-red-balloon",
       "role": "narrator_en",
-      "text": "A red balloon, please.",
-      "pending": true
+      "text": "A red balloon for Sheep, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "sheep-blue-balloon",
       "role": "narrator_en",
-      "text": "A blue balloon, please.",
-      "pending": true
+      "text": "A blue balloon for Sheep, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "sheep-red-robot",
       "role": "narrator_en",
-      "text": "A red robot, please.",
-      "pending": true
+      "text": "A red robot for Sheep, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "sheep-blue-robot",
       "role": "narrator_en",
-      "text": "A blue robot, please.",
-      "pending": true
+      "text": "A blue robot for Sheep, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "goat-red-balloon",
       "role": "narrator_en",
-      "text": "A red balloon, please.",
-      "pending": true
+      "text": "A red balloon for Goat, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "goat-blue-balloon",
       "role": "narrator_en",
-      "text": "A blue balloon, please.",
-      "pending": true
+      "text": "A blue balloon for Goat, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "goat-red-robot",
       "role": "narrator_en",
-      "text": "A red robot, please.",
-      "pending": true
+      "text": "A red robot for Goat, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "goat-blue-robot",
       "role": "narrator_en",
-      "text": "A blue robot, please.",
-      "pending": true
+      "text": "A blue robot for Goat, please.",
+      "pending": true,
+      "rate": 0.9
     },
     {
       "key": "zh-red-balloon",
@@ -2569,7 +2637,7 @@
     {
       "key": "birthday-gifts-done",
       "role": "tangtang_en",
-      "text": "All birthday gifts delivered! Let us welcome our funny guests!",
+      "text": "All birthday gifts delivered! Let's welcome our funny guests!",
       "pending": true
     },
     {
