@@ -410,15 +410,32 @@
    schedBox.append(ul);
    body.append(schedBox);
   }
+  const targetPlan = global.AdaptivePost?.selectReviewTargets?.(state, questData, {
+   today: ctx.dateKey(),
+   maxTargets: 3,
+   requireRecordedVoice: false,
+   allowUnlockedFallback: true
+  }) || null;
   const plan = GameState.reviewPlan(state,questData,diag.weakWords);
   const summary = document.createElement('p');
-  summary.textContent = plan ? '推荐复习「' + plan.q.name + '」' +
-   (plan.overdue < 0 ? '，距建议复习还有 ' + (-plan.overdue) + ' 天' : '，今天可练习') +
-   (plan.focusWords.length ? '。重点词 ' + plan.focusWords.join('、') : plan.challenge ? '。尝试四选一' : '。练习三选一') :
-   '完成第一袋组合投递后即可复习。';
-  if(plan && !ctx.startDailyReview) summary.textContent += '。当前邮路完成后可开启。';
+  const holdoutList = Array.isArray(state.familyHoldout) ? state.familyHoldout : [];
+  if(targetPlan?.selected?.length){
+   const names = targetPlan.selected.map(s => s.target.word).join('、');
+   summary.textContent = '今日跨日按词复习（' + targetPlan.selected.length + ' 项）：' + names +
+    (holdoutList.length ? '（已排除保留组：' + holdoutList.join('、') + '）' : '') + '。';
+  } else if(plan){
+   summary.textContent = '推荐复习「' + plan.q.name + '」' +
+    (plan.overdue < 0 ? '，距建议复习还有 ' + (-plan.overdue) + ' 天' : '，今天可练习') +
+    (plan.focusWords.length ? '。重点词 ' + plan.focusWords.join('、') : plan.challenge ? '。尝试四选一' : '。练习三选一');
+  } else {
+   summary.textContent = holdoutList.length
+    ? '当前已完成目标均在家庭保留组（' + holdoutList.join('、') + '）或暂无可复习题，可继续主线。'
+    : '完成任意一趟航程后即可开启跨日复习。';
+  }
+  const canStartDaily = Boolean(targetPlan?.selected?.length || plan);
+  if(canStartDaily && !ctx.startDailyReview) summary.textContent += '。当前邮路完成后可开启。';
   body.append(summary);
-  if(plan && typeof ctx.startDailyReview === 'function'){
+  if(canStartDaily && typeof ctx.startDailyReview === 'function'){
    body.append(ctx.action('开启今日智能复习邮袋', () => {
     ctx.closeDialog();
     ctx.startDailyReview();

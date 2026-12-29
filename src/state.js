@@ -461,6 +461,18 @@
 
  // Use local calendar days so a daylight-saving change never advances a review.
  function reviewPlan(state, questData, weakWords = [], today = dateKey()){
+  const holdout = new Set((Array.isArray(state?.familyHoldout) ? state.familyHoldout : []).map(x => String(x || '').toLowerCase().trim()).filter(Boolean));
+  const isHoldoutCand = c => {
+   if(!c || !holdout.size) return false;
+   return holdout.has(String(c.id || '').toLowerCase()) ||
+    holdout.has(String(c.item || '').toLowerCase()) ||
+    holdout.has(String(c.color || '').toLowerCase()) ||
+    holdout.has('listen:' + String(c.item || '').toLowerCase() + ':noun') ||
+    holdout.has('listen:' + String(c.item || '').toLowerCase() + ':fruit') ||
+    holdout.has('listen:' + String(c.color || '').toLowerCase() + ':color') ||
+    holdout.has('listen:' + String(c.color || '').toLowerCase() + ':quantity') ||
+    holdout.has('listen:' + String(c.color || '').toLowerCase() + ':dimension');
+  };
   const history = new Map();
   const day = key => Date.parse(key + 'T00:00:00Z') / 86400000;
   for(const o of state.observations){
@@ -474,18 +486,20 @@
    const streak = independent ? (prior?.streak || 0) + Number(prior?.last !== last) : 0;
    history.set(o.questId,{last, streak});
   }
-  const weak = new Set(weakWords);
+  const weak = new Set(weakWords.filter(w => !holdout.has(String(w || '').toLowerCase())));
   const plans = questData.quests.filter(q => q.mode === 'combo_delivery' && state.completedQuests.includes(q.id)).map(q => {
+   const reqCands = (mailbag.requestableCandidates ? mailbag.requestableCandidates(q) : (q.candidates || [])).filter(c => !isHoldoutCand(c));
+   if(!reqCands.length) return null;
    const {last,streak} = history.get(q.id) || {last:null,streak:0};
    const gap = [1, 3, 7, 14][Math.min(streak,3)];
    const overdue = last === null ? 0 : day(today) - last - gap;
    // Extra colours used only as distractors cannot be requested.
-   const words = new Set(q.candidates.filter(c=>!q.targetItems || q.colors.includes(c.color)).flatMap(c=>[c.color,c.item]));
+   const words = new Set(reqCands.flatMap(c=>[c.color,c.item]));
    if(q.sealed) for(const p of q.residents) words.add(p);
    const focusWords = [...weak].filter(w=>words.has(w));
    const challenge = !focusWords.length && streak >= 2;
-   return {q, focusWords, overdue, challenge};
-  });
+   return {q, focusWords, overdue, challenge, eligibleCandidates: reqCands};
+  }).filter(Boolean);
   plans.sort((a,b)=> Number(b.overdue>=0)-Number(a.overdue>=0) ||
    b.focusWords.length-a.focusWords.length || b.overdue-a.overdue);
   return plans[0] || null;
@@ -816,15 +830,245 @@
   };
  }
 
+ function buildComboTargetReview(state, questData, comboItems, meta = {}){
+  if(!Array.isArray(comboItems) || !comboItems.length) return null;
+  const dockSlots = [
+   {x: 20, y: 19, route: [38, 22]},
+   {x: 68, y: 17, route: [60, 22]},
+   {x: 84, y: 50, route: [67, 50]}
+  ];
+  const residents = [];
+  const requests = {};
+  const comboChoices = {};
+  const candidatesById = new Map();
+  const messages = {};
+  const answers = {};
+  const destinations = {};
+  const thanks = {};
+  const dockMap = {};
+  const focusWords = [];
+  const sourceQuests = new Set();
+
+  for(let idx = 0; idx < comboItems.length; idx++){
+   const entry = comboItems[idx];
+   const qst = entry.question;
+   const srcQ = qst.quest || (questData?.quests || []).find(x => x.id === qst.questId);
+   if(!srcQ || !qst.cand) continue;
+   // Pick a resident not already used in this review bag
+   let person = qst.person;
+   if(!person || residents.includes(person)){
+    person = (srcQ.residents || []).find(p => !residents.includes(p)) || person || 'duck';
+   }
+   if(residents.includes(person)) continue;
+   residents.push(person);
+   sourceQuests.add(srcQ.id);
+   requests[person] = qst.cand.id;
+   const ch = Array.isArray(qst.choices) && qst.choices.length ? qst.choices : buildComboChoices(srcQ, qst.cand, {person});
+   comboChoices[person] = ch;
+   for(const c of ch) candidatesById.set(c.id, c);
+   messages[person] = {};
+   for(const c of ch){
+    if(srcQ.voices?.messages?.[person]?.[c.id]) messages[person][c.id] = srcQ.voices.messages[person][c.id];
+    if(srcQ.voices?.answers?.[c.id]) answers[c.id] = srcQ.voices.answers[c.id];
+   }
+   if(qst.msgKey) messages[person][qst.cand.id] = qst.msgKey;
+   if(qst.ansKey) answers[qst.cand.id] = qst.ansKey;
+   destinations[person] = srcQ.voices?.destinations?.[person] || person;
+   thanks[person] = srcQ.voices?.thanks?.[person] || (person + '-thanks');
+   dockMap[person] = dockSlots[idx % dockSlots.length];
+   if(entry.word && !focusWords.includes(entry.word)) focusWords.push(entry.word);
+  }
+  if(!residents.length) return null;
+
+  const firstCand = comboItems[0].question.cand;
+  const focusText = focusWords.join(', ');
+  const reviewQuest = {
+   id: 'target-review-combo',
+   name: 'Daily Post · Target Review',
+   mode: 'adaptive_mix',
+   region: 'upriver',
+   tallyUnit: 'review',
+   item: firstCand.item,
+   residents,
+   colors: [...new Set([...candidatesById.values()].map(c => c.color))],
+   candidates: [...candidatesById.values()],
+   dockSlots: dockMap,
+   sourceQuests: [...sourceQuests],
+   focusWords,
+   voices: {
+    messages,
+    answers,
+    destinations,
+    thanks,
+    load: 'combo-load',
+    zhLoad: 'zh-combo-load',
+    mail: 'dock-0-mail',
+    zhMail: 'zh-dock-0-mail',
+    complete: 'dock-0-done',
+    zhComplete: 'zh-dock-0-done'
+   },
+   mailCopy: [
+    'Daily Post · Target Review',
+    'Focused cross-day review: ' + (focusText || residents.join(', ')) + '.',
+    '今日按词跨日复习：重点巩固 ' + (focusText || residents.join('、')) + '。'
+   ],
+   completeCopy: [
+    'Target Review Complete!',
+    'Great cross-day memory check!',
+    '今日按词跨日复习完成！'
+   ]
+  };
+  return {
+   ...state,
+   questId: reviewQuest.id,
+   adaptiveQuest: reviewQuest,
+   item: reviewQuest.item,
+   requests,
+   comboChoices,
+   letterOrder: null,
+   routeAttempts: {},
+   unlockedResidents: [...new Set([...(state.unlockedResidents || []), ...residents])],
+   sender: null,
+   dest: null,
+   cargo: null,
+   phase: 'mail',
+   crossing: null,
+   bagRun: null,
+   heard: {},
+   played: {},
+   help: {},
+   slowHelp: {},
+   firstChoice: {},
+   exposed: {},
+   corrected: {},
+   playbackFailed: {},
+   operationHelp: {},
+   trialPlayback: {},
+   speechHelp: 0,
+   dailyReview: {
+    date: meta.date || dateKey(),
+    runId: meta.runId || Date.now(),
+    questId: reviewQuest.id,
+    reviewKind: 'target_review',
+    adaptive: true,
+    focusWords,
+    targetIds: meta.targetIds || comboItems.map(i => i.targetId),
+    queue: meta.queue || [],
+    returnQuest: meta.returnSnapshot.returnQuest,
+    returnPhase: meta.returnSnapshot.returnPhase,
+    returnSearchRound: meta.returnSnapshot.returnSearchRound,
+    returnItem: meta.returnSnapshot.returnItem,
+    returnSender: meta.returnSnapshot.returnSender,
+    returnCargo: meta.returnSnapshot.returnCargo,
+    returnDest: meta.returnSnapshot.returnDest
+   }
+  };
+ }
+
+ function launchReviewQueue(state, questData, items, meta){
+  if(!Array.isArray(items) || !items.length) return null;
+  const first = items[0];
+  const rest = items.slice(1);
+  if(first.question?.kind === 'preposition_search'){
+   const next = startSingleSearchReview(state, questData, first.question.questId, first.question.roundId, {
+    today: meta.date,
+    targetIds: [first.targetId]
+   });
+   if(!next) return launchReviewQueue(state, questData, rest, meta);
+   next.dailyReview = {
+    ...next.dailyReview,
+    ...meta.returnSnapshot,
+    runId: meta.runId,
+    reviewKind: 'search_review',
+    focusWords: [first.word],
+    targetIds: meta.targetIds,
+    queue: rest
+   };
+   return next;
+  }
+  if(first.question?.kind === 'multi_basket'){
+   const next = startBasketReview(state, questData, {
+    roundId: first.question.roundId,
+    today: meta.date
+   });
+   if(!next) return launchReviewQueue(state, questData, rest, meta);
+   next.dailyReview = {
+    ...next.dailyReview,
+    ...meta.returnSnapshot,
+    runId: meta.runId,
+    reviewKind: 'basket_review',
+    focusWords: [first.word],
+    targetIds: meta.targetIds,
+    queue: rest
+   };
+   return next;
+  }
+  // Batch consecutive combo_delivery items into one clean 1-3 stop target-review mailbag
+  const comboBatch = [first];
+  const remaining = [];
+  for(const item of rest){
+   if(item.question?.kind === 'combo_delivery' && comboBatch.length < 3) comboBatch.push(item);
+   else remaining.push(item);
+  }
+  return buildComboTargetReview(state, questData, comboBatch, {...meta, queue: remaining});
+ }
+
+ function startTargetReview(state, questData = DEFAULT_QUESTS, session, options = {}){
+  if(!state || !session?.items?.length) return null;
+  const prevId = Math.max(state.bagRun?.runId || 0, state.dailyReview?.runId || 0);
+  const runId = session.runId || Math.max(Date.now(), prevId + 1);
+  const returnSnapshot = {
+   returnQuest: state.dailyReview?.returnQuest || state.revisitReturnQuest || state.questId,
+   returnPhase: state.dailyReview?.returnPhase || state.phase,
+   returnSearchRound: state.dailyReview?.returnSearchRound ?? (state.searchRound || 0),
+   returnItem: state.dailyReview?.returnItem || state.item,
+   returnSender: state.dailyReview?.returnSender !== undefined ? state.dailyReview.returnSender : state.sender,
+   returnCargo: state.dailyReview?.returnCargo !== undefined ? state.dailyReview.returnCargo : state.cargo,
+   returnDest: state.dailyReview?.returnDest !== undefined ? state.dailyReview.returnDest : state.dest
+  };
+  return launchReviewQueue(state, questData, session.items, {
+   date: options.today || session.date || dateKey(),
+   runId,
+   targetIds: session.targetIds || session.items.map(i => i.targetId),
+   returnSnapshot
+  });
+ }
+
+ function advanceTargetReview(state, questData = DEFAULT_QUESTS, options = {}){
+  const queue = state?.dailyReview?.queue;
+  if(!Array.isArray(queue) || !queue.length){
+   return returnToMainTrip(state, questData);
+  }
+  const dr = state.dailyReview;
+  const returnSnapshot = {
+   returnQuest: dr.returnQuest,
+   returnPhase: dr.returnPhase,
+   returnSearchRound: dr.returnSearchRound,
+   returnItem: dr.returnItem,
+   returnSender: dr.returnSender,
+   returnCargo: dr.returnCargo,
+   returnDest: dr.returnDest
+  };
+  const next = launchReviewQueue(state, questData, queue, {
+   date: options.today || dr.date || dateKey(),
+   runId: (dr.runId || Date.now()) + 1,
+   targetIds: dr.targetIds || [],
+   returnSnapshot
+  });
+  return next || returnToMainTrip(state, questData);
+ }
+
  function startDailyReview(state, questData = DEFAULT_QUESTS, weakWords = []){
   const plan = reviewPlan(state, questData, weakWords);
   if(!plan) return null;
-  const {q:best,focusWords,challenge} = plan;
+  const {q:best,focusWords,challenge,eligibleCandidates} = plan;
   const next = startDelivery(state, best);
   const focus = new Set(focusWords);
-  const reqPool = mailbag.requestableCandidates ? mailbag.requestableCandidates(best) : (best.candidates || []);
+  const reqPool = Array.isArray(eligibleCandidates) && eligibleCandidates.length
+   ? eligibleCandidates
+   : (mailbag.requestableCandidates ? mailbag.requestableCandidates(best) : (best.candidates || []));
   const matches = c => focus.has(c.color) || focus.has(c.item);
-  if(focus.size && !best.targetItems){
+  if(reqPool.length && (focus.size || eligibleCandidates?.length < (best.candidates || []).length)){
    const preferred = shuffle(reqPool.filter(matches));
    const rest = shuffle(reqPool.filter(c=>!matches(c)));
    const deck = [...preferred,...rest];
@@ -1092,7 +1336,7 @@
   dateKey, shuffle, drawFrom, startQuest, buildComboChoices, buildPairChoices, emptyHelp, activeQuest, cargoName, cargoZh,
   fresh, newTrip, startDelivery, startReplayBag, questChain, frontierQuestId, isQuestUnlocked, jumpToQuest,
   reviewPlan, startDailyReview,
-  TARGET_INTERVALS, computeTargetSchedules, skipTargetReview, returnToMainTrip, startSingleSearchReview, startBasketReview,
+  TARGET_INTERVALS, computeTargetSchedules, skipTargetReview, returnToMainTrip, startSingleSearchReview, startBasketReview, startTargetReview, advanceTargetReview,
   scaffoldConfig, operationStreaks, scaffoldStatus,
   LEARNING_TIERS, tierOr, tierConfig, applyTier, recommendTier, recommendSingleVariableSupport,
   trialKey, ensureTrialPlayback, beginPromptPlay, settlePromptPlay, freezeTrialChoice, trialPlaybackStatus,

@@ -751,10 +751,51 @@ function advanceDelivery(){
  }
  note = ''; update(); sayDefaultGuidance();
 }
+function allPlayableVoiceKeys(){
+ const idx = window.MoonlightData?.voiceIndex;
+ if(!idx) return null;
+ return new Set([...(idx.keys || []), ...(idx.pending || [])]);
+}
+function buildTargetDailySession(){
+ if(!window.AdaptivePost?.buildTargetReviewSession) return null;
+ return AdaptivePost.buildTargetReviewSession(state, questData, {
+  today: GameState.dateKey(),
+  maxTargets: 3,
+  voiceKeys: allPlayableVoiceKeys(),
+  requireRecordedVoice: false,
+  allowUnlockedFallback: true
+ });
+}
+function hasDailyReviewAvailable(){
+ const built = buildTargetDailySession();
+ if(built?.session?.items?.length) return true;
+ const diag = Assessment.diagnoseErrors(state.observations);
+ return Boolean(GameState.reviewPlan(state, questData, diag.weakWords));
+}
 function startDailyReview(){
+ const built = buildTargetDailySession();
+ if(built?.session?.items?.length && typeof GameState.startTargetReview === 'function'){
+  const next = GameState.startTargetReview(state, questData, built.session, {today: GameState.dateKey()});
+  if(next){
+   stopSound();
+   mountedProto = null;
+   const targetQuest = next.adaptiveQuest || questData.quests.find(q => q.id === next.questId);
+   if(targetQuest) preloadFor(targetQuest);
+   state = next;
+   const focus = state.dailyReview?.focusWords || [];
+   note = focus.length ? 'Daily Post target review: ' + focus.join(', ') : 'Daily Post target review is ready!';
+   update();
+   if(state.phase !== 'search') sayDefaultGuidance();
+   return true;
+  }
+ }
  const diag = Assessment.diagnoseErrors(state.observations);
  const next = GameState.startDailyReview(state, questData, diag.weakWords);
- if(!next) return;
+ if(!next){
+  note = '当前到期目标处于家庭保留组或暂无可复习题，可直接继续主线航程。';
+  render();
+  return false;
+ }
  stopSound();
  const reviewQuest = questData.quests.find(q => q.id === next.questId);
  preloadFor(reviewQuest);
@@ -764,6 +805,7 @@ function startDailyReview(){
   challenge ? 'Daily Post: four choices!' : 'Daily Post is ready!';
  update();
  sayDefaultGuidance();
+ return true;
 }
 // Replay the finished mailbag with fresh requests; the journal and the first-choice
 // evidence for this quest are kept, so replay trials add no duplicate observation.
@@ -813,6 +855,19 @@ function home(){
  const questDone = revisitRun
   ? !q.residents.some(available)
   : (combo() || multiBasket()) ? !q.residents.some(available) : state.completedQuests.includes(q.id);
+ if(questDone && state.dailyReview && ['target_review', 'basket_review', 'search_review'].includes(state.dailyReview.reviewKind)){
+  const hasMore = Array.isArray(state.dailyReview.queue) && state.dailyReview.queue.length > 0;
+  state = GameState.advanceTargetReview(state, questData, {today: GameState.dateKey()});
+  mountedProto = null;
+  note = hasMore
+   ? ('下一项跨日复习：' + (state.dailyReview?.focusWords?.join('、') || ''))
+   : '今日跨日复习完成，已回到主线航程！';
+  const nextQ = activeQuest();
+  if(nextQ) preloadFor(nextQ);
+  update();
+  if(state.phase !== 'search') sayDefaultGuidance();
+  return;
+ }
  state.phase = questDone ? 'complete' : 'mail';
  state.dest = null; state.sender = null; state.cargo = null; state.basket = []; state.basketFeedback = null; state.speechHelp = 0; note = ''; update(); sayDefaultGuidance();
 }
@@ -1340,10 +1395,14 @@ function syncProtoStage(){
    },
    onAllDone: () => {
     if(q.mode === 'search_review'){
-     state = GameState.returnToMainTrip(state, questData);
+     const hasMore = Array.isArray(state.dailyReview?.queue) && state.dailyReview.queue.length > 0;
+     state = GameState.advanceTargetReview ? GameState.advanceTargetReview(state, questData, {today: GameState.dateKey()}) : GameState.returnToMainTrip(state, questData);
      mountedProto = null;
-     note = '单题寻物复习完成，已回到主线航程！';
+     note = hasMore
+      ? ('下一项跨日复习：' + (state.dailyReview?.focusWords?.join('、') || ''))
+      : '单题寻物复习完成，已回到主线航程！';
      update();
+     if(state.phase !== 'search') sayDefaultGuidance();
      return;
     }
     const runId = activeRunId(state.questId);
@@ -1673,19 +1732,34 @@ function render(){
  } else if(state.phase === 'cove'){
   choose('Back to the bank', () => { stopSound(); state.phase = 'intro'; note = ''; update(); });
  } else if(state.phase === 'search'){
+  if(activeQuest().mode === 'search_review'){
+   choose('Back to main trip', () => {
+    stopSound();
+    state = GameState.returnToMainTrip(state, questData);
+    mountedProto = null;
+    note = '';
+    update();
+   }, 'primary');
+  }
   choose('River Map', openRiverMap);
   choose('Journal', journal);
  } else if(state.phase === 'invitation'){
   if(nextQuest()) choose('Sail to Bird', advanceDelivery, 'primary');
   choose('Journal', journal); choose('Play again', restartDialog);
  } else {
-  const adaptiveReturn = activeQuest().mode === 'adaptive_mix' ? state.dailyReview?.returnQuest : null;
+  const adaptiveReturn = (activeQuest().mode === 'adaptive_mix' || state.dailyReview?.reviewKind) ? state.dailyReview?.returnQuest : null;
   if(adaptiveReturn){
-   choose('Back to main trip', () => sailToQuest(adaptiveReturn), 'primary');
+   choose('Back to main trip', () => {
+    stopSound();
+    state = GameState.returnToMainTrip(state, questData);
+    mountedProto = null;
+    note = '';
+    update();
+   }, 'primary');
   } else if(state.revisitReturnQuest && state.revisitReturnQuest !== state.questId){
    choose('Back to main trip', () => sailToQuest(state.revisitReturnQuest), 'primary');
   } else if(nextQuest()?.entryLabel && state.completedQuests.includes(activeQuest().id)) choose(nextQuest().entryLabel, advanceDelivery, 'primary');
-  if(activeQuest().mode === 'combo_delivery' && state.completedQuests.includes(activeQuest().id)) choose('Daily Post', startDailyReview, 'primary');
+  if(hasDailyReviewAvailable() && state.completedQuests.includes(activeQuest().id)) choose('Daily Post', startDailyReview, 'primary');
   if(window.AdaptivePost?.buildMixedExpress?.(state, questData)) choose('Daily Express 2.0', startAdaptiveExpress);
   if(!state.dailyReview && activeQuest().mode === 'combo_delivery' && state.completedQuests.includes(activeQuest().id)) choose('Deliver this bag again', replayBag);
   if(state.reviewDone && activeQuest().mode === 'review_single' && coveQuest()) choose('Meet Frog', introduceFrog, 'primary');

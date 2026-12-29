@@ -299,7 +299,10 @@
    hadUnlockedQuest = true;
 
    if(q.mode === 'combo_delivery'){
-    const reqPool = mb?.requestableCandidates ? mb.requestableCandidates(q) : (q.candidates || []);
+    const reqPool = (mb?.requestableCandidates ? mb.requestableCandidates(q) : (q.candidates || [])).filter(c => {
+     if(!options.holdoutSet?.size) return true;
+     return !options.holdoutSet.has(c.item) && !options.holdoutSet.has(c.color) && !options.holdoutSet.has(c.id);
+    });
     const isAttrSense = ['color', 'dimension', 'quantity'].includes(target.sense);
     const isItemSense = ['noun', 'fruit'].includes(target.sense);
     const matching = reqPool.filter(c => {
@@ -409,8 +412,14 @@
   const maxTargets = Math.max(1, Math.min(3, Number(options.maxTargets) || 3));
   const schedules = options.schedules || (gs?.computeTargetSchedules ? gs.computeTargetSchedules(state, questData, today, options) : {});
   const catalog = Array.isArray(questData?.learningTargets) ? questData.learningTargets : [];
+  const holdoutSet = new Set([
+   ...(Array.isArray(state?.familyHoldout) ? state.familyHoldout : []),
+   ...(Array.isArray(options.holdoutWords) ? options.holdoutWords : [])
+  ].map(x => String(x || '').toLowerCase().trim()).filter(Boolean));
+  const findOpts = {...options, holdoutSet};
 
   const eligible = [];
+  const fallbackEligible = [];
   const skipped = [];
 
   for(const target of catalog){
@@ -419,15 +428,26 @@
     skipped.push({targetId: target.id, word: target.word, reason: 'unscheduled'});
     continue;
    }
-   if(sched.isHoldout){
+   if(sched.isHoldout || holdoutSet.has(target.id.toLowerCase()) || holdoutSet.has(target.word.toLowerCase())){
     skipped.push({targetId: target.id, word: target.word, reason: 'holdout'});
     continue;
    }
    if(!sched.due){
+    if(options.allowUnlockedFallback){
+     const completedSet = new Set(state?.completedQuests || []);
+     const hasCompletedCtx = (target.contexts || []).some(cid => completedSet.has(cid));
+     if(hasCompletedCtx){
+      const foundFb = findQuestionForTarget(target, state, questData, findOpts);
+      if(foundFb.ok){
+       fallbackEligible.push({target, sched, question: foundFb.question, isFallback: true});
+       continue;
+      }
+     }
+    }
     skipped.push({targetId: target.id, word: target.word, reason: 'not_due'});
     continue;
    }
-   const found = findQuestionForTarget(target, state, questData, options);
+   const found = findQuestionForTarget(target, state, questData, findOpts);
    if(!found.ok){
     skipped.push({targetId: target.id, word: target.word, reason: found.reason});
     continue;
@@ -435,8 +455,10 @@
    eligible.push({target, sched, question: found.question});
   }
 
+  const pool = eligible.length ? eligible : (options.allowUnlockedFallback ? fallbackEligible : []);
+
   // Priority: 1. needsClearerContrast (recent help/error), 2. overdueDays desc, 3. fewer validContexts, 4. rotation fairness
-  eligible.sort((a, b) =>
+  pool.sort((a, b) =>
    Number(b.sched.needsClearerContrast) - Number(a.sched.needsClearerContrast) ||
    (b.sched.overdueDays - a.sched.overdueDays) ||
    (a.sched.validContexts.length - b.sched.validContexts.length) ||
@@ -447,7 +469,7 @@
   // Pick up to 2-3 distinct targets (at most 1 question per target; remaining due targets stay untouched)
   const selected = [];
   const seenTargets = new Set();
-  for(const item of eligible){
+  for(const item of pool){
    if(selected.length >= maxTargets) break;
    if(seenTargets.has(item.target.id)) continue;
    seenTargets.add(item.target.id);
@@ -468,7 +490,7 @@
   return {
    selected,
    skipped,
-   deferredDueCount: Math.max(0, eligible.length - selected.length),
+   deferredDueCount: Math.max(0, pool.length - selected.length),
    emptyReason: null,
    fallbackAction: null,
    message: '今日推荐复习 ' + selected.length + ' 项：' + selected.map(s => s.target.word).join('、')
