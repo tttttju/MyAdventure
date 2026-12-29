@@ -42,6 +42,47 @@ const byId = id => questData.quests.find(q => q.id === id);
  assert.equal(EchoSpeak.buildReverseOrder({quest: q1, state: baseState, questData}), null, 'Lamp quest is outside clothing/fruit pilot');
  assert.equal(EchoSpeak.buildReverseOrder({quest: q18, state: baseState, questData}), null, 'Scene search quest is outside reverse-delegation pilot');
 
+ // P0-1 & P0-2: Every clothing & fruit reverse order must have distinct, exact color/quantity candidate art AND exact visual count (bakedArtCount * renderCount === count)
+ for(const qid of ['voyage-5-jackets', 'voyage-6-costumes', 'voyage-7-dance-shoes', 'voyage-8-festival-finale', 'voyage-14-fruit', 'voyage-15-fruit', 'voyage-16-lunch']){
+  const order = EchoSpeak.buildReverseOrder({quest: byId(qid), state: baseState, questData});
+  assert.ok(order, qid + ' builds reverse order');
+  assert.equal(order.followupOptions.length, 2, qid + ' has 2 follow-up options');
+  assert.notEqual(order.followupOptions[0].art, order.followupOptions[1].art, qid + ' follow-up options MUST NOT load the same image! (' + order.followupOptions[0].art + ')');
+  for(const opt of [order, ...order.followupOptions]){
+   if(order.kind === 'clothing'){
+    assert.ok(opt.art.includes(opt.attribute + '-' + opt.item), qid + ' art must match exact color-item: ' + opt.art + ' vs ' + opt.attribute + '-' + opt.item);
+    assert.equal(opt.renderCount, 1);
+   } else {
+    const visualCount = EchoSpeak.bakedArtCount(opt.art) * opt.renderCount;
+    assert.equal(visualCount, opt.count, qid + ' visual fruit count must equal spoken count: ' + opt.art + ' x ' + opt.renderCount + ' vs ' + opt.count);
+   }
+  }
+ }
+
+ // Explicit P0-2 check on voyage-15-fruit (two-orange.webp rendered ONCE -> 2 oranges, three-orange.webp rendered ONCE -> 3 oranges!)
+ const q15Order = EchoSpeak.buildReverseOrder({quest: byId('voyage-15-fruit'), state: baseState, questData});
+ assert.equal(q15Order.art, 'assets/art/two-orange.webp');
+ assert.equal(q15Order.renderCount, 1, 'two-orange.webp already has 2 oranges -> renderCount MUST be 1');
+ const threeOpt = q15Order.followupOptions.find(o => o.count === 3);
+ assert.equal(threeOpt.art, 'assets/art/three-orange.webp');
+ assert.equal(threeOpt.renderCount, 1, 'three-orange.webp already has 3 oranges -> renderCount MUST be 1');
+
+ // Explicit P0-3 English grammar audit across EVERY (color, item) candidate in ALL 24 quests!
+ assert.equal(EchoSpeak.cargoPhrase(questData, 'orange', 'shoe'), 'Orange shoes, please.');
+ assert.equal(EchoSpeak.cargoPhrase(questData, 'brown', 'sock'), 'Brown socks, please.');
+ assert.equal(EchoSpeak.cargoPhrase(questData, 'black', 'glasses'), 'Black glasses, please.');
+ assert.equal(EchoSpeak.cargoPhrase(questData, 'yellow', 'jacket'), 'A yellow jacket, please.');
+ assert.equal(EchoSpeak.cargoPhrase(questData, 'orange', 'hat'), 'An orange hat, please.');
+ assert.equal(EchoSpeak.cargoPhrase(questData, 'two', 'orange'), 'Two oranges, please.');
+ for(const q of questData.quests){
+  for(const c of q.candidates || []){
+   const phrase = EchoSpeak.cargoPhrase(questData, c.color, c.item);
+   assert.ok(!/^An?\s+\w+\s+(shoes|socks|glasses|apples|bananas|oranges|pears)\b/i.test(phrase), 'Grammar bug (a/an + plural) in ' + q.id + '/' + c.id + ': ' + phrase);
+   assert.ok(!/^A\s+[aeiou]/i.test(phrase), 'Grammar bug (a + vowel) in ' + q.id + '/' + c.id + ': ' + phrase);
+   assert.ok(!/^An\s+[^aeiou]/i.test(phrase), 'Grammar bug (an + consonant) in ' + q.id + '/' + c.id + ': ' + phrase);
+  }
+ }
+
  // Max 1 invitation per segment
  assert.equal(EchoSpeak.canInviteReverseOrder(q5, baseState, questData), true);
  const doneState = {

@@ -350,16 +350,31 @@
   return {matched: hits.length > 0, hits, ratio};
  }
 
+ const PLURAL_ONLY_NOUNS = new Set(['shoes', 'socks', 'glasses', 'trousers', 'pants', 'shorts', 'jeans']);
+ const UNCOUNTABLE_NOUNS = new Set(['bread', 'milk', 'juice', 'water', 'rice']);
+
  function cargoPhrase(questData, colorId, itemId){
   const color = questData?.colors?.[colorId];
   const item = questData?.items?.[itemId];
   if(!item) return (colorId ? colorId + ' ' : '') + (itemId || '');
-  const plural = Number(color?.count) > 1;
-  const noun = (plural ? (item.plural || item.name + 's') : item.name).toLowerCase();
+  const count = Number(color?.count) || 1;
+  const plural = count > 1;
+  const rawName = String(item.name || itemId || '').toLowerCase();
+  const isPluralNoun = Boolean(item.pluralOnly) || PLURAL_ONLY_NOUNS.has(rawName);
+  const noun = (plural && !isPluralNoun ? String(item.plural || rawName + 's') : rawName).toLowerCase();
   const mod = (color?.name || colorId || '').toLowerCase();
   if(!mod) return noun;
-  if(color?.quantity) return mod[0].toUpperCase() + mod.slice(1) + ' ' + noun + ', please.';
-  const article = /^[aeiou]/.test(mod) ? 'An ' : 'A ';
+  const capMod = mod[0].toUpperCase() + mod.slice(1);
+  if(color?.quantity){
+   if(itemId === 'bread') return capMod + ' ' + (plural ? 'loaves of bread' : 'loaf of bread') + ', please.';
+   if(itemId === 'milk') return capMod + ' ' + (plural ? 'bottles of milk' : 'bottle of milk') + ', please.';
+   if(itemId === 'juice') return capMod + ' ' + (plural ? 'cups of juice' : 'cup of juice') + ', please.';
+   return capMod + ' ' + noun + ', please.';
+  }
+  if(isPluralNoun || UNCOUNTABLE_NOUNS.has(noun)){
+   return capMod + ' ' + noun + ', please.';
+  }
+  const article = /^[aeiou]/i.test(mod) ? 'An ' : 'A ';
   return article + mod + ' ' + noun + ', please.';
  }
 
@@ -786,11 +801,41 @@
   return quest.id + ':' + runId;
  }
 
+ function bakedArtCount(artPath){
+  const file = String(artPath || '').split('/').pop().toLowerCase();
+  if(/^one-/.test(file)) return 1;
+  if(/^two-/.test(file)) return 2;
+  if(/^three-/.test(file)) return 3;
+  if(/^four-/.test(file)) return 4;
+  return 1;
+ }
+
  function itemArtPath(questData, quest, colorId, itemId){
-  if(quest?.art?.items?.[colorId + '-' + itemId]) return quest.art.items[colorId + '-' + itemId];
+  const key = colorId ? colorId + '-' + itemId : itemId;
+  // 1. Prefer the exact color/quantity candidate art on the current quest (fixes P0-1 color mismatch!)
+  const cand = (quest?.candidates || []).find(c => c.id === key || (c.color === colorId && c.item === itemId));
+  if(cand?.art) return cand.art;
+  if(quest?.art?.items?.[key]) return quest.art.items[key];
+  // 2. Search across other quests in questData for an exact color/quantity candidate asset (e.g. voyage-16-lunch -> two-apple.webp)
+  if(colorId && Array.isArray(questData?.quests)){
+   for(const q of questData.quests){
+    const hit = (q.candidates || []).find(c => c.id === key || (c.color === colorId && c.item === itemId));
+    if(hit?.art) return hit.art;
+   }
+  }
   if(quest?.art?.items?.[itemId]) return quest.art.items[itemId];
   if(questData?.items?.[itemId]?.art) return questData.items[itemId].art;
   return 'assets/art/' + itemId + '.webp';
+ }
+
+ function computeRenderCount(artPath, targetCount){
+  const desired = Math.max(1, Math.min(4, Number(targetCount) || 1));
+  const baked = bakedArtCount(artPath);
+  // If the image already depicts the exact quantity (e.g. two-orange.webp, three-orange.webp), render it ONCE!
+  if(baked === desired) return 1;
+  if(baked === 1) return desired;
+  // Never multiply a multi-count asset into an inaccurate total (e.g. 2 x two-orange = 4)
+  return 1;
  }
 
  function buildReverseOrder({quest, state, questData, voiceKeys, ignoreCompleted = false} = {}){
@@ -819,6 +864,7 @@
    const targetAttr = NUMBER_TO_WORD[targetCount] || 'two';
    const altAttr = NUMBER_TO_WORD[altCount] || 'one';
    const art = itemArtPath(questData, quest, targetAttr, fruitOrder.item);
+   const altArt = itemArtPath(questData, quest, altAttr, fruitOrder.item);
    const voiceKey = resolveVoice([
     targetAttr + '-' + fruitOrder.item,
     quest.voices?.answers?.[targetAttr + '-' + fruitOrder.item],
@@ -834,18 +880,21 @@
     attribute: targetAttr,
     count: targetCount,
     art,
+    renderCount: computeRenderCount(art, targetCount),
     modelPhrase,
     voiceKey,
     followupOptions: [
-     {id: altAttr + '-' + fruitOrder.item, item: fruitOrder.item, attribute: altAttr, count: altCount, art, isTarget: false},
-     {id: targetAttr + '-' + fruitOrder.item, item: fruitOrder.item, attribute: targetAttr, count: targetCount, art, isTarget: true}
+     {id: altAttr + '-' + fruitOrder.item, item: fruitOrder.item, attribute: altAttr, count: altCount, art: altArt, renderCount: computeRenderCount(altArt, altCount), isTarget: false},
+     {id: targetAttr + '-' + fruitOrder.item, item: fruitOrder.item, attribute: targetAttr, count: targetCount, art, renderCount: computeRenderCount(art, targetCount), isTarget: true}
     ]
    };
   }
 
   // Case 2: Clothing or Fruit combo_delivery quests
-  const candidates = Array.isArray(quest.candidates) ? quest.candidates : [];
-  if(!candidates.length) return null;
+  const allCandidates = Array.isArray(quest.candidates) ? quest.candidates : [];
+  if(!allCandidates.length) return null;
+  const reqColors = Array.isArray(quest.colors) && quest.colors.length ? new Set(quest.colors) : null;
+  const candidates = reqColors ? allCandidates.filter(c => reqColors.has(c.color)) : allCandidates;
 
   const fruitCandidates = candidates.filter(c => FRUIT_ITEMS.has(cleanText(c.item)) && QUANTITY_ATTRIBUTES.has(cleanText(c.color)));
   const clothingCandidates = candidates.filter(c => CLOTHING_ITEMS.has(cleanText(c.item)) && COLOR_ATTRIBUTES.has(cleanText(c.color)));
@@ -882,20 +931,22 @@
   const altArt = itemArtPath(questData, quest, altAttr, targetItem);
 
   const followupOptions = [
-   {id: altAttr + '-' + targetItem, item: targetItem, attribute: altAttr, count: altCount, art: altArt, isTarget: false},
-   {id: target.id, item: targetItem, attribute: targetAttr, count: targetCount, art, isTarget: true}
+   {id: altAttr + '-' + targetItem, item: targetItem, attribute: altAttr, count: altCount, art: altArt, renderCount: computeRenderCount(altArt, altCount), isTarget: false},
+   {id: target.id, item: targetItem, attribute: targetAttr, count: targetCount, art, renderCount: computeRenderCount(art, targetCount), isTarget: true}
   ];
 
+  const altItemArt = contrastItemCand ? itemArtPath(questData, quest, targetAttr, cleanText(contrastItemCand.item)) : altArt;
   const itemFollowupOptions = contrastItemCand ? [
    {
     id: contrastItemCand.id,
     item: cleanText(contrastItemCand.item),
     attribute: targetAttr,
     count: targetCount,
-    art: itemArtPath(questData, quest, targetAttr, cleanText(contrastItemCand.item)),
+    art: altItemArt,
+    renderCount: computeRenderCount(altItemArt, targetCount),
     isTarget: false
    },
-   {id: target.id, item: targetItem, attribute: targetAttr, count: targetCount, art, isTarget: true}
+   {id: target.id, item: targetItem, attribute: targetAttr, count: targetCount, art, renderCount: computeRenderCount(art, targetCount), isTarget: true}
   ] : followupOptions;
 
   return {
@@ -907,6 +958,7 @@
    attribute: targetAttr,
    count: targetCount,
    art,
+   renderCount: computeRenderCount(art, targetCount),
    modelPhrase: cargoPhrase(questData, targetAttr, targetItem),
    voiceKey,
    followupOptions,
@@ -918,10 +970,13 @@
   return Boolean(buildReverseOrder({quest, state, questData}));
  }
 
- function renderVisualOrder(container, art, count, altLabel){
+ function renderVisualOrder(container, art, count, altLabel, explicitRenderCount){
   container.innerHTML = '';
-  const n = Math.max(1, Math.min(4, Number(count) || 1));
-  container.dataset.count = String(n);
+  const n = explicitRenderCount !== undefined
+   ? Math.max(1, Math.min(4, Number(explicitRenderCount) || 1))
+   : computeRenderCount(art, count);
+  container.dataset.count = String(Number(count) || 1);
+  container.dataset.renderCount = String(n);
   for(let i = 0; i < n; i++){
    const img = document.createElement('img');
    img.src = art;
@@ -970,7 +1025,7 @@
   pictureBtn.setAttribute('aria-label', 'Order picture — tap to point');
   const picVisual = document.createElement('div');
   picVisual.className = 'reverse-visual-row';
-  renderVisualOrder(picVisual, orderSpec.art, orderSpec.count, 'Picture order');
+  renderVisualOrder(picVisual, orderSpec.art, orderSpec.count, 'Picture order', orderSpec.renderCount);
   pictureBtn.append(picVisual);
 
   const bubble = document.createElement('div');
@@ -1190,7 +1245,7 @@
     btn.dataset.isTarget = String(Boolean(opt.isTarget));
     const vis = document.createElement('div');
     vis.className = 'reverse-visual-row';
-    renderVisualOrder(vis, opt.art, opt.count, 'Choice');
+    renderVisualOrder(vis, opt.art, opt.count, 'Choice', opt.renderCount);
     btn.append(vis);
     btn.onclick = () => {
      if(opt.isTarget){
@@ -1417,6 +1472,11 @@
  const api = {
   CLOTHING_ITEMS,
   FRUIT_ITEMS,
+  PLURAL_ONLY_NOUNS,
+  cargoPhrase,
+  bakedArtCount,
+  computeRenderCount,
+  itemArtPath,
   evaluateExpressiveAttempt,
   evaluateAlternatives,
   reverseScopeKey,
