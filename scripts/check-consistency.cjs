@@ -160,7 +160,7 @@ for (const quest of data.quests) {
   }
  }
  if (quest.mode === 'preposition_search') {
-  for (const round of quest.rounds || []) {
+  for (const round of [...(quest.rounds || []), ...(quest.variants || [])]) {
    if (round.voiceKey) checkVoice(round.voiceKey);
    for (const p of round.placements || []) {
     if (!data.items[p.item]) errors.push('Unknown preposition_search item: ' + quest.id + '/' + p.item);
@@ -171,6 +171,25 @@ for (const quest of data.quests) {
  if (['all_residents','review_single'].includes(quest.mode)) {
   for (const person of quest.residents) for (const color of quest.colors) {
    for (const key of [person, person + '-thanks', person + '-' + color, person + '-' + color + '-' + quest.item, 'zh-' + color + '-' + quest.item]) checkVoice(key);
+  }
+ }
+}
+// C01: Validate learningTargets curriculum map (vocab alignment, valid contexts, voices & honest gap disclosure).
+if (Array.isArray(data.learningTargets)) {
+ const seenTargetIds = new Set();
+ for (const target of data.learningTargets) {
+  if (!target.id || seenTargetIds.has(target.id)) errors.push('Duplicate or missing learningTarget id: ' + target.id);
+  seenTargetIds.add(target.id);
+  const base = String(target.baseWord || target.word || '').toLowerCase();
+  if (!Object.hasOwn(vocab.words, base)) errors.push('learningTarget baseWord not in Starters vocab: ' + target.id + ' (' + base + ')');
+  if (!questIds.has(target.firstQuest)) errors.push('learningTarget unknown firstQuest: ' + target.id + '/' + target.firstQuest);
+  for (const cid of target.contexts || []) {
+   if (!questIds.has(cid)) errors.push('learningTarget unknown context quest: ' + target.id + '/' + cid);
+  }
+  for (const vk of target.reusableVoices || []) checkVoice(vk);
+  const hasMultipleContexts = (target.contexts || []).length >= 2 || (target.variants || []).length >= 1;
+  if (!hasMultipleContexts && !(target.gaps || []).includes('single_context')) {
+   errors.push('learningTarget has only 1 context without declaring single_context gap: ' + target.id);
   }
  }
 }

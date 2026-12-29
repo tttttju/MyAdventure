@@ -25,6 +25,59 @@
  const SPEECH_HELP_ORDER = ['independent', 'after_repeat', 'after_hint', 'after_model'];
  const QUANTITY_WORDS = new Set(['one', 'two', 'three', 'four', 'five']);
  const NUMBER_TO_WORD = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five'};
+ const WORD_FORM_BASE = {
+  running: 'run', jumping: 'jump', swimming: 'swim', singing: 'sing', painting: 'paint',
+  apples: 'apple', bananas: 'banana', oranges: 'orange', pears: 'pear',
+  bags: 'bag', hats: 'hat', jackets: 'jacket', dresses: 'dress', shirts: 'shirt',
+  shoes: 'shoe', socks: 'sock', skirts: 'skirt', books: 'book', rulers: 'ruler',
+  kites: 'kite', guitars: 'guitar', buses: 'bus', trains: 'train', balloons: 'balloon', robots: 'robot',
+  eyes: 'eye', ears: 'ear', next_to: 'next to'
+ };
+
+ function normalizeTargetWord(raw, context = {}){
+  const clean = String(raw || '').toLowerCase().trim().replace(/_/g, ' ');
+  const baseWord = WORD_FORM_BASE[clean] || clean;
+  let sense = context.sense || null;
+  if(!sense){
+   const part = context.part || '';
+   if(baseWord === 'orange') sense = part === 'color' ? 'color' : 'fruit';
+   else if(QUANTITY_WORDS.has(baseWord) || part === 'quantity') sense = 'quantity';
+   else if(part === 'color') sense = 'color';
+   else if(part === 'preposition' || ['in', 'on', 'under', 'next to'].includes(baseWord)) sense = 'preposition';
+   else if(part === 'action' || ['run', 'jump', 'swim', 'sing', 'paint'].includes(baseWord)) sense = 'action';
+   else if(['apple', 'banana', 'pear'].includes(baseWord)) sense = 'fruit';
+   else sense = 'noun';
+  }
+  return {
+   raw: clean,
+   baseWord,
+   sense,
+   senseKey: baseWord + ':' + sense
+  };
+ }
+
+ function resolveTargetIds(obs, questData, startersVocab = null){
+  if(!obs) return [];
+  const skill = obs.skill === 'speak' ? 'speak' : 'listen';
+  const catalog = Array.isArray(questData?.learningTargets) ? questData.learningTargets : [];
+  const byBaseSense = new Map();
+  const byBase = new Map();
+  for(const t of catalog){
+   if(t.skill && t.skill !== skill) continue;
+   const bw = String(t.baseWord || t.word || '').toLowerCase();
+   byBaseSense.set(bw + ':' + (t.sense || 'noun'), t.id);
+   if(!byBase.has(bw)) byBase.set(bw, t.id);
+  }
+  const {words} = analyzeWordEvidence(obs, startersVocab);
+  const ids = new Set();
+  for(const entry of words){
+   if(entry.tested === false || entry.exposureOnly) continue; // Distractors & uncontrasted exposure NEVER match!
+   const norm = normalizeTargetWord(entry.word, {part: entry.part});
+   const matchedId = byBaseSense.get(norm.senseKey) || byBase.get(norm.baseWord) || (skill + ':' + norm.senseKey);
+   ids.add(matchedId);
+  }
+  return [...ids];
+ }
 
  function isLegacyObservation(obs){
   if(!obs) return false;
@@ -805,6 +858,8 @@
   splitByEvidenceVersion,
   isInStarters,
   isCompleteComboGrid,
+  normalizeTargetWord,
+  resolveTargetIds,
   wordThemes,
   analyzeWordEvidence,
   extractWords,

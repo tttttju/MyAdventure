@@ -27,4 +27,12 @@ for(const choices of Object.values(advanced.comboChoices)) assert.equal(new Set(
 state.observations.push(trial(early.id,'2026-12-02','after_hint'),trial(early.id,'2026-12-02','paired_practice'));
 assert(!engine.startDailyReview(state,data).dailyReview.challenge);
 assert.deepEqual(assessment.recentListening(state.observations)[1],{date:'2026-12-02',total:2,independent:1});
+// C02: Per-target spaced interval smoke check (1 -> 3 days across distinct calendar days)
+const v2State = {...seed, observations: [
+ {recordVersion: 2, skill: 'listen', level: 'independent', word: 'red', item: 'lamp', questId: 'voyage-1-lamps', trialId: 'rev-c02-1', time: '2026-12-01T10:00:00Z'},
+ {recordVersion: 2, skill: 'listen', level: 'independent', word: 'red', item: 'hat', questId: 'voyage-2-hats', trialId: 'rev-c02-2', time: '2026-12-02T10:00:00Z'}
+]};
+const c02Sched = engine.computeTargetSchedules(v2State, data, '2026-12-05');
+assert.equal(c02Sched['listen:red:color'].intervalDays, 3);
+assert.equal(c02Sched['listen:red:color'].due, true);
 console.log('PASS: completed routes, intervals, weak words, challenge mode and listening history');

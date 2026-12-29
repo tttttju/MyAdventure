@@ -268,7 +268,231 @@
   };
  }
 
- const api = {DOCK_SLOTS, rankWordPriorities, buildMixedExpress, startAdaptiveExpress};
+ function findQuestionForTarget(target, state, questData, options = {}){
+  const gs = typeof require === 'function' ? (() => { try { return require('./state.js'); } catch { return global.GameState; } })() : global.GameState;
+  const mb = typeof require === 'function' ? (() => { try { return require('./mailbag.js'); } catch { return global.Mailbag; } })() : global.Mailbag;
+  const ss = typeof require === 'function' ? (() => { try { return require('./scene-search.js'); } catch { return global.SceneSearch; } })() : global.SceneSearch;
+  const {
+   requireRecordedVoice = false,
+   pendingVoiceKeys = null,
+   voiceKeys = null,
+   shuffle = randomShuffle,
+   draw = arr => arr[Math.floor(Math.random() * arr.length)],
+   usedResidents = new Set()
+  } = options;
+
+  const isVoicePlayable = key => {
+   if(!key) return false;
+   if(voiceKeys && !voiceKeys.has(key)) return false;
+   if(requireRecordedVoice && pendingVoiceKeys && pendingVoiceKeys.has(key)) return false;
+   return true;
+  };
+
+  let hadUnlockedQuest = false;
+  let sawMissingVoice = false;
+
+  for(const qid of target.contexts || []){
+   const q = (questData?.quests || []).find(item => item.id === qid);
+   if(!q) continue;
+   const unlocked = gs?.isQuestUnlocked ? gs.isQuestUnlocked(state, questData, q.id) : (state?.completedQuests || []).includes(q.id);
+   if(!unlocked) continue;
+   hadUnlockedQuest = true;
+
+   if(q.mode === 'combo_delivery'){
+    const reqPool = mb?.requestableCandidates ? mb.requestableCandidates(q) : (q.candidates || []);
+    const matching = reqPool.filter(c => c.color === target.baseWord || c.item === target.baseWord);
+    const residents = (q.residents || []).filter(p => !usedResidents.has(p));
+    for(const person of residents.length ? residents : (q.residents || [])){
+     for(const cand of matching){
+      const msgKey = q.voices?.messages?.[person]?.[cand.id];
+      const ansKey = q.voices?.answers?.[cand.id];
+      if(!isVoicePlayable(msgKey) || !isVoicePlayable(ansKey)){
+       sawMissingVoice = true;
+       continue;
+      }
+      const choices = buildContrastChoices(q, cand, shuffle, draw, person);
+      if(mb?.isTestableCombo && !mb.isTestableCombo(choices, q, person)) continue;
+      return {
+       ok: true,
+       question: {
+        kind: 'combo_delivery',
+        targetId: target.id,
+        questId: q.id,
+        quest: q,
+        person,
+        cand,
+        choices,
+        msgKey,
+        ansKey
+       }
+      };
+     }
+    }
+   } else if(q.mode === 'multi_basket'){
+    for(const round of q.rounds || []){
+     const matches = (round.order || []).some(o => o.item === target.baseWord || ({1: 'one', 2: 'two', 3: 'three'}[o.count]) === target.baseWord);
+     if(!matches) continue;
+     const voices = round.voices || [];
+     if(!voices.length || !voices.every(isVoicePlayable)){
+      sawMissingVoice = true;
+      continue;
+     }
+     return {
+      ok: true,
+      question: {
+       kind: 'multi_basket',
+       targetId: target.id,
+       questId: q.id,
+       quest: q,
+       person: round.resident,
+       roundId: round.id,
+       round,
+       voices
+      }
+     };
+    }
+   } else if(q.mode === 'preposition_search'){
+    const allRounds = [...(q.rounds || []), ...(q.variants || [])];
+    for(const round of allRounds){
+     const tgt = (round.placements || []).find(p => p.spotId === round.targetSpotId);
+     const spot = (q.spots || []).find(s => s.id === round.targetSpotId);
+     const prep = spot?.preposition || tgt?.preposition;
+     if(!tgt || (tgt.item !== target.baseWord && prep !== target.baseWord && tgt.action !== target.baseWord)) continue;
+     if(!isVoicePlayable(round.voiceKey)){
+      sawMissingVoice = true;
+      continue;
+     }
+     if(ss?.validateRound && !ss.validateRound(round, q, questData).valid) continue;
+     return {
+      ok: true,
+      question: {
+       kind: 'preposition_search',
+       targetId: target.id,
+       questId: q.id,
+       quest: q,
+       roundId: round.id,
+       round,
+       voiceKey: round.voiceKey
+      }
+     };
+    }
+   }
+  }
+
+  if(!hadUnlockedQuest) return {ok: false, reason: 'locked'};
+  if(sawMissingVoice) return {ok: false, reason: 'missing_voice'};
+  return {ok: false, reason: 'no_valid_question'};
+ }
+
+ function selectReviewTargets(state, questData, options = {}){
+  const gs = typeof require === 'function' ? (() => { try { return require('./state.js'); } catch { return global.GameState; } })() : global.GameState;
+  const today = options.today || dateKey();
+  const maxTargets = Math.max(1, Math.min(3, Number(options.maxTargets) || 3));
+  const schedules = options.schedules || (gs?.computeTargetSchedules ? gs.computeTargetSchedules(state, questData, today, options) : {});
+  const catalog = Array.isArray(questData?.learningTargets) ? questData.learningTargets : [];
+
+  const eligible = [];
+  const skipped = [];
+
+  for(const target of catalog){
+   const sched = schedules[target.id];
+   if(!sched){
+    skipped.push({targetId: target.id, word: target.word, reason: 'unscheduled'});
+    continue;
+   }
+   if(sched.isHoldout){
+    skipped.push({targetId: target.id, word: target.word, reason: 'holdout'});
+    continue;
+   }
+   if(!sched.due){
+    skipped.push({targetId: target.id, word: target.word, reason: 'not_due'});
+    continue;
+   }
+   const found = findQuestionForTarget(target, state, questData, options);
+   if(!found.ok){
+    skipped.push({targetId: target.id, word: target.word, reason: found.reason});
+    continue;
+   }
+   eligible.push({target, sched, question: found.question});
+  }
+
+  // Priority: 1. needsClearerContrast (recent help/error), 2. overdueDays desc, 3. fewer validContexts, 4. rotation fairness
+  eligible.sort((a, b) =>
+   Number(b.sched.needsClearerContrast) - Number(a.sched.needsClearerContrast) ||
+   (b.sched.overdueDays - a.sched.overdueDays) ||
+   (a.sched.validContexts.length - b.sched.validContexts.length) ||
+   String(a.sched.lastTestDate || '').localeCompare(String(b.sched.lastTestDate || '')) ||
+   a.target.id.localeCompare(b.target.id)
+  );
+
+  // Pick up to 2-3 distinct targets (at most 1 question per target; remaining due targets stay untouched)
+  const selected = [];
+  const seenTargets = new Set();
+  for(const item of eligible){
+   if(selected.length >= maxTargets) break;
+   if(seenTargets.has(item.target.id)) continue;
+   seenTargets.add(item.target.id);
+   selected.push(item);
+  }
+
+  if(!selected.length){
+   return {
+    selected: [],
+    skipped,
+    deferredDueCount: 0,
+    emptyReason: 'no_eligible_targets',
+    fallbackAction: 'practice_or_mainline',
+    message: '当前暂无满足条件的到期复习题，可直接继续主线航程或自由练习。'
+   };
+  }
+
+  return {
+   selected,
+   skipped,
+   deferredDueCount: Math.max(0, eligible.length - selected.length),
+   emptyReason: null,
+   fallbackAction: null,
+   message: '今日推荐复习 ' + selected.length + ' 项：' + selected.map(s => s.target.word).join('、')
+  };
+ }
+
+ function buildTargetReviewSession(state, questData, options = {}){
+  const plan = selectReviewTargets(state, questData, options);
+  if(!plan.selected.length){
+   return {session: null, plan};
+  }
+  const today = options.today || dateKey();
+  const prevId = Math.max(state?.bagRun?.runId || 0, state?.dailyReview?.runId || 0);
+  const runId = Math.max(Date.now(), prevId + 1);
+  const returnQuest = state?.dailyReview?.returnQuest || state?.revisitReturnQuest || state?.questId || null;
+
+  return {
+   plan,
+   session: {
+    runId,
+    date: today,
+    returnQuest,
+    targetIds: plan.selected.map(s => s.target.id),
+    items: plan.selected.map(s => ({
+     targetId: s.target.id,
+     word: s.target.word,
+     reason: s.sched.needsClearerContrast ? 'recent_help' : 'overdue',
+     overdueDays: s.sched.overdueDays,
+     question: s.question
+    }))
+   }
+  };
+ }
+
+ const api = {
+  DOCK_SLOTS,
+  rankWordPriorities,
+  buildMixedExpress,
+  startAdaptiveExpress,
+  findQuestionForTarget,
+  selectReviewTargets,
+  buildTargetReviewSession
+ };
  if(typeof module !== 'undefined' && module.exports) module.exports = api;
  global.AdaptivePost = api;
 })(typeof window !== 'undefined' ? window : globalThis);

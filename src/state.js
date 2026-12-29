@@ -256,7 +256,8 @@
    item: firstQuest.item, lit: [], stamp: false, memories: [], observations: [], commitments: {},
    legacyLamp: false, legacyReview: false, reviewPerson: null, reviewDone: false, crossing: null,
    completedQuests: [], unlockedResidents:[...firstQuest.residents], comboChoices:{}, birdInvited:false,
-   strapSeen: false, cove: null, invitationOpened: false
+   strapSeen: false, cove: null, invitationOpened: false,
+   familyHoldout: [], reviewSkippedDate: null
   };
  }
 
@@ -444,6 +445,215 @@
   return plans[0] || null;
  }
 
+ const TARGET_INTERVALS = [1, 3, 7, 14];
+
+ function toDayKey(input){
+  if(!input) return null;
+  const s = String(input).trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  if(/^\d{4}-\d{2}-\d{2}T/.test(s)) return s.slice(0, 10);
+  const t = new Date(s);
+  return Number.isFinite(t.getTime()) ? t.toLocaleDateString('sv-SE') : null;
+ }
+
+ function dayDiff(dayA, dayB){
+  if(!dayA || !dayB) return 0;
+  return Math.round((Date.parse(dayA + 'T00:00:00Z') - Date.parse(dayB + 'T00:00:00Z')) / 86400000);
+ }
+
+ function addDays(dayKey, days){
+  const ms = Date.parse(dayKey + 'T00:00:00Z') + days * 86400000;
+  return new Date(ms).toISOString().slice(0, 10);
+ }
+
+ function semanticContextKey(obs){
+  const mode = obs.mode || (obs.target?.color ? 'combo' : 'single');
+  if(obs.target?.id) return mode + ':' + String(obs.target.id).toLowerCase();
+  if(obs.target?.spotId && obs.target?.item) return mode + ':' + obs.target.item + '@' + obs.target.spotId;
+  if(obs.word) return mode + ':' + String(obs.word).toLowerCase().trim();
+  return mode + ':' + (obs.questId || 'unknown') + ':' + (obs.item || '');
+ }
+
+ function computeTargetSchedules(state, questData = DEFAULT_QUESTS, today = dateKey(), options = {}){
+  const assess = typeof require === 'function' ? (() => { try { return require('./assessment.js'); } catch { return global.Assessment; } })() : global.Assessment;
+  const todayKey = toDayKey(today) || dateKey();
+  const catalog = Array.isArray(questData?.learningTargets) ? questData.learningTargets : [];
+  const holdoutSet = new Set([
+   ...(Array.isArray(state?.familyHoldout) ? state.familyHoldout : []),
+   ...(Array.isArray(options.holdoutWords) ? options.holdoutWords : [])
+  ].map(x => String(x || '').toLowerCase().trim()).filter(Boolean));
+
+  const records = new Map();
+  const ensureRec = (targetId, meta = {}) => {
+   if(!records.has(targetId)){
+    const parts = String(targetId).split(':');
+    const skill = meta.skill || parts[0] || 'listen';
+    const word = meta.word || meta.baseWord || parts[1] || targetId;
+    const sense = meta.sense || parts[2] || 'noun';
+    records.set(targetId, {
+     targetId,
+     skill,
+     word,
+     baseWord: meta.baseWord || word,
+     sense,
+     step: -1,
+     intervalDays: 0,
+     nextDueDate: null,
+     due: false,
+     overdueDays: 0,
+     distinctIndependentDays: new Set(),
+     validContexts: new Set(),
+     lastTestDate: null,
+     lastContactDate: null,
+     lastIndependentDate: null,
+     lastAdvancedDate: null,
+     maxConfirmingGapDays: 0,
+     wasEverStable: false,
+     needsClearerContrast: false,
+     status: 'unseen',
+     isHoldout: holdoutSet.has(targetId.toLowerCase()) || holdoutSet.has(String(word).toLowerCase())
+    });
+   }
+   return records.get(targetId);
+  };
+
+  for(const t of catalog) ensureRec(t.id, t);
+
+  const timeline = [];
+  const seenTrialIds = new Set();
+  for(const obs of state?.observations || []){
+   if(!obs) continue;
+   const skill = obs.skill === 'speak' ? 'speak' : 'listen';
+   const qualified = skill === 'listen'
+    ? (assess?.isQualifiedEvidence
+       ? assess.isQualifiedEvidence(obs)
+       : (Number(obs.recordVersion) >= 2 && !obs.legacyEvidence && !obs.isLegacy && !obs.isPreview && !obs.isReplay && !obs.companion && obs.level !== 'paired_practice' && obs.level !== 'excluded'))
+    : (Number(obs.recordVersion) >= 2 && !obs.legacyEvidence && !obs.isLegacy && !obs.isPreview && !obs.isReplay);
+   if(!qualified) continue;
+   if(obs.trialId){
+    if(seenTrialIds.has(obs.trialId)) continue;
+    seenTrialIds.add(obs.trialId);
+   }
+   const day = toDayKey(obs.localDate || obs.time);
+   if(!day) continue;
+   const targetIds = assess?.resolveTargetIds
+    ? assess.resolveTargetIds(obs, questData)
+    : [skill + ':' + String(obs.word || '').toLowerCase() + ':noun'];
+   const ts = Date.parse(obs.time || (day + 'T12:00:00Z')) || 0;
+   for(const tid of targetIds){
+    timeline.push({kind: 'test', day, ts, targetId: tid, obs});
+   }
+  }
+
+  for(const mem of state?.memories || []){
+   if(!mem || !['target_exposure', 'warmup_heard', 'wordbook_heard', 'practice_demo'].includes(mem.type)) continue;
+   const day = toDayKey(mem.localDate || mem.time || mem.date);
+   if(!day) continue;
+   const rawTargets = Array.isArray(mem.targetIds) ? mem.targetIds : [mem.targetId || mem.word].filter(Boolean);
+   const ts = Date.parse(mem.time || (day + 'T00:00:00Z')) || 0;
+   for(const raw of rawTargets){
+    const matched = catalog.find(t => t.id === raw || t.word === String(raw).toLowerCase());
+    const tid = matched ? matched.id : (String(raw).includes(':') ? String(raw) : ('listen:' + String(raw).toLowerCase() + ':noun'));
+    timeline.push({kind: 'exposure', day, ts, targetId: tid, mem});
+   }
+  }
+
+  timeline.sort((a, b) => a.day.localeCompare(b.day) || (a.ts - b.ts) || (a.kind === 'exposure' ? -1 : 1));
+
+  for(const ev of timeline){
+   const rec = ensureRec(ev.targetId);
+   if(ev.kind === 'exposure'){
+    if(!rec.lastContactDate || ev.day > rec.lastContactDate) rec.lastContactDate = ev.day;
+    continue;
+   }
+   const obs = ev.obs;
+   const day = ev.day;
+   const priorContact = rec.lastContactDate;
+   rec.lastTestDate = day;
+
+   if(obs.level === 'independent'){
+    if(priorContact){
+     const gap = dayDiff(day, priorContact);
+     if(gap > rec.maxConfirmingGapDays) rec.maxConfirmingGapDays = gap;
+    }
+    rec.distinctIndependentDays.add(day);
+    rec.validContexts.add(semanticContextKey(obs));
+    rec.lastIndependentDate = day;
+    rec.needsClearerContrast = false;
+
+    if(rec.lastAdvancedDate !== day){
+     rec.step = Math.min(rec.step + 1, TARGET_INTERVALS.length - 1);
+     rec.intervalDays = TARGET_INTERVALS[rec.step];
+     rec.nextDueDate = addDays(day, rec.intervalDays);
+     rec.lastAdvancedDate = day;
+    }
+
+    const currentGap = priorContact ? dayDiff(day, priorContact) : 0;
+    if(rec.distinctIndependentDays.size >= 3 && rec.validContexts.size >= 2 && currentGap >= 7){
+     rec.wasEverStable = true;
+     rec.status = 'cross_day_stable';
+    } else if(rec.status !== 'cross_day_stable'){
+     rec.status = 'learning';
+    }
+   } else if(obs.level === 'after_repeat' || obs.level === 'after_slow'){
+    if(!rec.nextDueDate) rec.nextDueDate = addDays(day, 1);
+    if(rec.status === 'unseen') rec.status = 'learning';
+   } else {
+    rec.needsClearerContrast = true;
+    rec.intervalDays = 1;
+    rec.nextDueDate = addDays(day, 1);
+    rec.status = rec.wasEverStable ? 'needs_practice' : 'learning';
+   }
+   rec.lastContactDate = day;
+  }
+
+  const out = {};
+  for(const [id, rec] of records.entries()){
+   const overdueDays = rec.nextDueDate ? dayDiff(todayKey, rec.nextDueDate) : 0;
+   const due = Boolean(rec.nextDueDate && overdueDays >= 0);
+   out[id] = {
+    ...rec,
+    distinctIndependentDays: [...rec.distinctIndependentDays].sort(),
+    validContexts: [...rec.validContexts].sort(),
+    due,
+    overdueDays,
+    statusLabel: rec.status === 'cross_day_stable' ? '跨日听辨稳定' : rec.status === 'needs_practice' ? '建议再练' : rec.status === 'learning' ? '巩固中' : '未测'
+   };
+  }
+  return out;
+ }
+
+ function skipTargetReview(state, today = dateKey()){
+  if(!state) return state;
+  const returnQuest = state.dailyReview?.returnQuest || state.revisitReturnQuest || state.questId;
+  return {
+   ...state,
+   questId: returnQuest,
+   adaptiveQuest: null,
+   dailyReview: null,
+   reviewSkippedDate: toDayKey(today) || dateKey(),
+   phase: state.phase === 'mail' && state.questId !== returnQuest ? 'complete' : state.phase
+  };
+ }
+
+ function returnToMainTrip(state, questData = DEFAULT_QUESTS){
+  if(!state) return state;
+  const targetQuestId = state.dailyReview?.returnQuest || state.revisitReturnQuest || frontierQuestId(state, questData);
+  if(!targetQuestId) return state;
+  const q = (questData?.quests || []).find(item => item.id === targetQuestId);
+  if(!q) return {...state, dailyReview: null, adaptiveQuest: null, revisitReturnQuest: null};
+  const alreadyDone = (state.completedQuests || []).includes(q.id);
+  return {
+   ...state,
+   questId: q.id,
+   item: q.item,
+   adaptiveQuest: null,
+   dailyReview: null,
+   revisitReturnQuest: null,
+   phase: alreadyDone ? 'complete' : (q.mode === 'preposition_search' ? 'search' : 'mail')
+  };
+ }
+
  function startDailyReview(state, questData = DEFAULT_QUESTS, weakWords = []){
   const plan = reviewPlan(state, questData, weakWords);
   if(!plan) return null;
@@ -598,6 +808,8 @@
   const firstChoice = saved.firstChoice && typeof saved.firstChoice === 'object' ? saved.firstChoice : {};
   const slowHelp = saved.slowHelp && typeof saved.slowHelp === 'object' ? saved.slowHelp : {};
   const searchProgress = saved.searchProgress && typeof saved.searchProgress === 'object' ? saved.searchProgress : {};
+  const familyHoldout = Array.isArray(saved.familyHoldout) ? saved.familyHoldout : [];
+  const reviewSkippedDate = typeof saved.reviewSkippedDate === 'string' ? saved.reviewSkippedDate : null;
   const tagLegacyObs = row => {
    if(!row || row.skill !== 'listen') return row;
    if(Number(row.recordVersion) >= 2) return row;
@@ -605,7 +817,7 @@
   };
   if(saved.version === 3){
    const observations = (saved.observations || []).map(tagLegacyObs);
-   return {...base, ...saved, observations, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, firstChoice, slowHelp, searchProgress, questId:quest.id, item:quest.item};
+   return {...base, ...saved, observations, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, firstChoice, slowHelp, searchProgress, familyHoldout, reviewSkippedDate, questId:quest.id, item:quest.item};
   }
   const firstQuest = startQuest(questData);
   const mappedRequests = {};
@@ -716,6 +928,7 @@
   dateKey, shuffle, drawFrom, startQuest, buildComboChoices, buildPairChoices, emptyHelp, activeQuest, cargoName, cargoZh,
   fresh, newTrip, startDelivery, startReplayBag, questChain, frontierQuestId, isQuestUnlocked, jumpToQuest,
   reviewPlan, startDailyReview,
+  TARGET_INTERVALS, computeTargetSchedules, skipTargetReview, returnToMainTrip,
   scaffoldConfig, operationStreaks, scaffoldStatus,
   LEARNING_TIERS, tierOr, tierConfig, applyTier, recommendTier,
   trialKey, ensureTrialPlayback, beginPromptPlay, settlePromptPlay, freezeTrialChoice, trialPlaybackStatus,

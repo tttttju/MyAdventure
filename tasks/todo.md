@@ -53,10 +53,10 @@
 
 ## 第二批 · 跨日复习
 
-- [ ] C01（A07、B2 检查点，M）`data/quests.json`、`scripts/check-consistency.cjs`、`src/assessment.js` 建首批 12 项教学映射。核对词表、可用情境、题音与干扰项。词义、词形、短语和干扰词的统计有测试。
-- [ ] C02（C01、A08，M）`src/state.js`、`tests/review.test.cjs` 以目标和能力单独排期。用模拟日期验证 1、3、7、14 天、当日重复、错后次日、跨午夜、漏练和再次接触。
-- [ ] C03（C02、B02，M）`src/adaptive-post.js`、`src/state.js` 用目标选 2～3 题。模拟十个到期目标、无合法题、未解锁和保留组，检查跳过复习与主线返回。
-- [ ] 检查点 C1 · 以 bag 为例模拟连续数周。单日反复成功、只换位置、最近刚热身均不能升级为跨日稳定。
+- [x] C01（A07、B2 检查点，M）`data/quests.json`、`scripts/check-consistency.cjs`、`src/assessment.js` 建首批 12 项教学映射。核对词表、可用情境、题音与干扰项。词义、词形、短语和干扰词的统计有测试。
+- [x] C02（C01、A08，M）`src/state.js`、`tests/review.test.cjs` 以目标和能力单独排期。用模拟日期验证 1、3、7、14 天、当日重复、错后次日、跨午夜、漏练和再次接触。
+- [x] C03（C02、B02，M）`src/adaptive-post.js`、`src/state.js` 用目标选 2～3 题。模拟十个到期目标、无合法题、未解锁和保留组，检查跳过复习与主线返回。
+- [x] 检查点 C1 · 以 bag 为例模拟连续数周。单日反复成功、只换位置、最近刚热身均不能升级为跨日稳定。
 - [ ] C04（C03，M）`src/challenge-modes.js`、`game.js`、`src/scene-search.js` 接入单题寻物复习。四类线索各测一次，复习结束恢复原主线和剧情状态。
 - [ ] C05（C03，M）`game.js`、`src/basket-builder.js`、`src/word-warmup.js` 接入数量与订单复习。先检验再热身，数量出错时安排同物不同份数，练习不推进未出现的词。
 - [ ] C06（C04、C05、A09，M）`src/parent-panel.js`、`src/wordbook.js`、`src/state.js` 展示到期原因和跨日证据，调整难度建议。测试 8/10 同日、跨日、连续困难与家长覆盖。
