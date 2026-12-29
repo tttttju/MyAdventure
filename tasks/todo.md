@@ -39,10 +39,10 @@
 
 ### B2 可迁移题型
 
-- [ ] B04（A05、A07，M）`data/quests.json`、`src/scene-search.js`、`tests/ch5-forest-school.cjs` 完成小屋变式。变换物品和位置时图、音、题意一致，文字可主动展开，房间布局不泄题。
-- [ ] B05（B04，M）把同一规则推广至海滩、小镇和庆典。用 `tests/ch6-sunny-beach.cjs`、`tests/ch7-8-finale.cjs` 验证只差动作、时段、特征的对比，缺素材时标出缺口。
-- [ ] B06（A06、A07，M）`src/basket-builder.js`、`game.js`、`tests/ch4-lunch-express.cjs` 完成多件订单。少一样、多一份、数量错误和顺序颠倒分别验证，顺序不影响正确性。
-- [ ] 检查点 B2 · 第 5、16、18 趟各走成功、首错、求助、无声、退出恢复五条路径，再覆盖全部题型。已知同题和新搭配分开统计。
+- [x] B04（A05、A07，M）`data/quests.json`、`src/scene-search.js`、`tests/ch5-forest-school.cjs` 完成小屋变式。变换物品和位置时图、音、题意一致，文字可主动展开，房间布局不泄题。
+- [x] B05（B04，M）把同一规则推广至海滩、小镇和庆典。用 `tests/ch6-sunny-beach.cjs`、`tests/ch7-8-finale.cjs` 验证只差动作、时段、特征的对比，缺素材时标出缺口。
+- [x] B06（A06、A07，M）`src/basket-builder.js`、`game.js`、`tests/ch4-lunch-express.cjs` 完成多件订单。少一样、多一份、数量错误和顺序颠倒分别验证，顺序不影响正确性。
+- [x] 检查点 B2 · 第 5、16、18 趟各走成功、首错、求助、无声、退出恢复五条路径，再覆盖全部题型。已知同题和新搭配分开统计。
 
 ### B3 任务配音，可与上述工作穿插
 

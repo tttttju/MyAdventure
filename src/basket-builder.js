@@ -38,6 +38,44 @@
   juice: 'assets/art/one-juice.webp'
  };
 
+ // B06: Natural countable phrasing & visual unit hints for uncountable/packaged foods
+ // so children do not overgeneralize "one bread / one milk" across all English contexts.
+ const NATURAL_UNITS = {
+  bread: {singular: 'piece of bread', plural: 'pieces of bread', zhUnit: '1片'},
+  milk: {singular: 'carton of milk', plural: 'cartons of milk', zhUnit: '1盒'},
+  juice: {singular: 'cup of juice', plural: 'cups of juice', zhUnit: '1杯'},
+  cake: {singular: 'piece of cake', plural: 'pieces of cake', zhUnit: '1块'}
+ };
+
+ function itemUnitHint(itemId, questData){
+  const u = NATURAL_UNITS[itemId];
+  if(!u) return null;
+  const zhName = questData?.items?.[itemId]?.zhName || itemId;
+  return {
+   item: itemId,
+   singular: u.singular,
+   plural: u.plural,
+   zhUnit: u.zhUnit,
+   zhLabel: u.zhUnit + zhName,
+   enLabel: 'a ' + u.singular
+  };
+ }
+
+ function naturalItemEn(itemId, count, questData){
+  const u = NATURAL_UNITS[itemId];
+  if(!u) return itemEn(itemId, count, questData);
+  const numWord = NUMBER_WORDS[count] || String(count);
+  return numWord + ' ' + (count > 1 ? u.plural : u.singular);
+ }
+
+ function formatNaturalOrderEn(order, questData){
+  const parts = createOrder(order).map(e => naturalItemEn(e.item, e.count, questData));
+  if(!parts.length) return '';
+  if(parts.length === 1) return parts[0][0].toUpperCase() + parts[0].slice(1) + ', please.';
+  const joined = parts.slice(0, -1).join(', ') + ' and ' + parts.at(-1);
+  return joined[0].toUpperCase() + joined.slice(1) + ', please.';
+ }
+
  function createOrder(spec){
   const merged = new Map();
   for(const entry of spec || []){
@@ -121,8 +159,22 @@
   }
 
   const exact = missing.length === 0 && extra.length === 0;
+  let errorKind = 'none';
+  if(!exact){
+   const missingCompletely = missing.filter(m => m.have === 0);
+   const shortQuantity = missing.filter(m => m.have > 0);
+   const extraUnrequested = extra.filter(e => e.need === 0);
+   const overQuantity = extra.filter(e => e.need > 0);
+   if(missingCompletely.length && !shortQuantity.length && !extra.length) errorKind = 'missing_item';
+   else if(extraUnrequested.length && !missing.length && !overQuantity.length) errorKind = 'extra_item';
+   else if(!missingCompletely.length && !extraUnrequested.length && (shortQuantity.length || overQuantity.length)) errorKind = 'wrong_quantity';
+   else if(!missing.length && extra.length) errorKind = 'extra_item';
+   else errorKind = 'mixed';
+  }
+
   let zhHint = '刚刚好！野餐篮装得完美无缺！';
   let enHint = 'Perfect basket! Ready to serve!';
+  const stepHints = [];
 
   if(!exact){
    const zhParts = [];
@@ -135,11 +187,15 @@
     zhParts.push('多放了 ' + extra.map(e => itemZh(e.item, e.diff, questData)).join('、'));
     enParts.push('Too many: ' + extra.map(e => itemEn(e.item, e.diff, questData)).join(' and '));
    }
-   zhHint = zhParts.join('，') + '。点篮子里的水果可以拿出来哦。';
-   enHint = enParts.join('. ') + '. Tap any item in the basket to remove it.';
+   zhHint = zhParts.join('，') + '。点篮子里的食物可以拿出来，再听一次试试哦！';
+   enHint = enParts.join('. ') + '. Tap any item in the basket to remove it, then listen again!';
+   stepHints.push(
+    '第 1 步：先确认种类（' + target.map(t => questData?.items?.[t.item]?.zhName || t.item).join('、') + '）',
+    '第 2 步：再数清份数（' + target.map(t => itemZh(t.item, t.count, questData)).join(' + ') + '）'
+   );
   }
 
-  return {exact, missing, extra, zhHint, enHint};
+  return {exact, errorKind, missing, extra, zhHint, enHint, stepHints};
  }
 
  function createSubmissionTrial({person, questId, challengeId, trialId, order, basket, firstChoice, destination, questData, audio = {}, help = {}, listenOnly = false, time}){
@@ -467,6 +523,8 @@
   clearBasket,
   countByItem,
   formatOrderEn,
+  formatNaturalOrderEn,
+  itemUnitHint,
   formatOrderZh,
   evaluateBasket,
   createSubmissionTrial,

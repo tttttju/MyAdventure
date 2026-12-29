@@ -663,11 +663,13 @@ function deliver(){
   if(p === state.sender) commitBasketCargo(p, res);
   if(!round || p !== state.sender || !res.exact){
    sfx('mismatch');
+   const alreadyMissed = Boolean(state.corrected[state.sender || p]);
    state.phase = 'mismatch';
    state.corrected[state.sender || p] = true;
+   const twoStep = alreadyMissed && res.stepHints?.length ? (' ' + res.stepHints.join('；')) : '';
    state.basketFeedback = p !== state.sender
     ? (scaffoldOn() ? '这篮是 ' + residentZh(state.sender) + ' 点的餐，改送过去看看吧！' : 'That order is for ' + residentName(state.sender) + '!')
-    : (scaffoldOn() ? res.zhHint : res.enHint);
+    : (scaffoldOn() ? (res.zhHint + twoStep) : res.enHint);
    event('wrong_delivery', {person: p});
    sayMismatchFlow(round?.voices?.[0] || 'guide-mismatch');
    update();
@@ -1479,6 +1481,7 @@ function render(){
     shelf.className = 'basket-shelf main-basket-shelf';
     for(const itemId of round.shelf || []){
      const meta = itemsMap()[itemId] || {name: itemId, zhName: itemId};
+     const unit = BasketBuilder.itemUnitHint?.(itemId, questData);
      const masked = Boolean(state.listenOnly) && !basket.includes(itemId) && !state.exposed[state.sender];
      const btn = document.createElement('button');
      btn.type = 'button';
@@ -1490,7 +1493,7 @@ function render(){
       '<img src="' + (meta.art || 'assets/art/' + itemId + '.webp') + '" alt="">' +
       (masked
        ? '<span class="shelf-mask" aria-hidden="true">♪</span>'
-       : '<span class="shelf-name">' + meta.name + (scaffoldOn() ? ' <small lang="zh-CN">' + meta.zhName + '</small>' : '') + '</span>');
+       : '<span class="shelf-name">' + meta.name + (scaffoldOn() ? ' <small lang="zh-CN">' + (unit ? unit.zhLabel : meta.zhName) + '</small>' : (unit ? ' <small>' + unit.enLabel + '</small>' : '')) + '</span>');
      btn.onclick = () => addBasketItem(itemId);
      shelf.append(btn);
     }

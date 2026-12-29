@@ -218,10 +218,150 @@
   return '找找' + prep.phraseZh.replace('{landmark}', landmarkZh) + '的' + itemZh + '！';
  }
 
- function createSession(sceneConfig = DEFAULT_PROTOTYPE_SCENE, roundIndex = 0, savedRound = null){
-  const round = sceneConfig.rounds[roundIndex] || sceneConfig.rounds[0];
+ function shuffleArray(list){
+  const arr = [...list];
+  for(let i = arr.length - 1; i > 0; i--){
+   const j = Math.floor(Math.random() * (i + 1));
+   [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+ }
+
+ function validateRound(round, sceneConfig, questData, options = {}){
+  const errors = [];
+  const gaps = {missingVoices: [], pendingVoices: [], sharedArt: []};
+  if(!round || !sceneConfig) return {valid: false, errors: ['missing_round_or_scene'], gaps};
   const spotMap = new Map((sceneConfig.spots || []).map(s => [s.id, s]));
-  const placements = (round.placements || []).map(p => {
+  const rawPlacements = Array.isArray(round.placements) ? round.placements : [];
+  if(rawPlacements.length < 2) errors.push('too_few_placements');
+  const seenSpots = new Set();
+  const placements = [];
+  for(const p of rawPlacements){
+   const spot = spotMap.get(p.spotId);
+   if(!spot) errors.push('unknown_spot:' + p.spotId);
+   if(seenSpots.has(p.spotId)) errors.push('duplicate_spot:' + p.spotId);
+   seenSpots.add(p.spotId);
+   placements.push({
+    ...p,
+    landmark: spot?.landmark || p.landmark,
+    preposition: spot?.preposition || p.preposition,
+    x: spot?.x ?? 50,
+    y: spot?.y ?? 50
+   });
+  }
+  const target = placements.find(p => p.spotId === round.targetSpotId);
+  if(!target) errors.push('missing_target_spot:' + round.targetSpotId);
+
+  // Physical / scene composition rules (never put swim on sand, land action in sea, or invalid landmark)
+  if(sceneConfig.sceneTheme === 'beach' || target?.action){
+   for(const p of placements){
+    if(p.action === 'swim' && !String(p.spotId || '').startsWith('sea-')) errors.push('invalid_swim_spot:' + p.spotId);
+    if(p.action && p.action !== 'swim' && String(p.spotId || '').startsWith('sea-')) errors.push('land_action_in_sea:' + p.spotId);
+   }
+  }
+
+  // Contrast & repeated-feature anti-leak check
+  let hasContrasts = false;
+  let hasRepeatedFeatureLeak = false;
+  if(target){
+   const countFreq = keyFn => {
+    const map = {};
+    for(const p of placements){
+     const k = keyFn(p);
+     if(k) map[k] = (map[k] || 0) + 1;
+    }
+    return map;
+   };
+   const checkLeak = (fnA, fnB) => {
+    const fA = countFreq(fnA);
+    const fB = countFreq(fnB);
+    const maxA = Math.max(0, ...Object.values(fA));
+    const maxB = Math.max(0, ...Object.values(fB));
+    if(maxA <= 1 || maxB <= 1) return false;
+    const winners = placements.filter(p => fA[fnA(p)] === maxA && fB[fnB(p)] === maxB);
+    return winners.length === 1 && winners[0].spotId === target.spotId;
+   };
+
+   if(sceneConfig.clueKind === 'place_time' || target.timeSlot){
+    const samePlaceDiffTime = placements.some(p => p.spotId !== target.spotId && p.place === target.place && p.timeSlot !== target.timeSlot);
+    const diffPlaceSameTime = placements.some(p => p.spotId !== target.spotId && p.place !== target.place && p.timeSlot === target.timeSlot);
+    hasContrasts = samePlaceDiffTime && diffPlaceSameTime;
+    hasRepeatedFeatureLeak = checkLeak(p => p.place, p => p.timeSlot);
+   } else if(sceneConfig.clueKind === 'guest' || target.guest){
+    const sameGuestDiffTrait = placements.some(p => p.spotId !== target.spotId && p.guest === target.guest && p.trait !== target.trait);
+    const diffGuestSameTrait = placements.some(p => p.spotId !== target.spotId && p.guest !== target.guest && p.trait === target.trait);
+    hasContrasts = sameGuestDiffTrait && diffGuestSameTrait;
+    hasRepeatedFeatureLeak = checkLeak(p => p.guest, p => p.trait);
+   } else if(sceneConfig.clueKind === 'action' || target.action){
+    const sameResDiffAct = placements.some(p => p.spotId !== target.spotId && p.resident === target.resident && p.action !== target.action);
+    const diffResSameAct = placements.some(p => p.spotId !== target.spotId && p.resident !== target.resident && p.action === target.action);
+    hasContrasts = sameResDiffAct && diffResSameAct;
+    hasRepeatedFeatureLeak = checkLeak(p => p.resident, p => p.action);
+   } else {
+    const sameItemDiffSpot = placements.some(p => p.spotId !== target.spotId && p.item === target.item && (p.preposition !== target.preposition || p.landmark !== target.landmark));
+    const diffItemOtherSpot = placements.some(p => p.spotId !== target.spotId && p.item !== target.item);
+    hasContrasts = sameItemDiffSpot && diffItemOtherSpot;
+    hasRepeatedFeatureLeak = checkLeak(p => p.item, p => p.landmark);
+   }
+   if(!hasContrasts) errors.push('incomplete_contrasts');
+   if(hasRepeatedFeatureLeak) errors.push('repeated_feature_leak');
+
+   // Audio & text consistency + explicit gap reporting
+   const expectedEn = formatClueEn(target, sceneConfig, questData);
+   const voiceMap = options.voiceManifestMap || null;
+   const pendingKeys = options.pendingVoiceKeys || null;
+   if(round.voiceKey){
+    if(voiceMap && !voiceMap.has(round.voiceKey)) gaps.missingVoices.push(round.voiceKey);
+    else if(voiceMap){
+     const manifestText = String(voiceMap.get(round.voiceKey)?.text || '').trim().toLowerCase();
+     if(manifestText && manifestText !== expectedEn.trim().toLowerCase()) errors.push('voice_text_mismatch:' + round.voiceKey);
+    }
+    if(pendingKeys && pendingKeys.has(round.voiceKey)) gaps.pendingVoices.push(round.voiceKey);
+   } else {
+    gaps.missingVoices.push('variant:' + round.id);
+   }
+
+   // Report shared sprite art (e.g. same dog.webp used for dog running and dog jumping)
+   const artCount = {};
+   for(const p of placements) if(p.art) artCount[p.art] = (artCount[p.art] || 0) + 1;
+   for(const [art, count] of Object.entries(artCount)){
+    if(count > 1 && (target.action || target.guest || target.timeSlot)){
+     gaps.sharedArt.push({art, count, roundId: round.id});
+    }
+   }
+  }
+
+  return {
+   valid: errors.length === 0,
+   roundId: round.id,
+   hasContrasts,
+   hasRepeatedFeatureLeak,
+   clueEn: target ? formatClueEn(target, sceneConfig, questData) : '',
+   errors,
+   gaps
+  };
+ }
+
+ function auditSceneQuest(quest, questData, options = {}){
+  const roundResults = (quest?.rounds || []).map(r => validateRound(r, quest, questData, options));
+  const variantResults = (quest?.variants || []).map(v => validateRound(v, quest, questData, options));
+  const all = [...roundResults, ...variantResults];
+  return {
+   questId: quest?.id || null,
+   valid: all.every(r => r.valid),
+   roundResults,
+   variantResults,
+   gaps: {
+    missingVoices: [...new Set(all.flatMap(r => r.gaps.missingVoices))],
+    pendingVoices: [...new Set(all.flatMap(r => r.gaps.pendingVoices))],
+    sharedArt: all.flatMap(r => r.gaps.sharedArt)
+   }
+  };
+ }
+
+ function createSessionFromRound(sceneConfig, round, roundIndex = 0, savedRound = null, options = {}){
+  const spotMap = new Map((sceneConfig.spots || []).map(s => [s.id, s]));
+  const rawPlacements = (round.placements || []).map(p => {
    const spot = spotMap.get(p.spotId);
    return {
     ...p,
@@ -232,6 +372,17 @@
     depth: spot?.depth || 'front'
    };
   });
+  const saved = savedRound && typeof savedRound === 'object' ? savedRound : null;
+  let placements;
+  if(Array.isArray(saved?.placementOrder) && saved.placementOrder.length === rawPlacements.length){
+   const byId = new Map(rawPlacements.map(p => [p.spotId, p]));
+   const ordered = saved.placementOrder.map(id => byId.get(id)).filter(Boolean);
+   placements = ordered.length === rawPlacements.length ? ordered : rawPlacements;
+  } else {
+   const shuffler = typeof options.shuffle === 'function' ? options.shuffle : shuffleArray;
+   placements = shuffler(rawPlacements);
+  }
+
   const target = placements.find(p => p.spotId === round.targetSpotId) || placements[0];
   const isPlaceTime = sceneConfig.clueKind === 'place_time' || Boolean(target?.timeSlot);
   const isGuest = sceneConfig.clueKind === 'guest' || Boolean(target?.guest);
@@ -251,7 +402,6 @@
      ? placements.some(p => p.spotId !== target.spotId && p.resident !== target.resident)
      : placements.some(p => p.spotId !== target.spotId && p.item !== target.item);
 
-  const saved = savedRound && typeof savedRound === 'object' ? savedRound : null;
   const restoredStatus = saved?.audioStatus === 'playing'
    ? (saved?.heard ? 'completed' : 'idle')
    : (saved?.audioStatus || 'idle');
@@ -260,9 +410,11 @@
    sceneId: sceneConfig.id,
    roundId: round.id,
    roundIndex,
+   isVariant: Boolean(options.isVariant),
    voiceKey: round.voiceKey || null,
    target,
    placements,
+   placementOrder: placements.map(p => p.spotId),
    hasContrasts: hasSameItemDiffSpot && hasDiffItemOtherSpot,
    discovered: [],
    heldSpotId: null,
@@ -286,10 +438,26 @@
   };
  }
 
+ function createSession(sceneConfig = DEFAULT_PROTOTYPE_SCENE, roundIndex = 0, savedRound = null, options = {}){
+  const round = sceneConfig.rounds[roundIndex] || sceneConfig.rounds[0];
+  return createSessionFromRound(sceneConfig, round, roundIndex, savedRound, {...options, isVariant: false});
+ }
+
+ function createVariantSession(sceneConfig, variantIdOrIndex = 0, savedRound = null, options = {}){
+  const variants = Array.isArray(sceneConfig?.variants) ? sceneConfig.variants : [];
+  const idx = typeof variantIdOrIndex === 'number'
+   ? variantIdOrIndex
+   : variants.findIndex(v => v.id === variantIdOrIndex);
+  const round = variants[idx >= 0 ? idx : 0];
+  if(!round) return null;
+  return createSessionFromRound(sceneConfig, round, idx >= 0 ? idx : 0, savedRound, {...options, isVariant: true});
+ }
+
  function snapshotSession(session){
   if(!session) return null;
   return {
    roundId: session.roundId,
+   placementOrder: Array.isArray(session.placementOrder) ? [...session.placementOrder] : session.placements.map(p => p.spotId),
    plays: session.plays || 0,
    heard: Boolean(session.heard),
    audioStatus: session.audioStatus || 'idle',
@@ -1089,6 +1257,9 @@
   formatClueHighlightedHtml,
   spotVisualIcon,
   createSession,
+  createVariantSession,
+  validateRound,
+  auditSceneQuest,
   snapshotSession,
   freezeSearchAudio,
   inspectSpot,

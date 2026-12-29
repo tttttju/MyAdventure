@@ -719,6 +719,33 @@
   return [...days.values()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,7);
  }
 
+ function summarizeByFamiliarity(observations){
+  const seenPairings = new Set();
+  const seenTrialIds = new Set();
+  const known = {numerator: 0, denominator: 0, rate: null};
+  const novel = {numerator: 0, denominator: 0, rate: null};
+  let idx = 0;
+
+  for(const obs of observations || []){
+   if(!obs || obs.skill !== 'listen' || !ELIGIBLE_LISTEN_LEVELS.has(obs.level)) continue;
+   if(isLegacyObservation(obs) || obs.isPreview || obs.isReplay || obs.companion) continue;
+   const tKey = dedupeKeyForRecord(obs, idx++, true);
+   if(seenTrialIds.has(tKey)) continue;
+   seenTrialIds.add(tKey);
+
+   const pairingKey = (obs.mode || 'combo') + ':' + String(obs.word || obs.target?.id || '').toLowerCase().trim();
+   const bucket = (obs.familiarity === 'known' || (!obs.isVariant && obs.familiarity !== 'novel' && seenPairings.has(pairingKey)))
+    ? known
+    : novel;
+   seenPairings.add(pairingKey);
+   bucket.denominator++;
+   if(obs.level === 'independent') bucket.numerator++;
+  }
+  known.rate = known.denominator > 0 ? known.numerator / known.denominator : null;
+  novel.rate = novel.denominator > 0 ? novel.numerator / novel.denominator : null;
+  return {known, novel};
+ }
+
  function buildReportSummary(state, questData, startersVocab){
   const observations = Array.isArray(state?.observations) ? state.observations : [];
   const commitments = state?.commitments && typeof state.commitments === 'object' ? state.commitments : {};
@@ -727,6 +754,7 @@
   const diag = diagnoseErrors(observations, commitments);
   const recent = recentListening(observations);
   const themeRows = summarizeByTheme(observations, startersVocab);
+  const familiarity = summarizeByFamiliarity(observations);
   const versionSplit = splitByEvidenceVersion(observations);
   const legacyCount = (state?.legacyObservations?.length || 0) + versionSplit.legacy.length;
   return {
@@ -736,6 +764,7 @@
    diag,
    recent,
    themeRows,
+   familiarity,
    legacyCount,
    qualifiedCount: versionSplit.qualified.length
   };
@@ -755,6 +784,7 @@
     excluded: summary.evidence.excluded,
     excludedByReason: summary.evidence.excludedByReason,
     headline: summary.evidence.headline,
+    familiarity: summary.familiarity,
     legacyCount: summary.legacyCount,
     masteredListen: summary.progress.masteredListen,
     singleListen: summary.progress.singleListen,
@@ -784,6 +814,7 @@
   evaluateBasketTrial,
   evaluateSearchTrial,
   summarizeListeningEvidence,
+  summarizeByFamiliarity,
   buildReportSummary,
   buildExportReport,
   createObservation,

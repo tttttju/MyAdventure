@@ -2655,7 +2655,7 @@ window.MoonlightData = {
         "art": "assets/art/radio.webp"
        },
        {
-        "spotId": "on-chair",
+        "spotId": "next-to-box",
         "item": "flower",
         "art": "assets/art/flower.webp"
        }
@@ -2672,17 +2672,17 @@ window.MoonlightData = {
         "art": "assets/art/radio.webp"
        },
        {
-        "spotId": "on-chair",
+        "spotId": "next-to-box",
         "item": "radio",
         "art": "assets/art/radio.webp"
        },
        {
-        "spotId": "next-to-box",
+        "spotId": "under-table",
         "item": "clock",
         "art": "assets/art/clock.webp"
        },
        {
-        "spotId": "under-table",
+        "spotId": "on-table",
         "item": "flower",
         "art": "assets/art/flower.webp"
        }
@@ -2699,7 +2699,87 @@ window.MoonlightData = {
         "art": "assets/art/flower.webp"
        },
        {
-        "spotId": "on-shelf",
+        "spotId": "in-box",
+        "item": "flower",
+        "art": "assets/art/flower.webp"
+       },
+       {
+        "spotId": "on-table",
+        "item": "clock",
+        "art": "assets/art/clock.webp"
+       },
+       {
+        "spotId": "under-table",
+        "item": "radio",
+        "art": "assets/art/radio.webp"
+       }
+      ]
+     }
+    ],
+    "variants": [
+     {
+      "id": "cottage-clock-on-table",
+      "targetSpotId": "on-table",
+      "placements": [
+       {
+        "spotId": "on-table",
+        "item": "clock",
+        "art": "assets/art/clock.webp"
+       },
+       {
+        "spotId": "under-table",
+        "item": "clock",
+        "art": "assets/art/clock.webp"
+       },
+       {
+        "spotId": "in-box",
+        "item": "radio",
+        "art": "assets/art/radio.webp"
+       },
+       {
+        "spotId": "next-to-box",
+        "item": "flower",
+        "art": "assets/art/flower.webp"
+       }
+      ]
+     },
+     {
+      "id": "cottage-radio-next-to-box",
+      "targetSpotId": "next-to-box",
+      "placements": [
+       {
+        "spotId": "next-to-box",
+        "item": "radio",
+        "art": "assets/art/radio.webp"
+       },
+       {
+        "spotId": "in-box",
+        "item": "radio",
+        "art": "assets/art/radio.webp"
+       },
+       {
+        "spotId": "on-table",
+        "item": "clock",
+        "art": "assets/art/clock.webp"
+       },
+       {
+        "spotId": "under-table",
+        "item": "flower",
+        "art": "assets/art/flower.webp"
+       }
+      ]
+     },
+     {
+      "id": "cottage-flower-under-table",
+      "targetSpotId": "under-table",
+      "placements": [
+       {
+        "spotId": "under-table",
+        "item": "flower",
+        "art": "assets/art/flower.webp"
+       },
+       {
+        "spotId": "on-table",
         "item": "flower",
         "art": "assets/art/flower.webp"
        },
@@ -2709,7 +2789,7 @@ window.MoonlightData = {
         "art": "assets/art/clock.webp"
        },
        {
-        "spotId": "on-table",
+        "spotId": "next-to-box",
         "item": "radio",
         "art": "assets/art/radio.webp"
        }
@@ -2872,20 +2952,26 @@ window.MoonlightData = {
      },
      {
       "id": "sand-left",
-      "x": 30,
+      "x": 24,
       "y": 76,
+      "depth": "front"
+     },
+     {
+      "id": "sand-mid",
+      "x": 42,
+      "y": 66,
       "depth": "front"
      },
      {
       "id": "sand-center",
-      "x": 54,
-      "y": 75,
+      "x": 60,
+      "y": 76,
       "depth": "front"
      },
      {
       "id": "sand-right",
-      "x": 78,
-      "y": 76,
+      "x": 80,
+      "y": 72,
       "depth": "front"
      }
     ],
@@ -2917,11 +3003,11 @@ window.MoonlightData = {
         "art": "assets/art/monkey.webp"
        },
        {
-        "spotId": "sea-right",
+        "spotId": "sand-mid",
         "item": "ball",
-        "resident": "duck",
-        "action": "swim",
-        "art": "assets/art/duck.webp"
+        "resident": "monkey",
+        "action": "jump",
+        "art": "assets/art/monkey.webp"
        }
       ]
      },
@@ -2954,9 +3040,9 @@ window.MoonlightData = {
        {
         "spotId": "sand-left",
         "item": "camera",
-        "resident": "dog",
-        "action": "run",
-        "art": "assets/art/dog.webp"
+        "resident": "frog",
+        "action": "sing",
+        "art": "assets/art/frog.webp"
        }
       ]
      },
@@ -2987,10 +3073,80 @@ window.MoonlightData = {
         "art": "assets/art/monkey.webp"
        },
        {
-        "spotId": "sea-left",
+        "spotId": "sand-mid",
         "item": "shell",
+        "resident": "monkey",
+        "action": "sing",
+        "art": "assets/art/monkey.webp"
+       }
+      ]
+     }
+    ],
+    "variants": [
+     {
+      "id": "beach-dog-jump",
+      "targetSpotId": "sand-right",
+      "placements": [
+       {
+        "spotId": "sand-right",
+        "item": "ball",
+        "resident": "dog",
+        "action": "jump",
+        "art": "assets/art/dog.webp"
+       },
+       {
+        "spotId": "sand-left",
+        "item": "ball",
+        "resident": "dog",
+        "action": "run",
+        "art": "assets/art/dog.webp"
+       },
+       {
+        "spotId": "sand-mid",
+        "item": "ball",
+        "resident": "monkey",
+        "action": "jump",
+        "art": "assets/art/monkey.webp"
+       },
+       {
+        "spotId": "sand-center",
+        "item": "ball",
+        "resident": "monkey",
+        "action": "run",
+        "art": "assets/art/monkey.webp"
+       }
+      ]
+     },
+     {
+      "id": "beach-frog-swim",
+      "targetSpotId": "sea-right",
+      "placements": [
+       {
+        "spotId": "sea-right",
+        "item": "camera",
+        "resident": "frog",
+        "action": "swim",
+        "art": "assets/art/frog.webp"
+       },
+       {
+        "spotId": "sand-left",
+        "item": "camera",
+        "resident": "frog",
+        "action": "sing",
+        "art": "assets/art/frog.webp"
+       },
+       {
+        "spotId": "sea-left",
+        "item": "camera",
         "resident": "duck",
         "action": "swim",
+        "art": "assets/art/duck.webp"
+       },
+       {
+        "spotId": "sand-center",
+        "item": "camera",
+        "resident": "duck",
+        "action": "sing",
         "art": "assets/art/duck.webp"
        }
       ]
@@ -3143,6 +3299,12 @@ window.MoonlightData = {
       "depth": "front"
      },
      {
+      "id": "shop-afternoon",
+      "x": 20,
+      "y": 64,
+      "depth": "front"
+     },
+     {
       "id": "shop-evening",
       "x": 20,
       "y": 80,
@@ -3155,6 +3317,12 @@ window.MoonlightData = {
       "depth": "front"
      },
      {
+      "id": "park-evening",
+      "x": 50,
+      "y": 64,
+      "depth": "front"
+     },
+     {
       "id": "park-morning",
       "x": 50,
       "y": 80,
@@ -3164,6 +3332,12 @@ window.MoonlightData = {
       "id": "house-evening",
       "x": 80,
       "y": 46,
+      "depth": "front"
+     },
+     {
+      "id": "house-morning",
+      "x": 80,
+      "y": 64,
       "depth": "front"
      },
      {
@@ -3194,16 +3368,16 @@ window.MoonlightData = {
         "art": "assets/art/one-cake.webp"
        },
        {
-        "spotId": "park-afternoon",
+        "spotId": "park-morning",
         "item": "cake",
         "place": "park",
-        "timeSlot": "afternoon",
+        "timeSlot": "morning",
         "art": "assets/art/one-cake.webp"
        },
        {
-        "spotId": "house-evening",
+        "spotId": "park-evening",
         "item": "cake",
-        "place": "house",
+        "place": "park",
         "timeSlot": "evening",
         "art": "assets/art/one-cake.webp"
        }
@@ -3229,17 +3403,17 @@ window.MoonlightData = {
         "art": "assets/art/green-book.webp"
        },
        {
-        "spotId": "shop-morning",
-        "item": "book",
-        "place": "shop",
-        "timeSlot": "morning",
-        "art": "assets/art/green-book.webp"
-       },
-       {
         "spotId": "house-afternoon",
         "item": "book",
         "place": "house",
         "timeSlot": "afternoon",
+        "art": "assets/art/green-book.webp"
+       },
+       {
+        "spotId": "house-morning",
+        "item": "book",
+        "place": "house",
+        "timeSlot": "morning",
         "art": "assets/art/green-book.webp"
        }
       ]
@@ -3271,9 +3445,79 @@ window.MoonlightData = {
         "art": "assets/art/flower.webp"
        },
        {
-        "spotId": "park-afternoon",
+        "spotId": "shop-afternoon",
         "item": "flower",
+        "place": "shop",
+        "timeSlot": "afternoon",
+        "art": "assets/art/flower.webp"
+       }
+      ]
+     }
+    ],
+    "variants": [
+     {
+      "id": "street-park-morning",
+      "targetSpotId": "park-morning",
+      "placements": [
+       {
+        "spotId": "park-morning",
+        "item": "cake",
         "place": "park",
+        "timeSlot": "morning",
+        "art": "assets/art/one-cake.webp"
+       },
+       {
+        "spotId": "park-evening",
+        "item": "cake",
+        "place": "park",
+        "timeSlot": "evening",
+        "art": "assets/art/one-cake.webp"
+       },
+       {
+        "spotId": "shop-morning",
+        "item": "cake",
+        "place": "shop",
+        "timeSlot": "morning",
+        "art": "assets/art/one-cake.webp"
+       },
+       {
+        "spotId": "shop-evening",
+        "item": "cake",
+        "place": "shop",
+        "timeSlot": "evening",
+        "art": "assets/art/one-cake.webp"
+       }
+      ]
+     },
+     {
+      "id": "street-shop-evening",
+      "targetSpotId": "shop-evening",
+      "placements": [
+       {
+        "spotId": "shop-evening",
+        "item": "flower",
+        "place": "shop",
+        "timeSlot": "evening",
+        "art": "assets/art/flower.webp"
+       },
+       {
+        "spotId": "shop-afternoon",
+        "item": "flower",
+        "place": "shop",
+        "timeSlot": "afternoon",
+        "art": "assets/art/flower.webp"
+       },
+       {
+        "spotId": "house-evening",
+        "item": "flower",
+        "place": "house",
+        "timeSlot": "evening",
+        "art": "assets/art/flower.webp"
+       },
+       {
+        "spotId": "house-afternoon",
+        "item": "flower",
+        "place": "house",
         "timeSlot": "afternoon",
         "art": "assets/art/flower.webp"
        }
@@ -3476,7 +3720,7 @@ window.MoonlightData = {
         "spotId": "guest-right",
         "item": "robot",
         "guest": "alien",
-        "trait": "big_ears",
+        "trait": "long_hair",
         "art": "assets/art/alien.webp"
        }
       ]
@@ -3511,7 +3755,7 @@ window.MoonlightData = {
         "spotId": "guest-mid-left",
         "item": "balloon",
         "guest": "monster",
-        "trait": "three_eyes",
+        "trait": "big_nose",
         "art": "assets/art/monster.webp"
        }
       ]
@@ -3546,7 +3790,77 @@ window.MoonlightData = {
         "spotId": "guest-right",
         "item": "cake",
         "guest": "alien",
+        "trait": "big_nose",
+        "art": "assets/art/alien.webp"
+       }
+      ]
+     }
+    ],
+    "variants": [
+     {
+      "id": "finale-alien-eyes",
+      "targetSpotId": "guest-mid-right",
+      "placements": [
+       {
+        "spotId": "guest-mid-right",
+        "item": "robot",
+        "guest": "alien",
+        "trait": "three_eyes",
+        "art": "assets/art/alien.webp"
+       },
+       {
+        "spotId": "guest-right",
+        "item": "robot",
+        "guest": "alien",
+        "trait": "long_hair",
+        "art": "assets/art/alien.webp"
+       },
+       {
+        "spotId": "guest-left",
+        "item": "robot",
+        "guest": "monster",
+        "trait": "three_eyes",
+        "art": "assets/art/monster.webp"
+       },
+       {
+        "spotId": "guest-mid-left",
+        "item": "robot",
+        "guest": "monster",
+        "trait": "long_hair",
+        "art": "assets/art/monster.webp"
+       }
+      ]
+     },
+     {
+      "id": "finale-monster-ears",
+      "targetSpotId": "guest-left",
+      "placements": [
+       {
+        "spotId": "guest-left",
+        "item": "balloon",
+        "guest": "monster",
         "trait": "big_ears",
+        "art": "assets/art/monster.webp"
+       },
+       {
+        "spotId": "guest-mid-left",
+        "item": "balloon",
+        "guest": "monster",
+        "trait": "big_nose",
+        "art": "assets/art/monster.webp"
+       },
+       {
+        "spotId": "guest-right",
+        "item": "balloon",
+        "guest": "alien",
+        "trait": "big_ears",
+        "art": "assets/art/alien.webp"
+       },
+       {
+        "spotId": "guest-mid-right",
+        "item": "balloon",
+        "guest": "alien",
+        "trait": "big_nose",
         "art": "assets/art/alien.webp"
        }
       ]
