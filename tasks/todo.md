@@ -1,6 +1,6 @@
 # 月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单
 
-[详细方案与架构设计](plan.md) · [上一轮清单](archive/listening-mastery-v1/todo.md) · [家庭试玩指南](playtest-guide.md)
+[3D 进度沙盘](progress-3d.html) · [详细方案与架构设计](plan.md) · [上一轮清单](archive/listening-mastery-v1/todo.md) · [家庭试玩指南](playtest-guide.md)
 
 唯一进度清单。每行注明前置任务、预计范围、主要文件与验收动作；S 约 1～2 个文件，M 约 3～5 个文件，L 为跨模块或跨端批次。区分本机 Mac 自动化验证、异机 APK 编译与 OPPO Pad Mini 真机/家庭实测，不以模拟测试替代真人观察。
 

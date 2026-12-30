@@ -1,6 +1,6 @@
 # 月光邮局 · OPPO Pad Mini 原生壳与 Starters 482 词 100% 覆盖方案
 
-[执行清单](todo.md) · [上一轮归档](archive/listening-mastery-v1/plan.md) · [游戏设计](../DESIGN.md) · [剧情圣经](../STORY.md) · [Starters 词表](../data/starters-vocab.json) · [家庭试玩指南](playtest-guide.md)
+[3D 进度沙盘](progress-3d.html) · [执行清单](todo.md) · [上一轮归档](archive/listening-mastery-v1/plan.md) · [游戏设计](../DESIGN.md) · [剧情圣经](../STORY.md) · [Starters 词表](../data/starters-vocab.json) · [家庭试玩指南](playtest-guide.md)
 
 > 状态：方案已获批落盘（2026-12-30）· 暂未启动 Phase 0 编码实施。
 

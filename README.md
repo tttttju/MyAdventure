@@ -26,5 +26,5 @@ npm run serve      # 本地静态服务，供手动试玩与回归
 - [STORY.md](STORY.md) + [data/story.json](data/story.json)：八章主线剧情圣经与结构化剧情树。
 - [data/quests.json](data/quests.json)：玩法引擎读取的航程、居民、货物与台词配置。
 - [scripts/](scripts/)：`generate-voice.py` / `generate-art.py` 按清单增量生产语音与美术；`check-consistency.cjs` 提交前校验。
-- [tasks/plan.md](tasks/plan.md) · [tasks/todo.md](tasks/todo.md)：当前计划与验收清单。
+- [tasks/plan.md](tasks/plan.md) · [tasks/todo.md](tasks/todo.md)：当前计划与验收清单；双击 [tasks/progress-3d.html](tasks/progress-3d.html)（或访问 `/tasks/progress-3d.html`）可打开 **3D 月光森林研发进度沙盘**（改动清单后运行 `npm run build:progress` 同步离线数据包）。
 - 词汇基线：[data/starters-vocab.json](data/starters-vocab.json)（Cambridge Pre A1 Starters 2025）。

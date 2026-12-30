@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#132c28">
+  <title>月光邮局 · 3D 森林研发进度沙盘</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+  <link rel="stylesheet" href="../assets/fonts/nunito.css">
+  <link rel="stylesheet" href="progress-3d.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <a class="brand-crest" href="../index.html" title="打开《月光邮局》游戏">
+        <img src="../assets/art/tangtang.webp" alt="糖糖">
+      </a>
+      <div class="brand-copy">
+        <div class="brand-eyebrow">Moonlight Post · Dev Diorama</div>
+        <h1>月光森林 · 3D 研发进度沙盘</h1>
+      </div>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="进度河道视图切换">
+      <button type="button" role="tab" id="tabCurrent" class="mode-btn active" aria-selected="true" data-scope="current">
+        <span class="mode-dot"></span>
+        <span>本轮攻坚航道</span>
+        <small id="tabCurrentCount">10 站</small>
+      </button>
+      <button type="button" role="tab" id="tabHistory" class="mode-btn" aria-selected="false" data-scope="history">
+        <span class="mode-dot"></span>
+        <span>全项目史诗长河</span>
+        <small id="tabHistoryCount">18 程</small>
+      </button>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" id="btnCruise" class="tool-pill primary" title="让糖糖乘邮船沿河巡航全部站点（快捷键 Space）">
+        <span aria-hidden="true">⛵</span>
+        <span id="cruiseLabel">乘船巡航</span>
+      </button>
+      <button type="button" id="btnSimulate" class="tool-pill" title="模拟最后 4 项家庭试玩全部完成时的满月全亮庆典效果">
+        <span aria-hidden="true">🌕</span>
+        <span id="simLabel">满月预演</span>
+      </button>
+      <button type="button" id="btnMood" class="tool-pill" title="切换 3D 沙盘光影氛围">
+        <span aria-hidden="true" id="moodIcon">🌙</span>
+        <span id="moodLabel">满月夜航</span>
+      </button>
+      <label class="tool-pill file-pill" title="拖入或选择最新的 todo.md 实时预览">
+        <span aria-hidden="true">📂</span>
+        <span>读入清单</span>
+        <input type="file" id="mdFileInput" accept=".md,text/markdown,text/plain" hidden>
+      </label>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="stage-panel" id="stagePanel" aria-label="3D 微缩月光森林沙盘舞台">
+      <canvas id="dioramaCanvas"></canvas>
+      <div id="pinLayer" class="pin-layer" aria-label="河岸灯塔站点标记"></div>
+
+      <!-- Top-left floating overview card -->
+      <aside class="hud-summary" id="hudSummary" aria-live="polite">
+        <div class="hud-ring-wrap">
+          <svg class="hud-ring" viewBox="0 0 64 64" aria-hidden="true">
+            <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
+            <circle class="ring-fg" id="summaryRingCircle" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+          </svg>
+          <strong class="hud-pct" id="summaryPct">91%</strong>
+        </div>
+        <div class="hud-metrics">
+          <div class="hud-title-row">
+            <strong id="summaryHeading">本轮学习效果优化</strong>
+            <span class="sync-badge" id="syncBadge">离线真源同步</span>
+          </div>
+          <p id="summarySub">已完成 42 / 46 项 · 点亮 9 / 10 座灯塔</p>
+          <div class="hud-mini-pills" id="summaryPills"></div>
+        </div>
+      </aside>
+
+      <!-- Simulation banner when previewing 100% full moon -->
+      <div class="sim-banner" id="simBanner" hidden>
+        <span>🌕 正在预演「满月全亮收官」效果（未修改真实 todo.md）</span>
+        <button type="button" id="btnExitSim">恢复真实进度</button>
+      </div>
+
+      <!-- Floating boat speech bubble during cruise / arrival -->
+      <div class="boat-toast" id="boatToast" aria-live="polite">
+        <img id="boatToastImg" src="../assets/art/tangtang.webp" alt="">
+        <div>
+          <small id="boatToastKicker">糖糖的巡河播报</small>
+          <strong id="boatToastText">小邮船已停靠当前前线码头，点击任意灯塔即可开船前往！</strong>
+        </div>
+      </div>
+
+      <!-- Camera & motion controls floating bottom-left -->
+      <div class="camera-bar" aria-label="3D 视角控制">
+        <button type="button" id="btnCamOverview" class="cam-btn" title="鸟瞰全景（快捷键 R）">🗺️ 全景</button>
+        <button type="button" id="btnCamFrontier" class="cam-btn" title="聚焦当前建设前线">🔥 前线</button>
+        <button type="button" id="btnCamBoat" class="cam-btn" title="跟随糖糖的小邮船">⛵ 跟船</button>
+        <button type="button" id="btnZoomIn" class="cam-btn icon-only" title="拉近视角" aria-label="拉近视角">＋</button>
+        <button type="button" id="btnZoomOut" class="cam-btn icon-only" title="拉远视角" aria-label="拉远视角">－</button>
+        <button type="button" id="btnMotion" class="cam-btn" title="切换自动微转与水面动效">✨ 动效</button>
+      </div>
+
+      <!-- Bottom interactive river timeline scrubber -->
+      <div class="river-scrubber" aria-label="月光河航道节点导航">
+        <button type="button" id="btnPrevStation" class="nav-arrow" title="上一座码头（←）" aria-label="上一座码头">◀</button>
+        <div class="scrubber-main">
+          <div class="scrubber-labels">
+            <span id="scrubberStartLabel">上游源头</span>
+            <strong id="scrubberCurrentLabel">第 10 站 · 满月试玩营</strong>
+            <span id="scrubberEndLabel">满月海湾</span>
+          </div>
+          <input type="range" id="riverSlider" min="0" max="1000" value="1000" aria-label="拖动小邮船沿月光河巡航">
+          <div class="scrubber-dots" id="scrubberDots"></div>
+        </div>
+        <button type="button" id="btnNextStation" class="nav-arrow" title="下一座码头（→）" aria-label="下一座码头">▶</button>
+      </div>
+
+      <div class="gesture-hint" aria-hidden="true">拖拽旋转沙盘 · 滚轮缩放 · 点击灯塔开船停靠</div>
+    </section>
+
+    <!-- Right-side Engineering & Milestone Journal Drawer -->
+    <aside class="inspector-drawer" id="inspectorDrawer" aria-label="邮局工程手帐详情">
+      <button type="button" class="drawer-handle" id="drawerHandle" aria-expanded="true" aria-controls="drawerContent">
+        <span class="handle-bar"></span>
+        <span id="drawerHandleText">展开 / 收起站点任务手帐</span>
+      </button>
+
+      <div class="drawer-content" id="drawerContent">
+        <div class="station-hero" id="stationHero"></div>
+
+        <div class="drawer-tabs" role="tablist" aria-label="详情页签">
+          <button type="button" role="tab" class="d-tab active" data-dtab="tasks" aria-selected="true">站点清单</button>
+          <button type="button" role="tab" class="d-tab" data-dtab="plan" aria-selected="false">本轮蓝图</button>
+          <button type="button" role="tab" class="d-tab" data-dtab="all" aria-selected="false">航道总表</button>
+        </div>
+
+        <div class="filter-row" id="taskFilterRow">
+          <div class="filter-chips" role="group" aria-label="任务状态筛选">
+            <button type="button" class="chip active" data-filter="all">全部</button>
+            <button type="button" class="chip" data-filter="pending">待办前线</button>
+            <button type="button" class="chip" data-filter="done">已点亮</button>
+            <button type="button" class="chip" data-filter="checkpoint">检查点</button>
+          </div>
+          <input type="search" id="taskSearch" class="task-search" placeholder="搜编号 / 文件 / 关键词…" aria-label="搜索任务">
+        </div>
+
+        <div class="drawer-scroll" id="drawerScroll"></div>
+
+        <footer class="drawer-foot">
+          <span>唯一计划真源：<a href="plan.md" target="_blank" rel="noopener">tasks/plan.md</a> · <a href="todo.md" target="_blank" rel="noopener">tasks/todo.md</a></span>
+          <a href="playtest-guide.md" target="_blank" rel="noopener">试玩指南 →</a>
+        </footer>
+      </div>
+    </aside>
+  </main>
+
+  <div class="drop-overlay" id="dropOverlay" hidden>
+    <div class="drop-card">
+      <img src="../assets/art/bird-invitation.webp" alt="">
+      <strong>松开鼠标，将 todo.md 投递进月光沙盘</strong>
+      <p>沙盘将即时解析勾选状态并重新点亮沿河灯塔</p>
+    </div>
+  </div>
+
+  <script src="progress-parser.js"></script>
+  <script src="progress-data.js"></script>
+  <script src="progress-3d.js"></script>
+</body>
+</html>

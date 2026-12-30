@@ -9,7 +9,7 @@
 - 仅在本地提交；**未经用户明确指示，不执行 `git push` 或改写历史**。
 
 ## 2. 计划与进度统一管理
-- **唯一计划真源**：项目实施计划与实时进度清单统一维护在仓库内的 [tasks/plan.md](tasks/plan.md) 与 [tasks/todo.md](tasks/todo.md)。对话中产生的临时计划草稿获批后须先落盘至 `tasks/` 再推进执行，每完成一个里程碑须同步勾选 `tasks/todo.md` 并随代码提交。
+- **唯一计划真源**：项目实施计划与实时进度清单统一维护在仓库内的 [tasks/plan.md](tasks/plan.md) 与 [tasks/todo.md](tasks/todo.md)。对话中产生的临时计划草稿获批后须先落盘至 `tasks/` 再推进执行，每完成一个里程碑须同步勾选 `tasks/todo.md`、执行 `npm run build:progress` 同步 3D 进度沙盘离线数据（[tasks/progress-3d.html](tasks/progress-3d.html)）并随代码提交。
 - **历史里程碑归档**：每轮迭代完成后，将旧计划、清单与交接文档归档至 `tasks/archive/<里程碑名>/`，保持 `tasks/` 根目录清爽且历史可追溯。
 
 ## 3. 课程、剧情与素材一致性
