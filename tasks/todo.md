@@ -10,11 +10,11 @@
 
 ## 护眼与游戏时间守护（单次 15 分钟 / 每日 1 小时 · 分支 `feat/playtime-limit`）
 
-- [ ] T01（无，M）新建纯逻辑与持久化引擎 `src/time-guard.js`（单次 15 分钟、强制休息 10 分钟、单日 60 分钟、静置 2 分钟停表、提前 2 分钟预告、单调时钟与防回拨、跨日归档与多标签页同步，经 `NativeBridge.storage` 双写 `moonlight-post-time-guard-v1`），补齐确定性单元测试 `tests/time-guard.test.cjs`。
-- [ ] T02（T01，S）`src/native-bridge.js`、`android/app/src/main/java/com/moonlightpost/app/MainActivity.kt`、`android/app/src/main/java/com/moonlightpost/app/MoonlightBridge.kt` 透传 Android `onPause`/`onResume` 为 `app_lifecycle` 事件并补齐 `tests/native-bridge.test.cjs` 覆盖。
-- [ ] T03（T01、T02，M）`index.html`、`game.js`、`src/parent-panel.js`、`style.css`、`sw.js` 接入独立绘本锁屏 `<dialog id="restGuard">`（语音播完 ≤6s 软着陆、拦截 `Esc` 与 Android 返回键、零秒表按分钟展示、现实亲子护眼提示、暂停弹窗时长摘要与家长面板「护眼与时间管理」全套配置及解锁/加时）。
-- [ ] T04（T03，M）新增 Playwright 端到端回归 `tests/time-guard.cjs`（并接入 `tests/run-e2e.cjs` 与 `package.json`），验证 13m 预告、15m 休息锁屏不可被 `Esc`/刷新绕过、家长算术验证解锁与 +15m 加时、60m 每日打烊及多视口（`1280×800`、`390×844`、`320×680`、`840×560`）零溢出排版。
-- [ ] 检查点 T · `node --check game.js`、`npm run check`、`npm run test:unit`、`npm run test:e2e` 全绿，更新 `DESIGN.md` 与 `tasks/progress-data.js` 并在分支 `feat/playtime-limit` 提交干净。
+- [x] T01（无，M）新建纯逻辑与持久化引擎 `src/time-guard.js`（单次 15 分钟、强制休息 10 分钟、单日 60 分钟、静置 2 分钟停表、提前 2 分钟预告、单调时钟与防回拨、跨日归档与多标签页同步，经 `NativeBridge.storage` 双写 `moonlight-post-time-guard-v1`），补齐确定性单元测试 `tests/time-guard.test.cjs`。
+- [x] T02（T01，S）`src/native-bridge.js`、`android/app/src/main/java/com/moonlightpost/app/MainActivity.kt`、`android/app/src/main/java/com/moonlightpost/app/MoonlightBridge.kt` 透传 Android `onPause`/`onResume` 为 `app_lifecycle` 事件并补齐 `tests/native-bridge.test.cjs` 覆盖。
+- [x] T03（T01、T02，M）`index.html`、`game.js`、`src/parent-panel.js`、`style.css`、`sw.js` 接入独立绘本锁屏 `<dialog id="restGuard">`（语音播完 ≤6s 软着陆、拦截 `Esc` 与 Android 返回键、零秒表按分钟展示、现实亲子护眼提示、暂停弹窗时长摘要与家长面板「护眼与时间管理」全套配置及解锁/加时）。
+- [x] T04（T03，M）新增 Playwright 端到端回归 `tests/time-guard.cjs`（并接入 `tests/run-e2e.cjs` 与 `package.json`），验证 13m 预告、15m 休息锁屏不可被 `Esc`/刷新绕过、家长算术验证解锁与 +15m 加时、60m 每日打烊及多视口（`1280×800`、`390×844`、`320×680`、`840×560`）零溢出排版。
+- [x] 检查点 T · `node --check game.js`、`npm run check`、`npm run test:unit`、`npm run test:e2e` 全绿，更新 `DESIGN.md` 与 `tasks/progress-data.js` 并在分支 `feat/playtime-limit` 提交干净。
 
 ## 第一季家庭试玩（承接自上一轮，装入 Phase 0 APK 后于 OPPO Pad Mini 执行）
 

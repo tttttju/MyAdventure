@@ -358,6 +358,15 @@
     emit('back_pressed', {consumed});
     return consumed;
    }
+   if(type === 'app_lifecycle'){
+    const rawState = String(payload?.state || '').toLowerCase();
+    const state = rawState === 'pause' || rawState === 'resume' ? rawState : 'unknown';
+    const elapsedRealtimeMs = Number.isFinite(Number(payload?.elapsedRealtimeMs))
+     ? Number(payload.elapsedRealtimeMs)
+     : null;
+    emit('app_lifecycle', {state, elapsedRealtimeMs});
+    return true;
+   }
    if(type === 'asr_partial' || type === 'asr_result' || type === 'asr_error'){
     const sid = payload?.sessionId;
     const entry = sid ? asrSessions.get(sid) : null;

@@ -51,9 +51,56 @@ let echoOpen = false;
 let reverseOrderOpen = false;
 let mountedEchoKey = '';
 let mountedProto = null;
+let pendingTimeWarning = null;
+let warningFallbackTimer = 0;
+
+function isAudioSpeaking(){
+ return Boolean(GameAudio.current || document.body?.classList?.contains('is-speaking'));
+}
+
+const timeGuard = window.TimeGuard?.createTimeGuard({
+ exempt: Boolean(preview || protoMode),
+ initialPauseReasons: ['invite'],
+ dateKey: ms => {
+  const d = new Date(ms);
+  return Number.isFinite(d.getTime()) ? d.toLocaleDateString('sv-SE') : GameState.dateKey();
+ },
+ isAudioSpeaking,
+ onWarning: info => {
+  pendingTimeWarning = info;
+  clearTimeout(warningFallbackTimer);
+  warningFallbackTimer = 0;
+  flushTimeWarningIfNatural(false);
+  if(pendingTimeWarning){
+   warningFallbackTimer = setTimeout(() => {
+    warningFallbackTimer = 0;
+    flushTimeWarningIfNatural(true);
+   }, 30000);
+  }
+ },
+ onLock: () => {
+  pendingTimeWarning = null;
+  clearTimeout(warningFallbackTimer);
+  warningFallbackTimer = 0;
+  stopSound();
+  window.GameSFX?.stopAmbience?.();
+  clearIdleHint();
+  storeNow();
+  syncRestGuard();
+ },
+ onUnlock: () => {
+  syncRestGuard();
+  noteActivity();
+ },
+ onChange: () => {
+  if($('restGuard')?.open) renderRestGuardContent();
+ }
+}) || null;
+
 Object.defineProperties(window, {
  audio:{get:() => GameAudio.current}, state:{get:() => state},
- fresh:{value:fresh}, activeQuest:{value:activeQuest}
+ fresh:{value:fresh}, activeQuest:{value:activeQuest},
+ timeGuard:{get:() => timeGuard}
 });
 
 function store(){ storageOK = GameState.saveState(state, saveScope); }
@@ -68,7 +115,10 @@ function storeNow(){
  store();
 }
 // Flush a pending batched save if the tab is closed or reloaded mid-walk.
-window.addEventListener('pagehide', () => { if(storeTimer) storeNow(); });
+window.addEventListener('pagehide', () => {
+ if(storeTimer) storeNow();
+ timeGuard?.flushIfDirty?.();
+});
 function event(type, details = {}){ state.memories.push({type, ...details, time: new Date().toISOString()}); }
 function observe(skill, word, level, person, source){
  state.observations.push(Assessment.createObservation({
@@ -346,6 +396,7 @@ const IDLE_HELP_MS = 9000;
 let idleTimer = 0;
 function idleHelpAllowed(){
  if(!scaffoldOn() || state.phase === 'complete' || document.hidden) return false;
+ if($('restGuard')?.open || timeGuard?.isLocked?.()) return false;
  return !$('dialog').open;
 }
 function clearIdleHint(){
@@ -366,6 +417,7 @@ function runIdleHelp(){
 }
 // Any tap or key resets the quiet help timer; switching to English-first clears the hint.
 function noteActivity(){
+ timeGuard?.noteActivity?.();
  $('help').classList.remove('idle-hint');
  if(!idleHelpAllowed()){ clearTimeout(idleTimer); idleTimer = 0; return; }
  armIdleHelp();
@@ -1512,8 +1564,111 @@ function syncProtoStage(){
   });
  }
 }
+const NATURAL_WARNING_PHASES = new Set(['mail', 'complete', 'thanks', 'intro', 'invitation', 'strap']);
+function flushTimeWarningIfNatural(forceQuiet = false){
+ if(!pendingTimeWarning || timeGuard?.isLocked?.()) return;
+ const canShow = NATURAL_WARNING_PHASES.has(state.phase) || (forceQuiet && !isAudioSpeaking());
+ if(!canShow) return;
+ note = pendingTimeWarning.type === 'daily'
+  ? '月光邮局快要打烊啦，完成这一站今天就可以休息咯。'
+  : '小船再过一会儿就要靠岸休息啦，送完这一站我们就歇歇眼睛哦。';
+ pendingTimeWarning = null;
+ clearTimeout(warningFallbackTimer);
+ warningFallbackTimer = 0;
+ const statusEl = $('status');
+ if(statusEl) statusEl.textContent = storageOK ? note : '浏览器无法保存，当前进度仅在本页有效。';
+}
+
+function buildEyeRestTip(){
+ const todayKey = GameState.dateKey();
+ const words = [];
+ const addWord = raw => {
+  const w = String(raw || '').trim().toLowerCase();
+  if(!w || !/^[a-z][a-z\s-]{1,18}$/.test(w)) return;
+  if(!words.includes(w)) words.push(w);
+ };
+ const recentObs = (state.observations || []).filter(o => (o.localDate || String(o.time || '').slice(0, 10)) === todayKey);
+ for(let i = recentObs.length - 1; i >= 0 && words.length < 2; i--){
+  addWord(recentObs[i]?.word);
+ }
+ if(words.length < 2){
+  const recentMem = (state.memories || []).filter(m => m.type === 'delivery' && String(m.time || '').slice(0, 10) === todayKey);
+  for(let i = recentMem.length - 1; i >= 0 && words.length < 2; i--){
+   addWord(recentMem[i]?.color);
+   if(words.length < 2) addWord(recentMem[i]?.item);
+  }
+ }
+ if(words.length){
+  return '护眼小游戏：远眺窗外歇歇眼睛，顺便找找家里有没有 ' + words.join(' 或 ') + ' 的东西吧！';
+ }
+ return '护眼小游戏：起身看看窗外远处的树叶或天空，也可以和爸爸妈妈聊聊刚才帮了哪位动物朋友！';
+}
+
+function renderRestGuardContent(){
+ const dlg = $('restGuard');
+ if(!dlg || !timeGuard) return;
+ const snap = timeGuard.getSnapshot();
+ const daily = snap.lockReason === 'daily_limit';
+ dlg.dataset.lockReason = snap.lockReason || '';
+
+ const todayKey = GameState.dateKey();
+ const todayDeliveries = (state.memories || []).filter(e => e.type === 'delivery' && String(e.time || '').slice(0, 10) === todayKey).length;
+ const dailyLimitMin = Math.round(snap.dailyLimitMs / 60000);
+
+ $('restGuardKicker').textContent = daily ? 'Goodnight, Moonlight Post' : 'Time for a Short Rest';
+ $('restGuardTitle').textContent = daily ? '月光邮局今日打烊啦' : '小船靠岸歇一歇';
+ $('restGuardLead').textContent = daily
+  ? ('今天已经累计送信满 ' + dailyLimitMin + ' 分钟' + (todayDeliveries > 0 ? '，完成了 ' + todayDeliveries + ' 份投递' : '') + '！小动物们都回小屋睡觉啦，明天再来月光森林吧。')
+  : ('你已经连续送信 ' + snap.config.sessionLimitMin + ' 分钟啦！糖糖和小船在码头等你，先看看远处放松眼睛，进度已经自动收进手帐了。');
+
+ const meter = $('restGuardMeter');
+ if(daily){
+  meter.hidden = true;
+  meter.replaceChildren();
+ } else {
+  const totalMin = Math.max(1, snap.config.cooldownMin);
+  const remMin = Math.max(1, snap.restRemainingMin);
+  const doneMin = Math.max(0, totalMin - remMin);
+  const pct = Math.min(100, Math.max(8, Math.round((doneMin / totalMin) * 100)));
+  meter.hidden = false;
+  meter.innerHTML =
+   '<p class="rest-guard-wait">预计休息约 <strong>' + remMin + ' 分钟</strong>后就能再次启航（无需盯着屏幕等待）</p>' +
+   '<div class="rest-guard-track" aria-hidden="true"><div class="rest-guard-fill" style="width:' + pct + '%"></div></div>';
+ }
+
+ $('restGuardTip').textContent = buildEyeRestTip();
+
+ const actions = $('restGuardActions');
+ actions.replaceChildren();
+ if(window.NativeBridge?.isNative?.()){
+  actions.append(action('收好平板去休息', () => {
+   timeGuard.flush();
+   window.NativeBridge.ui.confirmExit();
+  }, 'primary rest-exit-btn'));
+ }
+ const parentBtn = action('家长验证', () => openAdultPanel(), 'rest-parent-btn');
+ parentBtn.lang = 'zh-CN';
+ actions.append(parentBtn);
+}
+
+function syncRestGuard(){
+ const dlg = $('restGuard');
+ if(!dlg || !timeGuard) return;
+ if(timeGuard.isLocked()){
+  renderRestGuardContent();
+  // Avoid stacking #restGuard on top of an already-open Parent Panel; it will appear immediately on close.
+  if(!dlg.open && !$('dialog')?.open){
+   dlg.showModal();
+   $('restGuardTitle')?.focus?.({preventScroll: true});
+  }
+ } else if(dlg.open){
+  dlg.close();
+ }
+}
+
 function render(){
  renderPhaseCopy();
+ flushTimeWarningIfNatural(false);
  $('status').textContent = storageOK ? note : '浏览器无法保存，当前进度仅在本页有效。';
  const totalHouses = firstQuest.residents.length;
  const qNow = activeQuest();
@@ -1980,8 +2135,9 @@ function renderCoplayBar(){
  if(wrap.childElementCount) $('adult').before(wrap);
 }
 function openAdultPanel(){
+ timeGuard?.setPauseReason?.('parent_panel', true);
  ParentPanel.openGate({
-  state, questData, startersVocab, assessment: Assessment,
+  state, questData, startersVocab, assessment: Assessment, timeGuard,
   dialogBody: $('dialogBody'),
   show, action, store, depart, review, restartDialog, activeQuest, residentZh,
   recordEvent: event,
@@ -2092,19 +2248,56 @@ document.addEventListener('fullscreenchange', syncFullscreen);
 document.addEventListener('pointerdown', () => { noteActivity(); window.GameSFX?.startAmbience?.(); }, true);
 document.addEventListener('keydown', () => { noteActivity(); window.GameSFX?.startAmbience?.(); }, true);
 document.addEventListener('visibilitychange', () => {
+ timeGuard?.setPauseReason?.('hidden', document.hidden);
  if(document.hidden) clearIdleHint(); else noteActivity();
 });
+document.addEventListener('moonlight:audio-idle', () => {
+ timeGuard?.notifyAudioIdle?.();
+ flushTimeWarningIfNatural(true);
+});
+window.addEventListener('storage', e => {
+ if(timeGuard && e.key === timeGuard.STORAGE_KEY){
+  timeGuard.syncFromStorage(e.newValue);
+  syncRestGuard();
+ }
+});
+const restGuardEl = $('restGuard');
+if(restGuardEl){
+ restGuardEl.addEventListener('cancel', e => {
+  if(timeGuard?.isLocked?.()) e.preventDefault();
+ });
+ restGuardEl.addEventListener('close', () => {
+  if(timeGuard?.isLocked?.() && !$('dialog')?.open){
+   restGuardEl.showModal();
+  }
+ });
+}
 $('riverMap').onclick = openRiverMap;
 $('journal').onclick = journal; $('partner').onclick = hint; $('help').onclick = hint; $('adult').onclick = openAdultPanel;
 $('promptPeek').onclick = () => { peekZh = !peekZh; renderPhaseCopy(); };
 $('pause').onclick = () => {
  stopSound();
- show('Game paused', storageOK ? 'Your trip is saved on this device.' : '当前浏览器无法存档，请保留此页。', [
+ timeGuard?.setPauseReason?.('manual_pause', true);
+ const lines = [storageOK ? 'Your trip is saved on this device.' : '当前浏览器无法存档，请保留此页。'];
+ if(timeGuard){
+  const snap = timeGuard.getSnapshot();
+  if(snap.enabled && !snap.exempt){
+   lines.push('本次已玩 ' + snap.sessionPlayedMin + ' / ' + snap.config.sessionLimitMin + ' 分钟 · 今日累计 ' + snap.dailyPlayedMin + ' / ' + Math.round(snap.dailyLimitMs / 60000) + ' 分钟');
+  }
+ }
+ show('Game paused', lines, [
   action('Keep sailing', () => $('dialog').close(), 'primary')
  ]);
 };
 $('dialog').querySelector('.close').onclick = () => $('dialog').close();
-$('dialog').onclose = () => { ParentPanel.close(); noteActivity(); };
+$('dialog').onclose = () => {
+ ParentPanel.close();
+ timeGuard?.setPauseReason?.('invite', false);
+ timeGuard?.setPauseReason?.('manual_pause', false);
+ timeGuard?.setPauseReason?.('parent_panel', false);
+ syncRestGuard();
+ noteActivity();
+};
 document.querySelectorAll('[data-place]').forEach(el => el.onclick = () => {
  const p = el.dataset.place;
  if(p !== 'home' && state.phase === 'route' && available(p)){ depart(p, 'gesture'); return; }
@@ -2210,10 +2403,15 @@ if(window.NativeBridge){
  window.NativeBridge.ui.registerBackHandler(() => {
   const dlg = $('dialog');
   if(dlg?.open){ dlg.close(); return true; }
+  if(timeGuard?.isLocked?.()){ return true; }
   $('pause').click();
   return true;
  });
  window.NativeBridge.on('audio_state', syncNativeAudioNotice);
+ window.NativeBridge.on('app_lifecycle', ev => {
+  if(ev?.state === 'pause') timeGuard?.setPauseReason?.('app_background', true);
+  else if(ev?.state === 'resume') timeGuard?.setPauseReason?.('app_background', false);
+ });
  if(window.NativeBridge.capabilities().audioVolume){
   const initialAudio = window.NativeBridge.getAudioState();
   if(initialAudio.source === 'android' && initialAudio.muted) note = MUTE_REMINDER;
@@ -2223,5 +2421,11 @@ if(window.NativeBridge){
 window.addEventListener('focus', () => { if(state.phase === 'complete') render(); });
 preloadFor(activeQuest());
 store(); render();
-openInviteDialog();
-playInviteVoice();
+if(timeGuard?.isLocked?.()){
+ timeGuard.setPauseReason('invite', false);
+ syncRestGuard();
+} else {
+ openInviteDialog();
+ playInviteVoice();
+}
+timeGuard?.start?.();

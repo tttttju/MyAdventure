@@ -25,10 +25,160 @@
   field.focus();
  }
 
+ function buildTimeGuardSection(ctx){
+  const tg = ctx.timeGuard;
+  if(!tg) return null;
+  const snap = tg.getSnapshot();
+  const box = document.createElement('section');
+  box.className = 'parent-time-guard' + (snap.locked ? ' is-locked' : '');
+  box.setAttribute('aria-label', '护眼与时间管理');
+
+  const heading = document.createElement('h3');
+  heading.textContent = '护眼与游戏时间守护';
+  box.append(heading);
+
+  if(snap.exempt){
+   const note = document.createElement('p');
+   note.className = 'tg-note';
+   note.textContent = '当前为试玩/原型预览入口，计时守护已豁免；正式游玩默认单次 ≤ 15 分钟、休息 10 分钟、每日 ≤ 60 分钟。';
+   box.append(note);
+   return box;
+  }
+
+  const statusText = !snap.enabled
+   ? '已关闭守护'
+   : snap.lockReason === 'daily_limit'
+    ? '今日已达上限（邮局打烊中）'
+    : snap.lockReason === 'session_rest'
+     ? '护眼休息中（约还需 ' + snap.restRemainingMin + ' 分钟）'
+     : snap.status === 'soft_landing'
+      ? '本句播完后进入休息'
+      : snap.status === 'paused'
+       ? '计时已暂停'
+       : '正常游玩计时中';
+
+  const pill = document.createElement('p');
+  pill.className = 'tg-status';
+  pill.textContent = '当前状态：' + statusText;
+  box.append(pill);
+
+  const dailyLimitMin = Math.round(snap.dailyLimitMs / 60000);
+  const meters = document.createElement('div');
+  meters.className = 'tg-meters';
+
+  const addMeter = (label, curMin, maxMin, suffix = '') => {
+   const row = document.createElement('div');
+   row.className = 'tg-meter-row';
+   const name = document.createElement('span');
+   name.textContent = label;
+   const bar = document.createElement('meter');
+   bar.min = 0;
+   bar.max = Math.max(1, maxMin);
+   bar.value = Math.min(maxMin, curMin);
+   bar.setAttribute('aria-label', label);
+   const val = document.createElement('b');
+   val.textContent = curMin + ' / ' + maxMin + ' 分钟' + suffix;
+   row.append(name, bar, val);
+   meters.append(row);
+  };
+
+  addMeter('本次连续', snap.sessionPlayedMin, snap.config.sessionLimitMin);
+  addMeter('今日累计', snap.dailyPlayedMin, dailyLimitMin, snap.extraDailyMin > 0 ? '（含加时 +' + snap.extraDailyMin + '）' : '');
+  box.append(meters);
+
+  const quickActions = document.createElement('div');
+  quickActions.className = 'tg-actions';
+  if(snap.lockReason === 'session_rest'){
+   quickActions.append(ctx.action('提前结束本次休息', () => {
+    tg.endRestEarly();
+    renderPanel(ctx);
+   }, 'primary'));
+  }
+  if(snap.lockReason === 'daily_limit'){
+   quickActions.append(ctx.action('今日临时加时 +15 分钟', () => {
+    tg.grantExtraDaily(15);
+    renderPanel(ctx);
+   }, 'primary'));
+  }
+  if(snap.dailyMs > 0 || snap.sessionMs > 0 || snap.locked){
+   quickActions.append(ctx.action('重置今日计时', () => {
+    tg.resetToday();
+    renderPanel(ctx);
+   }));
+  }
+  if(quickActions.childElementCount) box.append(quickActions);
+
+  const enabledRow = document.createElement('p');
+  enabledRow.className = 'tg-toggle-row';
+  const toggleLbl = document.createElement('label');
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.checked = snap.enabled;
+  cb.onchange = () => {
+   tg.setConfig({enabled: cb.checked});
+   renderPanel(ctx);
+  };
+  toggleLbl.append(cb, ' 开启护眼时间守护（单次防疲劳 + 每日限额）');
+  enabledRow.append(toggleLbl);
+  box.append(enabledRow);
+
+  const grid = document.createElement('div');
+  grid.className = 'tg-config-grid';
+
+  const makeSelect = (label, ariaLabel, options, currentVal, onChange) => {
+   const wrap = document.createElement('label');
+   wrap.className = 'tg-field';
+   wrap.textContent = label;
+   const sel = document.createElement('select');
+   sel.setAttribute('aria-label', ariaLabel);
+   const list = options.includes(currentVal) ? options : [...options, currentVal].sort((a, b) => a - b);
+   for(const mins of list){
+    sel.add(new Option(mins + ' 分钟', String(mins)));
+   }
+   sel.value = String(currentVal);
+   sel.disabled = !snap.enabled;
+   sel.onchange = () => {
+    onChange(Number(sel.value));
+    renderPanel(ctx);
+   };
+   wrap.append(sel);
+   return wrap;
+  };
+
+  const sessionOpts = global.TimeGuard?.SESSION_OPTIONS || [10, 15, 20, 30];
+  const cooldownOpts = global.TimeGuard?.COOLDOWN_OPTIONS || [5, 10, 15];
+  const dailyOpts = global.TimeGuard?.DAILY_OPTIONS || [30, 45, 60, 90];
+
+  grid.append(
+   makeSelect('单次连续上限', '单次连续上限', sessionOpts, snap.config.sessionLimitMin, v => tg.setConfig({sessionLimitMin: v})),
+   makeSelect('强制休息间隔', '强制休息间隔', cooldownOpts, snap.config.cooldownMin, v => tg.setConfig({cooldownMin: v})),
+   makeSelect('每日累计上限', '每日累计上限', dailyOpts, snap.config.dailyLimitMin, v => tg.setConfig({dailyLimitMin: v}))
+  );
+  box.append(grid);
+
+  const idleNote = document.createElement('p');
+  idleNote.className = 'tg-note';
+  idleNote.textContent = '切后台、暂停、查看家长面板或连续无操作满 ' + Math.round(snap.config.idlePauseSec / 60) + ' 分钟会自动停表；游戏画面不展示倒计时以免分散注意力。';
+  box.append(idleNote);
+
+  if(Array.isArray(snap.recentDays) && snap.recentDays.length){
+   const hist = document.createElement('p');
+   hist.className = 'tg-history';
+   hist.textContent = '最近记录：' + snap.recentDays.slice().reverse().map(d => d.date.slice(5) + '（' + d.minutes + ' 分钟）').join('、');
+   box.append(hist);
+  }
+  return box;
+ }
+
  function renderPanel(ctx){
   const {state, questData, startersVocab, assessment} = ctx;
   ctx.show('家长试玩记录', '游戏行为记录操作经过，学习观察只在有完整选择证据时解释。');
   const body = ctx.dialogBody;
+  const tgLockedTop = Boolean(ctx.timeGuard && ctx.timeGuard.isLocked());
+  if(tgLockedTop){
+   const tgSection = buildTimeGuardSection(ctx);
+   if(tgSection) body.append(tgSection);
+  }
 
   const report = assessment.buildReportSummary
    ? assessment.buildReportSummary(state, questData, startersVocab)
@@ -326,6 +476,11 @@
      (reason ? '当前阶段已自动恢复（' + reason + '）。' : info.status.faded ? '当前阶段中文字幕已收起，可点按查看。' : '');
     body.append(line);
    }
+  }
+
+  if(!tgLockedTop && ctx.timeGuard){
+   const tgSection = buildTimeGuardSection(ctx);
+   if(tgSection) body.append(tgSection);
   }
 
   const accentRow = document.createElement('p');

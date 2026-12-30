@@ -11,6 +11,7 @@ const files = collectRuntimeFiles();
 assert.ok(files.includes('index.html'));
 assert.ok(files.includes('game.js'));
 assert.ok(files.includes('src/native-bridge.js'));
+assert.ok(files.includes('src/time-guard.js'));
 assert.ok(files.includes('data/local-data.js'));
 assert.ok(files.includes('data/vocab-plan.json'));
 assert.ok(files.some(f => f.startsWith('assets/art/') && f.endsWith('.webp')));

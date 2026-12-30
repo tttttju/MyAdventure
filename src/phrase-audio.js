@@ -185,6 +185,9 @@
    }
    if(typeof document !== 'undefined' && document.body){
     document.body.classList.remove('is-speaking');
+    if(typeof CustomEvent === 'function'){
+     try { document.dispatchEvent(new CustomEvent('moonlight:audio-idle')); } catch {}
+    }
    }
    global.GameSFX?.setDucking?.(false);
    onResult?.(receipt);

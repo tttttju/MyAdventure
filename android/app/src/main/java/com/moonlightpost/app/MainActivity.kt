@@ -158,6 +158,20 @@ class MainActivity : AppCompatActivity() {
         bridge.notifyAudioStateChanged()
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (::bridge.isInitialized) {
+            bridge.notifyLifecycle("resume")
+        }
+    }
+
+    override fun onPause() {
+        if (::bridge.isInitialized) {
+            bridge.notifyLifecycle("pause")
+        }
+        super.onPause()
+    }
+
     override fun onStop() {
         super.onStop()
         if (volumeReceiverRegistered) {

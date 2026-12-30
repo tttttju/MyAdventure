@@ -6,6 +6,7 @@ import android.content.pm.ActivityInfo
 import android.media.AudioManager
 import android.os.Build
 import android.os.Environment
+import android.os.SystemClock
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import org.json.JSONObject
@@ -51,6 +52,14 @@ class MoonlightBridge(
 
     fun notifyBackPressed() {
         dispatchEvent("back_pressed", "{}")
+    }
+
+    fun notifyLifecycle(state: String) {
+        val payload = JSONObject()
+            .put("state", state)
+            .put("elapsedRealtimeMs", SystemClock.elapsedRealtime())
+            .toString()
+        dispatchEvent("app_lifecycle", payload)
     }
 
     fun dispatchEvent(type: String, payloadJson: String) {

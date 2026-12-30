@@ -96,6 +96,17 @@ const GameState = require('../src/state.js');
  assert.equal(seenAudio[0].muted, false);
  assert.equal(seenAudio[0].volumeRatio, 9 / 15);
 
+ // Android lifecycle push event (onPause / onResume -> app_lifecycle for TimeGuard)
+ const lifecycleEvents = [];
+ bridge.on('app_lifecycle', ev => lifecycleEvents.push(ev));
+ assert.equal(bridge._onNativeEvent('app_lifecycle', JSON.stringify({state: 'pause', elapsedRealtimeMs: 123456})), true);
+ assert.equal(bridge._onNativeEvent('app_lifecycle', JSON.stringify({state: 'resume', elapsedRealtimeMs: 183456})), true);
+ assert.equal(lifecycleEvents.length, 2);
+ assert.equal(lifecycleEvents[0].state, 'pause');
+ assert.equal(lifecycleEvents[0].elapsedRealtimeMs, 123456);
+ assert.equal(lifecycleEvents[1].state, 'resume');
+ assert.equal(lifecycleEvents[1].elapsedRealtimeMs, 183456);
+
  // Offline ASR lifecycle
  let partialText = '';
  let finalPayload = null;

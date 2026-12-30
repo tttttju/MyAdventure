@@ -20,7 +20,8 @@ const icons = {
  ear:'<path d="M6.5 10a5.5 5.5 0 1 1 11 0c0 3.2-2.2 4.3-3.1 5.9-.6 1.1-.9 2.6-2.4 2.6-1.4 0-2.1-.9-2.1-2.1"/><path d="M10 10a2 2 0 1 1 4 0c0 1.3-1 1.9-1.5 2.8"/>',
  play:'<polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none"/>',
  basket:'<path d="M4 11h16l-1.8 8.2a2 2 0 0 1-2 1.6H7.8a2 2 0 0 1-2-1.6L4 11Z"/><path d="m7.5 11 3.2-6M16.5 11l-3.2-6M9 15v2.5M12 15v2.5M15 15v2.5"/>',
- star:'<path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9z"/>'
+ star:'<path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.9z"/>',
+ moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>'
 };
 function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>'}
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));

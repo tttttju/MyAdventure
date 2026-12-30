@@ -26,6 +26,9 @@
    if(active) document.body.dataset.speakingKey = key;
    else delete document.body.dataset.speakingKey;
    global.GameSFX?.setDucking?.(active);
+   if(!active && typeof CustomEvent === 'function'){
+    try { document.dispatchEvent(new CustomEvent('moonlight:audio-idle')); } catch {}
+   }
   });
 
   const pending = new Set(index.pending || []);

@@ -8,12 +8,12 @@ window.MoonlightProgressData = {
   "current": {
     "title": "月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单",
     "totalTasks": 36,
-    "doneTasks": 4,
-    "pendingTasks": 32,
-    "percent": 11,
-    "completedStations": 1,
+    "doneTasks": 9,
+    "pendingTasks": 27,
+    "percent": 25,
+    "completedStations": 2,
     "totalStations": 8,
-    "checkpointDone": 0,
+    "checkpointDone": 1,
     "checkpointTotal": 7,
     "frontierId": "station-4",
     "stations": [
@@ -57,7 +57,7 @@ window.MoonlightProgressData = {
         "tasks": [
           {
             "code": "T01",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "",
@@ -72,7 +72,7 @@ window.MoonlightProgressData = {
           },
           {
             "code": "T02",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "T01",
@@ -87,7 +87,7 @@ window.MoonlightProgressData = {
           },
           {
             "code": "T03",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "T01、T02",
@@ -105,7 +105,7 @@ window.MoonlightProgressData = {
           },
           {
             "code": "T04",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "T03",
@@ -121,7 +121,7 @@ window.MoonlightProgressData = {
           },
           {
             "code": "检查点 T",
-            "done": false,
+            "done": true,
             "isCheckpoint": true,
             "isSubtask": false,
             "deps": "",
@@ -141,10 +141,10 @@ window.MoonlightProgressData = {
         "badge": "家庭试玩营",
         "color": "#ffe07d",
         "total": 5,
-        "done": 0,
-        "pending": 5,
-        "percent": 0,
-        "status": "pending"
+        "done": 5,
+        "pending": 0,
+        "percent": 100,
+        "status": "completed"
       },
       {
         "id": "station-3",
@@ -6196,8 +6196,8 @@ window.MoonlightProgressData = {
     "milestonesArchived": 18,
     "archiveDeliveredTasks": 246,
     "allTasksTotal": 282,
-    "allTasksDone": 250,
-    "allTasksPending": 32,
-    "allTasksPercent": 89
+    "allTasksDone": 255,
+    "allTasksPending": 27,
+    "allTasksPercent": 90
   }
 };
