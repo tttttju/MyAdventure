@@ -2079,7 +2079,7 @@ function syncFullscreen(){
  fullscreen.title = active ? '退出全屏' : '全屏';
  fullscreen.querySelector('i').innerHTML = icon(active ? 'shrink' : 'fullscreen');
 }
-fullscreen.hidden = !document.fullscreenEnabled;
+fullscreen.hidden = !document.fullscreenEnabled || Boolean(window.NativeBridge?.capabilities?.().immersiveUI);
 fullscreen.onclick = async () => {
  try {
   if(document.fullscreenElement) await document.exitFullscreen();
@@ -2193,6 +2193,31 @@ function openInviteDialog(){
   startFromInvite();
  }, 'primary start-trip', '<span class="start-zh">' + invite.button + '</span><span aria-hidden="true">▶</span><span class="start-en">' + invite.buttonEn + '</span>')]);
  $('dialogBody').querySelector('.start-trip')?.focus();
+}
+
+const MUTE_REMINDER = '平板当前静音啦，调大音量就能听见糖糖说话哦。';
+function syncNativeAudioNotice(audioState){
+ if(!audioState || audioState.source !== 'android') return;
+ if(audioState.muted){
+  note = MUTE_REMINDER;
+  render();
+ } else if(note === MUTE_REMINDER){
+  note = '';
+  render();
+ }
+}
+if(window.NativeBridge){
+ window.NativeBridge.ui.registerBackHandler(() => {
+  const dlg = $('dialog');
+  if(dlg?.open){ dlg.close(); return true; }
+  $('pause').click();
+  return true;
+ });
+ window.NativeBridge.on('audio_state', syncNativeAudioNotice);
+ if(window.NativeBridge.capabilities().audioVolume){
+  const initialAudio = window.NativeBridge.getAudioState();
+  if(initialAudio.source === 'android' && initialAudio.muted) note = MUTE_REMINDER;
+ }
 }
 
 window.addEventListener('focus', () => { if(state.phase === 'complete') render(); });

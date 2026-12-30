@@ -246,7 +246,7 @@
   if(!rec) return null;
   if(rec.frozen) return rec.frozen;
   const completed = Boolean(rec.completed);
-  const failed = !completed && ['error', 'no_engine', 'timeout'].includes(rec.lastStatus);
+  const failed = !completed && ['error', 'no_engine', 'timeout', 'muted'].includes(rec.lastStatus);
   rec.frozen = {
    completed,
    playbackFailed: failed,
@@ -274,7 +274,7 @@
   const completed = Boolean(rec.completed);
   return {
    heardComplete: completed,
-   playbackFailed: !completed && ['error', 'no_engine', 'timeout'].includes(rec.lastStatus),
+   playbackFailed: !completed && ['error', 'no_engine', 'timeout', 'muted'].includes(rec.lastStatus),
    status: rec.lastStatus,
    source: rec.lastSource,
    playId: rec.lastPlayId || rec.activePlayId || null,
@@ -1330,15 +1330,32 @@
  }
 
  function loadSave(questData = DEFAULT_QUESTS, preview = false){
-  const storage = preview ? sessionStorage : localStorage;
+  const key = storageKey(preview);
+  const bridge = !preview ? global.NativeBridge : null;
+  const nativeStorage = Boolean(bridge?.storage?.isNativeAvailable?.());
   let raw = null;
-  try { raw = storage.getItem(storageKey(preview)); }
-  catch { return {state: newTrip(questData, preview), storageOK: false}; }
+  if(nativeStorage){
+   raw = bridge.storage.loadState(key);
+   if(!raw){
+    try {
+     raw = localStorage.getItem(key);
+     if(raw) bridge.storage.saveState(key, raw);
+    } catch {}
+   }
+  } else {
+   const storage = preview ? sessionStorage : localStorage;
+   try { raw = storage.getItem(key); }
+   catch { return {state: newTrip(questData, preview), storageOK: false}; }
+  }
   if(!raw) return {state: newTrip(questData, preview), storageOK: true};
   let recoverLevel;
   try { recoverLevel = JSON.parse(raw)?.englishLevel; } catch {}
   const keepBrokenSave = () => {
-   try { storage.setItem(storageKey(preview) + ':backup', raw); } catch {}
+   if(nativeStorage){
+    try { bridge.storage.saveState(key + ':backup', raw); } catch {}
+   } else {
+    try { (preview ? sessionStorage : localStorage).setItem(key + ':backup', raw); } catch {}
+   }
    return {state: newTrip(questData, preview, recoverLevel), storageOK: true, corrupted: true};
   };
   try {
@@ -1350,8 +1367,13 @@
  }
 
  function saveState(state, preview = false){
+  const key = storageKey(preview);
+  const json = JSON.stringify(state);
+  if(!preview && global.NativeBridge?.storage?.isNativeAvailable?.()){
+   return Boolean(global.NativeBridge.storage.saveState(key, json));
+  }
   try {
-   (preview ? sessionStorage : localStorage).setItem(storageKey(preview), JSON.stringify(state));
+   (preview ? sessionStorage : localStorage).setItem(key, json);
    return true;
   } catch {
    return false;

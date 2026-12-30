@@ -134,14 +134,31 @@
   return {qualified, legacy, previewOrReplay, other};
  }
 
+ function resolveStartersKey(word, startersVocab){
+  const words = startersVocab?.words;
+  if(!words) return null;
+  const key = String(word || '').toLowerCase().trim();
+  if(!key) return null;
+  if(Object.prototype.hasOwnProperty.call(words, key)) return key;
+  // Support canonical Starters slash/possessive forms (e.g., "mice" -> "mouse/mice", "my" -> "my poss").
+  const possKey = key + ' poss';
+  if(Object.prototype.hasOwnProperty.call(words, possKey)) return possKey;
+  for(const k of Object.keys(words)){
+   if(k.includes('/')){
+    const parts = k.split('/').map(p => p.trim());
+    if(parts.includes(key)) return k;
+   }
+  }
+  return null;
+ }
+
  function isInStarters(word, startersVocab){
-  const key = String(word || '').toLowerCase();
-  return Boolean(startersVocab?.words && Object.prototype.hasOwnProperty.call(startersVocab.words, key));
+  return Boolean(resolveStartersKey(word, startersVocab));
  }
 
  function wordThemes(word, startersVocab){
-  const key = String(word || '').toLowerCase();
-  const entry = startersVocab?.words?.[key];
+  const resolved = resolveStartersKey(word, startersVocab);
+  const entry = resolved ? startersVocab?.words?.[resolved] : null;
   if(!entry) return [];
   if(Array.isArray(entry)) return entry.map(idx => startersVocab.themes?.[idx]).filter(Boolean);
   if(Array.isArray(entry.themes)) return entry.themes;

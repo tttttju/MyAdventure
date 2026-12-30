@@ -11,6 +11,15 @@
   const storage = 'localStorage' in env ? env.localStorage : (typeof localStorage !== 'undefined' ? localStorage : null);
   const setTimer = env.setTimeout || setTimeout;
   const clearTimer = env.clearTimeout || clearTimeout;
+  const getNativeBridge = () => ('nativeBridge' in env ? env.nativeBridge : (global.NativeBridge || null));
+  const isSystemMuted = () => {
+   try {
+    const st = getNativeBridge()?.getAudioState?.();
+    return Boolean(st && st.source === 'android' && st.muted);
+   } catch {
+    return false;
+   }
+  };
   const onSpeakingChange = env.onSpeakingChange || ((active, key) => {
    if(typeof document === 'undefined' || !document.body) return;
    document.body.classList.toggle('is-speaking', active);
@@ -79,6 +88,11 @@
      if(synth && (synth.speaking || synth.pending)) synth.cancel?.();
     } catch {}
    }
+   if(entry.nativeTtsPlayId){
+    const pid = entry.nativeTtsPlayId;
+    entry.nativeTtsPlayId = null;
+    try { getNativeBridge()?.tts?.stop?.(pid); } catch {}
+   }
   }
 
   function stop(reason = 'stopped'){
@@ -118,13 +132,60 @@
    };
 
    if(!clean) return emitImmediate('no_engine', 'empty_text');
-   if(!synth || !UtterCtor) return emitImmediate('no_engine', 'no_tts_api');
-   const voices = getVoices();
-   if(!voices.length) return emitImmediate('no_engine', 'no_voices');
 
    const isZh = opts.lang ? String(opts.lang).startsWith('zh') : /[\u3400-\u9fff]/.test(clean);
    const lang = opts.lang || (isZh ? 'zh-CN' : accent());
    const rate = Math.max(0.65, Math.min(1.25, Number(opts.rate) || (isZh ? 0.96 : 0.92)));
+   const bridge = getNativeBridge();
+   const startedMuted = isSystemMuted();
+
+   // Prefer Android on-device offline neural TTS (Phase 1 Kokoro-82M) when available.
+   if(bridge?.tts?.isAvailable?.()){
+    const entry = {
+     playId, key, role, source: 'offline_tts', clip: null, utter: null, nativeTtsPlayId: playId,
+     timer: null, settled: false, started: false, startedMuted,
+     finish(status, reason = null){
+      if(entry.settled) return;
+      entry.settled = true;
+      if(active === entry) active = null;
+      const mutedNow = Boolean(entry.startedMuted || isSystemMuted());
+      const effectiveStatus = status === 'completed' && mutedNow ? 'muted' : status;
+      const effectiveReason = effectiveStatus === 'muted' ? (reason || 'device_muted') : reason;
+      clearActiveResources(entry);
+      onSpeakingChange(false, '');
+      const receipt = {playId, key, role, source: 'offline_tts', status: effectiveStatus, started: entry.started, systemMuted: mutedNow, reason: effectiveReason};
+      lastReceipt = receipt;
+      opts.onResult?.(receipt);
+      if(effectiveStatus === 'completed' || effectiveStatus === 'muted'){
+       opts.onDone?.(receipt);
+      } else if(effectiveStatus !== 'cancelled'){
+       opts.onError?.(receipt);
+       if(!opts.onResult && !opts.onError) opts.onDone?.(receipt);
+      }
+     }
+    };
+    const started = bridge.tts.speak({
+     playId,
+     text: clean,
+     accent: lang,
+     rate,
+     onStart: () => { entry.started = true; },
+     onDone: () => { entry.started = true; entry.finish('completed'); },
+     onError: ev => entry.finish('error', ev?.reason || 'offline_tts_error')
+    });
+    if(started?.ok){
+     active = entry;
+     onSpeakingChange(true, key);
+     const timeoutMs = Number.isFinite(opts.timeoutMs) ? opts.timeoutMs : Math.max(3000, Math.min(12000, clean.length * 160));
+     entry.timer = setTimer(() => entry.finish('timeout', 'offline_tts_timeout'), timeoutMs);
+     return playId;
+    }
+   }
+
+   if(!synth || !UtterCtor) return emitImmediate('no_engine', 'no_tts_api');
+   const voices = getVoices();
+   if(!voices.length) return emitImmediate('no_engine', 'no_voices');
+
    const utter = new UtterCtor(clean);
    utter.lang = lang;
    utter.rate = rate;
@@ -133,19 +194,22 @@
    if(match) utter.voice = match;
 
    const entry = {
-    playId, key, role, source: 'tts', clip: null, utter, timer: null, settled: false, started: false,
+    playId, key, role, source: 'tts', clip: null, utter, nativeTtsPlayId: null, timer: null, settled: false, started: false, startedMuted,
     finish(status, reason = null){
      if(entry.settled) return;
      entry.settled = true;
      if(active === entry) active = null;
+     const mutedNow = Boolean(entry.startedMuted || isSystemMuted());
+     const effectiveStatus = status === 'completed' && mutedNow ? 'muted' : status;
+     const effectiveReason = effectiveStatus === 'muted' ? (reason || 'device_muted') : reason;
      clearActiveResources(entry);
      onSpeakingChange(false, '');
-     const receipt = {playId, key, role, source: 'tts', status, started: entry.started, reason};
+     const receipt = {playId, key, role, source: 'tts', status: effectiveStatus, started: entry.started, systemMuted: mutedNow, reason: effectiveReason};
      lastReceipt = receipt;
      opts.onResult?.(receipt);
-     if(status === 'completed'){
+     if(effectiveStatus === 'completed' || effectiveStatus === 'muted'){
       opts.onDone?.(receipt);
-     } else if(status !== 'cancelled'){
+     } else if(effectiveStatus !== 'cancelled'){
       opts.onError?.(receipt);
       if(!opts.onResult && !opts.onError) opts.onDone?.(receipt);
      }
@@ -214,19 +278,23 @@
     if('preservesPitch' in clip) clip.preservesPitch = true;
    }
 
+   const startedMuted = isSystemMuted();
    const entry = {
-    playId, key, role, source: 'mp3', clip, utter: null, timer: null, settled: false, started: false,
+    playId, key, role, source: 'mp3', clip, utter: null, nativeTtsPlayId: null, timer: null, settled: false, started: false, startedMuted,
     finish(status, reason = null){
      if(entry.settled) return;
      entry.settled = true;
      if(active === entry) active = null;
+     const mutedNow = Boolean(entry.startedMuted || isSystemMuted());
+     const effectiveStatus = status === 'completed' && mutedNow ? 'muted' : status;
+     const effectiveReason = effectiveStatus === 'muted' ? (reason || 'device_muted') : reason;
      clearActiveResources(entry);
      onSpeakingChange(false, '');
-     const receipt = {playId, key, role, source: 'mp3', status, started: entry.started, reason};
+     const receipt = {playId, key, role, source: 'mp3', status: effectiveStatus, started: entry.started, systemMuted: mutedNow, reason: effectiveReason};
      lastReceipt = receipt;
      opts.onResult?.(receipt);
-     if(status === 'completed') finished?.(receipt);
-     else if(status !== 'cancelled') failed?.(receipt);
+     if(effectiveStatus === 'completed' || effectiveStatus === 'muted') finished?.(receipt);
+     else if(effectiveStatus !== 'cancelled') failed?.(receipt);
     }
    };
 

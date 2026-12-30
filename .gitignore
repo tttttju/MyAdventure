@@ -16,6 +16,14 @@ node_modules/
 test-results/
 playwright-report/
 
+# Android native build outputs & mirrored web assets (generated via `npm run android:sync`)
+android/app/src/main/assets/www/
+android/.gradle/
+android/.idea/
+android/build/
+android/app/build/
+android/local.properties
+
 # Exported local playtest logs
 月光邮局-*.json
 

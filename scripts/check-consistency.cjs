@@ -55,7 +55,7 @@ function checkArt(file) { checkAsset(file, artPaths, file); }
 const textFiles = [];
 (function walkFiles(dir){
  for(const entry of fs.readdirSync(dir, {withFileTypes:true})){
-  if(['.git','node_modules','tmp'].includes(entry.name)) continue;
+  if(['.git','node_modules','tmp','android'].includes(entry.name)) continue;
   const full = path.join(dir, entry.name);
   if(entry.isDirectory()) walkFiles(full);
   else if(/\.(js|cjs|json|css|html|md|py)$/.test(entry.name) && entry.name !== '.art-lock.json') textFiles.push(full);
@@ -210,5 +210,9 @@ if(localData.status !== 0) errors.push('data/local-data.js is out of sync: run `
 // Keep the offline 3D progress diorama data bundle in sync with tasks/todo.md & tasks/plan.md.
 const progressData = spawnSync(process.execPath, [path.join(__dirname, 'build-progress-data.cjs'), '--check'], {encoding: 'utf8'});
 if(progressData.status !== 0) errors.push('tasks/progress-data.js is out of sync: run `node scripts/build-progress-data.cjs`');
+// Enforce 482/482 Starters vocabulary 3-tier coverage ledger (data/vocab-plan.json).
+const vocabCoverage = require('./check-vocab-coverage.cjs');
+const vocabReport = vocabCoverage.evaluateCoverage(vocabCoverage.loadDefaultInputs(root));
+if(!vocabReport.ok) errors.push(...vocabReport.errors);
 if(errors.length) { console.error([...new Set(errors)].join('\n')); process.exitCode = 1; }
-else console.log('PASS: story, quests, vocabulary, referenced voice/art files and local-data bundle');
+else console.log(`PASS: story, quests, vocabulary (${vocabReport.liveTotal}/${vocabReport.totalStarters} live, ${vocabReport.plannedTotal}/${vocabReport.totalStarters} planned), referenced voice/art files and local-data bundle`);

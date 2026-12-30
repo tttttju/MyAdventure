@@ -17,10 +17,10 @@
 
 ## Phase 0 · OPPO Pad Mini 原生壳与 482 词覆盖率底座
 
-- [ ] P01（无，M）`src/native-bridge.js`、`src/audio.js`、`src/state.js`、`game.js` 定义统一 `window.NativeBridge` 协议（环境探测、系统静音/媒体音量查询、原生存档读写、返回键拦截回调），浏览器与无头测试环境零破坏自动降级并补齐单元测试。
-- [ ] P02（P01，M）`scripts/check-consistency.cjs`、`data/starters-vocab.json`（只读对齐不改真源）新增 `vocab-coverage` 482 词三级门禁（L1 独立听辨 / L2 交际与人名指令 / L3 语流浸润与英美同义映射），修复 `mouse/mice`、`foot/feet`、`tv/television` 等别名映射，将现有 Ch1–Ch8 场景已出现但未登记的 ~30 词（如 `table`、`box`、`boat`、`cat`、`four`、`five` 等）归位（覆盖 85 → ~115 词）。
+- [x] P01（无，M）`src/native-bridge.js`、`src/audio.js`、`src/state.js`、`game.js` 定义统一 `window.NativeBridge` 协议（环境探测、系统静音/媒体音量查询、原生存档读写、返回键拦截回调），浏览器与无头测试环境零破坏自动降级并补齐单元测试（已冻结 `NativeBridge` v1 契约与浏览器 Mock 桩，打通静音降级 `status: 'muted'` 防误记、原生存档双写、返回键温和暂停拦截与 `tests/native-bridge.test.cjs`）。
+- [x] P02（P01，M）`scripts/check-consistency.cjs`、`data/starters-vocab.json`（只读对齐不改真源）新增 `vocab-coverage` 482 词三级门禁（L1 独立听辨 / L2 交际与人名指令 / L3 语流浸润与英美同义映射），修复 `mouse/mice`、`foot/feet`、`tv/television` 等别名映射，将现有 Ch1–Ch8 场景已出现但未登记的 ~30 词（如 `table`、`box`、`boat`、`cat`、`four`、`five` 等）归位（已落盘 482/482 分配账本 `data/vocab-plan.json` 与 `scripts/check-vocab-coverage.cjs` 门禁，升级 `src/assessment.js` 斜杠/物主词表解析；当前严格实证线上覆盖 **102/482（21.2%）**：`L1 87/344`、`L2 0/99`、`L3 15/39`，未测叙事词诚实留在第二季规划不虚标）。
 - [ ] P03（P01，M）`style.css`、`index.html`、`src/river-map.js` 针对 OPPO Pad Mini 8.8 英寸 3:2（2520×1680，约 `840×560` CSS dp）与 2.99mm 极窄边框做横屏主视口排版、左右握持防误触留白与 Android 16 Edge-to-Edge 安全区适配，新增 8.8" 3:2 Playwright 视口回归用例。
-- [ ] P04（P01，L）新建 `android/` 轻量 Kotlin + Android WebView 工程骨架（`WebViewAssetLoader` 纯本地加载、Android 16 沉浸全屏与 `OnBackPressedCallback` 防误退、`AudioManager` 真实静音/音量桥接、应用私有目录持久化与报告导出）及 `scripts/sync-android-assets.cjs`（`npm run android:sync`）。
+- [x] P04（P01，L）新建 `android/` 轻量 Kotlin + Android WebView 工程骨架（`WebViewAssetLoader` 纯本地加载、Android 16 沉浸全屏与 `OnBackPressedCallback` 防误退、`AudioManager` 真实静音/音量桥接、应用私有目录持久化与报告导出）及 `scripts/sync-android-assets.cjs`（`npm run android:sync`）（已完成 `MainActivity.kt`、`MoonlightBridge.kt`、零 `INTERNET` 权限清单、`npm run android:sync` 与 `tests/android-sync.test.cjs` 静态及同步回归）。
 - [ ] P05（P04，异机编译）在具备 Android SDK / JDK 的开发机上拉取仓库执行 `npm run android:sync && cd android && ./gradlew assembleDebug` 产出首个离线 APK（可选配套手动触发 `.github/workflows/android-apk.yml`），安装至 OPPO Pad Mini 验证离线秒开、静音温和提醒与防误退。
 - [ ] 检查点 P0 · 本机 `npm run check`、`test:unit`、`test:e2e`（含 3:2 视口）全绿，482 词门禁报表准确输出当前 ~115/482 覆盖率；OPPO Pad Mini 真机可脱离网络完整游玩第一季全 8 章。
 
