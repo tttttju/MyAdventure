@@ -17,10 +17,13 @@ import java.io.File
  */
 class MoonlightBridge(
     private val activity: Activity,
-    private val webView: WebView
+    private val webView: WebView,
+    private val requestAudioPermission: (onResult: (Boolean) -> Unit) -> Unit = { it(false) }
 ) {
     private val audioManager = activity.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private val savesDir: File = File(activity.filesDir, "saves").apply { mkdirs() }
+    private val asrEngine = OfflineAsrEngine(activity, ::dispatchEvent, requestAudioPermission)
+    private val ttsEngine = OfflineTtsEngine(activity, ::dispatchEvent)
 
     @Volatile
     private var safeInsets = SafeInsets(top = 0, right = 0, bottom = 0, left = 0, bezelGuardX = 12)
@@ -42,6 +45,10 @@ class MoonlightBridge(
 
     fun updateSafeInsets(top: Int, right: Int, bottom: Int, left: Int, bezelGuardX: Int = 12) {
         safeInsets = SafeInsets(top, right, bottom, left, bezelGuardX)
+        notifySafeInsetsChanged()
+    }
+
+    fun notifySafeInsetsChanged() {
         dispatchEvent("safe_insets", safeInsets.toJson().toString())
     }
 
@@ -72,9 +79,8 @@ class MoonlightBridge(
         val capabilities = JSONObject()
             .put("localAssets", true)
             .put("audioVolume", true)
-            // Phase 1 will flip these to true once Sherpa-ONNX ASR & Kokoro TTS AAR/models are wired.
-            .put("offlineASR", false)
-            .put("offlineTTS", false)
+            .put("offlineASR", asrEngine.isModelPresent())
+            .put("offlineTTS", ttsEngine.isModelPresent())
             .put("nativeStorage", true)
             .put("immersiveUI", true)
             .put("stylus", true)
@@ -171,21 +177,24 @@ class MoonlightBridge(
         }
     }
 
-    // Phase 1 Sherpa-ONNX offline ASR & Kokoro TTS contract stubs.
+    // Phase 1 Sherpa-ONNX offline ASR (Silero VAD + Moonshine) & Kokoro-82M dual-accent TTS.
     @JavascriptInterface
-    fun startASR(optionsJson: String): String =
-        JSONObject().put("ok", false).put("reason", "phase1_not_installed").toString()
+    fun startASR(optionsJson: String): String = asrEngine.start(optionsJson)
 
     @JavascriptInterface
-    fun stopASR(sessionId: String): Boolean = false
+    fun stopASR(sessionId: String): Boolean = asrEngine.stop(sessionId)
 
     @JavascriptInterface
-    fun cancelASR(sessionId: String): Boolean = false
+    fun cancelASR(sessionId: String): Boolean = asrEngine.cancel(sessionId)
 
     @JavascriptInterface
-    fun speakOfflineTTS(optionsJson: String): String =
-        JSONObject().put("ok", false).put("reason", "phase1_not_installed").toString()
+    fun speakOfflineTTS(optionsJson: String): String = ttsEngine.speak(optionsJson)
 
     @JavascriptInterface
-    fun stopTTS(playId: String): Boolean = false
+    fun stopTTS(playId: String): Boolean = ttsEngine.stop(playId)
+
+    fun release() {
+        asrEngine.release()
+        ttsEngine.release()
+    }
 }

@@ -187,6 +187,11 @@
      sfx?.('tap');
      selectedId = ch.id;
      paint();
+     const nextDetail = body.querySelector('.rm-detail');
+     if(nextDetail && typeof nextDetail.scrollIntoView === 'function'){
+      const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+      nextDetail.scrollIntoView({block: 'nearest', behavior: reduced ? 'auto' : 'smooth'});
+     }
     };
     grid.append(card);
    }

@@ -2,7 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Strictly offline-first child privacy baseline: NO INTERNET permission required. -->
-    <!-- Phase 1 (Sherpa-ONNX offline ASR) will add optional RECORD_AUDIO with runtime consent. -->
+    <!-- Optional on-device microphone permission used ONLY in RAM by Sherpa-ONNX when user taps mic. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <application
         android:allowBackup="true"

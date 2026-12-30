@@ -19,16 +19,16 @@
 
 - [x] P01（无，M）`src/native-bridge.js`、`src/audio.js`、`src/state.js`、`game.js` 定义统一 `window.NativeBridge` 协议（环境探测、系统静音/媒体音量查询、原生存档读写、返回键拦截回调），浏览器与无头测试环境零破坏自动降级并补齐单元测试（已冻结 `NativeBridge` v1 契约与浏览器 Mock 桩，打通静音降级 `status: 'muted'` 防误记、原生存档双写、返回键温和暂停拦截与 `tests/native-bridge.test.cjs`）。
 - [x] P02（P01，M）`scripts/check-consistency.cjs`、`data/starters-vocab.json`（只读对齐不改真源）新增 `vocab-coverage` 482 词三级门禁（L1 独立听辨 / L2 交际与人名指令 / L3 语流浸润与英美同义映射），修复 `mouse/mice`、`foot/feet`、`tv/television` 等别名映射，将现有 Ch1–Ch8 场景已出现但未登记的 ~30 词（如 `table`、`box`、`boat`、`cat`、`four`、`five` 等）归位（已落盘 482/482 分配账本 `data/vocab-plan.json` 与 `scripts/check-vocab-coverage.cjs` 门禁，升级 `src/assessment.js` 斜杠/物主词表解析；当前严格实证线上覆盖 **102/482（21.2%）**：`L1 87/344`、`L2 0/99`、`L3 15/39`，未测叙事词诚实留在第二季规划不虚标）。
-- [ ] P03（P01，M）`style.css`、`index.html`、`src/river-map.js` 针对 OPPO Pad Mini 8.8 英寸 3:2（2520×1680，约 `840×560` CSS dp）与 2.99mm 极窄边框做横屏主视口排版、左右握持防误触留白与 Android 16 Edge-to-Edge 安全区适配，新增 8.8" 3:2 Playwright 视口回归用例。
+- [x] P03（P01，M）`style.css`、`index.html`、`src/river-map.js` 针对 OPPO Pad Mini 8.8 英寸 3:2（2520×1680，约 `840×560` CSS dp）与 2.99mm 极窄边框做横屏主视口排版、左右握持防误触留白与 Android 16 Edge-to-Edge 安全区适配，新增 8.8" 3:2 Playwright 视口回归用例（已打通 `--native-safe-*` / `--native-bezel-guard-x` 与 `env(safe-area-inset-*)` 统一安全区变量、`MainActivity.kt` 页面加载后重推 `safe_insets`、840×560 横屏零滚动与 560×840 竖屏防折行碰撞、`#protoStage` 首屏可见与航线总图紧致排版，并新增 `tests/pad-mini-viewport.cjs` 接入 `npm run test:e2e`）。
 - [x] P04（P01，L）新建 `android/` 轻量 Kotlin + Android WebView 工程骨架（`WebViewAssetLoader` 纯本地加载、Android 16 沉浸全屏与 `OnBackPressedCallback` 防误退、`AudioManager` 真实静音/音量桥接、应用私有目录持久化与报告导出）及 `scripts/sync-android-assets.cjs`（`npm run android:sync`）（已完成 `MainActivity.kt`、`MoonlightBridge.kt`、零 `INTERNET` 权限清单、`npm run android:sync` 与 `tests/android-sync.test.cjs` 静态及同步回归）。
-- [ ] P05（P04，异机编译）在具备 Android SDK / JDK 的开发机上拉取仓库执行 `npm run android:sync && cd android && ./gradlew assembleDebug` 产出首个离线 APK（可选配套手动触发 `.github/workflows/android-apk.yml`），安装至 OPPO Pad Mini 验证离线秒开、静音温和提醒与防误退。
+- [ ] P05（P04，真机验包）产出首个离线 APK 并安装至 OPPO Pad Mini 验证离线秒开、静音温和提醒与防误退（已在本机 Mac 配齐 JDK 17 / Android 36 SDK / Gradle 8.11.1 Wrapper 并实编产出首个离线 Debug APK：`android/app/build/outputs/apk/debug/app-debug.apk`，`aapt2` 实证零 `INTERNET` 权限、内置 921 个运行时文件与 Phase 1 离线语音模型；亦配套 `android/android-apk.workflow.yml.example` 云端编包模板；待安装至 OPPO Pad Mini 完成真机验收）。
 - [ ] 检查点 P0 · 本机 `npm run check`、`test:unit`、`test:e2e`（含 3:2 视口）全绿，482 词门禁报表准确输出当前 ~115/482 覆盖率；OPPO Pad Mini 真机可脱离网络完整游玩第一季全 8 章。
 
 ## Phase 1 · 端侧离线语音引擎（Sherpa-ONNX ASR + TTS）
 
-- [ ] P11（P04，L）`android/` 原生壳集成 Sherpa-ONNX AAR、Silero VAD 与端侧英文 ASR 模型（Whisper Base.en / Moonshine Base int8），暴露 `NativeBridge.startASR(hints) / stopASR()` 接口；支持当前关卡 2–6 个目标词热词偏置，音频帧仅内存推理不落盘不上传。
-- [ ] P12（P11，M）`src/echo-speak.js`、`src/speech.js` 优先对接原生离线 ASR，完善关键词/短语语义容错与两轮追问交互；严守“绝不强制开口、绝不做发音打分、无麦克风可通关”红线并补充 Mock 单元测试。
-- [ ] P13（P04，L）`android/` 集成 Sherpa-ONNX Kokoro-82M（int8，en-GB / en-US 双口音）离线 TTS，暴露 `NativeBridge.speakOfflineTTS(text, accent, rate)`，并与 `src/phrase-audio.js`、`src/audio.js` 打通，作为跨日迁移新组合与未预录变式的零延迟语音兜底（完整回传 A01 播放回执）。
+- [x] P11（P04，L）`android/` 原生壳集成 Sherpa-ONNX AAR、Silero VAD 与端侧英文 ASR 模型（Whisper Base.en / Moonshine Base int8），暴露 `NativeBridge.startASR(hints) / stopASR()` 接口；支持当前关卡 2–6 个目标词热词偏置，音频帧仅内存推理不落盘不上传（已集成 `sherpa-onnx-1.13.8.aar` arm64 + `OfflineAsrEngine.kt` Silero VAD + Moonshine Base EN v2 量化模型与热词偏置，运行时按需申请 `RECORD_AUDIO`、零 `INTERNET` 权限、PCM 缓冲推理后即时清零，并配套 `scripts/sync-android-models.cjs`）。
+- [x] P12（P11，M）`src/echo-speak.js`、`src/speech.js` 优先对接原生离线 ASR，完善关键词/短语语义容错与两轮追问交互；严守“绝不强制开口、绝不做发音打分、无麦克风可通关”红线并补充 Mock 单元测试（已打通 `CaptainSpeech.isOfflineAvailable()`、热词 `hints` 透传、离线隐私提示、`EchoSpeak.buildReverseHints()` 与两轮温柔重试/指图兜底，补充 `tests/offline-voice-phase1.test.cjs`）。
+- [x] P13（P04，L）`android/` 集成 Sherpa-ONNX Kokoro-82M（int8，en-GB / en-US 双口音）离线 TTS，暴露 `NativeBridge.speakOfflineTTS(text, accent, rate)`，并与 `src/phrase-audio.js`、`src/audio.js` 打通，作为跨日迁移新组合与未预录变式的零延迟语音兜底（已完成 `OfflineTtsEngine.kt` `bf_emma`/`af_bella` 双口音映射与 `AudioTrack` 流式播放回执、`PhraseAudio.playKeys(..., {fallbackText})` / `speakDynamic()` 及 `muted` 回执透传，实编产出 `344 MB` 含完整端侧语音模型 Debug APK）。
 - [ ] P14（P11、P13，真机实测）在 OPPO Pad Mini 上实测端侧 ASR 延迟（目标 < 150ms）、童声识别容错率、Kokoro 双口音听感、慢听清晰度与连续游玩 15 分钟发热/功耗。
 - [ ] 检查点 P1 · 第一季 115 词实现“离线纯听辨 + 离线主动开口 + 无限新组合发声”全链路闭环；离线隐私审计确认零外网请求、零录音残留。
 

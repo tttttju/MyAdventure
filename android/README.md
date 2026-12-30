@@ -4,20 +4,27 @@
 
 ## 在具备 Android SDK / JDK 17 的开发机上一键编译
 
-1. 在仓库根目录同步最新 Web 资源与音画素材（不提交进 Git）：
+1. 在仓库根目录同步最新 Web 资源与 Phase 1 离线语音模型（均不提交进 Git）：
    ```bash
    npm run android:sync
+   npm run android:models
    ```
 2. 编译 Debug APK：
-   - **方式 A（推荐，Android Studio）**：直接用 Android Studio 打开本 `android/` 目录，点 **Build APK(s)** 或直接 Run 到 USB 连接的 OPPO Pad Mini。
-   - **方式 B（命令行 Gradle）**：若首次在本机使用命令行且尚未生成 `gradlew`，可先运行 `gradle wrapper`，之后统一执行：
+   - **方式 A（命令行，推荐）**：直接运行自带的 Gradle 8.11.1 Wrapper（本机 Mac 使用 Homebrew 工具链时可传入 `JAVA_HOME` 与 `ANDROID_HOME`）：
      ```bash
+     export JAVA_HOME="/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
+     export ANDROID_HOME="/opt/homebrew/share/android-commandlinetools"
      cd android && ./gradlew assembleDebug
      ```
+   - **方式 B（Android Studio）**：直接用 Android Studio 打开本 `android/` 目录，点 **Build APK(s)** 或 Run 到 USB 连接的 OPPO Pad Mini。
 3. 安装到 OPPO Pad Mini：
    ```bash
    adb install -r android/app/build/outputs/apk/debug/app-debug.apk
    ```
+
+## 无本地 Android SDK 时的云端出包方式（可选）
+
+仓库已配套手动触发的 GitHub Actions 模板 `android/android-apk.workflow.yml.example`（仅 `workflow_dispatch`，不会在日常推送时自动消耗额度）。如需云端构建，将其复制到 `.github/workflows/android-apk.yml` 并推送（需具备 `workflow` 权限）后，即可在 GitHub 仓库 **Actions → Build OPPO Pad Mini Offline Debug APK → Run workflow** 下载 `app-debug.apk`。
 
 ## 目录约定
 

@@ -52,6 +52,12 @@ for(const method of ['getRuntimeInfoJson', 'getAudioStateJson', 'getSafeInsetsJs
 }
 assert.ok(activityKt.includes('WebViewAssetLoader'), 'MainActivity.kt must serve local assets via WebViewAssetLoader');
 assert.ok(activityKt.includes('addJavascriptInterface(bridge, "MoonlightAndroid")'));
+assert.ok(activityKt.includes('notifySafeInsetsChanged()'), 'MainActivity.kt must replay safe_insets after page load');
 assert.ok(!manifestXml.includes('android.permission.INTERNET'), 'Offline child privacy baseline must NOT declare INTERNET permission');
 
-console.log('PASS: android asset sync (' + files.length + ' files) and Kotlin shell contract verification');
+const workflowYml = fs.readFileSync(path.join(root, 'android/android-apk.workflow.yml.example'), 'utf8');
+assert.ok(workflowYml.includes('workflow_dispatch'), 'Cloud APK workflow template must be manually triggered');
+assert.ok(workflowYml.includes('npm run android:sync'), 'Cloud APK workflow template must mirror offline web assets');
+assert.ok(workflowYml.includes('assembleDebug'), 'Cloud APK workflow template must build Debug APK');
+
+console.log('PASS: android asset sync (' + files.length + ' files), Kotlin shell contract, and cloud APK workflow verification');
