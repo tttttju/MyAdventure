@@ -16,8 +16,10 @@ node_modules/
 test-results/
 playwright-report/
 
-# Android native build outputs & mirrored web assets (generated via `npm run android:sync`)
+# Android native build outputs, mirrored web assets & downloaded ONNX models/AARs
 android/app/src/main/assets/www/
+android/app/src/main/assets/models/
+android/app/libs/sherpa-onnx*.aar
 android/.gradle/
 android/.idea/
 android/build/

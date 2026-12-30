@@ -502,7 +502,28 @@
   return '';
  }
 
+ function buildReverseHints(orderSpec = {}){
+  const set = new Set();
+  const add = w => {
+   const c = cleanText(w);
+   if(c) set.add(c);
+  };
+  add(orderSpec.item);
+  add(orderSpec.attribute);
+  add(orderSpec.modelPhrase);
+  for(const opt of [...(orderSpec.followupOptions || []), ...(orderSpec.itemFollowupOptions || [])]){
+   add(opt?.item);
+   add(opt?.attribute);
+  }
+  return [...set].slice(0, 6);
+ }
+
+ function hasNativeOfflineAsr(){
+  return Boolean(global.NativeBridge?.asr?.isAvailable?.());
+ }
+
  function canRecord(){
+  if(hasNativeOfflineAsr()) return true;
   return typeof navigator !== 'undefined' &&
    Boolean(navigator.mediaDevices?.getUserMedia) &&
    typeof global.MediaRecorder !== 'undefined';
@@ -583,6 +604,7 @@
   let recChunks = [];
   let lastTranscript = '';
   let speechRec = null;
+  let nativeAsrSession = null;
 
   function setBars(levels){
    for(let i = 0; i < bars.length; i++){
@@ -593,6 +615,11 @@
   function stopTracks(){
    clearTimeout(stopTimer); stopTimer = 0;
    cancelAnimationFrame(rafId); rafId = 0;
+   if(nativeAsrSession){
+    const sid = nativeAsrSession;
+    nativeAsrSession = null;
+    try { global.NativeBridge?.asr?.cancel?.(sid); } catch {}
+   }
    if(speechRec){ try { speechRec.abort(); } catch {} speechRec = null; }
    if(stream){
     for(const t of stream.getTracks()) try { t.stop(); } catch {}
@@ -682,6 +709,61 @@
   };
 
   async function startRecording(){
+   if(hasNativeOfflineAsr()){
+    stopPlayback();
+    global.GameAudio?.stop?.();
+    lastTranscript = '';
+    recording = true;
+    card.classList.add('is-recording');
+    const label = recBtn.querySelector('.echo-rec-label');
+    if(label) label.innerHTML = 'Stop' + (scaffoldOn ? ' <small lang="zh-CN">点按结束</small>' : '');
+    feedback.textContent = scaffoldOn ? '糖糖竖起耳朵离线倾听啦，大声说出上面的句子…' : 'Tangtang is listening offline… say it out loud!';
+    const started = global.NativeBridge.asr.start({
+     accent: global.GameAudio?.accent?.() || 'en-GB',
+     hints: Array.isArray(prompt.expectedWords) ? prompt.expectedWords : [],
+     maxDurationMs: 5000,
+     onPartial: ev => {
+      if(disposed || !recording) return;
+      const rms = Number(ev?.rms) || 0;
+      const peak = Math.max(0.18, Math.min(0.95, rms * 5.2));
+      setBars(bars.map((_, idx) => Number((peak * (0.55 + 0.45 * Math.sin(idx + Date.now() / 140))).toFixed(2))));
+     },
+     onResult: payload => {
+      nativeAsrSession = null;
+      if(disposed) return;
+      const alts = Array.isArray(payload?.alternatives) && payload.alternatives.length
+       ? payload.alternatives
+       : [payload?.transcript || ''];
+      let best = alts[0] || '';
+      for(const cand of alts){
+       if(scoreTranscript(cand, prompt.expectedWords).matched){ best = cand; break; }
+      }
+      stopTracks();
+      celebrate('offline_asr', best);
+     },
+     onError: err => {
+      nativeAsrSession = null;
+      if(disposed) return;
+      stopTracks();
+      const code = String(err?.code || err?.reason || '');
+      if(code === 'permission-denied'){
+       feedback.textContent = scaffoldOn
+        ? '未开启麦克风也没关系！大声念完后点“我大声念完啦”一样能收获糖糖欢呼！'
+        : 'No microphone needed — read aloud and tap “I said it!”';
+      } else {
+       feedback.textContent = scaffoldOn
+        ? '糖糖刚才没听清，可以再点按说一句，或直接点“我大声念完啦”。'
+        : 'Tangtang didn’t quite catch that — try again or tap “I said it!”';
+      }
+     }
+    });
+    if(started?.ok){
+     nativeAsrSession = started.sessionId;
+     return;
+    }
+    stopTracks();
+   }
+
    if(!canRecord()){
     feedback.textContent = scaffoldOn
      ? '当前设备未开启麦克风，大声念完后点“我大声念完啦”一样能收获糖糖欢呼！'
@@ -771,6 +853,10 @@
 
   recBtn.onclick = () => {
    if(recording){
+    if(nativeAsrSession){
+     global.NativeBridge?.asr?.stop?.(nativeAsrSession);
+     return;
+    }
     if(recorder?.state === 'recording'){
      try { recorder.stop(); } catch { stopTracks(); }
     } else stopTracks();
@@ -1111,29 +1197,37 @@
   childBtns.append(modelBtn, pointBtn, skipBtn);
 
   // Optional microphone opt-in panel (OFF by default with explicit privacy notice!)
+  const isOfflineAsr = Boolean(speech?.isOfflineAvailable?.());
   const micSection = document.createElement('div');
   micSection.className = 'reverse-mic-section';
   const micToggleBtn = document.createElement('button');
   micToggleBtn.type = 'button';
   micToggleBtn.className = 'echo-btn reverse-mic-toggle';
   micToggleBtn.dataset.action = 'toggle-mic-optin';
-  micToggleBtn.textContent = scaffoldOn ? '可选：启用浏览器语音识别（默认关闭）' : 'Optional: Enable browser speech recognition (off by default)';
+  micToggleBtn.textContent = isOfflineAsr
+   ? (scaffoldOn ? '可选：启用平板本地离线语音（纯离线 · 默认关闭）' : 'Optional: On-device offline speech (off by default)')
+   : (scaffoldOn ? '可选：启用浏览器语音识别（默认关闭）' : 'Optional: Enable browser speech recognition (off by default)');
 
   const micPanel = document.createElement('div');
   micPanel.className = 'reverse-mic-panel';
   micPanel.hidden = true;
   const notice = document.createElement('p');
   notice.className = 'reverse-privacy-notice';
-  notice.textContent = scaffoldOn
-   ? (speech?.PRIVACY_NOTICE?.zh || '提示：浏览器语音识别可能会联网，本游戏默认不留原始录音和逐字转写。')
-   : (speech?.PRIVACY_NOTICE?.en || 'Browser speech recognition may use the network. No raw audio or transcripts are stored.');
+  notice.textContent = isOfflineAsr
+   ? (scaffoldOn
+    ? (speech?.PRIVACY_NOTICE_OFFLINE?.zh || '本地离线语音：声音仅在平板内存处理并立即销毁，不上传网络。')
+    : (speech?.PRIVACY_NOTICE_OFFLINE?.en || 'On-device offline speech: audio stays in RAM and is never uploaded.'))
+   : (scaffoldOn
+    ? (speech?.PRIVACY_NOTICE?.zh || '提示：浏览器语音识别可能会联网，本游戏默认不留原始录音和逐字转写。')
+    : (speech?.PRIVACY_NOTICE?.en || 'Browser speech recognition may use the network. No raw audio or transcripts are stored.'));
 
   const micStartBtn = document.createElement('button');
   micStartBtn.type = 'button';
   micStartBtn.className = 'echo-btn echo-record';
   micStartBtn.dataset.action = 'mic-listen';
   micStartBtn.innerHTML = (typeof global.icon === 'function' ? global.icon('mic') : '') +
-   '<span class="reverse-mic-label">I understand · Listen' + (scaffoldOn ? ' <small lang="zh-CN">我已了解，开始收音</small>' : '') + '</span>';
+   '<span class="reverse-mic-label">' + (isOfflineAsr ? 'Listen offline' : 'I understand · Listen') +
+   (scaffoldOn ? (isOfflineAsr ? ' <small lang="zh-CN">点按离线收音</small>' : ' <small lang="zh-CN">我已了解，开始收音</small>') : '') + '</span>';
 
   micPanel.append(notice, micStartBtn);
   micSection.append(micToggleBtn, micPanel);
@@ -1156,6 +1250,7 @@
   let modelHeard = false;
   let listening = false;
   let lastPartialSource = 'none';
+  let retryCount = 0;
 
   function emitResult(evalRes, extra = {}){
    if(disposed || finished) return;
@@ -1418,21 +1513,23 @@
    global.GameAudio?.stop?.();
    speech.listenUtterance({
     lang: global.GameAudio?.accent?.() || 'en-GB',
+    hints: buildReverseHints(orderSpec),
     onState: on => {
      listening = on;
      card.classList.toggle('is-recording', on);
      const lbl = micStartBtn.querySelector('.reverse-mic-label');
      if(lbl) lbl.innerHTML = on
       ? ('Listening…' + (scaffoldOn ? ' <small lang="zh-CN">正在听，点按停止</small>' : ''))
-      : ('I understand · Listen' + (scaffoldOn ? ' <small lang="zh-CN">再听一次</small>' : ''));
+      : ((isOfflineAsr ? 'Listen offline' : 'I understand · Listen') + (scaffoldOn ? ' <small lang="zh-CN">再听一次</small>' : ''));
     },
-    onResult: alternatives => {
+    onResult: (alternatives, meta) => {
      if(disposed || finished) return;
+     const sourceTag = meta?.source === 'offline_asr' ? 'offline_asr' : 'auto_match';
      const res = evaluateAlternatives(alternatives, orderSpec, {
       mode: step,
       priorItemMatched,
       priorAttributeMatched,
-      source: 'auto_match'
+      source: sourceTag
      });
      if(res.needsConfirmation || res.ambiguous){
       showAmbiguityConfirm();
@@ -1441,11 +1538,19 @@
      if(res.outcome === 'complete' || res.outcome === 'after_followup'){
       emitResult(res);
      } else if((res.outcome === 'item_only' || res.outcome === 'attribute_only') && step === 'initial'){
+      retryCount = 0;
       enterFollowup(res);
      } else {
-      feedback.textContent = scaffoldOn
-       ? '糖糖这次没听清完整信息，可以再说一遍，或直接用下方家长确认、跟读、指图。'
-       : 'Tangtang didn’t catch the full order — try again or use parent confirm / point.';
+      retryCount += 1;
+      if(retryCount === 1){
+       feedback.textContent = scaffoldOn
+        ? '糖糖竖起耳朵再听一遍，慢慢说就好，也可以直接指图或点家长确认。'
+        : 'Tangtang is ready for one more try — speak slowly, point, or tap parent confirm.';
+      } else {
+       feedback.textContent = scaffoldOn
+        ? '没关系，不做发音打分哦！直接点上方订单图指给糖糖，或点「听示范跟读 / 家长确认」就能装船。'
+        : 'No worries and no grading — tap the picture, Hear & repeat, or Parent confirm to pack!';
+      }
      }
     },
     onNoMatch: err => {
@@ -1482,6 +1587,7 @@
   reverseScopeKey,
   canInviteReverseOrder,
   buildReverseOrder,
+  buildReverseHints,
   buildPrompt,
   normalizeLevels,
   scoreTranscript,

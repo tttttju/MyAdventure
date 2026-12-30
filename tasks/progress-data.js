@@ -8,9 +8,9 @@ window.MoonlightProgressData = {
   "current": {
     "title": "月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单",
     "totalTasks": 36,
-    "doneTasks": 9,
-    "pendingTasks": 27,
-    "percent": 25,
+    "doneTasks": 13,
+    "pendingTasks": 23,
+    "percent": 36,
     "completedStations": 2,
     "totalStations": 8,
     "checkpointDone": 1,
@@ -257,7 +257,7 @@ window.MoonlightProgressData = {
           },
           {
             "code": "P03",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P01",
@@ -265,11 +265,12 @@ window.MoonlightProgressData = {
             "files": [
               "style.css",
               "index.html",
-              "src/river-map.js"
+              "src/river-map.js",
+              "tests/pad-mini-viewport.cjs"
             ],
-            "title": "style.css、index.html、src/river-map.js 针对 OPPO Pad Mini 8.8 英寸 3:2（2520×1680，约 840×560 CSS dp）与 2.99mm 极窄边框做横屏主视口排版、左右握持防误触留白与 Android 16 Edge-to-Edge 安全区适配，新增 8.8\" 3:2 Playwright 视口回归用例。",
-            "note": "",
-            "raw": "P03（P01，M）style.css、index.html、src/river-map.js 针对 OPPO Pad Mini 8.8 英寸 3:2（2520×1680，约 840×560 CSS dp）与 2.99mm 极窄边框做横屏主视口排版、左右握持防误触留白与 Android 16 Edge-to-Edge 安全区适配，新增 8.8\" 3:2 Playwright 视口回归用例。"
+            "title": "style.css、index.html、src/river-map.js 针对 OPPO Pad Mini 8.8 英寸 3:2（2520×1680，约 840×560 CSS dp）与 2.99mm 极窄边框做横屏主视口排版、左右握持防误触留白与 Android 16 Edge-to-Edge 安全区适配，新增 8.8\" 3:2 Playwright 视口回归用例",
+            "note": "已打通 `--native-safe-` / `--native-bezel-guard-x` 与 `env(safe-area-inset-)` 统一安全区变量、`MainActivity.kt` 页面加载后重推 `safe_insets`、840×560 横屏零滚动与 560×840 竖屏防折行碰撞、`#protoStage` 首屏可见与航线总图紧致排版，并新增 `tests/pad-mini-viewport.cjs` 接入 `npm run test:e2e`",
+            "raw": "P03（P01，M）style.css、index.html、src/river-map.js 针对 OPPO Pad Mini 8.8 英寸 3:2（2520×1680，约 840×560 CSS dp）与 2.99mm 极窄边框做横屏主视口排版、左右握持防误触留白与 Android 16 Edge-to-Edge 安全区适配，新增 8.8\" 3:2 Playwright 视口回归用例（已打通 --native-safe- / --native-bezel-guard-x 与 env(safe-area-inset-) 统一安全区变量、MainActivity.kt 页面加载后重推 safe_insets、840×560 横屏零滚动与 560×840 竖屏防折行碰撞、#protoStage 首屏可见与航线总图紧致排版，并新增 tests/pad-mini-viewport.cjs 接入 npm run test:e2e）。"
           },
           {
             "code": "P04",
@@ -292,11 +293,11 @@ window.MoonlightProgressData = {
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P04",
-            "size": "异机编译",
+            "size": "真机验包",
             "files": [],
-            "title": "在具备 Android SDK / JDK 的开发机上拉取仓库执行 npm run android:sync && cd android && ./gradlew assembleDebug 产出首个离线 APK（可选配套手动触发 .github/workflows/android-apk.yml），安装至 OPPO Pad Mini 验证离线秒开、静音温和提醒与防误退。",
-            "note": "",
-            "raw": "P05（P04，异机编译）在具备 Android SDK / JDK 的开发机上拉取仓库执行 npm run android:sync && cd android && ./gradlew assembleDebug 产出首个离线 APK（可选配套手动触发 .github/workflows/android-apk.yml），安装至 OPPO Pad Mini 验证离线秒开、静音温和提醒与防误退。"
+            "title": "产出首个离线 APK 并安装至 OPPO Pad Mini 验证离线秒开、静音温和提醒与防误退",
+            "note": "已在本机 Mac 配齐 JDK 17 / Android 36 SDK / Gradle 8.11.1 Wrapper 并实编产出首个离线 Debug APK：`android/app/build/outputs/apk/debug/app-debug.apk`，`aapt2` 实证零 `INTERNET` 权限、内置 921 个运行时文件与 Phase 1 离线语音模型；亦配套 `android/android-apk.workflow.yml.example` 云端编包模板；待安装至 OPPO Pad Mini 完成真机验收",
+            "raw": "P05（P04，真机验包）产出首个离线 APK 并安装至 OPPO Pad Mini 验证离线秒开、静音温和提醒与防误退（已在本机 Mac 配齐 JDK 17 / Android 36 SDK / Gradle 8.11.1 Wrapper 并实编产出首个离线 Debug APK：android/app/build/outputs/apk/debug/app-debug.apk，aapt2 实证零 INTERNET 权限、内置 921 个运行时文件与 Phase 1 离线语音模型；亦配套 android/android-apk.workflow.yml.example 云端编包模板；待安装至 OPPO Pad Mini 完成真机验收）。"
           },
           {
             "code": "检查点 P0",
@@ -316,9 +317,9 @@ window.MoonlightProgressData = {
         "badge": "Phase 0 原生底座",
         "color": "#8cc7ff",
         "total": 6,
-        "done": 3,
-        "pending": 3,
-        "percent": 50,
+        "done": 4,
+        "pending": 2,
+        "percent": 67,
         "status": "in_progress"
       },
       {
@@ -329,34 +330,37 @@ window.MoonlightProgressData = {
         "tasks": [
           {
             "code": "P11",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P04",
             "size": "L",
-            "files": [],
-            "title": "android/ 原生壳集成 Sherpa-ONNX AAR、Silero VAD 与端侧英文 ASR 模型（Whisper Base.en / Moonshine Base int8），暴露 NativeBridge.startASR(hints) / stopASR() 接口；支持当前关卡 2–6 个目标词热词偏置，音频帧仅内存推理不落盘不上传。",
-            "note": "",
-            "raw": "P11（P04，L）android/ 原生壳集成 Sherpa-ONNX AAR、Silero VAD 与端侧英文 ASR 模型（Whisper Base.en / Moonshine Base int8），暴露 NativeBridge.startASR(hints) / stopASR() 接口；支持当前关卡 2–6 个目标词热词偏置，音频帧仅内存推理不落盘不上传。"
+            "files": [
+              "scripts/sync-android-models.cjs"
+            ],
+            "title": "android/ 原生壳集成 Sherpa-ONNX AAR、Silero VAD 与端侧英文 ASR 模型（Whisper Base.en / Moonshine Base int8），暴露 NativeBridge.startASR(hints) / stopASR() 接口；支持当前关卡 2–6 个目标词热词偏置，音频帧仅内存推理不落盘不上传",
+            "note": "已集成 `sherpa-onnx-1.13.8.aar` arm64 + `OfflineAsrEngine.kt` Silero VAD + Moonshine Base EN v2 量化模型与热词偏置，运行时按需申请 `RECORD_AUDIO`、零 `INTERNET` 权限、PCM 缓冲推理后即时清零，并配套 `scripts/sync-android-models.cjs`",
+            "raw": "P11（P04，L）android/ 原生壳集成 Sherpa-ONNX AAR、Silero VAD 与端侧英文 ASR 模型（Whisper Base.en / Moonshine Base int8），暴露 NativeBridge.startASR(hints) / stopASR() 接口；支持当前关卡 2–6 个目标词热词偏置，音频帧仅内存推理不落盘不上传（已集成 sherpa-onnx-1.13.8.aar arm64 + OfflineAsrEngine.kt Silero VAD + Moonshine Base EN v2 量化模型与热词偏置，运行时按需申请 RECORD_AUDIO、零 INTERNET 权限、PCM 缓冲推理后即时清零，并配套 scripts/sync-android-models.cjs）。"
           },
           {
             "code": "P12",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P11",
             "size": "M",
             "files": [
               "src/echo-speak.js",
-              "src/speech.js"
+              "src/speech.js",
+              "tests/offline-voice-phase1.test.cjs"
             ],
-            "title": "src/echo-speak.js、src/speech.js 优先对接原生离线 ASR，完善关键词/短语语义容错与两轮追问交互；严守“绝不强制开口、绝不做发音打分、无麦克风可通关”红线并补充 Mock 单元测试。",
-            "note": "",
-            "raw": "P12（P11，M）src/echo-speak.js、src/speech.js 优先对接原生离线 ASR，完善关键词/短语语义容错与两轮追问交互；严守“绝不强制开口、绝不做发音打分、无麦克风可通关”红线并补充 Mock 单元测试。"
+            "title": "src/echo-speak.js、src/speech.js 优先对接原生离线 ASR，完善关键词/短语语义容错与两轮追问交互；严守“绝不强制开口、绝不做发音打分、无麦克风可通关”红线并补充 Mock 单元测试",
+            "note": "已打通 `CaptainSpeech.isOfflineAvailable()`、热词 `hints` 透传、离线隐私提示、`EchoSpeak.buildReverseHints()` 与两轮温柔重试/指图兜底，补充 `tests/offline-voice-phase1.test.cjs`",
+            "raw": "P12（P11，M）src/echo-speak.js、src/speech.js 优先对接原生离线 ASR，完善关键词/短语语义容错与两轮追问交互；严守“绝不强制开口、绝不做发音打分、无麦克风可通关”红线并补充 Mock 单元测试（已打通 CaptainSpeech.isOfflineAvailable()、热词 hints 透传、离线隐私提示、EchoSpeak.buildReverseHints() 与两轮温柔重试/指图兜底，补充 tests/offline-voice-phase1.test.cjs）。"
           },
           {
             "code": "P13",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P04",
@@ -365,9 +369,9 @@ window.MoonlightProgressData = {
               "src/phrase-audio.js",
               "src/audio.js"
             ],
-            "title": "android/ 集成 Sherpa-ONNX Kokoro-82M（int8，en-GB / en-US 双口音）离线 TTS，暴露 NativeBridge.speakOfflineTTS(text, accent, rate)，并与 src/phrase-audio.js、src/audio.js 打通，作为跨日迁移新组合与未预录变式的零延迟语音兜底（完整回传 A01 播放回执）。",
-            "note": "",
-            "raw": "P13（P04，L）android/ 集成 Sherpa-ONNX Kokoro-82M（int8，en-GB / en-US 双口音）离线 TTS，暴露 NativeBridge.speakOfflineTTS(text, accent, rate)，并与 src/phrase-audio.js、src/audio.js 打通，作为跨日迁移新组合与未预录变式的零延迟语音兜底（完整回传 A01 播放回执）。"
+            "title": "android/ 集成 Sherpa-ONNX Kokoro-82M（int8，en-GB / en-US 双口音）离线 TTS，暴露 NativeBridge.speakOfflineTTS(text, accent, rate)，并与 src/phrase-audio.js、src/audio.js 打通，作为跨日迁移新组合与未预录变式的零延迟语音兜底",
+            "note": "已完成 `OfflineTtsEngine.kt` `bf_emma`/`af_bella` 双口音映射与 `AudioTrack` 流式播放回执、`PhraseAudio.playKeys(..., {fallbackText})` / `speakDynamic()` 及 `muted` 回执透传，实编产出 `344 MB` 含完整端侧语音模型 Debug APK",
+            "raw": "P13（P04，L）android/ 集成 Sherpa-ONNX Kokoro-82M（int8，en-GB / en-US 双口音）离线 TTS，暴露 NativeBridge.speakOfflineTTS(text, accent, rate)，并与 src/phrase-audio.js、src/audio.js 打通，作为跨日迁移新组合与未预录变式的零延迟语音兜底（已完成 OfflineTtsEngine.kt bf_emma/af_bella 双口音映射与 AudioTrack 流式播放回执、PhraseAudio.playKeys(..., {fallbackText}) / speakDynamic() 及 muted 回执透传，实编产出 344 MB 含完整端侧语音模型 Debug APK）。"
           },
           {
             "code": "P14",
@@ -399,10 +403,10 @@ window.MoonlightProgressData = {
         "badge": "Phase 1 离线语音塔",
         "color": "#d7a4ff",
         "total": 5,
-        "done": 0,
-        "pending": 5,
-        "percent": 0,
-        "status": "pending"
+        "done": 3,
+        "pending": 2,
+        "percent": 60,
+        "status": "in_progress"
       },
       {
         "id": "station-6",
@@ -6196,8 +6200,8 @@ window.MoonlightProgressData = {
     "milestonesArchived": 18,
     "archiveDeliveredTasks": 246,
     "allTasksTotal": 282,
-    "allTasksDone": 255,
-    "allTasksPending": 27,
-    "allTasksPercent": 90
+    "allTasksDone": 259,
+    "allTasksPending": 23,
+    "allTasksPercent": 92
   }
 };

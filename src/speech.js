@@ -57,6 +57,11 @@
   en: 'Note: Browser speech recognition may send audio over the network. Mic stays off by default and no raw audio or verbatim transcripts are stored. Parent confirmation, pointing, imitation, or skip always work offline.'
  };
 
+ const PRIVACY_NOTICE_OFFLINE = {
+  zh: '本地离线语音已就绪：声音仅在平板内存中由端侧模型即时识别并立即销毁，不上传云端、不保存录音、不做发音打分；关闭麦克风也一样能 100% 通关。',
+  en: 'On-device offline speech ready: audio stays strictly in RAM and is discarded immediately — never uploaded, never saved, no pronunciation grading. Everything also works without a mic.'
+ };
+
  function classifyError(code){
   const c = String(code || 'error').toLowerCase();
   if(c === 'not-allowed' || c === 'service-not-allowed' || c === 'permission-denied'){
@@ -117,17 +122,89 @@
   return global.SpeechRecognition || global.webkitSpeechRecognition || null;
  }
 
- let active = null;
+ function getNativeAsr(){
+  const bridge = global.NativeBridge;
+  return bridge?.asr?.isAvailable?.() ? bridge.asr : null;
+ }
 
- function isSupported(){ return Boolean(getRecognitionCtor()); }
+ function isOfflineAvailable(){
+  return Boolean(getNativeAsr());
+ }
+
+ let active = null;
+ let activeNativeSession = null;
+
+ function isSupported(){ return Boolean(getNativeAsr() || getRecognitionCtor()); }
 
  function stop(){
+  if(activeNativeSession){
+   const sid = activeNativeSession;
+   activeNativeSession = null;
+   try { global.NativeBridge?.asr?.cancel?.(sid); } catch {}
+  }
   if(!active) return;
   try { active.abort(); } catch {}
   active = null;
  }
 
- function listen({candidates, lang = 'en-GB', onMatch, onNoMatch, onError, onState}){
+ function extractAlternatives(payload){
+  const list = [];
+  if(Array.isArray(payload?.alternatives)){
+   for(const item of payload.alternatives){
+    const s = String(item || '').trim();
+    if(s && !list.includes(s)) list.push(s);
+   }
+  }
+  const primary = String(payload?.transcript || '').trim();
+  if(primary && !list.includes(primary)) list.unshift(primary);
+  return list;
+ }
+
+ function listen({candidates, lang = 'en-GB', onMatch, onNoMatch, onError, onState, onPartial}){
+  const nativeAsr = getNativeAsr();
+  if(nativeAsr){
+   stop();
+   let settled = false;
+   onState?.(true);
+   const res = nativeAsr.start({
+    accent: lang,
+    hints: Array.isArray(candidates) ? candidates : [],
+    maxDurationMs: 5500,
+    onPartial: p => { if(!settled) onPartial?.(p); },
+    onResult: payload => {
+     if(settled) return;
+     settled = true;
+     activeNativeSession = null;
+     onState?.(false);
+     const alts = extractAlternatives(payload);
+     for(const transcript of alts){
+      const hit = matchDestination(transcript, candidates);
+      if(hit){
+       onMatch?.(hit, transcript);
+       return;
+      }
+     }
+     onNoMatch?.(alts[0] || '');
+    },
+    onError: err => {
+     if(settled) return;
+     settled = true;
+     activeNativeSession = null;
+     onState?.(false);
+     const code = err?.code || err?.reason || 'error';
+     if(code === 'no-speech' || code === 'no-match') onNoMatch?.('');
+     else onError?.(code);
+    }
+   });
+   if(res?.ok){
+    activeNativeSession = res.sessionId;
+    return true;
+   }
+   onState?.(false);
+   onError?.(res?.reason || 'start_failed');
+   return false;
+  }
+
   const Rec = getRecognitionCtor();
   if(!Rec){ onError?.('unsupported'); return false; }
   if(typeof navigator !== 'undefined' && navigator.onLine === false){
@@ -188,7 +265,45 @@
   }
  }
 
- function listenUtterance({lang = 'en-GB', onResult, onNoMatch, onError, onState} = {}){
+ function listenUtterance({lang = 'en-GB', hints = [], maxDurationMs = 6000, onResult, onNoMatch, onError, onState, onPartial} = {}){
+  const nativeAsr = getNativeAsr();
+  if(nativeAsr){
+   stop();
+   let settled = false;
+   onState?.(true);
+   const res = nativeAsr.start({
+    accent: lang,
+    hints: Array.isArray(hints) ? hints : [],
+    maxDurationMs,
+    onPartial: p => { if(!settled) onPartial?.(p); },
+    onResult: payload => {
+     if(settled) return;
+     settled = true;
+     activeNativeSession = null;
+     onState?.(false);
+     const alternatives = extractAlternatives(payload);
+     if(alternatives.length) onResult?.(alternatives, {source: 'offline_asr', latencyMs: payload?.latencyMs || null});
+     else onNoMatch?.(classifyError('no-match'));
+    },
+    onError: err => {
+     if(settled) return;
+     settled = true;
+     activeNativeSession = null;
+     onState?.(false);
+     const code = err?.code || err?.reason || 'error';
+     if(code === 'no-speech' || code === 'no-match') onNoMatch?.(classifyError(code));
+     else onError?.(classifyError(code));
+    }
+   });
+   if(res?.ok){
+    activeNativeSession = res.sessionId;
+    return true;
+   }
+   onState?.(false);
+   onError?.(classifyError(res?.reason || 'start_failed'));
+   return false;
+  }
+
   const Rec = getRecognitionCtor();
   if(!Rec){
    onError?.(classifyError('unsupported'));
@@ -250,7 +365,9 @@
 
  const api = {
   PRIVACY_NOTICE,
+  PRIVACY_NOTICE_OFFLINE,
   classifyError,
+  isOfflineAvailable,
   isSupported,
   matchDestination,
   registerAliases,

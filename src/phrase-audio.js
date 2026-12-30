@@ -130,13 +130,20 @@
 
  function summarizeQueueStatus(segmentReceipts, requiredCount){
   const completedCount = segmentReceipts.filter(r => r.status === 'completed').length;
+  const mutedCount = segmentReceipts.filter(r => r.status === 'muted').length;
   if(requiredCount > 0 && completedCount === requiredCount){
    const sources = new Set(segmentReceipts.map(r => r.source).filter(Boolean));
    const source = sources.size === 1 ? [...sources][0] : (sources.size > 1 ? 'mixed' : 'none');
    return {status: 'completed', completedCount, source};
   }
+  if(requiredCount > 0 && (completedCount + mutedCount) === requiredCount && mutedCount > 0){
+   const sources = new Set(segmentReceipts.map(r => r.source).filter(Boolean));
+   const source = sources.size === 1 ? [...sources][0] : (sources.size > 1 ? 'mixed' : 'none');
+   return {status: 'muted', completedCount, source};
+  }
   const failed = segmentReceipts.filter(r => r.status !== 'completed');
   if(failed.some(r => r.status === 'cancelled')) return {status: 'cancelled', completedCount, source: 'none'};
+  if(failed.some(r => r.status === 'muted')) return {status: 'muted', completedCount, source: 'none'};
   if(failed.some(r => r.status === 'timeout')) return {status: 'timeout', completedCount, source: 'none'};
   if(failed.length && failed.every(r => r.status === 'no_engine')) return {status: 'no_engine', completedCount, source: 'none'};
   return {status: 'error', completedCount, source: 'none'};
@@ -152,6 +159,7 @@
    crossfadeMs = 18,
    rate = 1,
    role = 'prompt',
+   fallbackText = '',
    timeoutMs,
    setTimer = setTimeout,
    clearTimer = clearTimeout,
@@ -207,6 +215,48 @@
   // Verify every required key is either a recorded MP3 or a known pending manifest key.
   const unplayableMissing = plan.missingKeys.filter(k => !gameAudio?.isPending?.(k));
   if(unplayableMissing.length){
+   const cleanFallback = String(fallbackText || '').trim();
+   if(cleanFallback && typeof gameAudio?.speakPhrase === 'function'){
+    const runObj = {
+     playId,
+     cancel(reason = 'stopped'){
+      cancelled = true;
+      gameAudio?.stop?.(reason);
+      settle({
+       playId, role, mode: 'cancelled', source: 'none', status: 'cancelled',
+       reason, requiredCount: required.length, completedCount: 0, segments: [], missingKeys: unplayableMissing, plan
+      });
+     }
+    };
+    activeRun = runObj;
+    gameAudio.speakPhrase(cleanFallback, {
+     key: 'phrase-fallback',
+     role,
+     rate: rate && rate !== 1 ? rate : undefined,
+     timeoutMs,
+     fromPhraseAudio: true,
+     onResult: rec => {
+      if(settled) return;
+      const doneCount = rec.status === 'completed' ? required.length : 0;
+      settle({
+       playId,
+       role,
+       mode: rec.source === 'offline_tts' ? 'offline_tts_fallback' : 'tts_fallback',
+       source: rec.source || 'none',
+       status: rec.status || 'error',
+       started: Boolean(rec.started),
+       systemMuted: Boolean(rec.systemMuted),
+       reason: rec.reason || null,
+       requiredCount: required.length,
+       completedCount: doneCount,
+       segments: [rec],
+       missingKeys: unplayableMissing,
+       plan
+      });
+     }
+    });
+    return Object.assign(promise, {playId});
+   }
    const segs = required.map(k => ({
     key: k,
     status: unplayableMissing.includes(k) ? 'error' : 'skipped',
@@ -355,7 +405,35 @@
   return Object.assign(promise, {playId});
  }
 
- const api = {trimSilenceBounds, planPhrase, playKeys, stop};
+ function speakDynamic(text, options = {}){
+  const gameAudio = options.gameAudio || global.GameAudio;
+  const clean = String(text || '').trim();
+  let resolvePromise;
+  const promise = new Promise(r => { resolvePromise = r; });
+  if(!clean || typeof gameAudio?.speakPhrase !== 'function'){
+   const receipt = {playId: 'dynamic-0', role: options.role || 'prompt', mode: 'offline_tts_fallback', source: 'none', status: 'no_engine', started: false, reason: !clean ? 'empty_text' : 'no_audio_api'};
+   options.onResult?.(receipt);
+   options.onDone?.(receipt);
+   resolvePromise(receipt);
+   return Object.assign(promise, {playId: receipt.playId});
+  }
+  const playId = gameAudio.speakPhrase(clean, {
+   key: options.key || 'dynamic',
+   role: options.role || 'prompt',
+   lang: options.lang,
+   rate: options.rate,
+   timeoutMs: options.timeoutMs,
+   onResult: rec => {
+    const out = {...rec, mode: rec.source === 'offline_tts' ? 'offline_tts_fallback' : 'tts_fallback'};
+    options.onResult?.(out);
+    options.onDone?.(out);
+    resolvePromise(out);
+   }
+  });
+  return Object.assign(promise, {playId});
+ }
+
+ const api = {trimSilenceBounds, planPhrase, playKeys, speakDynamic, stop};
  if(typeof module !== 'undefined' && module.exports) module.exports = api;
  global.PhraseAudio = api;
 })(typeof window !== 'undefined' ? window : globalThis);

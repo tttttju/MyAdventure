@@ -1,5 +1,6 @@
 package com.moonlightpost.app
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -13,6 +14,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
@@ -32,6 +34,20 @@ class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private lateinit var bridge: MoonlightBridge
     private var volumeReceiverRegistered = false
+    private var pendingAudioPermissionCallback: ((Boolean) -> Unit)? = null
+
+    private val audioPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        val cb = pendingAudioPermissionCallback
+        pendingAudioPermissionCallback = null
+        cb?.invoke(granted)
+    }
+
+    fun requestAudioPermission(onResult: (Boolean) -> Unit) {
+        pendingAudioPermissionCallback = onResult
+        audioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+    }
 
     private val volumeReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -51,7 +67,9 @@ class MainActivity : AppCompatActivity() {
 
         configureImmersiveMode()
 
-        bridge = MoonlightBridge(this, webView)
+        bridge = MoonlightBridge(this, webView) { onResult ->
+            requestAudioPermission(onResult)
+        }
         val assetLoader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
             .build()
@@ -88,6 +106,7 @@ class MainActivity : AppCompatActivity() {
 
             override fun onPageFinished(view: WebView, url: String?) {
                 super.onPageFinished(view, url)
+                bridge.notifySafeInsetsChanged()
                 bridge.notifyAudioStateChanged()
             }
         }
@@ -189,6 +208,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        if (::bridge.isInitialized) {
+            bridge.release()
+        }
         webView.destroy()
         super.onDestroy()
     }

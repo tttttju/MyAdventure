@@ -1,0 +1,65 @@
+name: Build OPPO Pad Mini Offline Debug APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: "Gradle build task (assembleDebug)"
+        required: false
+        default: "assembleDebug"
+        type: choice
+        options:
+          - assembleDebug
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Sync Web Assets & Build Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run consistency checks & unit tests
+        run: |
+          node --check game.js
+          node scripts/check-consistency.cjs
+          npm run check:vocab
+          npm run test:unit
+
+      - name: Mirror offline runtime assets & Phase 1 Sherpa-ONNX models
+        run: |
+          npm run android:sync
+          node scripts/sync-android-assets.cjs --check
+          npm run android:models
+          node scripts/sync-android-models.cjs --check
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build offline Debug APK
+        working-directory: android
+        run: ./gradlew ${{ inputs.build_type || 'assembleDebug' }} --no-daemon --stacktrace
+
+      - name: Upload Debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: moonlight-post-oppo-pad-mini-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          retention-days: 14
+          if-no-files-found: error

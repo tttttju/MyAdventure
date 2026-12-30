@@ -5084,8 +5084,25 @@ dialog:has(.journal-body) {
 }
 
 /* ==========================================================================
-   iPadOS / Safari Touch Ergonomics & Full-Bleed Safe-Area Support
+   Touch Ergonomics, Android 16 Edge-to-Edge & OPPO Pad Mini 8.8" 3:2 Layout
    ========================================================================== */
+:root {
+  --native-safe-top: 0px;
+  --native-safe-right: 0px;
+  --native-safe-bottom: 0px;
+  --native-safe-left: 0px;
+  --native-bezel-guard-x: 0px;
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--native-safe-top, 0px));
+  --safe-right: max(env(safe-area-inset-right, 0px), var(--native-safe-right, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--native-safe-bottom, 0px));
+  --safe-left: max(env(safe-area-inset-left, 0px), var(--native-safe-left, 0px));
+  --edge-guard-x: var(--native-bezel-guard-x, 0px);
+  --safe-x-left: calc(var(--safe-left) + var(--edge-guard-x));
+  --safe-x-right: calc(var(--safe-right) + var(--edge-guard-x));
+}
+html[data-runtime-platform="android"] {
+  --edge-guard-x: max(12px, var(--native-bezel-guard-x, 12px));
+}
 html,
 body {
   overscroll-behavior: none;
@@ -5115,40 +5132,334 @@ dialog,
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
 }
-@supports (padding: env(safe-area-inset-top)) {
+
+header {
+  padding-top: calc(11px + var(--safe-top));
+  padding-left: calc(22px + var(--safe-x-left));
+  padding-right: calc(22px + var(--safe-x-right));
+}
+.map-title {
+  left: calc(22px + var(--safe-x-left));
+  top: calc(70px + var(--safe-top));
+}
+.tally {
+  right: calc(22px + var(--safe-x-right));
+  top: calc(64px + var(--safe-top));
+}
+.crossing-title {
+  left: calc(22px + var(--safe-x-left));
+  top: calc(62px + var(--safe-top));
+}
+.mapfoot {
+  left: calc(18px + var(--safe-x-left));
+  right: calc(18px + var(--safe-x-right));
+}
+.desk {
+  padding-left: calc(26px + var(--safe-x-left));
+  padding-right: calc(26px + var(--safe-x-right));
+  padding-bottom: var(--safe-bottom);
+}
+#protoStage {
+  padding-top: calc(50px + var(--safe-top));
+  padding-left: calc(14px + var(--safe-x-left));
+  padding-right: calc(14px + var(--safe-x-right));
+}
+#reedCove {
+  padding-left: var(--safe-x-left);
+  padding-right: var(--safe-x-right);
+}
+dialog {
+  max-width: calc(100vw - 24px - var(--safe-x-left) - var(--safe-x-right));
+  max-height: calc(92dvh - var(--safe-top) - var(--safe-bottom));
+}
+
+/* OPPO Pad Mini 8.8" 3:2 Portrait (560x840) & Narrow Tablet Header Guard (leaves <=520px phones untouched) */
+@media (min-width: 521px) and (max-width: 640px) {
   header {
-    padding-top: calc(11px + env(safe-area-inset-top));
-    padding-left: calc(22px + env(safe-area-inset-left));
-    padding-right: calc(22px + env(safe-area-inset-right));
+    padding-top: calc(8px + var(--safe-top));
+    padding-left: calc(14px + var(--safe-x-left));
+    padding-right: calc(14px + var(--safe-x-right));
+    padding-bottom: 12px;
+    gap: 8px;
+  }
+  .brand {
+    min-width: 0;
+    gap: 8px;
+  }
+  .crest {
+    width: 34px;
+    height: 34px;
+    flex: none;
+  }
+  .crest svg {
+    width: 19px;
+    height: 19px;
+  }
+  h1 {
+    font-size: 18px;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+  }
+  .brand small {
+    font-size: 11px;
+    letter-spacing: 0.8px;
+  }
+  nav {
+    gap: 5px;
+    flex: none;
+  }
+  nav button {
+    min-height: 36px;
+    padding: 6px 9px;
+    font-size: 13px;
   }
   .map-title {
-    left: calc(22px + env(safe-area-inset-left));
-    top: calc(70px + env(safe-area-inset-top));
+    left: calc(16px + var(--safe-x-left));
+    top: calc(64px + var(--safe-top));
   }
   .tally {
-    right: calc(22px + env(safe-area-inset-right));
-    top: calc(64px + env(safe-area-inset-top));
+    right: calc(14px + var(--safe-x-right));
+    top: calc(62px + var(--safe-top));
   }
-  .crossing-title {
-    left: calc(22px + env(safe-area-inset-left));
-    top: calc(62px + env(safe-area-inset-top));
+}
+
+@media (max-width: 520px) {
+  header {
+    padding-top: calc(8px + var(--safe-top));
+    padding-left: calc(10px + var(--safe-x-left));
+    padding-right: calc(10px + var(--safe-x-right));
   }
   .desk {
-    padding-left: calc(26px + env(safe-area-inset-left));
-    padding-right: calc(26px + env(safe-area-inset-right));
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: calc(14px + var(--safe-x-left));
+    padding-right: calc(14px + var(--safe-x-right));
+    padding-bottom: var(--safe-bottom);
   }
-  @media (max-width: 520px) {
-    header {
-      padding-top: calc(8px + env(safe-area-inset-top));
-      padding-left: calc(10px + env(safe-area-inset-left));
-      padding-right: calc(10px + env(safe-area-inset-right));
-    }
-    .desk {
-      padding-left: calc(14px + env(safe-area-inset-left));
-      padding-right: calc(14px + env(safe-area-inset-right));
-      padding-bottom: env(safe-area-inset-bottom);
-    }
+}
+
+/* OPPO Pad Mini 8.8" 3:2 Landscape (2520x1680 @ 3x => 840x560 CSS dp) */
+@media (orientation: landscape) and (min-width: 720px) and (max-width: 960px) and (max-height: 620px) {
+  header {
+    padding: calc(7px + var(--safe-top)) calc(18px + var(--safe-x-right)) 10px calc(18px + var(--safe-x-left));
+    gap: 8px;
+  }
+  .crest {
+    width: 36px;
+    height: 36px;
+  }
+  .crest svg {
+    width: 21px;
+    height: 21px;
+  }
+  h1 {
+    font-size: 19px;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+  }
+  .brand small {
+    font-size: 11px;
+  }
+  nav {
+    gap: 6px;
+  }
+  nav button {
+    min-height: 36px;
+    padding: 6px 11px;
+    font-size: 13px;
+  }
+  .world {
+    min-height: 260px;
+  }
+  .map-title {
+    left: calc(18px + var(--safe-x-left));
+    top: calc(52px + var(--safe-top));
+  }
+  .map-title h2 {
+    font-size: clamp(20px, 2.6vw, 28px);
+  }
+  .tally {
+    top: calc(50px + var(--safe-top));
+    right: calc(18px + var(--safe-x-right));
+    padding: 4px 11px;
+    font-size: 12px;
+  }
+  .crossing-title {
+    top: calc(50px + var(--safe-top));
+    left: calc(18px + var(--safe-x-left));
+  }
+  .mapfoot {
+    bottom: 6px;
+    font-size: 11px;
+  }
+  .desk {
+    padding: 10px calc(20px + var(--safe-x-right)) var(--safe-bottom) calc(20px + var(--safe-x-left));
+    gap: 8px 18px;
+  }
+  .portrait {
+    width: 54px;
+    height: 54px;
+  }
+  .introduction h2 {
+    font-size: clamp(18px, 2.2vw, 22px);
+  }
+  .introduction p {
+    font-size: 13.5px;
+  }
+  .introduction .prompt-zh {
+    font-size: 12px;
+  }
+  .desk-foot {
+    min-height: 38px;
+    padding: 2px 0;
+  }
+  .desk-foot button {
+    font-size: 12.5px;
+    padding: 4px 9px;
+  }
+  /* Keep letter choices side-by-side & warmup bar sleek so Mail phase fits 560px with zero scroll */
+  .warmup-bar {
+    padding: 6px 10px;
+    gap: 5px;
+    margin-bottom: 0;
+  }
+  .warmup-head {
+    gap: 6px;
+  }
+  .warmup-cards {
+    gap: 6px;
+  }
+  .warmup-card {
+    padding: 4px 8px 4px 6px;
+    gap: 5px;
+  }
+  .warmup-art,
+  .warmup-svg {
+    width: 24px;
+    height: 24px;
+  }
+  .choices:has(.action.letter) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch;
+  }
+  .choices:has(.action.letter) > :not(.action.letter) {
+    grid-column: 1 / -1;
+  }
+  .choices:has(.action.letter) .action.letter {
+    width: 100%;
+    padding: 7px 10px;
+    justify-content: flex-start;
+  }
+  /* Compact bottom desk during #protoStage (Cottage Search / Multi-Basket) so interactive stage stays above the fold */
+  .world.in-proto + .desk {
+    padding-top: 6px;
+    gap: 4px 14px;
+  }
+  .world.in-proto + .desk .portrait {
+    width: 42px;
+    height: 42px;
+  }
+  .world.in-proto + .desk .introduction .prompt-zh {
+    display: none;
+  }
+  .world.in-proto + .desk .introduction p {
+    font-size: 12.5px;
+  }
+  .world.in-proto + .desk .desk-foot {
+    min-height: 32px;
+  }
+  #protoStage {
+    padding: calc(44px + var(--safe-top)) calc(14px + var(--safe-x-right)) 10px calc(14px + var(--safe-x-left));
+  }
+  .proto-stage {
+    padding: 10px 12px;
+    gap: 7px;
+  }
+  .basket-order-card,
+  .search-clue-bar {
+    padding: 7px 10px;
+    gap: 8px;
+  }
+  .search-clue-copy strong {
+    font-size: 14.5px;
+  }
+  .search-clue-copy small {
+    font-size: 11.5px;
+  }
+  /* Compact River Map dialog so both 4x2 chapter grid & selected chapter voyages fit 560px comfortably */
+  dialog:has(.river-map-body) {
+    width: min(800px, calc(100vw - 24px - var(--safe-x-left) - var(--safe-x-right)));
+    max-height: calc(94dvh - var(--safe-top) - var(--safe-bottom));
+    padding: 14px 18px 16px;
+  }
+  dialog:has(.river-map-body) h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .river-map-body {
+    gap: 10px;
+  }
+  .rm-hero {
+    padding: 9px 14px;
+    border-radius: 13px;
+  }
+  .rm-hero-top strong {
+    font-size: 15px;
+  }
+  .rm-hero-top small {
+    font-size: 11.5px;
+  }
+  .rm-scroll-stage {
+    padding: 10px 10px;
+    border-radius: 14px;
+  }
+  .rm-river-grid {
+    gap: 8px;
+  }
+  .rm-chapter {
+    padding: 8px 6px 7px;
+    gap: 4px;
+    border-radius: 12px;
+  }
+  .rm-medallion {
+    width: 38px;
+    height: 38px;
+  }
+  .rm-emblem-img {
+    width: 28px;
+    height: 28px;
+  }
+  .rm-meta strong {
+    font-size: 12.5px;
+  }
+  .rm-meta em {
+    font-size: 10px;
+  }
+  .rm-boat-pin {
+    width: 22px;
+    height: 22px;
+  }
+  .rm-detail {
+    padding: 10px 14px;
+    border-radius: 13px;
+  }
+  .rm-detail-head {
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+  .rm-detail-emblem {
+    width: 34px;
+    height: 34px;
+  }
+  .rm-detail-emblem .rm-emblem-img {
+    width: 24px;
+    height: 24px;
+  }
+  .rm-detail-head h3 {
+    font-size: 15px;
+  }
+  .rm-voyage {
+    padding: 7px 12px;
   }
 }
 
