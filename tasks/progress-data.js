@@ -7,15 +7,15 @@ window.MoonlightProgressData = {
   },
   "current": {
     "title": "月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单",
-    "totalTasks": 31,
+    "totalTasks": 36,
     "doneTasks": 4,
-    "pendingTasks": 27,
-    "percent": 13,
+    "pendingTasks": 32,
+    "percent": 11,
     "completedStations": 1,
-    "totalStations": 7,
+    "totalStations": 8,
     "checkpointDone": 0,
-    "checkpointTotal": 6,
-    "frontierId": "station-3",
+    "checkpointTotal": 7,
+    "frontierId": "station-4",
     "stations": [
       {
         "id": "station-1",
@@ -52,6 +52,103 @@ window.MoonlightProgressData = {
       {
         "id": "station-2",
         "order": 2,
+        "batch": "护眼与游戏时间守护（单次 15 分钟 / 每日 1 小时 · 分支 `feat/playtime-limit`）",
+        "title": "护眼与游戏时间守护（单次 15 分钟 / 每日 1 小时 · 分支 `feat/playtime-limit`）",
+        "tasks": [
+          {
+            "code": "T01",
+            "done": false,
+            "isCheckpoint": false,
+            "isSubtask": false,
+            "deps": "",
+            "size": "M",
+            "files": [
+              "src/time-guard.js",
+              "tests/time-guard.test.cjs"
+            ],
+            "title": "新建纯逻辑与持久化引擎 src/time-guard.js（单次 15 分钟、强制休息 10 分钟、单日 60 分钟、静置 2 分钟停表、提前 2 分钟预告、单调时钟与防回拨、跨日归档与多标签页同步，经 NativeBridge.storage 双写 moonlight-post-time-guard-v1），补齐确定性单元测试 tests/time-guard.test.cjs。",
+            "note": "",
+            "raw": "T01（无，M）新建纯逻辑与持久化引擎 src/time-guard.js（单次 15 分钟、强制休息 10 分钟、单日 60 分钟、静置 2 分钟停表、提前 2 分钟预告、单调时钟与防回拨、跨日归档与多标签页同步，经 NativeBridge.storage 双写 moonlight-post-time-guard-v1），补齐确定性单元测试 tests/time-guard.test.cjs。"
+          },
+          {
+            "code": "T02",
+            "done": false,
+            "isCheckpoint": false,
+            "isSubtask": false,
+            "deps": "T01",
+            "size": "S",
+            "files": [
+              "src/native-bridge.js",
+              "tests/native-bridge.test.cjs"
+            ],
+            "title": "src/native-bridge.js、android/app/src/main/java/com/moonlightpost/app/MainActivity.kt、android/app/src/main/java/com/moonlightpost/app/MoonlightBridge.kt 透传 Android onPause/onResume 为 app_lifecycle 事件并补齐 tests/native-bridge.test.cjs 覆盖。",
+            "note": "",
+            "raw": "T02（T01，S）src/native-bridge.js、android/app/src/main/java/com/moonlightpost/app/MainActivity.kt、android/app/src/main/java/com/moonlightpost/app/MoonlightBridge.kt 透传 Android onPause/onResume 为 app_lifecycle 事件并补齐 tests/native-bridge.test.cjs 覆盖。"
+          },
+          {
+            "code": "T03",
+            "done": false,
+            "isCheckpoint": false,
+            "isSubtask": false,
+            "deps": "T01、T02",
+            "size": "M",
+            "files": [
+              "index.html",
+              "game.js",
+              "src/parent-panel.js",
+              "style.css",
+              "sw.js"
+            ],
+            "title": "index.html、game.js、src/parent-panel.js、style.css、sw.js 接入独立绘本锁屏 <dialog id=\"restGuard\">",
+            "note": "语音播完 ≤6s 软着陆、拦截 `Esc` 与 Android 返回键、零秒表按分钟展示、现实亲子护眼提示、暂停弹窗时长摘要与家长面板「护眼与时间管理」全套配置及解锁/加时",
+            "raw": "T03（T01、T02，M）index.html、game.js、src/parent-panel.js、style.css、sw.js 接入独立绘本锁屏 <dialog id=\"restGuard\">（语音播完 ≤6s 软着陆、拦截 Esc 与 Android 返回键、零秒表按分钟展示、现实亲子护眼提示、暂停弹窗时长摘要与家长面板「护眼与时间管理」全套配置及解锁/加时）。"
+          },
+          {
+            "code": "T04",
+            "done": false,
+            "isCheckpoint": false,
+            "isSubtask": false,
+            "deps": "T03",
+            "size": "M",
+            "files": [
+              "tests/time-guard.cjs",
+              "tests/run-e2e.cjs",
+              "package.json"
+            ],
+            "title": "新增 Playwright 端到端回归 tests/time-guard.cjs（并接入 tests/run-e2e.cjs 与 package.json），验证 13m 预告、15m 休息锁屏不可被 Esc/刷新绕过、家长算术验证解锁与 +15m 加时、60m 每日打烊及多视口（1280×800、390×844、320×680、840×560）零溢出排版。",
+            "note": "",
+            "raw": "T04（T03，M）新增 Playwright 端到端回归 tests/time-guard.cjs（并接入 tests/run-e2e.cjs 与 package.json），验证 13m 预告、15m 休息锁屏不可被 Esc/刷新绕过、家长算术验证解锁与 +15m 加时、60m 每日打烊及多视口（1280×800、390×844、320×680、840×560）零溢出排版。"
+          },
+          {
+            "code": "检查点 T",
+            "done": false,
+            "isCheckpoint": true,
+            "isSubtask": false,
+            "deps": "",
+            "size": "检查点",
+            "files": [
+              "node --check game.js",
+              "DESIGN.md",
+              "tasks/progress-data.js"
+            ],
+            "title": "node --check game.js、npm run check、npm run test:unit、npm run test:e2e 全绿，更新 DESIGN.md 与 tasks/progress-data.js 并在分支 feat/playtime-limit 提交干净。",
+            "note": "",
+            "raw": "检查点 T · node --check game.js、npm run check、npm run test:unit、npm run test:e2e 全绿，更新 DESIGN.md 与 tasks/progress-data.js 并在分支 feat/playtime-limit 提交干净。"
+          }
+        ],
+        "biome": "fullmoon-camp",
+        "icon": "../assets/art/red-balloon.webp",
+        "badge": "家庭试玩营",
+        "color": "#ffe07d",
+        "total": 5,
+        "done": 0,
+        "pending": 5,
+        "percent": 0,
+        "status": "pending"
+      },
+      {
+        "id": "station-3",
+        "order": 3,
         "batch": "第一季家庭试玩（承接自上一轮，装入 Phase 0 APK 后于 OPPO Pad Mini 执行）",
         "title": "第一季家庭试玩（承接自上一轮，装入 Phase 0 APK 后于 OPPO Pad Mini 执行）",
         "tasks": [
@@ -117,8 +214,8 @@ window.MoonlightProgressData = {
         "status": "pending"
       },
       {
-        "id": "station-3",
-        "order": 3,
+        "id": "station-4",
+        "order": 4,
         "batch": "Phase 0 · OPPO Pad Mini 原生壳与 482 词覆盖率底座",
         "title": "Phase 0 · OPPO Pad Mini 原生壳与 482 词覆盖率底座",
         "tasks": [
@@ -225,8 +322,8 @@ window.MoonlightProgressData = {
         "status": "in_progress"
       },
       {
-        "id": "station-4",
-        "order": 4,
+        "id": "station-5",
+        "order": 5,
         "batch": "Phase 1 · 端侧离线语音引擎（Sherpa-ONNX ASR + TTS）",
         "title": "Phase 1 · 端侧离线语音引擎（Sherpa-ONNX ASR + TTS）",
         "tasks": [
@@ -308,8 +405,8 @@ window.MoonlightProgressData = {
         "status": "pending"
       },
       {
-        "id": "station-5",
-        "order": 5,
+        "id": "station-6",
+        "order": 6,
         "batch": "Phase 2 · 第二季 Ch9–Ch11：生活、美食、家居与动物服饰（~115 → ~230 词）",
         "title": "Phase 2 · 第二季 Ch9–Ch11：生活、美食、家居与动物服饰（~115 → ~230 词）",
         "tasks": [
@@ -392,8 +489,8 @@ window.MoonlightProgressData = {
         "status": "pending"
       },
       {
-        "id": "station-6",
-        "order": 6,
+        "id": "station-7",
+        "order": 7,
         "batch": "Phase 3 · 第二季 Ch12–Ch14：学校画室、运动音乐与环岛交通（~230 → ~350 词）",
         "title": "Phase 3 · 第二季 Ch12–Ch14：学校画室、运动音乐与环岛交通（~230 → ~350 词）",
         "tasks": [
@@ -472,8 +569,8 @@ window.MoonlightProgressData = {
         "status": "pending"
       },
       {
-        "id": "station-7",
-        "order": 7,
+        "id": "station-8",
+        "order": 8,
         "batch": "Phase 4 · 第二季 Ch15–Ch16：家庭、19 位邮友与交际收官（~350 → 482 词 100%）",
         "title": "Phase 4 · 第二季 Ch15–Ch16：家庭、19 位邮友与交际收官（~350 → 482 词 100%）",
         "tasks": [
@@ -617,6 +714,11 @@ window.MoonlightProgressData = {
         "key": "六",
         "title": "六、五阶段实施路线与家庭验证衔接",
         "summary": "详细任务拆分、依赖关系与验收标准见 执行清单。每个阶段均保持独立可玩、独立提交，不在未完成单阶段验收前堆砌下一阶段内容。"
+      },
+      {
+        "key": "七",
+        "title": "七、护眼与游戏时间守护方案（单次 15 分钟 / 每日 1 小时）",
+        "summary": "为落实 AGENTS.md 健康使用与儿童视力保护红线，在不引入倒计时焦虑、不破坏英语习得证据链的前提下，新增纯本地双端一致的时间守护系统（2026-12-31 获批实施，分支 feat/playtime-limit）："
       }
     ]
   },
@@ -6093,9 +6195,9 @@ window.MoonlightProgressData = {
     "milestonesTotal": 19,
     "milestonesArchived": 18,
     "archiveDeliveredTasks": 246,
-    "allTasksTotal": 277,
+    "allTasksTotal": 282,
     "allTasksDone": 250,
-    "allTasksPending": 27,
-    "allTasksPercent": 90
+    "allTasksPending": 32,
+    "allTasksPercent": 89
   }
 };
