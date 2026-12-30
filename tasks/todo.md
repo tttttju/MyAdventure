@@ -1,87 +1,63 @@
-# 月光邮局 · 英语学习效果优化执行清单
+# 月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单
 
-[详细方案与指标口径](plan.md) · [上一轮清单](archive/goldilocks-mastery/todo.md)
+[详细方案与架构设计](plan.md) · [上一轮清单](archive/listening-mastery-v1/todo.md) · [家庭试玩指南](playtest-guide.md)
 
-唯一进度清单。每行注明前置任务、预计范围、主要文件、验收动作。S 约 1～2 个文件，M 约 3～5 个文件。录音文件批次和家庭观察单列。新增测试若需注册，同步接入现有运行器。功能、录音和儿童观察分别验收。
+唯一进度清单。每行注明前置任务、预计范围、主要文件与验收动作；S 约 1～2 个文件，M 约 3～5 个文件，L 为跨模块或跨端批次。区分本机 Mac 自动化验证、异机 APK 编译与 OPPO Pad Mini 真机/家庭实测，不以模拟测试替代真人观察。
 
-- [x] 归档已完成的「适度难度与真习得升级」，校对配置基线，落盘本轮实施方案与清单。
+## 启航准备 · 归档与方案落盘
 
-## 第一批 · 可信听辨
+- [x] P00（无，S）归档上一轮已完成工程批次至 `tasks/archive/listening-mastery-v1/`，落盘新版 `tasks/plan.md` 与 `tasks/todo.md` 并本地提交（方案确认后暂缓 Phase 0 实施，等待启动指令）。
 
-### A1 播放结果
+## 第一季家庭试玩（承接自上一轮，装入 Phase 0 APK 后于 OPPO Pad Mini 执行）
 
-- [x] A01（无，S）在 `src/audio.js` 和单测中区分正常结束、无引擎、播放失败、取消和超时。模拟各路径，回调恰好一次，不挂起。
-- [x] A02（A01，M）在 `src/phrase-audio.js` 汇总多段结果。模拟午餐两段全播、漏一段、拼接失败后回退、切题中断，只有必要片段全部播完才成功。
-- [x] A03（A01、A02，M）在 `game.js`、`src/state.js` 绑定题次及播放标识。浏览器快速切信、提前选货、刷新重播、点热身卡，确认别题和操作音不能补记。
-- [x] 检查点 A1 · 第 16 趟在无合成引擎、离线缺音与正常播放下都能继续，检查结果来源和重试。
-  - [x] A1 补强（A1.1–A1.6）：首答完整冻结含 `playbackFailed`/`playId`（防重听失败污染）、`PhraseAudio` 下载/解码全链路超时保护、退回邮袋/热身卡统一取消旧题多段播放并校验在题状态、无引擎重听/慢听不覆盖真实提示、热身词卡三态按实际播完勾选；单测与 5 组无头 Chrome 复现场景全部通过。
+- [ ] E02（P05、E01，家庭）在 OPPO Pad Mini 上做 5–10 分钟短试玩，观察孩子能否听清、独立操作、无窄边误触、愿意继续；先处理体验卡点。
+- [ ] E03（E02，家庭）固定试用版本和 A/B/C 防记忆材料池，完成第 0 天前测、第 7 天迁移观察与第 14 天保留组登记，保留所有分母与缺测原因。
+- [ ] E04（E03，家庭）各目标距最后练习满 7 天再测，核对换图听辨、熟词新组合、主动口语与退出情况，匿名汇总结论。
+- [ ] 检查点 E · 对照 `tasks/archive/listening-mastery-v1/plan.md` 的指标调整顺序记录真人试玩结论，用于校准第二季扩词节奏与难度阈值。
 
-### A2 首答与帮助
+## Phase 0 · OPPO Pad Mini 原生壳与 482 词覆盖率底座
 
-- [x] A04（A03，M）`src/assessment.js`、`tests/assessment.test.cjs` 落实证据表。用首错后改对、主动重听、无声、提示后答对、有效首答各一例验证分子与分母。
-- [x] A05（A04，M）`game.js`、`src/scene-search.js` 接入寻物。第 18 趟先验证未点 Hear、慢听、展开 Clue、主动看英文、正常首答，扩到全部 12 题。未播题音时新增独立记录为 0。
-- [x] A06（A04，M）`game.js`、`src/mailbag.js`、`src/basket-builder.js` 处理装货首选、首次提交、同袋推断和重试。测试换货、最后一件、密封信、漏物后纠正，首答证据不被覆盖。
-- [x] 检查点 A2 · 同题重复提交、切档、刷新均不增加独立次数。提示和点击始终可用，整段剧情能继续。
+- [ ] P01（无，M）`src/native-bridge.js`、`src/audio.js`、`src/state.js`、`game.js` 定义统一 `window.NativeBridge` 协议（环境探测、系统静音/媒体音量查询、原生存档读写、返回键拦截回调），浏览器与无头测试环境零破坏自动降级并补齐单元测试。
+- [ ] P02（P01，M）`scripts/check-consistency.cjs`、`data/starters-vocab.json`（只读对齐不改真源）新增 `vocab-coverage` 482 词三级门禁（L1 独立听辨 / L2 交际与人名指令 / L3 语流浸润与英美同义映射），修复 `mouse/mice`、`foot/feet`、`tv/television` 等别名映射，将现有 Ch1–Ch8 场景已出现但未登记的 ~30 词（如 `table`、`box`、`boat`、`cat`、`four`、`five` 等）归位（覆盖 85 → ~115 词）。
+- [ ] P03（P01，M）`style.css`、`index.html`、`src/river-map.js` 针对 OPPO Pad Mini 8.8 英寸 3:2（2520×1680，约 `840×560` CSS dp）与 2.99mm 极窄边框做横屏主视口排版、左右握持防误触留白与 Android 16 Edge-to-Edge 安全区适配，新增 8.8" 3:2 Playwright 视口回归用例。
+- [ ] P04（P01，L）新建 `android/` 轻量 Kotlin + Android WebView 工程骨架（`WebViewAssetLoader` 纯本地加载、Android 16 沉浸全屏与 `OnBackPressedCallback` 防误退、`AudioManager` 真实静音/音量桥接、应用私有目录持久化与报告导出）及 `scripts/sync-android-assets.cjs`（`npm run android:sync`）。
+- [ ] P05（P04，异机编译）在具备 Android SDK / JDK 的开发机上拉取仓库执行 `npm run android:sync && cd android && ./gradlew assembleDebug` 产出首个离线 APK（可选配套手动触发 `.github/workflows/android-apk.yml`），安装至 OPPO Pad Mini 验证离线秒开、静音温和提醒与防误退。
+- [ ] 检查点 P0 · 本机 `npm run check`、`test:unit`、`test:e2e`（含 3:2 视口）全绿，482 词门禁报表准确输出当前 ~115/482 覆盖率；OPPO Pad Mini 真机可脱离网络完整游玩第一季全 8 章。
 
-### A3 统计一致性
+## Phase 1 · 端侧离线语音引擎（Sherpa-ONNX ASR + TTS）
 
-- [x] A07（A05、A06，M）`src/assessment.js` 按实际对比拆分词义、条件、错误和整题结果。单测覆盖全员持球不加 ball、只错物品、只错数量、无法归因四种情况。
-- [x] A08（A07，M）`src/state.js`、`src/assessment.js` 兼容旧存档、回放与预览，统一升档输入。导入旧数据保留进度和历史，不能仅凭旧记录触发升档。
-- [x] A09（A08，M）`src/parent-panel.js`、`src/wordbook.js`、`src/assessment.js` 共用统计。构造 2 次首对、1 次首错、1 次重听、1 次无声，显示 2/4 和 1 次异常。检查空样本及报告导出。
-- [x] 检查点 A3 · 用同一组记录比对趋势、家长面板、词典、升档与诊断。复现上一轮无播放 12 题，确认不会再生成任何稳定听懂词。
+- [ ] P11（P04，L）`android/` 原生壳集成 Sherpa-ONNX AAR、Silero VAD 与端侧英文 ASR 模型（Whisper Base.en / Moonshine Base int8），暴露 `NativeBridge.startASR(hints) / stopASR()` 接口；支持当前关卡 2–6 个目标词热词偏置，音频帧仅内存推理不落盘不上传。
+- [ ] P12（P11，M）`src/echo-speak.js`、`src/speech.js` 优先对接原生离线 ASR，完善关键词/短语语义容错与两轮追问交互；严守“绝不强制开口、绝不做发音打分、无麦克风可通关”红线并补充 Mock 单元测试。
+- [ ] P13（P04，L）`android/` 集成 Sherpa-ONNX Kokoro-82M（int8，en-GB / en-US 双口音）离线 TTS，暴露 `NativeBridge.speakOfflineTTS(text, accent, rate)`，并与 `src/phrase-audio.js`、`src/audio.js` 打通，作为跨日迁移新组合与未预录变式的零延迟语音兜底（完整回传 A01 播放回执）。
+- [ ] P14（P11、P13，真机实测）在 OPPO Pad Mini 上实测端侧 ASR 延迟（目标 < 150ms）、童声识别容错率、Kokoro 双口音听感、慢听清晰度与连续游玩 15 分钟发热/功耗。
+- [ ] 检查点 P1 · 第一季 115 词实现“离线纯听辨 + 离线主动开口 + 无限新组合发声”全链路闭环；离线隐私审计确认零外网请求、零录音残留。
 
-### B1 消除固定规律
+## Phase 2 · 第二季 Ch9–Ch11：生活、美食、家居与动物服饰（~115 → ~230 词）
 
-- [x] B01（无，M）`src/mailbag.js`、`tests/festival-outfits.test.cjs` 等生成单变量两项及完整四项。回放原 72 种组合，验证新组合四格完备、可请求、顺序可变、重复特征不能唯一选中。重点检查第 6～8 趟。
-- [x] B02（B01、A06，M）`src/state.js`、`src/adaptive-post.js` 接入主线、Daily Post 与定制急件。测试各入口、无完整组合、旧存档、恢复当前题，不可检验时降为练习。
-- [x] B03（B02，M）`game.js`、`src/reed-cove.js`、`style.css` 适配两项与四项。检查第 3、5、14 趟，320px 和桌面均能看清、点击、改选，数量和单复数一致。
-- [x] 检查点 B1 · 枚举 15 趟目标及合法选项，检查选项顺序、唯一剩余答案、配套推断和推荐弱词造成的偏差。静音测试仅用来寻找泄题规律。
+- [ ] P21（P02，M）`STORY.md`、`data/story.json`、`src/river-map.js` 落盘第二季「星光群岛邮路」总弧与 Ch9–Ch16 章节树，升级航线总图支持第一/二季切换；`src/wordbook.js` 升级为 9 大主题 482 词渐进图鉴（儿童仅见已解锁章节，家长可见全量 L1/L2/L3 进度）。
+- [ ] P22（P21，L）**Ch9 森林农贸厨房（My favourite food 完整版）**：补齐全部剩余蔬果、主食、零食与三餐（`egg/fish/rice/water/burger/chips/carrot/tomato/potato/mango/watermelon/ice cream/breakfast/lunch/dinner` 等 ~30 词）及 `some / a lot of / lots of`，复用 `multi_basket` 引擎并配套贴片原画与原子词块配音。
+- [ ] P23（P21，L）**Ch10 河岸小屋大扫除（At home 完整版）**：新增 8 个居家房间底图 + 20+ 家具贴片（`kitchen/bedroom/bathroom/living room/dining room/garden/hall/sofa/bed/chair/armchair/cupboard/bookcase/mirror/rug/bath/tv/phone` 等 ~35 词），扩展 `scene-search.js` 支持 `behind / between / in front of` 及 `clean/dirty`、`open/closed`、`new/old` 程序化无泄题布景。
+- [ ] P24（P21，M）**Ch11 动物园与衣帽间新客（Zoo & Clothes 完整版）**：补齐剩余动物（`zebra/polar bear/donkey/lizard/spider/bee/jellyfish`）与服饰配饰（`t-shirt/trousers/jeans/shorts/boots/baseball cap/handbag/watch/gray/grey`），落实英美同义映射与双口音配音。
+- [ ] 检查点 P2 · `vocab-coverage` 门禁突破 **230 / 482**；Ch9–Ch11 全量单测、防泄题检查与 Playwright 回归通过；OPPO Pad Mini 增量打包试玩通过。
 
-### B2 可迁移题型
+## Phase 3 · 第二季 Ch12–Ch14：学校画室、运动音乐与环岛交通（~230 → ~350 词）
 
-- [x] B04（A05、A07，M）`data/quests.json`、`src/scene-search.js`、`tests/ch5-forest-school.cjs` 完成小屋变式。变换物品和位置时图、音、题意一致，文字可主动展开，房间布局不泄题。
-- [x] B05（B04，M）把同一规则推广至海滩、小镇和庆典。用 `tests/ch6-sunny-beach.cjs`、`tests/ch7-8-finale.cjs` 验证只差动作、时段、特征的对比，缺素材时标出缺口。
-- [x] B06（A06、A07，M）`src/basket-builder.js`、`game.js`、`tests/ch4-lunch-express.cjs` 完成多件订单。少一样、多一份、数量错误和顺序颠倒分别验证，顺序不影响正确性。
-- [x] 检查点 B2 · 第 5、16、18 趟各走成功、首错、求助、无声、退出恢复五条路径，再覆盖全部题型。已知同题和新搭配分开统计。
+- [ ] P31（P21，L）新建 `src/near-far-desk.js` 并注册至 `src/challenge-modes.js`：实现近/远与单/复数邮局整理台 + 邮戳画板（Pointer Events 同时支持 OPPO Pencil 压感与手指操作），以真实指令玩法承载 `this/that/these/those/here/there`、`open/close/pick up/put/tick/cross/line/colour/draw/write/count/add/alphabet/spell` 与 `can/can't`、`how many`。
+- [ ] P32（P31，L）**Ch12 森林学校画室（At school 完整版）**：接入文具与课堂词（`pen/pencil/crayon/rubber/eraser/desk/board/classroom/teacher/classmate/computer/keyboard/tablet/paper/poster/story/word/sentence/question/answer`），切换英/美口音真实对照 `rubber` vs `eraser`。
+- [ ] P33（P23，L）**Ch13 阳光运动会与音乐会（Sports, Hobbies & Verbs 完整版）**：扩展运动场/音乐舞台场景贴片，覆盖球类、乐器与 25+ 动作动词（`badminton/baseball/basketball/tennis/table tennis/hockey/skateboard/fishing/piano/song/music/kick/throw/catch/hit/bounce/clap/wave/sit/stand/walk/sing/paint/play` 等 ~45 词）。
+- [ ] P34（P21，M）**Ch14 环岛交通枢纽（My street 完整版）**：补齐全部交通工具、街道与出行动词（`car/bike/motorbike/plane/helicopter/ship/lorry/truck/bookshop/store/street/drive/ride/fly/stop/go`），切换英/美口音真实对照 `lorry` vs `truck`、`shop` vs `store`。
+- [ ] 检查点 P3 · `vocab-coverage` 门禁突破 **350 / 482**；OPPO Pad Mini 实测手写笔/手指邮戳画板零冲突、动作寻人无泄题且单测/E2E 全绿。
 
-### B3 任务配音，可与上述工作穿插
+## Phase 4 · 第二季 Ch15–Ch16：家庭、19 位邮友与交际收官（~350 → 482 词 100%）
 
-- [x] B07（无，S）对照 `scripts/voice-manifest.json` 与 `data/quests.json` 逐项审校 96 条英文台词。优先核对食物单位、图意、数量、角色和语速，新增变式另计（已逐条审校原 96 条 EN 台词=192 份双口音音频，另核对 14 条 C07 变式=28 份音频及 32 条中文伴读；修正 4 条午餐实物单位、补全 64 条 Ch5–Ch8 角色称呼并调整 5 条引导收尾自然度与语速）。
-- [x] B08（B07，录音批次）先交付 12 条寻物和 4 条午餐。逐条试听英美音、慢听、两段拼接与离线回放，核对索引和清单（Seed Audio 克隆方案全批次完成：16 条任务音 = 32 份双口音音频已入库并通过 `verify` 规格 24kHz/单声道校验）。
-- [x] B09（B07，录音批次）按学校、海滩、小镇、庆典分别完成 64 条订单，再补 16 条引导及收尾。每批核对音源、重建数据并验证离线缓存（64 条订单 + 16 条引导收尾 + 14 条 C07 变式 + 32 条中文伴读全部完成，累计第二批 252 条台词 = 770 份音频全量入库；每批 `normalize` 后 `npm run check`、`test:unit`、`test:e2e` 20 用例全过，`sw.js` 缓存升至 v44）。
-- [x] 检查点 B3 · 原 80 条任务音清单待录数归零且两种口音可播放。另验 16 条收尾和新增材料。设备试听和文件校验分别留结论（`voice-regen.cjs verify`：应到 770 / 缺失 0 / 规格异常 0；`.voice-lock.json` 已全量重写 772 条 SHA-256；清单 `pending` 全部清零，覆盖审计测试同步更新为 0 待录）。
-
-## 第二批 · 跨日复习
-
-- [x] C01（A07、B2 检查点，M）`data/quests.json`、`scripts/check-consistency.cjs`、`src/assessment.js` 建首批 12 项教学映射。核对词表、可用情境、题音与干扰项。词义、词形、短语和干扰词的统计有测试。
-- [x] C02（C01、A08，M）`src/state.js`、`tests/review.test.cjs` 以目标和能力单独排期。用模拟日期验证 1、3、7、14 天、当日重复、错后次日、跨午夜、漏练和再次接触。
-- [x] C03（C02、B02，M）`src/adaptive-post.js`、`src/state.js` 用目标选 2～3 题。模拟十个到期目标、无合法题、未解锁和保留组，检查跳过复习与主线返回。
-- [x] 检查点 C1 · 以 bag 为例模拟连续数周。单日反复成功、只换位置、最近刚热身均不能升级为跨日稳定。
-- [x] C04（C03，M）`src/challenge-modes.js`、`game.js`、`src/scene-search.js` 接入单题寻物复习。四类线索各测一次，复习结束恢复原主线和剧情状态。
-- [x] C05（C03，M）`game.js`、`src/basket-builder.js`、`src/word-warmup.js` 接入数量与订单复习。先检验再热身，数量出错时安排同物不同份数，练习不推进未出现的词。
-- [x] C06（C04、C05、A09，M）`src/parent-panel.js`、`src/wordbook.js`、`src/state.js` 展示到期原因和跨日证据，调整难度建议。测试 8/10 同日、跨日、连续困难与家长覆盖。
-- [x] 检查点 C2 · 检查原 27 个仅见于一趟组合航程的标识与四类寻物目标，逐项列出可练、缺变式、缺音或未解锁。先验 12 项，再按缺口分批补齐。保留组不进入推荐。
-- [x] C07（C2 检查点，分批）按章补齐可检验变式、配置和必要音图。每批在新材料上验证整题和分词计分，所有纳入稳定判定的目标均有至少两种有效情境（已补齐 Ch5–Ch8 全部 14 组寻物变式与 `voice-manifest.json` 登记，扩展 Ch1–Ch8 共 57 项 `learningTargets` 且 100% 具备 ≥2 有效语义情境；待录变式音纳入 B3 批次）。
-
-## 第三批 · 糖糖来送信
-
-- [x] D01（A07、C01，M）`src/echo-speak.js`、`tests/speech.test.cjs` 区分物品、属性、完整信息、模仿和未确认。只说 red、模糊同音、只说 apples 和完整请求各有测试。
-- [x] D02（D01，M）`game.js`、`src/echo-speak.js`、`style.css` 加入服装和水果两类反向委托。试玩主动说、追问后答、指图、示范、跳过五条路径，糖糖按已知信息行动。
-- [x] D03（D02，M）`src/speech.js`、`src/parent-panel.js` 区分家长确认和自动匹配。验证未授权、拒绝麦克风、离线和误识别时仍能通关，检查导出无原始录音和逐字转写。
-- [x] 检查点 D · 关闭麦克风可以完成全部内容。报告中能区分独立说完整、只说物品、追问后补充和跟读。儿童实际识别体验另记（已完成单测与无头 Chrome 5 路径及隐私导出验证，真人儿童识别体验待家庭试玩另记）。
-  - [x] 验收返修（P0-1～P0-5 & P1-1～P1-4）：修复反向口语颜色图与水果数量翻倍、复数物品英语语法（`Orange shoes, please.`）、`Daily Post` 与家长面板正式接通按词跨日复习队列（含组合/寻物/午餐与 `familyHoldout` 严格排除）、首次选择完整快照冻结（含 `self_corrected` 自主纠正独立口径）、密封信选路重听、午餐默认隐藏英文与 `Show text`、旧存档 `commitments` 隔离，并逐项修复 8 组 E2E 浏览器回归脚本。
-  - [x] 二轮验收收尾（P0-1/P0-2 & P1-1～P1-3）：`review()` 跨日清空全部首答/播放状态且快照强绑定 `trialId`（解决次日同居民继承首日提示）、按词复习严格去重/居民溢出自动排入下一队列/换居民重绑对应语音/儿童界面零词义剧透、全题型（含 Daily Express 2.0、午餐、寻物）落实家庭保留词过滤、跨情境变式与多件午餐优先轮换（57 项命中 4 项午餐与 13/14 组寻物变式）、隔离临时复习任务不进入 `completedQuests`。
-
-## 家庭观察 · 独立于程序验收
-
-- [x] E01（可提前，S）扩充 `tasks/playtest-guide.md`。准备不同材料的前测和复测、题目抽样与记录示例，先由成人按表走一遍，检查提示和答案泄露（已完成 A/B/C 三套防记忆材料池、抽样蓝本、8 项成人防泄题预演核对表、13 栏匿名记录示例与指标调整决策表；真人家庭试玩 E02–E04 与检查点 E 保持未勾选待实测）。
-- [ ] E02（E01、A3 与 B2 检查点，家庭）做短试玩，观察是否听清、能独立操作、愿意继续。只用目标设备试听通过的题目，先处理卡点。
-- [ ] E03（E02、C2 与 D 检查点，家庭）固定试用版本和测验材料，完成第 0 天前测、第 7 天迁移观察及第 14 天保留组登记，保存所有分母和缺测原因。
-- [ ] E04（E03，家庭）各目标距最后练习满 7 天再测。核对重遇、所用选项数、额外学习、游戏外听辨、新组合、主动口语和退出情况。
-- [ ] 检查点 E · 逐项对照计划中的调整顺序，记录匿名汇总结论、限制和下一轮决策。未取得真人证据时保留未勾选状态，不用自动化成绩代替。
+- [ ] P41（P21，L）新建 `src/who-whose-mail.js` 并注册至 `src/challenge-modes.js`：实现小镇家庭邮筒与失物招领引擎，以双人/群体同场信息差严格对比人称代词（`he/she/they/him/her/them/we/us`）、物主代词（`my/mine/your/yours/his/her/hers/our/ours/their/theirs`）与 `who / whose`。
+- [ ] P42（P41，L）**Ch15 小镇家庭与 19 位邮友（Family, Body & Names 完整版）**：引入 19 位 Starters 官方人名（`Alex`–`Tom`）、家庭树称谓（`mum/mother/dad/father/grandma/grandmother/grandpa/grandfather/sister/brother/baby/cousin/boy/girl/man/woman/child/person`）、完整身体五官与表情性格（`head/face/nose/mouth/arm/hand/leg/foot/happy/sad/angry/young/old/beautiful/ugly/funny/scary/silly`）。
+- [ ] P43（P12，L）新建 `src/dialogue-reply.js` 并注册至 `src/challenge-modes.js`：实现码头回信对话站（纯听辨 2–3 选 1 语音回应 + 可选离线 ASR 直接开口），承载全部礼貌交际词、疑问词与情态句型（`hello/hi/goodbye/see you/sorry/pardon/don't worry/please/thank you/me too/well done/how old/what/where/which/would like/like/love/know/understand`）。
+- [ ] P44（P42、P43，M）**Ch16 星光邮局嘉年华（482 词终章收官）**：完成全部 L3 虚词/连词/感叹词语流登记与双口音覆盖核查，确保跨日复习调度覆盖全 16 章全部 L1 目标且保留家庭保留组过滤机制。
+- [ ] 检查点 P4 · `scripts/check-consistency.cjs` 的 `vocab-coverage` 门禁达到 **482 / 482（100%：L1 + L2 + L3 零遗漏）**；全量单测、Playwright E2E、离线隐私审计与 OPPO Pad Mini 完整版 APK 实测全部通过。
 
 ## 每次实施的共同验收
 
-- 开始前核对相关 `DESIGN.md`、`STORY.md` 和数据配置。代码行为变化同步设计说明，数据变化重建 `data/local-data.js`，离线资源变化核对 `sw.js`。
-- 先保留可复现用例，再验证新路径。按改动范围执行 `node --check game.js`、`npm run check`、`npm run test:unit`，具备 Chrome 与 Playwright 时执行 `npm run test:e2e`。检查 320px 与桌面、离线双击和本地服务。
-- 每个里程碑复核正常路径、失败恢复、旧存档与口径一致性。同步本清单并本地提交。区分程序模拟、浏览器、真机试听与家庭观察，密钥、临时文件和家庭日志不得入库。
+- 开始前核对 `DESIGN.md`、`STORY.md`、`AGENTS.md` 五维红线与数据配置；所有新增玩法严格守护 `listenOnly` 证据链与零惩罚/零发音打分原则。
+- 代码或数据改动后按范围执行 `node --check game.js`、`npm run check`（含 `data/local-data.js` 与 `vocab-coverage`）、`npm run test:unit` 及 `npm run test:e2e`（含 320px、桌面与 OPPO Pad Mini 8.8" 3:2 视口）。
+- 每完成一个明确里程碑即同步勾选本清单并做本地 `git commit`（不执行 `git push`）；严禁将密钥、临时音频/画稿目录或真实家庭试玩日志提交入库。
