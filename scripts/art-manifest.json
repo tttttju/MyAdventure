@@ -1852,6 +1852,150 @@
       "remove_bg": true,
       "placeholder": true,
       "prompt": "A lush leafy green roadside oak tree with warm brown trunk, handcrafted wool-felt miniature prop, no text."
+    },
+    {
+      "key": "fam-family",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A warm framed wool-felt portrait medallion of a smiling four-person town family, storybook miniature, no text."
+    },
+    {
+      "key": "fam-mum",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A kind smiling mother with long chestnut hair in a lavender sweater, handcrafted wool-felt doll bust, no text."
+    },
+    {
+      "key": "fam-dad",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A friendly smiling father in a forest-green sweater, handcrafted wool-felt doll bust, no text."
+    },
+    {
+      "key": "fam-grandma",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A warm silver-haired grandmother with hair bun and round glasses in an apricot cardigan, wool-felt doll bust, no text."
+    },
+    {
+      "key": "fam-grandpa",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A gentle silver-haired grandfather with mustache and round glasses in a brown sweater, wool-felt doll bust, no text."
+    },
+    {
+      "key": "fam-sister",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cheerful sister wearing a sunny hair bow and rose sweater, handcrafted wool-felt miniature doll, no text."
+    },
+    {
+      "key": "fam-brother",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cheerful brother in a sky-blue knitted sweater, handcrafted wool-felt miniature doll, no text."
+    },
+    {
+      "key": "fam-baby",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cute giggling baby with a tiny top hair curl in a sunny yellow romper, wool-felt miniature doll, no text."
+    },
+    {
+      "key": "fam-friend",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "Two smiling best friends side by side in a cream medallion, handcrafted wool-felt storybook prop, no text."
+    },
+    {
+      "key": "fam-birthday",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy frosted birthday cake topped with three glowing candles, handcrafted wool-felt miniature prop, no text."
+    },
+    {
+      "key": "fam-head",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A friendly rounded wool-felt character head silhouette with soft brown hair, storybook illustration prop, no text."
+    },
+    {
+      "key": "fam-face",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A rosy-cheeked smiling wool-felt character face with bright eyes, handcrafted storybook prop, no text."
+    },
+    {
+      "key": "fam-nose",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cute storybook nose badge on a soft cream circular wool-felt medallion, no text."
+    },
+    {
+      "key": "fam-mouth",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A happy open smiling mouth icon on a soft cream wool-felt medallion, storybook style, no text."
+    },
+    {
+      "key": "fam-arm",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cheerful waving bent arm in a blue sleeve cuff, handcrafted wool-felt storybook prop, no text."
+    },
+    {
+      "key": "fam-hand",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A friendly open waving five-finger hand, handcrafted wool-felt miniature storybook prop, no text."
+    },
+    {
+      "key": "fam-leg",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A playful miniature leg in blue trousers with a bright red sneaker, handcrafted wool-felt prop, no text."
+    },
+    {
+      "key": "fam-foot",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cute miniature bare foot with five rounded toes, handcrafted wool-felt storybook prop, no text."
     }
   ]
 }

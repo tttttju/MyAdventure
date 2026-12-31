@@ -7,7 +7,7 @@ window.JournalView = (() => {
    if(cand?.art) return {src: cand.art, direct: true};
   }
   const base = questData.items?.[item]?.art || ('assets/art/' + item + '.webp');
-  return {src: base, direct: item === 'invitation' || /\/(one|two|three|food|home|zoo|school|sport|transit|grey|red|green|blue|yellow)-/.test(base) || /\/(clock|radio|flower|ball|camera|shell|monster|alien)\.webp$/.test(base)};
+  return {src: base, direct: item === 'invitation' || /\/(one|two|three|food|home|zoo|school|sport|transit|fam|grey|red|green|blue|yellow)-/.test(base) || /\/(clock|radio|flower|ball|camera|shell|monster|alien)\.webp$/.test(base)};
  }
 
  function voiceForDelivery(r, questData){

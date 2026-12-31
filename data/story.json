@@ -1576,8 +1576,8 @@
           "order": 1,
           "title": "Meet the 19 Pen Pals & Families",
           "zhTitle": "19 位邮友与家庭邮筒",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-49-family-tree",
           "mechanic": "who_whose_family_and_names",
           "newVocab": [
             "family",
@@ -1634,15 +1634,29 @@
             "book"
           ],
           "letterExample": "Who is Ben? He is Lucy's brother!",
-          "replyPreview": "Every family mailbox is glowing warmly!"
+          "replyPreview": "Every family mailbox is glowing warmly!",
+          "segments": [
+            {
+              "id": "voyage-49-family-tree",
+              "questId": "voyage-49-family-tree",
+              "status": "playable",
+              "title": "Meet the Town Families"
+            },
+            {
+              "id": "voyage-50-nineteen-pals",
+              "questId": "voyage-50-nineteen-pals",
+              "status": "playable",
+              "title": "Nineteen Pen Pals"
+            }
+          ]
         },
         {
           "id": "ep15-2-lost-and-found",
           "order": 2,
           "title": "Whose Keepsake Is This?",
           "zhTitle": "表情五官与失物招领",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-51-lost-and-found",
           "mechanic": "who_whose_pronouns_and_body",
           "newVocab": [
             "whose",
@@ -1700,7 +1714,21 @@
             "short"
           ],
           "letterExample": "Whose red bag is this? It is hers—she has a happy smile!",
-          "replyPreview": "Every keepsake is home! Let's sail to the Starlight Post Carnival!"
+          "replyPreview": "Every keepsake is home! Let's sail to the Starlight Post Carnival!",
+          "segments": [
+            {
+              "id": "voyage-51-lost-and-found",
+              "questId": "voyage-51-lost-and-found",
+              "status": "playable",
+              "title": "Whose Keepsake Is This?"
+            },
+            {
+              "id": "voyage-52-faces-and-smiles",
+              "questId": "voyage-52-faces-and-smiles",
+              "status": "playable",
+              "title": "Faces, Body & Big Smiles"
+            }
+          ]
         }
       ]
     },

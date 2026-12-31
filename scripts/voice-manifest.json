@@ -4525,6 +4525,150 @@
       "role": "tangtang_zh",
       "text": "第十四章「环岛交通枢纽」圆满点亮！全岛海陆空邮路与街角书店全都连通啦！",
       "pending": true
+    },
+    {
+      "key": "ch15-v49-r1",
+      "role": "tangtang_en",
+      "text": "Who is Mum? She is Alex and Anna’s nice mother!",
+      "pending": true
+    },
+    {
+      "key": "ch15-v49-r2",
+      "role": "tangtang_en",
+      "text": "Who is Grandpa? He is Ben and Alice’s good grandfather!",
+      "pending": true
+    },
+    {
+      "key": "ch15-v49-r3",
+      "role": "tangtang_en",
+      "text": "Who is Dan and Eva’s young cousin? It is the smiling baby!",
+      "pending": true
+    },
+    {
+      "key": "ch15-v49-r4",
+      "role": "tangtang_en",
+      "text": "Who is Bill’s sister Grace? Give the hat to her — she is a happy girl!",
+      "pending": true
+    },
+    {
+      "key": "ch15-v50-r1",
+      "role": "tangtang_en",
+      "text": "His name is Hugo! Give the birthday cake to him — he is Jill’s good friend!",
+      "pending": true
+    },
+    {
+      "key": "ch15-v50-r2",
+      "role": "tangtang_en",
+      "text": "Who is Lucy? She is Kim and Mark’s nice woman cousin — give it to her!",
+      "pending": true
+    },
+    {
+      "key": "ch15-v50-r3",
+      "role": "tangtang_en",
+      "text": "Matt, Nick and Pat are happy children! Give the cards to them!",
+      "pending": true
+    },
+    {
+      "key": "ch15-v50-r4",
+      "role": "tangtang_en",
+      "text": "Sam, Sue and Tom are funny people! They are laughing together!",
+      "pending": true
+    },
+    {
+      "key": "ch15-v51-r1",
+      "role": "tangtang_en",
+      "text": "Whose red hat is this? I wear it — it is my hat, it is mine! Give it to me!",
+      "pending": true
+    },
+    {
+      "key": "ch15-v51-r2",
+      "role": "tangtang_en",
+      "text": "Whose blue bag is this? You carry it, Tangtang — it is your bag, it is yours!",
+      "pending": true
+    },
+    {
+      "key": "ch15-v51-r3",
+      "role": "tangtang_en",
+      "text": "Whose pink dress is this? Not his and not its — it is her dress, it is hers!",
+      "pending": true
+    },
+    {
+      "key": "ch15-v51-r4",
+      "role": "tangtang_en",
+      "text": "Whose lamp is this? We light it together — it is our lamp, it is ours, not theirs!",
+      "pending": true
+    },
+    {
+      "key": "ch15-v52-r1",
+      "role": "tangtang_en",
+      "text": "Look at his funny face and big nose! Give the badge to him!",
+      "pending": true
+    },
+    {
+      "key": "ch15-v52-r2",
+      "role": "tangtang_en",
+      "text": "She has a beautiful smile and happy mouth! Give the badge to her!",
+      "pending": true
+    },
+    {
+      "key": "ch15-v52-r3",
+      "role": "tangtang_en",
+      "text": "Wave your hand and arm! They are silly kids, not scary! Give the badge to them!",
+      "pending": true
+    },
+    {
+      "key": "ch15-v52-r4",
+      "role": "tangtang_en",
+      "text": "Head, body, leg and foot — not ugly at all! We are happy — give the badge to us!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch15-v49-done",
+      "role": "narrator_en",
+      "text": "Warm greetings! Every mother, father, grandmother, grandfather and young cousin got their mail!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch15-v49-done",
+      "role": "tangtang_zh",
+      "text": "小镇家庭树邮筒全部点亮啦！接下来认识全部 19 位邮友！",
+      "pending": true
+    },
+    {
+      "key": "s2-ch15-v50-done",
+      "role": "narrator_en",
+      "text": "All nineteen pen pals from Alex to Tom are waving together at Harbour Square!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch15-v50-done",
+      "role": "tangtang_zh",
+      "text": "从 Alex 到 Tom 的 19 位邮友全都认识啦，去看看失物招领站吧！",
+      "pending": true
+    },
+    {
+      "key": "s2-ch15-v51-done",
+      "role": "narrator_en",
+      "text": "Mine, yours, his, hers, its, ours and theirs! Every keepsake found its owner!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch15-v51-done",
+      "role": "tangtang_zh",
+      "text": "所有失物都找到真正的主人啦！最后一站点亮表情与身体邮筒！",
+      "pending": true
+    },
+    {
+      "key": "s2-ch15-v52-done",
+      "role": "narrator_en",
+      "text": "Chapter Fifteen complete! Happy smiles, funny faces and nineteen pen pals are ready for the Carnival!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch15-v52-done",
+      "role": "tangtang_zh",
+      "text": "第十五章「小镇家庭与 19 位邮友」圆满点亮！准备好驶向星光邮局嘉年华吧！",
+      "pending": true
     }
   ]
 }

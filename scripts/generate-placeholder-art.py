@@ -1282,6 +1282,164 @@ PAINTERS.update({
 })
 
 
+def _draw_person_bust(d: ImageDraw.ImageDraw, cx, cy, hair, shirt, *, long_hair=False, bun=False, glasses=False, mustache=False, bow=False, baby=False):
+    r = 40 if baby else 52
+    d.pieslice((cx - 72, cy + r - 12, cx + 72, cy + r + 116), 180, 360, fill=shirt, outline=(62, 48, 36, 255), width=5)
+    if long_hair:
+        d.ellipse((cx - r - 14, cy - 16, cx - r + 24, cy + 56), fill=hair)
+        d.ellipse((cx + r - 24, cy - 16, cx + r + 14, cy + 56), fill=hair)
+    if bun:
+        d.ellipse((cx - 22, cy - r - 24, cx + 22, cy - r + 14), fill=hair, outline=(136, 132, 126, 255), width=4)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(248, 214, 178, 255), outline=(162, 114, 78, 255), width=5)
+    if baby:
+        d.arc((cx - 14, cy - r - 16, cx + 16, cy - r + 14), 190, 355, fill=hair, width=7)
+    else:
+        d.pieslice((cx - r - 2, cy - r - 4, cx + r + 2, cy + 6), 185, 355, fill=hair)
+    if bow:
+        d.ellipse((cx + r - 20, cy - r + 4, cx + r + 8, cy - r + 32), fill=(238, 178, 66, 255), outline=(156, 108, 28, 255), width=4)
+    if glasses:
+        d.ellipse((cx - 34, cy - 14, cx - 4, cy + 14), fill=(255, 252, 244, 215), outline=(72, 58, 46, 255), width=4)
+        d.ellipse((cx + 4, cy - 14, cx + 34, cy + 14), fill=(255, 252, 244, 215), outline=(72, 58, 46, 255), width=4)
+        d.line((cx - 4, cy, cx + 4, cy), fill=(72, 58, 46, 255), width=4)
+    d.ellipse((cx - 24, cy - 4, cx - 12, cy + 8), fill=(46, 36, 32, 255))
+    d.ellipse((cx + 12, cy - 4, cx + 24, cy + 8), fill=(46, 36, 32, 255))
+    if mustache:
+        d.arc((cx - 22, cy + 10, cx + 22, cy + 30), 195, 345, fill=hair, width=8)
+    d.arc((cx - 18, cy + 12, cx + 18, cy + 36), 15, 165, fill=(164, 72, 62, 255), width=5)
+
+
+def draw_fam_family(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((36, 56, 284, 260), radius=24, fill=(252, 240, 206, 255), outline=(182, 138, 72, 255), width=6)
+    for cx, cy, r, col in [(104, 132, 28, (64, 128, 108, 255)), (216, 132, 28, (214, 106, 124, 255)), (144, 184, 22, (74, 142, 192, 255)), (184, 188, 20, (242, 192, 68, 255))]:
+        d.pieslice((cx - r - 10, cy + r - 6, cx + r + 10, cy + r + 52), 180, 360, fill=col)
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(248, 214, 178, 255), outline=(156, 110, 74, 255), width=4)
+        d.ellipse((cx - 9, cy - 4, cx - 3, cy + 2), fill=(46, 36, 32, 255))
+        d.ellipse((cx + 3, cy - 4, cx + 9, cy + 2), fill=(46, 36, 32, 255))
+
+
+def draw_fam_mum(d: ImageDraw.ImageDraw):
+    _draw_person_bust(d, 160, 126, (116, 68, 42, 255), (156, 102, 164, 255), long_hair=True)
+
+
+def draw_fam_dad(d: ImageDraw.ImageDraw):
+    _draw_person_bust(d, 160, 126, (78, 54, 38, 255), (56, 116, 98, 255))
+
+
+def draw_fam_grandma(d: ImageDraw.ImageDraw):
+    _draw_person_bust(d, 160, 132, (224, 220, 212, 255), (206, 132, 86, 255), bun=True, glasses=True)
+
+
+def draw_fam_grandpa(d: ImageDraw.ImageDraw):
+    _draw_person_bust(d, 160, 130, (216, 214, 206, 255), (124, 106, 84, 255), glasses=True, mustache=True)
+
+
+def draw_fam_sister(d: ImageDraw.ImageDraw):
+    _draw_person_bust(d, 160, 130, (138, 78, 42, 255), (222, 116, 138, 255), long_hair=True, bow=True)
+
+
+def draw_fam_brother(d: ImageDraw.ImageDraw):
+    _draw_person_bust(d, 160, 130, (98, 66, 40, 255), (72, 142, 194, 255))
+
+
+def draw_fam_baby(d: ImageDraw.ImageDraw):
+    _draw_person_bust(d, 160, 138, (186, 132, 74, 255), (242, 202, 92, 255), baby=True)
+
+
+def draw_fam_friend(d: ImageDraw.ImageDraw):
+    d.ellipse((52, 58, 268, 262), fill=(252, 242, 210, 235), outline=(186, 144, 78, 255), width=6)
+    for cx, shirt in [(122, (72, 142, 192, 255)), (198, (226, 116, 134, 255))]:
+        d.pieslice((cx - 38, 162, cx + 38, 244), 180, 360, fill=shirt)
+        d.ellipse((cx - 28, 108, cx + 28, 164), fill=(248, 214, 178, 255), outline=(156, 110, 74, 255), width=4)
+        d.ellipse((cx - 10, 130, cx - 4, 136), fill=(46, 36, 32, 255))
+        d.ellipse((cx + 4, 130, cx + 10, 136), fill=(46, 36, 32, 255))
+        d.arc((cx - 10, 138, cx + 10, 152), 15, 165, fill=(164, 72, 62, 255), width=3)
+
+
+def draw_fam_birthday(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((68, 152, 252, 246), radius=18, fill=(244, 186, 128, 255), outline=(168, 108, 56, 255), width=6)
+    d.rounded_rectangle((68, 144, 252, 178), radius=14, fill=(252, 246, 232, 255), outline=(186, 146, 102, 255), width=4)
+    for cx in [116, 160, 204]:
+        d.rounded_rectangle((cx - 8, 96, cx + 8, 148), radius=4, fill=(224, 96, 112, 255), outline=(146, 48, 62, 255), width=3)
+        d.ellipse((cx - 10, 68, cx + 10, 96), fill=(252, 214, 72, 255), outline=(214, 134, 34, 255), width=3)
+
+
+def draw_fam_head(d: ImageDraw.ImageDraw):
+    d.ellipse((78, 66, 242, 244), fill=(248, 214, 178, 255), outline=(162, 114, 78, 255), width=6)
+    d.pieslice((74, 58, 246, 164), 185, 355, fill=(112, 72, 42, 255))
+    d.ellipse((62, 142, 88, 182), fill=(248, 214, 178, 255), outline=(162, 114, 78, 255), width=5)
+    d.ellipse((232, 142, 258, 182), fill=(248, 214, 178, 255), outline=(162, 114, 78, 255), width=5)
+
+
+def draw_fam_face(d: ImageDraw.ImageDraw):
+    d.ellipse((68, 68, 252, 252), fill=(248, 216, 180, 255), outline=(164, 114, 78, 255), width=6)
+    d.ellipse((116, 132, 136, 152), fill=(46, 36, 32, 255))
+    d.ellipse((184, 132, 204, 152), fill=(46, 36, 32, 255))
+    d.ellipse((94, 164, 124, 184), fill=(242, 164, 158, 180))
+    d.ellipse((196, 164, 226, 184), fill=(242, 164, 158, 180))
+    d.arc((126, 166, 194, 214), 15, 165, fill=(168, 72, 62, 255), width=7)
+
+
+def draw_fam_nose(d: ImageDraw.ImageDraw):
+    d.ellipse((58, 58, 262, 262), fill=(252, 238, 212, 235), outline=(186, 142, 92, 255), width=6)
+    d.arc((114, 96, 204, 218), -75, 165, fill=(168, 104, 68, 255), width=10)
+    d.ellipse((116, 172, 152, 204), fill=(242, 186, 154, 255), outline=(168, 104, 68, 255), width=5)
+    d.ellipse((162, 172, 198, 204), fill=(242, 186, 154, 255), outline=(168, 104, 68, 255), width=5)
+
+
+def draw_fam_mouth(d: ImageDraw.ImageDraw):
+    d.ellipse((58, 68, 262, 252), fill=(252, 238, 212, 235), outline=(186, 142, 92, 255), width=6)
+    d.chord((86, 114, 234, 214), 0, 180, fill=(214, 88, 92, 255), outline=(146, 48, 52, 255), width=6)
+    d.chord((112, 162, 208, 210), 180, 360, fill=(242, 142, 148, 255))
+
+
+def draw_fam_arm(d: ImageDraw.ImageDraw):
+    d.line((74, 216, 156, 196), fill=(246, 206, 168, 255), width=36)
+    d.line((156, 196, 226, 114), fill=(246, 206, 168, 255), width=34)
+    d.ellipse((54, 194, 98, 238), fill=(72, 142, 188, 255), outline=(38, 86, 122, 255), width=5)
+    d.ellipse((206, 92, 252, 138), fill=(246, 206, 168, 255), outline=(164, 114, 78, 255), width=5)
+
+
+def draw_fam_hand(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((106, 146, 214, 244), radius=34, fill=(248, 210, 174, 255), outline=(164, 114, 78, 255), width=5)
+    for fx, fy in [(112, 86), (140, 68), (168, 68), (196, 86)]:
+        d.rounded_rectangle((fx - 12, fy, fx + 12, 164), radius=12, fill=(248, 210, 174, 255), outline=(164, 114, 78, 255), width=5)
+    d.rounded_rectangle((72, 156, 116, 198), radius=16, fill=(248, 210, 174, 255), outline=(164, 114, 78, 255), width=5)
+
+
+def draw_fam_leg(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((114, 62, 164, 216), radius=20, fill=(76, 134, 186, 255), outline=(42, 82, 122, 255), width=6)
+    d.rounded_rectangle((112, 206, 224, 252), radius=20, fill=(214, 82, 66, 255), outline=(136, 44, 34, 255), width=6)
+
+
+def draw_fam_foot(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((72, 146, 236, 232), radius=38, fill=(248, 210, 174, 255), outline=(164, 114, 78, 255), width=6)
+    for idx, (tx, ty) in enumerate([(224, 138), (242, 158), (248, 182), (240, 204), (222, 220)]):
+        r = 16 if idx == 0 else 11
+        d.ellipse((tx - r, ty - r, tx + r, ty + r), fill=(248, 210, 174, 255), outline=(164, 114, 78, 255), width=4)
+
+
+PAINTERS.update({
+    "fam-family": draw_fam_family,
+    "fam-mum": draw_fam_mum,
+    "fam-dad": draw_fam_dad,
+    "fam-grandma": draw_fam_grandma,
+    "fam-grandpa": draw_fam_grandpa,
+    "fam-sister": draw_fam_sister,
+    "fam-brother": draw_fam_brother,
+    "fam-baby": draw_fam_baby,
+    "fam-friend": draw_fam_friend,
+    "fam-birthday": draw_fam_birthday,
+    "fam-head": draw_fam_head,
+    "fam-face": draw_fam_face,
+    "fam-nose": draw_fam_nose,
+    "fam-mouth": draw_fam_mouth,
+    "fam-arm": draw_fam_arm,
+    "fam-hand": draw_fam_hand,
+    "fam-leg": draw_fam_leg,
+    "fam-foot": draw_fam_foot,
+})
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate text-free placeholder WebP sprites.")
     parser.add_argument("--only", nargs="*", help="Optional subset of keys to generate")

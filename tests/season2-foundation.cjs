@@ -45,7 +45,8 @@ async function run(browser){
 
   await page.locator('.rm-chapter[data-chapter="ch15-town-families"]').click();
   assert.ok((await page.locator('.rm-detail').innerText()).includes('小镇家庭与 19 位邮友'));
-  assert.ok((await page.locator('.rm-plan-meta').innerText()).includes('89 词'));
+  await page.locator('.rm-chapter[data-chapter="ch16-starlight-carnival"]').click();
+  assert.ok((await page.locator('.rm-plan-meta').innerText()).includes('55 词'));
 
   await page.locator('.rm-season-tab[data-season="1"]').click();
   assert.equal(await page.locator('.rm-chapter[data-chapter="ch1-river-lights"]').count(), 1);

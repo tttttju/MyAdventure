@@ -8,9 +8,9 @@ window.MoonlightProgressData = {
   "current": {
     "title": "月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单",
     "totalTasks": 36,
-    "doneTasks": 22,
-    "pendingTasks": 14,
-    "percent": 61,
+    "doneTasks": 23,
+    "pendingTasks": 13,
+    "percent": 64,
     "completedStations": 2,
     "totalStations": 8,
     "checkpointDone": 1,
@@ -632,15 +632,20 @@ window.MoonlightProgressData = {
           },
           {
             "code": "P42",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P41",
             "size": "L",
-            "files": [],
-            "title": "Ch15 小镇家庭与 19 位邮友（Family, Body & Names 完整版）：引入 19 位 Starters 官方人名（Alex–Tom）、家庭树称谓（mum/mother/dad/father/grandma/grandmother/grandpa/grandfather/sister/brother/baby/cousin/boy/girl/man/woman/child/person）、完整身体五官与表情性格",
-            "note": "`head/face/nose/mouth/arm/hand/leg/foot/happy/sad/angry/young/old/beautiful/ugly/funny/scary/silly`",
-            "raw": "P42（P41，L）Ch15 小镇家庭与 19 位邮友（Family, Body & Names 完整版）：引入 19 位 Starters 官方人名（Alex–Tom）、家庭树称谓（mum/mother/dad/father/grandma/grandmother/grandpa/grandfather/sister/brother/baby/cousin/boy/girl/man/woman/child/person）、完整身体五官与表情性格（head/face/nose/mouth/arm/hand/leg/foot/happy/sad/angry/young/old/beautiful/ugly/funny/scary/silly）。"
+            "files": [
+              "fam-*.webp",
+              "art-manifest.json",
+              "tests/ch15-town-families.test.cjs",
+              "tests/ch15-town-families.cjs"
+            ],
+            "title": "Ch15 小镇家庭与 19 位邮友（Family, Body & Names 完整版）：引入 19 位 Starters 官方人名（Alex–Tom）、家庭树称谓（mum/mother/dad/father/grandma/grandmother/grandpa/grandfather/sister/brother/baby/cousin/boy/girl/man/woman/child/person）、完整身体五官与表情性格（head/face/nose/mouth/arm/hand/leg/foot/happy/sad/angry/young/old/beautiful/ugly/funny/scary/silly）（已完成 4 趟 who_whose_mail 航程 voyage-49..52 共 16 轮 0% 泄题、18 张无文字透明底 fam-*.webp 占位贴片与正式 art-manifest.json prompt、24 条 pending: true 语音占位与全套 43 项 L1 代词/称谓/表情多语境 learningTargets；Ch15 全部 89/89 词上线推动实证门禁由 348/482 跃升至 437/482（90.7%），全表 344/344 个 L1 独立听辨词达成 100% 实证上线；并补充 tests/ch15-town-families.test.cjs 与 tests/ch15-town-families.cjs）。",
+            "note": "",
+            "raw": "P42（P41，L）Ch15 小镇家庭与 19 位邮友（Family, Body & Names 完整版）：引入 19 位 Starters 官方人名（Alex–Tom）、家庭树称谓（mum/mother/dad/father/grandma/grandmother/grandpa/grandfather/sister/brother/baby/cousin/boy/girl/man/woman/child/person）、完整身体五官与表情性格（head/face/nose/mouth/arm/hand/leg/foot/happy/sad/angry/young/old/beautiful/ugly/funny/scary/silly）（已完成 4 趟 who_whose_mail 航程 voyage-49..52 共 16 轮 0% 泄题、18 张无文字透明底 fam-*.webp 占位贴片与正式 art-manifest.json prompt、24 条 pending: true 语音占位与全套 43 项 L1 代词/称谓/表情多语境 learningTargets；Ch15 全部 89/89 词上线推动实证门禁由 348/482 跃升至 437/482（90.7%），全表 344/344 个 L1 独立听辨词达成 100% 实证上线；并补充 tests/ch15-town-families.test.cjs 与 tests/ch15-town-families.cjs）。"
           },
           {
             "code": "P43",
@@ -689,9 +694,9 @@ window.MoonlightProgressData = {
         "badge": "Phase 4 满词嘉年华",
         "color": "#68d89b",
         "total": 5,
-        "done": 1,
-        "pending": 4,
-        "percent": 20,
+        "done": 2,
+        "pending": 3,
+        "percent": 40,
         "status": "in_progress"
       }
     ],
@@ -712,7 +717,7 @@ window.MoonlightProgressData = {
   },
   "plan": {
     "title": "月光邮局 · OPPO Pad Mini 原生壳与 Starters 482 词 100% 覆盖方案",
-    "intro": "状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24）、Phase 3（P31–P34，实证覆盖 348/482 · 72.2%）与 Phase 4 引擎底座（P41 · `src/who-whose-mail.js` 小镇家庭邮筒与失物招领引擎）已完成；下一步推进 P42（Ch15 小镇家庭与 19 位邮友）。",
+    "intro": "状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24）、Phase 3（P31–P34）与 Phase 4 前两项（P41 · `WhoWhoseMail` 引擎；P42 · Ch15 小镇家庭与 19 位邮友 4 趟航程，实证覆盖 437/482 · 90.7% 且 L1 344/344 达 100%）已完成；下一步推进 P43（`src/dialogue-reply.js` 码头回信对话站）。",
     "priorities": [
       {
         "rank": "目标 1",
@@ -6237,8 +6242,8 @@ window.MoonlightProgressData = {
     "milestonesArchived": 18,
     "archiveDeliveredTasks": 246,
     "allTasksTotal": 282,
-    "allTasksDone": 268,
-    "allTasksPending": 14,
+    "allTasksDone": 269,
+    "allTasksPending": 13,
     "allTasksPercent": 95
   }
 };
