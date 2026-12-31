@@ -2,6 +2,16 @@
 (function(global){
  const NUMBER_WORDS = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five'};
  const NUMBER_ZH = {1: '一', 2: '两', 3: '三', 4: '四', 5: '五'};
+ const QUANTIFIER_BOUNDS = {
+  some: {min: 1, max: 2, defaultCount: 2, en: 'some', zh: '一些'},
+  'a lot of': {min: 4, max: 5, defaultCount: 4, en: 'a lot of', zh: '很多'},
+  'lots of': {min: 4, max: 5, defaultCount: 4, en: 'lots of', zh: '很多'}
+ };
+ const MEAL_META = {
+  breakfast: {en: 'Breakfast', zh: '早餐', prep: 'For breakfast'},
+  lunch: {en: 'Lunch', zh: '午餐', prep: 'For lunch'},
+  dinner: {en: 'Dinner', zh: '晚餐', prep: 'For dinner'}
+ };
 
  const DEFAULT_PROTOTYPE_ROUNDS = [
   {
@@ -44,8 +54,29 @@
   bread: {singular: 'loaf of bread', plural: 'loaves of bread', zhUnit: '1个'},
   milk: {singular: 'bottle of milk', plural: 'bottles of milk', zhUnit: '1瓶'},
   juice: {singular: 'cup of juice', plural: 'cups of juice', zhUnit: '1杯'},
-  cake: {singular: 'small cake', plural: 'small cakes', zhUnit: '1个'}
+  cake: {singular: 'small cake', plural: 'small cakes', zhUnit: '1个'},
+  water: {singular: 'glass of water', plural: 'glasses of water', zhUnit: '1杯'},
+  lemonade: {singular: 'glass of lemonade', plural: 'glasses of lemonade', zhUnit: '1杯'},
+  rice: {singular: 'bowl of rice', plural: 'bowls of rice', zhUnit: '1碗'},
+  meat: {singular: 'plate of meat', plural: 'plates of meat', zhUnit: '1盘'},
+  chocolate: {singular: 'bar of chocolate', plural: 'bars of chocolate', zhUnit: '1块'},
+  'ice-cream': {singular: 'scoop of ice cream', plural: 'scoops of ice cream', zhUnit: '1球'}
  };
+
+ function mealInfo(meal){
+  return MEAL_META[String(meal || '').toLowerCase()] || null;
+ }
+
+ function quantifierSpec(q){
+  return QUANTIFIER_BOUNDS[String(q || '').toLowerCase().trim()] || null;
+ }
+
+ function orderCapacity(order, round){
+  const list = createOrder(order);
+  const needed = list.reduce((sum, e) => sum + (e.max || e.count || 0), 0);
+  const explicit = Number(round?.maxSlots) || 0;
+  return Math.min(8, Math.max(5, explicit, needed));
+ }
 
  function itemUnitHint(itemId, questData){
   const u = NATURAL_UNITS[itemId];
@@ -61,30 +92,55 @@
   };
  }
 
- function naturalItemEn(itemId, count, questData){
+ function naturalItemEn(itemId, count, questData, entry){
+  if(entry?.quantifier){
+   const meta = questData?.items?.[itemId];
+   const singular = (meta?.name || itemId || '').toLowerCase();
+   const plural = (meta?.plural || singular + 's').toLowerCase();
+   const q = quantifierSpec(entry.quantifier);
+   const qWord = q ? q.en : entry.quantifier;
+   return qWord + ' ' + plural;
+  }
   const u = NATURAL_UNITS[itemId];
   if(!u) return itemEn(itemId, count, questData);
   const numWord = NUMBER_WORDS[count] || String(count);
   return numWord + ' ' + (count > 1 ? u.plural : u.singular);
  }
 
- function formatNaturalOrderEn(order, questData){
-  const parts = createOrder(order).map(e => naturalItemEn(e.item, e.count, questData));
+ function formatNaturalOrderEn(order, questData, round){
+  const parts = createOrder(order).map(e => naturalItemEn(e.item, e.count, questData, e));
   if(!parts.length) return '';
-  if(parts.length === 1) return parts[0][0].toUpperCase() + parts[0].slice(1) + ', please.';
-  const joined = parts.slice(0, -1).join(', ') + ' and ' + parts.at(-1);
-  return joined[0].toUpperCase() + joined.slice(1) + ', please.';
+  const body = parts.length === 1 ? parts[0] : (parts.slice(0, -1).join(', ') + ' and ' + parts.at(-1));
+  const meal = mealInfo(round?.meal);
+  if(meal) return meal.prep + ', ' + body + ', please.';
+  return body[0].toUpperCase() + body.slice(1) + ', please.';
  }
 
  function createOrder(spec){
   const merged = new Map();
   for(const entry of spec || []){
    const item = String(entry?.item || '').trim();
+   if(!item) continue;
+   const q = quantifierSpec(entry?.quantifier);
+   if(q){
+    const min = Math.max(1, Math.floor(Number(entry.min ?? q.min) || q.min));
+    const max = Math.max(min, Math.floor(Number(entry.max ?? q.max) || q.max));
+    const count = Math.max(min, Math.min(max, Math.floor(Number(entry.count ?? q.defaultCount) || q.defaultCount)));
+    merged.set(item, {item, count, quantifier: q.en, min, max});
+    continue;
+   }
    const count = Math.max(0, Math.floor(Number(entry?.count) || 0));
-   if(!item || !count) continue;
-   merged.set(item, (merged.get(item) || 0) + count);
+   if(!count) continue;
+   const prev = merged.get(item);
+   if(prev && !prev.quantifier){
+    prev.count += count;
+    prev.min = prev.count;
+    prev.max = prev.count;
+   } else {
+    merged.set(item, {item, count, min: count, max: count});
+   }
   }
-  return [...merged.entries()].map(([item, count]) => ({item, count}));
+  return [...merged.values()];
  }
 
  function addItem(basket, itemId, maxSlots = 5){
@@ -115,47 +171,60 @@
   return counts;
  }
 
- function itemEn(itemId, count, questData){
+ function itemEn(itemId, count, questData, entry){
   const meta = questData?.items?.[itemId];
   const singular = (meta?.name || itemId || '').toLowerCase();
   const plural = (meta?.plural || singular + 's').toLowerCase();
+  if(entry?.quantifier){
+   const q = quantifierSpec(entry.quantifier);
+   return (q ? q.en : entry.quantifier) + ' ' + plural;
+  }
   const numWord = NUMBER_WORDS[count] || String(count);
   return numWord + ' ' + (count > 1 ? plural : singular);
  }
 
- function itemZh(itemId, count, questData){
+ function itemZh(itemId, count, questData, entry){
   const meta = questData?.items?.[itemId];
+  if(entry?.quantifier){
+   const q = quantifierSpec(entry.quantifier);
+   const rangeHint = entry.min === entry.max ? (entry.min + '份') : (entry.min + '–' + entry.max + '份');
+   return (q ? q.zh : entry.quantifier) + (meta?.zhName || itemId) + '（' + rangeHint + '）';
+  }
   const measure = meta?.measure || '个';
   const zhNum = count === 2 ? '两' : (NUMBER_ZH[count] || String(count));
   return zhNum + measure + (meta?.zhName || itemId);
  }
 
  function formatOrderEn(order, questData){
-  const parts = createOrder(order).map(e => itemEn(e.item, e.count, questData));
+  const parts = createOrder(order).map(e => itemEn(e.item, e.count, questData, e));
   if(!parts.length) return '';
   if(parts.length === 1) return parts[0][0].toUpperCase() + parts[0].slice(1) + ', please.';
   const joined = parts.slice(0, -1).join(', ') + ' and ' + parts.at(-1);
   return joined[0].toUpperCase() + joined.slice(1) + ', please.';
  }
 
- function formatOrderZh(order, questData){
-  const parts = createOrder(order).map(e => itemZh(e.item, e.count, questData));
-  return parts.join('和');
+ function formatOrderZh(order, questData, round){
+  const parts = createOrder(order).map(e => itemZh(e.item, e.count, questData, e));
+  const meal = mealInfo(round?.meal);
+  return (meal ? meal.zh + '：' : '') + parts.join('和');
  }
 
  function evaluateBasket(basket, order, questData){
   const target = createOrder(order);
   const have = countByItem(basket);
-  const needMap = Object.fromEntries(target.map(e => [e.item, e.count]));
-  const allItems = new Set([...Object.keys(needMap), ...Object.keys(have)]);
+  const targetMap = Object.fromEntries(target.map(e => [e.item, e]));
+  const allItems = new Set([...Object.keys(targetMap), ...Object.keys(have)]);
   const missing = [];
   const extra = [];
 
   for(const item of allItems){
-   const n = needMap[item] || 0;
+   const spec = targetMap[item];
+   const min = spec ? (spec.min ?? spec.count) : 0;
+   const max = spec ? (spec.max ?? spec.count) : 0;
+   const need = spec ? spec.count : 0;
    const h = have[item] || 0;
-   if(h < n) missing.push({item, need: n, have: h, diff: n - h});
-   else if(h > n) extra.push({item, need: n, have: h, diff: h - n});
+   if(h < min) missing.push({item, need: min, have: h, diff: min - h, quantifier: spec?.quantifier || null});
+   else if(h > max) extra.push({item, need: max, have: h, diff: h - max, quantifier: spec?.quantifier || null});
   }
 
   const exact = missing.length === 0 && extra.length === 0;
@@ -231,7 +300,7 @@
   };
  }
 
- function createSubmissionTrial({person, questId, challengeId, trialId, order, basket, firstChoice, destination, questData, audio = {}, help = {}, listenOnly = false, time}){
+ function createSubmissionTrial({person, questId, challengeId, trialId, order, meal, basket, firstChoice, destination, questData, audio = {}, help = {}, listenOnly = false, time}){
   const evalRes = evaluateBasket(basket || [], order || [], questData);
   const orderText = formatOrderEn(order || [], questData).replace(/, please\.$/i, '').toLowerCase();
   const wrongDestination = Boolean(destination && person && destination !== person);
@@ -241,6 +310,7 @@
    questId,
    challengeId,
    trialId,
+   ...(meal ? {meal} : {}),
    order: createOrder(order || []),
    orderText,
    firstChoice: firstChoice || (basket?.[0] || null),
@@ -549,6 +619,11 @@
 
  const api = {
   DEFAULT_PROTOTYPE_ROUNDS,
+  QUANTIFIER_BOUNDS,
+  MEAL_META,
+  mealInfo,
+  quantifierSpec,
+  orderCapacity,
   createOrder,
   addItem,
   removeAt,

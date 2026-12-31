@@ -4131,6 +4131,17 @@ dialog:has(.journal-body) {
   align-items: center;
   gap: 8px;
 }
+.mb-meal-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #1e4b40;
+  color: #ffe8a8;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
 .mb-show-text-btn {
   padding: 4px 10px;
   border-radius: 99px;

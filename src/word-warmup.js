@@ -69,13 +69,19 @@
   }
 
   if(quest.mode === 'multi_basket'){
-   const shelf = new Set();
+   const shelf = [];
+   const seenIds = new Set();
    for(const r of quest.rounds || []){
-    for(const item of r.order || []) shelf.add(item.item);
+    for(const item of r.order || []){
+     if(item?.item && !seenIds.has(item.item)){ seenIds.add(item.item); shelf.push(item.item); }
+    }
    }
    const preferred = ['bread', 'milk', 'cake', 'juice', 'apple', 'banana'];
-   for(const id of preferred){
-    if(!shelf.has(id)) continue;
+   const ordered = [
+    ...preferred.filter(id => seenIds.has(id)),
+    ...shelf.filter(id => !preferred.includes(id))
+   ];
+   for(const id of ordered){
     const meta = questData.items?.[id];
     if(!meta) continue;
     add({id, word: meta.name || id, zh: meta.zhName || '', art: meta.art || ('assets/art/one-' + id + '.webp'), direct: true, speak: meta.name || id});

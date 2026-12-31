@@ -12,11 +12,12 @@ const wordbook = require('../src/wordbook.js');
 const voiceKeys = voiceManifest.lines.filter(l => !l.pending).map(l => l.key);
 const voiceKeySet = new Set(voiceKeys);
 
-// 1. Quest chain covers all 24 playable quests across all 8 chapters from voyage-1-lamps to voyage-24-festival-finale.
+// 1. Quest chain covers all playable quests continuously from voyage-1-lamps through Season 1 & Season 2.
 const chain = engine.questChain(quests);
 assert.equal(chain.length, quests.quests.length);
 assert.equal(chain[0].id, 'voyage-1-lamps');
-assert.equal(chain.at(-1).id, 'voyage-24-festival-finale');
+assert.ok(chain.some(q => q.id === 'voyage-24-festival-finale'), 'Chain includes Season 1 finale');
+assert.equal(chain.at(-1).id, 'voyage-28-dinner-feast');
 
 // 2. Fresh state only unlocks voyage-1-lamps; later quests remain locked.
 const fresh = engine.fresh(quests);

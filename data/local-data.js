@@ -2059,6 +2059,285 @@ window.MoonlightData = {
     "gaps": [
      "pending_voice"
     ]
+   },
+   {
+    "id": "listen:four:quantity",
+    "word": "four",
+    "baseWord": "four",
+    "sense": "quantity",
+    "skill": "listen",
+    "tier": "L1",
+    "firstQuest": "voyage-25-tropical-fruit",
+    "contexts": [
+     "voyage-25-tropical-fruit",
+     "voyage-26-farm-veggies"
+    ],
+    "reusableVoices": [
+     "ch9-order-monkey",
+     "ch9-order-cow"
+    ],
+    "chapter": 9
+   },
+   {
+    "id": "listen:five:quantity",
+    "word": "five",
+    "baseWord": "five",
+    "sense": "quantity",
+    "skill": "listen",
+    "tier": "L1",
+    "firstQuest": "voyage-26-farm-veggies",
+    "contexts": [
+     "voyage-26-farm-veggies"
+    ],
+    "knownPairings": [
+     "five peas",
+     "five carrots"
+    ],
+    "reusableVoices": [
+     "ch9-order-horse"
+    ],
+    "chapter": 9
+   },
+   {
+    "id": "listen:some:quantity",
+    "word": "some",
+    "baseWord": "some",
+    "sense": "quantity",
+    "skill": "listen",
+    "tier": "L1",
+    "firstQuest": "voyage-26-farm-veggies",
+    "contexts": [
+     "voyage-26-farm-veggies",
+     "voyage-27-breakfast-lunch",
+     "voyage-28-dinner-feast"
+    ],
+    "reusableVoices": [
+     "ch9-order-sheep",
+     "ch9-order-bear",
+     "ch9-order-bird"
+    ],
+    "chapter": 9
+   },
+   {
+    "id": "listen:a_lot:quantity",
+    "word": "a lot",
+    "baseWord": "a lot",
+    "sense": "quantity",
+    "skill": "listen",
+    "tier": "L1",
+    "firstQuest": "voyage-26-farm-veggies",
+    "contexts": [
+     "voyage-26-farm-veggies",
+     "voyage-28-dinner-feast"
+    ],
+    "reusableVoices": [
+     "ch9-order-sheep",
+     "ch9-order-dog"
+    ],
+    "chapter": 9
+   },
+   {
+    "id": "listen:a_lot_of:quantity",
+    "word": "a lot of",
+    "baseWord": "a lot of",
+    "sense": "quantity",
+    "skill": "listen",
+    "tier": "L1",
+    "firstQuest": "voyage-26-farm-veggies",
+    "contexts": [
+     "voyage-26-farm-veggies",
+     "voyage-28-dinner-feast"
+    ],
+    "reusableVoices": [
+     "ch9-order-sheep",
+     "ch9-order-dog"
+    ],
+    "chapter": 9
+   },
+   {
+    "id": "listen:fruit:noun",
+    "word": "fruit",
+    "baseWord": "fruit",
+    "sense": "noun",
+    "skill": "listen",
+    "tier": "L1",
+    "firstQuest": "voyage-25-tropical-fruit",
+    "contexts": [
+     "voyage-25-tropical-fruit"
+    ],
+    "knownPairings": [
+     "fresh fruit",
+     "some fruit"
+    ],
+    "reusableVoices": [
+     "s2-ch9-fruit-mail",
+     "ch9-order-monkey"
+    ],
+    "chapter": 9
+   },
+   {
+    "id": "listen:food:noun",
+    "word": "food",
+    "baseWord": "food",
+    "sense": "noun",
+    "skill": "listen",
+    "tier": "L1",
+    "firstQuest": "voyage-27-breakfast-lunch",
+    "contexts": [
+     "voyage-27-breakfast-lunch",
+     "voyage-28-dinner-feast"
+    ],
+    "reusableVoices": [
+     "s2-ch9-meals-mail",
+     "s2-ch9-dinner-load"
+    ],
+    "chapter": 9
+   },
+   {
+    "id": "listen:breakfast:meal",
+    "word": "breakfast",
+    "baseWord": "breakfast",
+    "sense": "meal",
+    "skill": "listen",
+    "tier": "L1",
+    "firstQuest": "voyage-27-breakfast-lunch",
+    "contexts": [
+     "voyage-27-breakfast-lunch"
+    ],
+    "knownPairings": [
+     "breakfast eggs",
+     "breakfast water"
+    ],
+    "reusableVoices": [
+     "s2-ch9-meals-mail",
+     "ch9-order-duck"
+    ],
+    "chapter": 9
+   },
+   {
+    "id": "listen:lunch:meal",
+    "word": "lunch",
+    "baseWord": "lunch",
+    "sense": "meal",
+    "skill": "listen",
+    "tier": "L1",
+    "firstQuest": "voyage-27-breakfast-lunch",
+    "contexts": [
+     "voyage-27-breakfast-lunch"
+    ],
+    "knownPairings": [
+     "lunch burger",
+     "lunch sausages"
+    ],
+    "reusableVoices": [
+     "ch9-order-bear",
+     "ch9-order-frog"
+    ],
+    "chapter": 9
+   },
+   {
+    "id": "listen:dinner:meal",
+    "word": "dinner",
+    "baseWord": "dinner",
+    "sense": "meal",
+    "skill": "listen",
+    "tier": "L1",
+    "firstQuest": "voyage-28-dinner-feast",
+    "contexts": [
+     "voyage-28-dinner-feast"
+    ],
+    "knownPairings": [
+     "dinner fish",
+     "dinner meat",
+     "dinner dessert"
+    ],
+    "reusableVoices": [
+     "ch9-order-bird",
+     "ch9-order-dog",
+     "ch9-order-goat"
+    ],
+    "chapter": 9
+   },
+   {
+    "id": "listen:eat:action",
+    "word": "eat",
+    "baseWord": "eat",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "firstQuest": "voyage-25-tropical-fruit",
+    "contexts": [
+     "voyage-25-tropical-fruit",
+     "voyage-27-breakfast-lunch"
+    ],
+    "reusableVoices": [
+     "ch9-order-monkey",
+     "ch9-order-frog"
+    ],
+    "chapter": 9
+   },
+   {
+    "id": "listen:drink:action",
+    "word": "drink",
+    "baseWord": "drink",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "firstQuest": "voyage-27-breakfast-lunch",
+    "contexts": [
+     "voyage-27-breakfast-lunch"
+    ],
+    "knownPairings": [
+     "water to drink",
+     "food to eat and drink"
+    ],
+    "reusableVoices": [
+     "s2-ch9-meals-mail",
+     "ch9-order-duck"
+    ],
+    "chapter": 9
+   },
+   {
+    "id": "listen:want:dialogue",
+    "word": "want",
+    "baseWord": "want",
+    "sense": "dialogue",
+    "skill": "listen",
+    "tier": "L2",
+    "firstQuest": "voyage-25-tropical-fruit",
+    "contexts": [
+     "voyage-25-tropical-fruit",
+     "voyage-26-farm-veggies",
+     "voyage-27-breakfast-lunch",
+     "voyage-28-dinner-feast"
+    ],
+    "reusableVoices": [
+     "ch9-order-monkey",
+     "ch9-order-cow",
+     "ch9-order-duck",
+     "ch9-order-dog"
+    ],
+    "chapter": 9
+   },
+   {
+    "id": "listen:would_like:dialogue",
+    "word": "would like",
+    "baseWord": "would like",
+    "sense": "dialogue",
+    "skill": "listen",
+    "tier": "L2",
+    "firstQuest": "voyage-25-tropical-fruit",
+    "contexts": [
+     "voyage-25-tropical-fruit",
+     "voyage-27-breakfast-lunch",
+     "voyage-28-dinner-feast"
+    ],
+    "reusableVoices": [
+     "ch9-order-elephant",
+     "ch9-order-bear",
+     "ch9-order-bird"
+    ],
+    "chapter": 9
    }
   ],
   "residents": {
@@ -2657,6 +2936,26 @@ window.MoonlightData = {
     "vocabWord": "three",
     "inStarters": true,
     "quantity": true
+   },
+   "four": {
+    "id": "four",
+    "name": "Four",
+    "zhName": "四个",
+    "count": 4,
+    "pigment": "#d9a35a",
+    "vocabWord": "four",
+    "inStarters": true,
+    "quantity": true
+   },
+   "five": {
+    "id": "five",
+    "name": "Five",
+    "zhName": "五个",
+    "count": 5,
+    "pigment": "#d9a35a",
+    "vocabWord": "five",
+    "inStarters": true,
+    "quantity": true
    }
   },
   "items": {
@@ -2983,6 +3282,276 @@ window.MoonlightData = {
     "art": "assets/art/alien.webp",
     "vocabWord": "alien",
     "inStarters": true
+   },
+   "grape": {
+    "id": "grape",
+    "name": "grape",
+    "plural": "grapes",
+    "zhName": "葡萄",
+    "measure": "串",
+    "art": "assets/art/food-grape.webp",
+    "vocabWord": "grape",
+    "inStarters": true
+   },
+   "mango": {
+    "id": "mango",
+    "name": "mango",
+    "plural": "mangoes",
+    "zhName": "芒果",
+    "measure": "个",
+    "art": "assets/art/food-mango.webp",
+    "vocabWord": "mango",
+    "inStarters": true
+   },
+   "coconut": {
+    "id": "coconut",
+    "name": "coconut",
+    "plural": "coconuts",
+    "zhName": "椰子",
+    "measure": "个",
+    "art": "assets/art/food-coconut.webp",
+    "vocabWord": "coconut",
+    "inStarters": true
+   },
+   "pineapple": {
+    "id": "pineapple",
+    "name": "pineapple",
+    "plural": "pineapples",
+    "zhName": "菠萝",
+    "measure": "个",
+    "art": "assets/art/food-pineapple.webp",
+    "vocabWord": "pineapple",
+    "inStarters": true
+   },
+   "watermelon": {
+    "id": "watermelon",
+    "name": "watermelon",
+    "plural": "watermelons",
+    "zhName": "西瓜",
+    "measure": "块",
+    "art": "assets/art/food-watermelon.webp",
+    "vocabWord": "watermelon",
+    "inStarters": true
+   },
+   "kiwi": {
+    "id": "kiwi",
+    "name": "kiwi",
+    "plural": "kiwis",
+    "zhName": "猕猴桃",
+    "measure": "个",
+    "art": "assets/art/food-kiwi.webp",
+    "vocabWord": "kiwi",
+    "inStarters": true
+   },
+   "lemon": {
+    "id": "lemon",
+    "name": "lemon",
+    "plural": "lemons",
+    "zhName": "柠檬",
+    "measure": "个",
+    "art": "assets/art/food-lemon.webp",
+    "vocabWord": "lemon",
+    "inStarters": true
+   },
+   "lime": {
+    "id": "lime",
+    "name": "lime",
+    "plural": "limes",
+    "zhName": "青柠",
+    "measure": "个",
+    "art": "assets/art/food-lime.webp",
+    "vocabWord": "lime",
+    "inStarters": true
+   },
+   "carrot": {
+    "id": "carrot",
+    "name": "carrot",
+    "plural": "carrots",
+    "zhName": "胡萝卜",
+    "measure": "根",
+    "art": "assets/art/food-carrot.webp",
+    "vocabWord": "carrot",
+    "inStarters": true
+   },
+   "tomato": {
+    "id": "tomato",
+    "name": "tomato",
+    "plural": "tomatoes",
+    "zhName": "番茄",
+    "measure": "个",
+    "art": "assets/art/food-tomato.webp",
+    "vocabWord": "tomato",
+    "inStarters": true
+   },
+   "pea": {
+    "id": "pea",
+    "name": "pea",
+    "plural": "peas",
+    "zhName": "豌豆",
+    "measure": "颗",
+    "art": "assets/art/food-pea.webp",
+    "vocabWord": "pea",
+    "inStarters": true
+   },
+   "potato": {
+    "id": "potato",
+    "name": "potato",
+    "plural": "potatoes",
+    "zhName": "土豆",
+    "measure": "个",
+    "art": "assets/art/food-potato.webp",
+    "vocabWord": "potato",
+    "inStarters": true
+   },
+   "bean": {
+    "id": "bean",
+    "name": "bean",
+    "plural": "beans",
+    "zhName": "四季豆",
+    "measure": "份",
+    "art": "assets/art/food-bean.webp",
+    "vocabWord": "bean",
+    "inStarters": true
+   },
+   "onion": {
+    "id": "onion",
+    "name": "onion",
+    "plural": "onions",
+    "zhName": "洋葱",
+    "measure": "个",
+    "art": "assets/art/food-onion.webp",
+    "vocabWord": "onion",
+    "inStarters": true
+   },
+   "egg": {
+    "id": "egg",
+    "name": "egg",
+    "plural": "eggs",
+    "zhName": "鸡蛋",
+    "measure": "个",
+    "art": "assets/art/food-egg.webp",
+    "vocabWord": "egg",
+    "inStarters": true
+   },
+   "water": {
+    "id": "water",
+    "name": "water",
+    "plural": "water",
+    "zhName": "水",
+    "measure": "杯",
+    "art": "assets/art/food-water.webp",
+    "vocabWord": "water",
+    "inStarters": true
+   },
+   "burger": {
+    "id": "burger",
+    "name": "burger",
+    "plural": "burgers",
+    "zhName": "汉堡",
+    "measure": "个",
+    "art": "assets/art/food-burger.webp",
+    "vocabWord": "burger",
+    "inStarters": true
+   },
+   "chips": {
+    "id": "chips",
+    "name": "chips",
+    "plural": "chips",
+    "zhName": "薯条",
+    "measure": "份",
+    "art": "assets/art/food-chips.webp",
+    "vocabWord": "chips",
+    "inStarters": true
+   },
+   "lemonade": {
+    "id": "lemonade",
+    "name": "lemonade",
+    "plural": "lemonade",
+    "zhName": "柠檬水",
+    "measure": "杯",
+    "art": "assets/art/food-lemonade.webp",
+    "vocabWord": "lemonade",
+    "inStarters": true
+   },
+   "sausage": {
+    "id": "sausage",
+    "name": "sausage",
+    "plural": "sausages",
+    "zhName": "香肠",
+    "measure": "根",
+    "art": "assets/art/food-sausage.webp",
+    "vocabWord": "sausage",
+    "inStarters": true
+   },
+   "pie": {
+    "id": "pie",
+    "name": "pie",
+    "plural": "pies",
+    "zhName": "派",
+    "measure": "个",
+    "art": "assets/art/food-pie.webp",
+    "vocabWord": "pie",
+    "inStarters": true
+   },
+   "fish": {
+    "id": "fish",
+    "name": "fish",
+    "plural": "fish",
+    "zhName": "鱼",
+    "measure": "条",
+    "art": "assets/art/food-fish.webp",
+    "vocabWord": "fish",
+    "inStarters": true
+   },
+   "rice": {
+    "id": "rice",
+    "name": "rice",
+    "plural": "rice",
+    "zhName": "米饭",
+    "measure": "碗",
+    "art": "assets/art/food-rice.webp",
+    "vocabWord": "rice",
+    "inStarters": true
+   },
+   "meat": {
+    "id": "meat",
+    "name": "meat",
+    "plural": "meat",
+    "zhName": "肉",
+    "measure": "盘",
+    "art": "assets/art/food-meat.webp",
+    "vocabWord": "meat",
+    "inStarters": true
+   },
+   "meatballs": {
+    "id": "meatballs",
+    "name": "meatballs",
+    "plural": "meatballs",
+    "zhName": "肉丸",
+    "measure": "份",
+    "art": "assets/art/food-meatballs.webp",
+    "vocabWord": "meatballs",
+    "inStarters": true
+   },
+   "chocolate": {
+    "id": "chocolate",
+    "name": "chocolate",
+    "plural": "chocolate",
+    "zhName": "巧克力",
+    "measure": "块",
+    "art": "assets/art/food-chocolate.webp",
+    "vocabWord": "chocolate",
+    "inStarters": true
+   },
+   "ice-cream": {
+    "id": "ice-cream",
+    "name": "ice cream",
+    "plural": "ice cream",
+    "zhName": "冰淇淋",
+    "measure": "球",
+    "art": "assets/art/food-ice-cream.webp",
+    "vocabWord": "ice cream",
+    "inStarters": true
    }
   },
   "ui": {
@@ -3047,7 +3616,11 @@ window.MoonlightData = {
     "Open Parcels at Town Pier": "拆开镇口码头来信",
     "Open Morning to Evening": "走一趟小镇街巷",
     "Open Birthday Gifts for Family": "拆开生日礼物来信",
-    "Open Guess the Funny Guest": "参加星光生日庆典"
+    "Open Guess the Funny Guest": "参加星光生日庆典",
+    "Open Tropical Fruit Pier": "前往热带果园篮",
+    "Open Farm Veggie Basket": "前往农贸蔬菜篮",
+    "Open Breakfast & Lunch Kitchen": "前往早午餐厨房",
+    "Open Starlight Dinner Feast": "前往星光晚餐大厨"
    },
    "patterns": {
     "Give it to ": "交给{name}",
@@ -6103,7 +6676,566 @@ window.MoonlightData = {
      "星光生日庆典大圆满！整条月光河 8 大章节全部点亮！你是最棒的小小邮差！"
     ],
     "previewLabel": "第八章 · 星光生日庆典大结局",
-    "stamp": "Moonlight Birthday"
+    "stamp": "Moonlight Birthday",
+    "nextQuest": "voyage-25-tropical-fruit"
+   },
+   {
+    "id": "voyage-25-tropical-fruit",
+    "episodeId": "ep9-1-farm-harvest",
+    "season": 2,
+    "name": "Tropical Fruit Pier",
+    "entryLabel": "Open Tropical Fruit Pier",
+    "mode": "multi_basket",
+    "region": "upriver",
+    "quantity": true,
+    "tallyUnit": "baskets",
+    "item": "mango",
+    "residents": [
+     "monkey",
+     "elephant",
+     "giraffe"
+    ],
+    "rounds": [
+     {
+      "id": "ch9-fruit-monkey",
+      "resident": "monkey",
+      "maxSlots": 6,
+      "shelf": [
+       "grape",
+       "mango",
+       "kiwi",
+       "lemon",
+       "lime"
+      ],
+      "order": [
+       {
+        "item": "grape",
+        "count": 4
+       },
+       {
+        "item": "mango",
+        "count": 1
+       }
+      ],
+      "voices": [
+       "ch9-order-monkey"
+      ],
+      "zhAnswer": "zh-ch9-order-monkey"
+     },
+     {
+      "id": "ch9-fruit-elephant",
+      "resident": "elephant",
+      "maxSlots": 5,
+      "shelf": [
+       "coconut",
+       "pineapple",
+       "watermelon",
+       "mango",
+       "grape"
+      ],
+      "order": [
+       {
+        "item": "coconut",
+        "count": 1
+       },
+       {
+        "item": "pineapple",
+        "count": 1
+       },
+       {
+        "item": "watermelon",
+        "count": 1
+       }
+      ],
+      "voices": [
+       "ch9-order-elephant"
+      ],
+      "zhAnswer": "zh-ch9-order-elephant"
+     },
+     {
+      "id": "ch9-fruit-giraffe",
+      "resident": "giraffe",
+      "maxSlots": 5,
+      "shelf": [
+       "kiwi",
+       "lemon",
+       "lime",
+       "watermelon",
+       "coconut"
+      ],
+      "order": [
+       {
+        "item": "kiwi",
+        "count": 2
+       },
+       {
+        "item": "lemon",
+        "count": 1
+       },
+       {
+        "item": "lime",
+        "count": 1
+       }
+      ],
+      "voices": [
+       "ch9-order-giraffe"
+      ],
+      "zhAnswer": "zh-ch9-order-giraffe"
+     }
+    ],
+    "voices": {
+     "destinations": {
+      "monkey": "dock-monkey",
+      "elephant": "dock-elephant",
+      "giraffe": "dock-giraffe"
+     },
+     "thanks": {
+      "monkey": "fruit-thanks",
+      "elephant": "fruit-thanks",
+      "giraffe": "fruit-thanks"
+     },
+     "mail": "s2-ch9-fruit-mail",
+     "zhMail": "zh-s2-ch9-fruit-mail",
+     "load": "s2-ch9-fruit-load",
+     "zhLoad": "zh-s2-ch9-fruit-load",
+     "complete": "s2-ch9-fruit-done",
+     "zhComplete": "zh-s2-ch9-fruit-done"
+    },
+    "loadCopy": [
+     "Tap tropical fruits to pack the basket. Listen for four!",
+     "点按货架上的热带水果装进篮子，点篮中水果可以取出。"
+    ],
+    "mailCopy": [
+     "Starlight Farm Kitchen · Fruit Pier",
+     "Welcome to Season 2! Friends on Starlight Island ordered fresh tropical fruit baskets.",
+     "第二季启航！星光农贸厨房开张啦，选一封信听听热带水果订单。"
+    ],
+    "completeCopy": [
+     "Fruit Pier Complete!",
+     "All tropical fruit baskets arrived fresh! Next stop: Farm Veggie Basket.",
+     "热带水果篮全部送到啦！下一站去农贸蔬菜摊。"
+    ],
+    "previewLabel": "第二季 Ch9.1 · 热带果园篮（四/五与热带水果）",
+    "stamp": "Tropical Fruit",
+    "nextQuest": "voyage-26-farm-veggies"
+   },
+   {
+    "id": "voyage-26-farm-veggies",
+    "episodeId": "ep9-1-farm-harvest",
+    "season": 2,
+    "name": "Farm Veggie Basket",
+    "entryLabel": "Open Farm Veggie Basket",
+    "mode": "multi_basket",
+    "region": "upriver",
+    "quantity": true,
+    "tallyUnit": "baskets",
+    "item": "carrot",
+    "residents": [
+     "cow",
+     "horse",
+     "sheep"
+    ],
+    "rounds": [
+     {
+      "id": "ch9-veg-cow",
+      "resident": "cow",
+      "maxSlots": 6,
+      "shelf": [
+       "carrot",
+       "tomato",
+       "potato",
+       "onion",
+       "bean"
+      ],
+      "order": [
+       {
+        "item": "carrot",
+        "count": 4
+       },
+       {
+        "item": "tomato",
+        "count": 1
+       }
+      ],
+      "voices": [
+       "ch9-order-cow"
+      ],
+      "zhAnswer": "zh-ch9-order-cow"
+     },
+     {
+      "id": "ch9-veg-horse",
+      "resident": "horse",
+      "maxSlots": 6,
+      "shelf": [
+       "pea",
+       "potato",
+       "carrot",
+       "bean",
+       "tomato"
+      ],
+      "order": [
+       {
+        "item": "pea",
+        "count": 5
+       },
+       {
+        "item": "potato",
+        "count": 1
+       }
+      ],
+      "voices": [
+       "ch9-order-horse"
+      ],
+      "zhAnswer": "zh-ch9-order-horse"
+     },
+     {
+      "id": "ch9-veg-sheep",
+      "resident": "sheep",
+      "maxSlots": 7,
+      "shelf": [
+       "bean",
+       "onion",
+       "pea",
+       "carrot",
+       "potato"
+      ],
+      "order": [
+       {
+        "item": "bean",
+        "quantifier": "a lot of",
+        "min": 4,
+        "max": 5,
+        "count": 4
+       },
+       {
+        "item": "onion",
+        "quantifier": "some",
+        "min": 1,
+        "max": 2,
+        "count": 2
+       }
+      ],
+      "voices": [
+       "ch9-order-sheep"
+      ],
+      "zhAnswer": "zh-ch9-order-sheep"
+     }
+    ],
+    "voices": {
+     "destinations": {
+      "cow": "dock-cow",
+      "horse": "dock-horse",
+      "sheep": "dock-sheep"
+     },
+     "thanks": {
+      "cow": "fruit-thanks",
+      "horse": "fruit-thanks",
+      "sheep": "fruit-thanks"
+     },
+     "mail": "s2-ch9-veg-mail",
+     "zhMail": "zh-s2-ch9-veg-mail",
+     "load": "s2-ch9-veg-load",
+     "zhLoad": "zh-s2-ch9-veg-load",
+     "complete": "s2-ch9-veg-done",
+     "zhComplete": "zh-s2-ch9-veg-done"
+    },
+    "loadCopy": [
+     "Pack the farm veggies! Remember: some = 1–2, a lot of = 4–5.",
+     "装好农贸蔬菜篮！提示：some 放 1–2 份，a lot of 放 4–5 份。"
+    ],
+    "mailCopy": [
+     "Farm Veggie Basket",
+     "The meadow friends need fresh carrots, peas, beans and onions for the soup pot!",
+     "草地朋友们点了新鲜蔬菜，听清数量（four / five / some / a lot of）装篮吧。"
+    ],
+    "completeCopy": [
+     "Veggie Harvest Complete!",
+     "All farm veggies reached the soup pot! Time for Breakfast & Lunch Kitchen.",
+     "农贸蔬菜全部送到厨房啦！准备开启早午餐快递。"
+    ],
+    "stamp": "Farm Veggies",
+    "nextQuest": "voyage-27-breakfast-lunch"
+   },
+   {
+    "id": "voyage-27-breakfast-lunch",
+    "episodeId": "ep9-2-three-meals",
+    "season": 2,
+    "name": "Breakfast & Lunch Kitchen",
+    "entryLabel": "Open Breakfast & Lunch Kitchen",
+    "mode": "multi_basket",
+    "region": "upriver",
+    "quantity": true,
+    "tallyUnit": "baskets",
+    "item": "egg",
+    "residents": [
+     "duck",
+     "bear",
+     "frog"
+    ],
+    "rounds": [
+     {
+      "id": "ch9-meal-duck",
+      "resident": "duck",
+      "meal": "breakfast",
+      "maxSlots": 5,
+      "shelf": [
+       "egg",
+       "water",
+       "sausage",
+       "bread",
+       "milk"
+      ],
+      "order": [
+       {
+        "item": "egg",
+        "count": 2
+       },
+       {
+        "item": "water",
+        "count": 1
+       }
+      ],
+      "voices": [
+       "ch9-order-duck"
+      ],
+      "zhAnswer": "zh-ch9-order-duck"
+     },
+     {
+      "id": "ch9-meal-bear",
+      "resident": "bear",
+      "meal": "lunch",
+      "maxSlots": 5,
+      "shelf": [
+       "burger",
+       "chips",
+       "lemonade",
+       "egg",
+       "water"
+      ],
+      "order": [
+       {
+        "item": "burger",
+        "count": 1
+       },
+       {
+        "item": "chips",
+        "quantifier": "some",
+        "min": 1,
+        "max": 2,
+        "count": 2
+       },
+       {
+        "item": "lemonade",
+        "count": 1
+       }
+      ],
+      "voices": [
+       "ch9-order-bear"
+      ],
+      "zhAnswer": "zh-ch9-order-bear"
+     },
+     {
+      "id": "ch9-meal-frog",
+      "resident": "frog",
+      "meal": "lunch",
+      "maxSlots": 5,
+      "shelf": [
+       "sausage",
+       "pie",
+       "burger",
+       "chips",
+       "lemonade"
+      ],
+      "order": [
+       {
+        "item": "sausage",
+        "count": 2
+       },
+       {
+        "item": "pie",
+        "count": 1
+       }
+      ],
+      "voices": [
+       "ch9-order-frog"
+      ],
+      "zhAnswer": "zh-ch9-order-frog"
+     }
+    ],
+    "voices": {
+     "destinations": {
+      "duck": "duck",
+      "bear": "bear",
+      "frog": "frog"
+     },
+     "thanks": {
+      "duck": "duck-thanks",
+      "bear": "bear-thanks",
+      "frog": "frog-thanks"
+     },
+     "mail": "s2-ch9-meals-mail",
+     "zhMail": "zh-s2-ch9-meals-mail",
+     "load": "s2-ch9-meals-load",
+     "zhLoad": "zh-s2-ch9-meals-load",
+     "complete": "s2-ch9-meals-done",
+     "zhComplete": "zh-s2-ch9-meals-done"
+    },
+    "loadCopy": [
+     "Pack the breakfast or lunch basket carefully and set sail!",
+     "按早午餐订单把食物和饮品装进篮子，装好就可以开船啦。"
+    ],
+    "mailCopy": [
+     "Breakfast & Lunch Kitchen",
+     "Duck wants breakfast, while Bear and Frog are ready for a warm lunch!",
+     "早午餐厨房开火啦！听听小鸭、小熊和青蛙各自想吃喝什么。"
+    ],
+    "completeCopy": [
+     "Breakfast & Lunch Served!",
+     "Warm meals delivered! As dusk falls, let us prepare the Starlight Dinner Feast.",
+     "早午餐全部送达！夜幕降临，准备星光晚餐吧。"
+    ],
+    "previewLabel": "第二季 Ch9.2 · 早午晚餐厨房（三餐与量词）",
+    "stamp": "Sunny Brunch",
+    "nextQuest": "voyage-28-dinner-feast"
+   },
+   {
+    "id": "voyage-28-dinner-feast",
+    "episodeId": "ep9-2-three-meals",
+    "season": 2,
+    "name": "Starlight Dinner Feast",
+    "entryLabel": "Open Starlight Dinner Feast",
+    "mode": "multi_basket",
+    "region": "upriver",
+    "quantity": true,
+    "tallyUnit": "baskets",
+    "item": "fish",
+    "residents": [
+     "bird",
+     "dog",
+     "goat"
+    ],
+    "rounds": [
+     {
+      "id": "ch9-dinner-bird",
+      "resident": "bird",
+      "meal": "dinner",
+      "maxSlots": 5,
+      "shelf": [
+       "fish",
+       "rice",
+       "meat",
+       "meatballs",
+       "water"
+      ],
+      "order": [
+       {
+        "item": "fish",
+        "count": 1
+       },
+       {
+        "item": "rice",
+        "quantifier": "some",
+        "min": 1,
+        "max": 2,
+        "count": 2
+       }
+      ],
+      "voices": [
+       "ch9-order-bird"
+      ],
+      "zhAnswer": "zh-ch9-order-bird"
+     },
+     {
+      "id": "ch9-dinner-dog",
+      "resident": "dog",
+      "meal": "dinner",
+      "maxSlots": 6,
+      "shelf": [
+       "meat",
+       "meatballs",
+       "fish",
+       "rice",
+       "pie"
+      ],
+      "order": [
+       {
+        "item": "meat",
+        "count": 1
+       },
+       {
+        "item": "meatballs",
+        "quantifier": "a lot of",
+        "min": 4,
+        "max": 5,
+        "count": 4
+       }
+      ],
+      "voices": [
+       "ch9-order-dog"
+      ],
+      "zhAnswer": "zh-ch9-order-dog"
+     },
+     {
+      "id": "ch9-dinner-goat",
+      "resident": "goat",
+      "meal": "dinner",
+      "maxSlots": 5,
+      "shelf": [
+       "chocolate",
+       "ice-cream",
+       "cake",
+       "lemonade",
+       "pie"
+      ],
+      "order": [
+       {
+        "item": "chocolate",
+        "count": 1
+       },
+       {
+        "item": "ice-cream",
+        "count": 1
+       }
+      ],
+      "voices": [
+       "ch9-order-goat"
+      ],
+      "zhAnswer": "zh-ch9-order-goat"
+     }
+    ],
+    "voices": {
+     "destinations": {
+      "bird": "bird",
+      "dog": "dock-dog",
+      "goat": "dock-goat"
+     },
+     "thanks": {
+      "bird": "bird-thanks",
+      "dog": "fruit-thanks",
+      "goat": "fruit-thanks"
+     },
+     "mail": "s2-ch9-dinner-mail",
+     "zhMail": "zh-s2-ch9-dinner-mail",
+     "load": "s2-ch9-dinner-load",
+     "zhLoad": "zh-s2-ch9-dinner-load",
+     "complete": "s2-ch9-dinner-done",
+     "zhComplete": "zh-s2-ch9-dinner-done"
+    },
+    "loadCopy": [
+     "Pack the dinner basket and sweet treats! Remember: a lot of = 4–5.",
+     "把晚餐主菜和甜点装进篮子！提示：a lot of 放 4–5 份。"
+    ],
+    "mailCopy": [
+     "Starlight Dinner Feast",
+     "Lanterns glow over Starlight Farm Kitchen! Pack warm dinner and sweet desserts.",
+     "星光晚餐大厨登场！听听小鸟、小狗和山羊的晚餐和甜点订单。"
+    ],
+    "completeCopy": [
+     "Chapter 9 Complete!",
+     "Starlight Farm Kitchen is glowing bright! Every food and meal arrived safely.",
+     "第九章森林农贸厨房圆满点亮！所有星光美食与三餐都已送达！"
+    ],
+    "stamp": "Starlight Kitchen"
    }
   ]
  },
@@ -6899,8 +8031,8 @@ window.MoonlightData = {
       "order": 1,
       "title": "Tropical Fruit & Farm Veggies",
       "zhTitle": "热带果蔬与四五篮",
-      "status": "planned",
-      "questId": null,
+      "status": "playable",
+      "questId": "voyage-25-tropical-fruit",
       "mechanic": "multi_basket_quantities",
       "newVocab": [
        "four",
@@ -6935,15 +8067,29 @@ window.MoonlightData = {
        "three"
       ],
       "letterExample": "Four carrots and some grapes, please!",
-      "replyPreview": "Fresh from the Starlight Farm Pier!"
+      "replyPreview": "Fresh from the Starlight Farm Pier!",
+      "segments": [
+       {
+        "id": "voyage-25-tropical-fruit",
+        "questId": "voyage-25-tropical-fruit",
+        "status": "playable",
+        "title": "Tropical Fruit Pier"
+       },
+       {
+        "id": "voyage-26-farm-veggies",
+        "questId": "voyage-26-farm-veggies",
+        "status": "playable",
+        "title": "Farm Veggie Basket"
+       }
+      ]
      },
      {
       "id": "ep9-2-three-meals",
       "order": 2,
       "title": "Breakfast, Lunch & Dinner Express",
       "zhTitle": "早午晚餐大厨房",
-      "status": "planned",
-      "questId": null,
+      "status": "playable",
+      "questId": "voyage-27-breakfast-lunch",
       "mechanic": "multi_basket_meals",
       "newVocab": [
        "breakfast",
@@ -6978,7 +8124,21 @@ window.MoonlightData = {
        "monkey"
       ],
       "letterExample": "I would like fish, rice and lemonade for lunch!",
-      "replyPreview": "Delicious! Now we have energy to tidy the cottages!"
+      "replyPreview": "Delicious! Now we have energy to tidy the cottages!",
+      "segments": [
+       {
+        "id": "voyage-27-breakfast-lunch",
+        "questId": "voyage-27-breakfast-lunch",
+        "status": "playable",
+        "title": "Breakfast & Lunch Kitchen"
+       },
+       {
+        "id": "voyage-28-dinner-feast",
+        "questId": "voyage-28-dinner-feast",
+        "status": "playable",
+        "title": "Starlight Dinner Feast"
+       }
+      ]
      }
     ]
    },
@@ -9024,6 +10184,8 @@ window.MoonlightData = {
   },
   "liveWords": [
    "a",
+   "a lot",
+   "a lot of",
    "afternoon",
    "again",
    "alien",
@@ -9033,6 +10195,7 @@ window.MoonlightData = {
    "ball",
    "balloon",
    "banana",
+   "bean",
    "bear",
    "big",
    "bird",
@@ -9041,28 +10204,44 @@ window.MoonlightData = {
    "book",
    "box",
    "bread",
+   "breakfast",
    "brown",
+   "burger",
    "bus",
    "cake",
    "camera",
+   "carrot",
    "chicken",
+   "chips",
+   "chocolate",
    "clock",
+   "coconut",
    "cow",
    "crocodile",
+   "dinner",
    "dog",
    "dress",
+   "drink",
    "duck",
    "ear",
+   "eat",
+   "egg",
    "elephant",
    "evening",
    "eye",
+   "fish",
+   "five",
    "flower",
+   "food",
    "for",
+   "four",
    "frog",
    "from",
+   "fruit",
    "giraffe",
    "glasses",
    "goat",
+   "grape",
    "green",
    "guitar",
    "hair",
@@ -9070,14 +10249,25 @@ window.MoonlightData = {
    "hippo",
    "horse",
    "house",
+   "ice cream",
    "in",
    "jacket",
    "juice",
    "jump",
    "kite",
+   "kiwi",
    "lamp",
+   "lemon",
+   "lemonade",
+   "lime",
    "long",
+   "lots",
+   "lots of",
+   "lunch",
+   "mango",
    "many",
+   "meat",
+   "meatballs",
    "milk",
    "monkey",
    "monster",
@@ -9090,18 +10280,25 @@ window.MoonlightData = {
    "oh",
    "on",
    "one",
+   "onion",
    "or",
    "orange",
    "park",
+   "pea",
    "pear",
+   "pie",
+   "pineapple",
    "pink",
+   "potato",
    "purple",
    "radio",
    "red",
+   "rice",
    "right",
    "robot",
    "ruler",
    "run",
+   "sausage",
    "sheep",
    "shell",
    "shirt",
@@ -9112,6 +10309,7 @@ window.MoonlightData = {
    "small",
    "snake",
    "sock",
+   "some",
    "swim",
    "table",
    "tail",
@@ -9119,11 +10317,16 @@ window.MoonlightData = {
    "three",
    "tiger",
    "to",
+   "tomato",
    "train",
    "two",
    "under",
+   "want",
+   "water",
+   "watermelon",
    "white",
    "with",
+   "would like",
    "yellow"
   ],
   "words": {
@@ -12529,8 +13732,106 @@ window.MoonlightData = {
    "en-GB",
    "en-US"
   ],
-  "pending": [],
-  "pendingTexts": {},
+  "pending": [
+   "s2-ch9-fruit-mail",
+   "zh-s2-ch9-fruit-mail",
+   "s2-ch9-fruit-load",
+   "zh-s2-ch9-fruit-load",
+   "s2-ch9-fruit-done",
+   "zh-s2-ch9-fruit-done",
+   "ch9-order-monkey",
+   "zh-ch9-order-monkey",
+   "ch9-order-elephant",
+   "zh-ch9-order-elephant",
+   "ch9-order-giraffe",
+   "zh-ch9-order-giraffe",
+   "s2-ch9-veg-mail",
+   "zh-s2-ch9-veg-mail",
+   "s2-ch9-veg-load",
+   "zh-s2-ch9-veg-load",
+   "s2-ch9-veg-done",
+   "zh-s2-ch9-veg-done",
+   "ch9-order-cow",
+   "zh-ch9-order-cow",
+   "ch9-order-horse",
+   "zh-ch9-order-horse",
+   "ch9-order-sheep",
+   "zh-ch9-order-sheep",
+   "s2-ch9-meals-mail",
+   "zh-s2-ch9-meals-mail",
+   "s2-ch9-meals-load",
+   "zh-s2-ch9-meals-load",
+   "s2-ch9-meals-done",
+   "zh-s2-ch9-meals-done",
+   "ch9-order-duck",
+   "zh-ch9-order-duck",
+   "ch9-order-bear",
+   "zh-ch9-order-bear",
+   "ch9-order-frog",
+   "zh-ch9-order-frog",
+   "s2-ch9-dinner-mail",
+   "zh-s2-ch9-dinner-mail",
+   "s2-ch9-dinner-load",
+   "zh-s2-ch9-dinner-load",
+   "s2-ch9-dinner-done",
+   "zh-s2-ch9-dinner-done",
+   "ch9-order-bird",
+   "zh-ch9-order-bird",
+   "ch9-order-dog",
+   "zh-ch9-order-dog",
+   "ch9-order-goat",
+   "zh-ch9-order-goat"
+  ],
+  "pendingTexts": {
+   "s2-ch9-fruit-mail": "Welcome to Starlight Farm Kitchen! Let us pack fresh tropical fruit baskets.",
+   "zh-s2-ch9-fruit-mail": "欢迎来到星光农贸厨房！点一封信，听听朋友们想吃什么热带水果。",
+   "s2-ch9-fruit-load": "Tap the fruit to fill the basket. Listen carefully for four or five!",
+   "zh-s2-ch9-fruit-load": "点按货架上的水果装进篮子，注意听清数量哦。",
+   "s2-ch9-fruit-done": "Wonderful fruit baskets! Everyone loves fresh fruit from Starlight Pier.",
+   "zh-s2-ch9-fruit-done": "热带水果篮全部送达啦！接下来去蔬菜摊看看吧。",
+   "ch9-order-monkey": "I want some fruit to eat! Four grapes and one mango, please.",
+   "zh-ch9-order-monkey": "小猴想要四个葡萄和一个芒果。",
+   "ch9-order-elephant": "I would like one coconut, one pineapple and one watermelon, please.",
+   "zh-ch9-order-elephant": "大象想要一个椰子、一个菠萝和一个西瓜。",
+   "ch9-order-giraffe": "Two kiwis, one lemon and one lime, please!",
+   "zh-ch9-order-giraffe": "长颈鹿想要两个猕猴桃、一个柠檬和一个青柠。",
+   "s2-ch9-veg-mail": "Fresh farm vegetables are ready! Listen for four, five, some, and a lot of.",
+   "zh-s2-ch9-veg-mail": "农贸蔬菜摊开张啦！注意听清四、五、一些和很多哦。",
+   "s2-ch9-veg-load": "Pack the vegetables into the basket. Tap an item inside to take it out.",
+   "zh-s2-ch9-veg-load": "把蔬菜装进篮子，放多了点篮子里的蔬菜就能拿出来。",
+   "s2-ch9-veg-done": "Great job! All the farm vegetables reached the kitchen!",
+   "zh-s2-ch9-veg-done": "新鲜蔬菜都送到厨房啦！准备做早午餐吧。",
+   "ch9-order-cow": "I want four carrots and one tomato, please.",
+   "zh-ch9-order-cow": "奶牛想要四根胡萝卜和一个番茄。",
+   "ch9-order-horse": "Five peas and one potato, please!",
+   "zh-ch9-order-horse": "小马想要五颗豌豆和一个土豆。",
+   "ch9-order-sheep": "A lot of beans and some onions, please!",
+   "zh-ch9-order-sheep": "绵羊想要很多四季豆（4到5份）和一些洋葱（1到2份）。",
+   "s2-ch9-meals-mail": "Breakfast and lunch orders are ringing! Who wants food to eat and drink?",
+   "zh-s2-ch9-meals-mail": "早午餐订单来啦！听听大家想吃什么美食、喝什么饮品。",
+   "s2-ch9-meals-load": "Pack the breakfast or lunch basket carefully.",
+   "zh-s2-ch9-meals-load": "按订单把早餐或午餐装进篮子里吧。",
+   "s2-ch9-meals-done": "Yum! Breakfast and lunch are served along the pier!",
+   "zh-s2-ch9-meals-done": "早午餐全部热腾腾地送到啦！",
+   "ch9-order-duck": "For breakfast, I want two eggs and one glass of water to drink, please.",
+   "zh-ch9-order-duck": "小鸭的早餐想要两个鸡蛋和一杯水。",
+   "ch9-order-bear": "For lunch, I would like one burger, some chips and one glass of lemonade, please.",
+   "zh-ch9-order-bear": "小熊的午餐想要一个汉堡、一些薯条和一杯柠檬水。",
+   "ch9-order-frog": "For lunch, two sausages and one pie to eat, please!",
+   "zh-ch9-order-frog": "青蛙的午餐想要两根香肠和一个派。",
+   "s2-ch9-dinner-mail": "Evening lanterns are glowing! Time to deliver our Starlight Dinner Feast.",
+   "zh-s2-ch9-dinner-mail": "傍晚的灯笼亮起来啦！把星光晚餐和甜点送到朋友们手里吧。",
+   "s2-ch9-dinner-load": "Pack the warm dinner food and sweet treats into the basket.",
+   "zh-s2-ch9-dinner-load": "把热呼呼的晚餐和甜点装进篮子吧。",
+   "s2-ch9-dinner-done": "Chapter Nine complete! Everyone at Starlight Farm Kitchen is full and happy!",
+   "zh-s2-ch9-dinner-done": "第九章森林农贸厨房圆满点亮！大家吃得又饱又开心！",
+   "ch9-order-bird": "For dinner, I would like one fish and some rice, please.",
+   "zh-ch9-order-bird": "小鸟的晚餐想要一条鱼和一些米饭。",
+   "ch9-order-dog": "For dinner, I want one plate of meat and a lot of meatballs, please! Lots of meatballs!",
+   "zh-ch9-order-dog": "小狗的晚餐想要一盘肉和很多肉丸（4到5份）。",
+   "ch9-order-goat": "For dinner dessert, one bar of chocolate and one scoop of ice cream, please!",
+   "zh-ch9-order-goat": "山羊的晚餐甜点想要一块巧克力和一球冰淇淋。"
+  },
   "keys": [
    "duck-blue-lamp",
    "duck-red-lamp",

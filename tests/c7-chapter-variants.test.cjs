@@ -186,12 +186,14 @@ function makeSearchObs(questId, roundId, {selectSpotId, time, trialId}){
  assert.equal(qFruit.question.questId, 'voyage-15-fruit');
  assert.equal(qFruit.question.cand.item, 'orange');
 
- // Full curriculum audit: ALL 57 targets across Ch1-Ch8 have >=2 semantic contexts (0 missing_variant!)
+ // Full curriculum audit: ALL 57 targets across Ch1-Ch8 (plus Season 2 additions) have >=2 semantic contexts (0 missing_variant!)
  const cov = AdaptivePost.auditCurriculumCoverage(fullState, quests, {
   voiceKeys, pendingVoiceKeys, requireRecordedVoice: false
  });
  assert.equal(cov.pilotTargets.length, 12);
- assert.equal(cov.allTargets.length, 57);
+ const s1Targets = cov.allTargets.filter(t => Number(t.chapter) >= 1 && Number(t.chapter) <= 8);
+ assert.equal(s1Targets.length, 57, 'Season 1 keeps all 57 Ch1-Ch8 targets');
+ assert.ok(cov.allTargets.length >= 57);
  assert.equal(cov.allTargets.filter(t => !t.hasVariant).length, 0, 'Every target eligible for stability has >=2 valid contexts');
  assert.equal(cov.allTargets.filter(t => t.status === 'missing_variant').length, 0, 'Zero missing_variant gaps across Ch1-Ch8');
  for(const ch of ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8']){

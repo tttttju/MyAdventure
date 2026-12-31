@@ -6,7 +6,9 @@ const SceneSearch = require('../src/scene-search.js');
 const BasketBuilder = require('../src/basket-builder.js');
 
 const byKey = new Map(manifest.lines.map(l => [l.key, l]));
-const pendingLines = manifest.lines.filter(l => l.pending);
+const isSeason2Key = key => /^(s2-|zh-s2-|ch9-|zh-ch9-)/.test(String(key || ''));
+const s1Lines = manifest.lines.filter(l => !isSeason2Key(l.key));
+const pendingLines = s1Lines.filter(l => l.pending);
 const enPending = pendingLines.filter(l => !l.key.startsWith('zh-'));
 const zhPending = pendingLines.filter(l => l.key.startsWith('zh-'));
 
@@ -33,10 +35,10 @@ assert.equal(lunchAtomKeys.size, 4, '4 lunch food atoms');
 assert.equal(comboPendingKeys.size, 64, '64 Ch5-Ch8 combo orders');
 assert.equal(searchVariantKeys.size, 14, '14 C07 search variants tracked separately');
 
-// 1. B07 batch fully landed (B3 complete): manifest no longer carries pending lines
-assert.equal(pendingLines.length, 0, 'All B07 pending lines resolved (0 pending after full voice batch)');
-assert.equal(enPending.length, 0, 'No EN pending lines remain');
-assert.equal(zhPending.length, 0, 'No ZH pending lines remain');
+// 1. Season 1 B07 batch fully landed (B3 complete): Season 1 lines carry 0 pending (Season 2 placeholders allowed)
+assert.equal(pendingLines.length, 0, 'All Season 1 B07 pending lines resolved (0 pending after full voice batch)');
+assert.equal(enPending.length, 0, 'No Season 1 EN pending lines remain');
+assert.equal(zhPending.length, 0, 'No Season 1 ZH pending lines remain');
 assert.equal(searchMainKeys.size + lunchAtomKeys.size + searchVariantKeys.size, 30, '12 mainline + 4 atoms + 14 variant search keys stay tracked');
 
 // 2. Food unit naturalness & artwork alignment (no "one bread / one milk / one juice")

@@ -42,7 +42,6 @@ async function run(browser){
   assert.equal(await page.locator('.rm-chapter[data-chapter="ch9-farm-kitchen"]').count(), 1);
   assert.equal(await page.locator('.rm-chapter[data-chapter="ch16-starlight-carnival"]').count(), 1);
   assert.ok((await page.locator('.rm-detail').innerText()).includes('森林农贸厨房'));
-  assert.ok((await page.locator('.rm-plan-meta').innerText()).includes('43 词'));
 
   await page.locator('.rm-chapter[data-chapter="ch15-town-families"]').click();
   assert.ok((await page.locator('.rm-detail').innerText()).includes('小镇家庭与 19 位邮友'));

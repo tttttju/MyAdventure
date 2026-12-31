@@ -572,6 +572,10 @@ function commitCargo(person){
   state.observations.push(obs);
  }
 }
+function basketCapacity(person = state.sender){
+ const round = basketRound(person);
+ return window.BasketBuilder?.orderCapacity ? BasketBuilder.orderCapacity(round?.order, round) : 5;
+}
 function addBasketItem(itemId){
  if(state.phase !== 'load' || !multiBasket()) return;
  if(state.sender){
@@ -579,21 +583,23 @@ function addBasketItem(itemId){
   state.firstChoice ??= {};
   if(!state.firstChoice[state.sender]) state.firstChoice[state.sender] = itemId;
  }
- state.basket = BasketBuilder.addItem(state.basket || [], itemId, 5);
+ const cap = basketCapacity(state.sender);
+ state.basket = BasketBuilder.addItem(state.basket || [], itemId, cap);
  state.cargo = state.basket[0] || null;
  state.basketFeedback = null;
  sfx('load');
- note = 'Basket: ' + state.basket.length + ' / 5';
+ note = 'Basket: ' + state.basket.length + ' / ' + cap;
  update();
  gesture('cargo');
 }
 function removeBasketItem(index){
  if(state.phase !== 'load' || !multiBasket()) return;
+ const cap = basketCapacity(state.sender);
  state.basket = BasketBuilder.removeAt(state.basket || [], index);
  state.cargo = state.basket[0] || null;
  state.basketFeedback = null;
  sfx('tap');
- note = state.basket.length ? 'Basket: ' + state.basket.length + ' / 5' : '';
+ note = state.basket.length ? 'Basket: ' + state.basket.length + ' / ' + cap : '';
  update();
 }
 function clearMainBasket(){
@@ -623,6 +629,7 @@ function commitBasketCargo(person, result, destination){
   questId: state.questId,
   challengeId: reviewRun ? round.id + ':review:' + reviewRun : round.id,
   trialId: tId,
+  meal: round.meal || null,
   order: round.order,
   basket: state.basket || [],
   firstChoice: state.firstChoice?.[person] || state.basket?.[0] || null,
@@ -1795,18 +1802,26 @@ function render(){
     const orderBar = document.createElement('div');
     orderBar.className = 'mb-order';
     const orderEn = BasketBuilder.formatNaturalOrderEn
-     ? BasketBuilder.formatNaturalOrderEn(round.order, questData)
+     ? BasketBuilder.formatNaturalOrderEn(round.order, questData, round)
      : BasketBuilder.formatOrderEn(round.order, questData);
-    const orderZh = BasketBuilder.formatOrderZh(round.order, questData);
+    const orderZh = BasketBuilder.formatOrderZh(round.order, questData, round);
+    const mealMeta = BasketBuilder.mealInfo?.(round.meal);
+    const cap = basketCapacity(state.sender);
     const showHintZh = Boolean(state.exposed[state.sender]);
     const subCopy = showHintZh
      ? '答案提示：' + orderZh
-     : '听一听要哪两样食物与数量，再点货架装进野餐篮（卡住可点「查看英文」或底栏灯泡提示）。';
+     : '听一听要哪几样食物与数量，再点货架装进野餐篮（卡住可点「查看英文」或底栏灯泡提示）。';
     const textWrap = document.createElement('div');
     textWrap.className = 'mb-order-head';
+    if(mealMeta){
+     const mealTag = document.createElement('span');
+     mealTag.className = 'mb-meal-chip';
+     mealTag.textContent = mealMeta.en + (scaffoldOn() ? ' · ' + mealMeta.zh : '');
+     textWrap.append(mealTag);
+    }
     const enStrong = document.createElement('strong');
     enStrong.className = 'mb-order-en' + (showOrderEn ? '' : ' is-masked');
-    enStrong.textContent = showOrderEn ? ('“' + orderEn + '”') : 'Listen to the lunch order…';
+    enStrong.textContent = showOrderEn ? ('“' + orderEn + '”') : 'Listen to the kitchen order…';
     textWrap.append(enStrong);
     if(!showOrderEn){
      const revealBtn = document.createElement('button');
@@ -1834,10 +1849,10 @@ function render(){
 
     const basketRow = document.createElement('div');
     basketRow.className = 'woven-basket main-woven-basket';
-    basketRow.innerHTML = '<div class="basket-meta"><span class="basket-meta-title">' + icon('basket') + 'Basket (' + basket.length + '/5)</span>' + (scaffoldOn() ? '<small lang="zh-CN">点篮中食物可取出</small>' : '') + '</div>';
+    basketRow.innerHTML = '<div class="basket-meta"><span class="basket-meta-title">' + icon('basket') + 'Basket (' + basket.length + '/' + cap + ')</span>' + (scaffoldOn() ? '<small lang="zh-CN">点篮中食物可取出</small>' : '') + '</div>';
     const slots = document.createElement('div');
     slots.className = 'basket-slots';
-    for(let i = 0; i < 5; i++){
+    for(let i = 0; i < cap; i++){
      const id = basket[i];
      if(id){
       const b = document.createElement('button');
@@ -1869,7 +1884,7 @@ function render(){
      btn.type = 'button';
      btn.className = 'shelf-item' + (masked ? ' is-masked' : '');
      btn.dataset.shelfItem = itemId;
-     btn.disabled = basket.length >= 5;
+     btn.disabled = basket.length >= cap;
      btn.setAttribute('aria-label', 'Add ' + meta.name);
      btn.innerHTML =
       '<img src="' + (meta.art || 'assets/art/' + itemId + '.webp') + '" alt="">' +

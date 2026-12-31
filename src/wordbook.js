@@ -182,7 +182,7 @@
    return {
     src,
     direct: id === 'invitation' ||
-     /\/(one|two|three|red|blue|yellow|green|pink|purple|orange|brown|black|white|big|small|long|short)-/.test(src) ||
+     /\/(one|two|three|food|red|blue|yellow|green|pink|purple|orange|brown|black|white|big|small|long|short)-/.test(src) ||
      /\/(clock|radio|flower|ball|camera|shell|monster|alien)\.webp$/.test(src)
    };
   }
@@ -292,23 +292,33 @@
   const single = new Set(progress.singleListen || []);
   const spoken = new Set(progress.speakIndependent || []);
   const seen = new Set([...mastered, ...single, ...spoken, ...(progress.practiceWords || [])]);
+  const addSeenWord = raw => {
+   if(!raw) return;
+   const lower = String(raw).toLowerCase().trim();
+   if(!lower) return;
+   seen.add(lower);
+   const mapped = questData?.items?.[lower]?.vocabWord || questData?.residents?.[lower]?.vocabWord || questData?.colors?.[lower]?.vocabWord;
+   if(mapped) seen.add(String(mapped).toLowerCase().trim());
+   if(lower.includes('-')) seen.add(lower.replace(/-/g, ' '));
+   if(lower.includes('_')) seen.add(lower.replace(/_/g, ' '));
+  };
   for(const mem of state?.memories || []){
    if(mem.type === 'search_found'){
-    if(mem.item) seen.add(String(mem.item).toLowerCase());
-    if(mem.landmark) seen.add(String(mem.landmark).toLowerCase());
-    if(mem.preposition) seen.add(String(mem.preposition).replace('_', ' ').toLowerCase());
-    if(mem.action) seen.add(String(mem.action).toLowerCase());
-    if(mem.resident) seen.add(String(mem.resident).toLowerCase());
-    if(mem.place) seen.add(String(mem.place).toLowerCase());
-    if(mem.timeSlot) seen.add(String(mem.timeSlot).toLowerCase());
-    if(mem.guest) seen.add(String(mem.guest).toLowerCase());
+    addSeenWord(mem.item);
+    addSeenWord(mem.landmark);
+    addSeenWord(mem.preposition);
+    addSeenWord(mem.action);
+    addSeenWord(mem.resident);
+    addSeenWord(mem.place);
+    addSeenWord(mem.timeSlot);
+    addSeenWord(mem.guest);
     continue;
    }
    if(mem.type !== 'delivery') continue;
-   if(mem.person) seen.add(String(mem.person).toLowerCase());
-   if(mem.item) seen.add(String(mem.item).toLowerCase());
-   if(mem.color) seen.add(String(mem.color).toLowerCase());
-   for(const bi of mem.basketItems || []) seen.add(String(bi).toLowerCase());
+   addSeenWord(mem.person);
+   addSeenWord(mem.item);
+   addSeenWord(mem.color);
+   for(const bi of mem.basketItems || []) addSeenWord(bi);
   }
 
   // Index questData entities (residents / items / colors) by normalized Starters key

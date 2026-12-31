@@ -2617,6 +2617,294 @@
       "key": "finale-cake-alien-hair",
       "role": "tangtang_en",
       "text": "Give the cake to the alien with long hair!"
+    },
+    {
+      "key": "s2-ch9-fruit-mail",
+      "role": "narrator_en",
+      "text": "Welcome to Starlight Farm Kitchen! Let us pack fresh tropical fruit baskets.",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch9-fruit-mail",
+      "role": "tangtang_zh",
+      "text": "欢迎来到星光农贸厨房！点一封信，听听朋友们想吃什么热带水果。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch9-fruit-load",
+      "role": "narrator_en",
+      "text": "Tap the fruit to fill the basket. Listen carefully for four or five!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch9-fruit-load",
+      "role": "tangtang_zh",
+      "text": "点按货架上的水果装进篮子，注意听清数量哦。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch9-fruit-done",
+      "role": "narrator_en",
+      "text": "Wonderful fruit baskets! Everyone loves fresh fruit from Starlight Pier.",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch9-fruit-done",
+      "role": "tangtang_zh",
+      "text": "热带水果篮全部送达啦！接下来去蔬菜摊看看吧。",
+      "pending": true
+    },
+    {
+      "key": "ch9-order-monkey",
+      "role": "narrator_en",
+      "text": "I want some fruit to eat! Four grapes and one mango, please.",
+      "pending": true
+    },
+    {
+      "key": "zh-ch9-order-monkey",
+      "role": "tangtang_zh",
+      "text": "小猴想要四个葡萄和一个芒果。",
+      "pending": true
+    },
+    {
+      "key": "ch9-order-elephant",
+      "role": "narrator_en",
+      "text": "I would like one coconut, one pineapple and one watermelon, please.",
+      "pending": true
+    },
+    {
+      "key": "zh-ch9-order-elephant",
+      "role": "tangtang_zh",
+      "text": "大象想要一个椰子、一个菠萝和一个西瓜。",
+      "pending": true
+    },
+    {
+      "key": "ch9-order-giraffe",
+      "role": "narrator_en",
+      "text": "Two kiwis, one lemon and one lime, please!",
+      "pending": true
+    },
+    {
+      "key": "zh-ch9-order-giraffe",
+      "role": "tangtang_zh",
+      "text": "长颈鹿想要两个猕猴桃、一个柠檬和一个青柠。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch9-veg-mail",
+      "role": "narrator_en",
+      "text": "Fresh farm vegetables are ready! Listen for four, five, some, and a lot of.",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch9-veg-mail",
+      "role": "tangtang_zh",
+      "text": "农贸蔬菜摊开张啦！注意听清四、五、一些和很多哦。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch9-veg-load",
+      "role": "narrator_en",
+      "text": "Pack the vegetables into the basket. Tap an item inside to take it out.",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch9-veg-load",
+      "role": "tangtang_zh",
+      "text": "把蔬菜装进篮子，放多了点篮子里的蔬菜就能拿出来。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch9-veg-done",
+      "role": "narrator_en",
+      "text": "Great job! All the farm vegetables reached the kitchen!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch9-veg-done",
+      "role": "tangtang_zh",
+      "text": "新鲜蔬菜都送到厨房啦！准备做早午餐吧。",
+      "pending": true
+    },
+    {
+      "key": "ch9-order-cow",
+      "role": "narrator_en",
+      "text": "I want four carrots and one tomato, please.",
+      "pending": true
+    },
+    {
+      "key": "zh-ch9-order-cow",
+      "role": "tangtang_zh",
+      "text": "奶牛想要四根胡萝卜和一个番茄。",
+      "pending": true
+    },
+    {
+      "key": "ch9-order-horse",
+      "role": "narrator_en",
+      "text": "Five peas and one potato, please!",
+      "pending": true
+    },
+    {
+      "key": "zh-ch9-order-horse",
+      "role": "tangtang_zh",
+      "text": "小马想要五颗豌豆和一个土豆。",
+      "pending": true
+    },
+    {
+      "key": "ch9-order-sheep",
+      "role": "narrator_en",
+      "text": "A lot of beans and some onions, please!",
+      "pending": true
+    },
+    {
+      "key": "zh-ch9-order-sheep",
+      "role": "tangtang_zh",
+      "text": "绵羊想要很多四季豆（4到5份）和一些洋葱（1到2份）。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch9-meals-mail",
+      "role": "narrator_en",
+      "text": "Breakfast and lunch orders are ringing! Who wants food to eat and drink?",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch9-meals-mail",
+      "role": "tangtang_zh",
+      "text": "早午餐订单来啦！听听大家想吃什么美食、喝什么饮品。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch9-meals-load",
+      "role": "narrator_en",
+      "text": "Pack the breakfast or lunch basket carefully.",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch9-meals-load",
+      "role": "tangtang_zh",
+      "text": "按订单把早餐或午餐装进篮子里吧。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch9-meals-done",
+      "role": "narrator_en",
+      "text": "Yum! Breakfast and lunch are served along the pier!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch9-meals-done",
+      "role": "tangtang_zh",
+      "text": "早午餐全部热腾腾地送到啦！",
+      "pending": true
+    },
+    {
+      "key": "ch9-order-duck",
+      "role": "narrator_en",
+      "text": "For breakfast, I want two eggs and one glass of water to drink, please.",
+      "pending": true
+    },
+    {
+      "key": "zh-ch9-order-duck",
+      "role": "tangtang_zh",
+      "text": "小鸭的早餐想要两个鸡蛋和一杯水。",
+      "pending": true
+    },
+    {
+      "key": "ch9-order-bear",
+      "role": "narrator_en",
+      "text": "For lunch, I would like one burger, some chips and one glass of lemonade, please.",
+      "pending": true
+    },
+    {
+      "key": "zh-ch9-order-bear",
+      "role": "tangtang_zh",
+      "text": "小熊的午餐想要一个汉堡、一些薯条和一杯柠檬水。",
+      "pending": true
+    },
+    {
+      "key": "ch9-order-frog",
+      "role": "narrator_en",
+      "text": "For lunch, two sausages and one pie to eat, please!",
+      "pending": true
+    },
+    {
+      "key": "zh-ch9-order-frog",
+      "role": "tangtang_zh",
+      "text": "青蛙的午餐想要两根香肠和一个派。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch9-dinner-mail",
+      "role": "narrator_en",
+      "text": "Evening lanterns are glowing! Time to deliver our Starlight Dinner Feast.",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch9-dinner-mail",
+      "role": "tangtang_zh",
+      "text": "傍晚的灯笼亮起来啦！把星光晚餐和甜点送到朋友们手里吧。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch9-dinner-load",
+      "role": "narrator_en",
+      "text": "Pack the warm dinner food and sweet treats into the basket.",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch9-dinner-load",
+      "role": "tangtang_zh",
+      "text": "把热呼呼的晚餐和甜点装进篮子吧。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch9-dinner-done",
+      "role": "narrator_en",
+      "text": "Chapter Nine complete! Everyone at Starlight Farm Kitchen is full and happy!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch9-dinner-done",
+      "role": "tangtang_zh",
+      "text": "第九章森林农贸厨房圆满点亮！大家吃得又饱又开心！",
+      "pending": true
+    },
+    {
+      "key": "ch9-order-bird",
+      "role": "narrator_en",
+      "text": "For dinner, I would like one fish and some rice, please.",
+      "pending": true
+    },
+    {
+      "key": "zh-ch9-order-bird",
+      "role": "tangtang_zh",
+      "text": "小鸟的晚餐想要一条鱼和一些米饭。",
+      "pending": true
+    },
+    {
+      "key": "ch9-order-dog",
+      "role": "narrator_en",
+      "text": "For dinner, I want one plate of meat and a lot of meatballs, please! Lots of meatballs!",
+      "pending": true
+    },
+    {
+      "key": "zh-ch9-order-dog",
+      "role": "tangtang_zh",
+      "text": "小狗的晚餐想要一盘肉和很多肉丸（4到5份）。",
+      "pending": true
+    },
+    {
+      "key": "ch9-order-goat",
+      "role": "narrator_en",
+      "text": "For dinner dessert, one bar of chocolate and one scoop of ice cream, please!",
+      "pending": true
+    },
+    {
+      "key": "zh-ch9-order-goat",
+      "role": "tangtang_zh",
+      "text": "山羊的晚餐甜点想要一块巧克力和一球冰淇淋。",
+      "pending": true
     }
   ]
 }

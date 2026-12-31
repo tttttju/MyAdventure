@@ -804,6 +804,222 @@
       "kind": "scene",
       "source": "manual",
       "prompt": "Felt forest river with four wooden docks"
+    },
+    {
+      "key": "food-grape",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cute bunch of plump purple grapes with a tiny green leaf, handcrafted wool-felt storybook food prop."
+    },
+    {
+      "key": "food-mango",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A ripe golden-orange mango with a warm blush and a small green leaf, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-coconut",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A friendly split brown coconut half showing creamy white coconut flesh inside, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-pineapple",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cheerful golden pineapple with textured diamond skin and a bright green leafy crown, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-watermelon",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A sweet crescent slice of red watermelon with tiny dark seeds and green rind, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-kiwi",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A halved fuzzy brown kiwi showing bright green fruit and tiny black seeds inside, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-lemon",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A sunny bright yellow lemon with a tiny green leaf, handcrafted wool-felt storybook food prop."
+    },
+    {
+      "key": "food-lime",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A fresh bright green lime slice showing juicy citrus segments, handcrafted wool-felt storybook food prop."
+    },
+    {
+      "key": "food-carrot",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A plump bright orange carrot with soft leafy green tops, handcrafted wool-felt storybook food prop."
+    },
+    {
+      "key": "food-tomato",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A shiny round red garden tomato with a cozy green leafy stem, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-pea",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "An open curved green pea pod with four round little green peas tucked inside, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-potato",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A warm golden-brown garden potato with cozy natural dimples, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-bean",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A neat bundle of fresh crisp green garden beans, handcrafted wool-felt storybook food prop."
+    },
+    {
+      "key": "food-onion",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A plump soft purple-pink onion bulb with tiny green sprouts on top, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-egg",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy sunny-side-up fried egg with a bright golden yolk on a small cream saucer, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-water",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A clear little glass tumbler filled with refreshing pale blue water, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-burger",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy mini storybook burger with sesame bun, lettuce, cheese and patty, wool-felt food prop."
+    },
+    {
+      "key": "food-chips",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cute red paper carton filled with golden crispy potato chips fries, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-lemonade",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cheerful glass of pale yellow lemonade topped with a tiny lemon wheel and striped straw, wool-felt food prop."
+    },
+    {
+      "key": "food-sausage",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "Two cozy grilled brown sausages resting on a small cream dish, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-pie",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A warm golden baked fruit pie with woven lattice pastry crust, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-fish",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy golden roasted fish served neatly on a small cream plate, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-rice",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A small blue-and-cream ceramic bowl filled with fluffy white steamed rice, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-meat",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy roasted meat steak slice with a tiny herb leaf on a warm dish, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-meatballs",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A small rustic ceramic dish with warm brown meatballs in cozy tomato sauce, wool-felt storybook food prop."
+    },
+    {
+      "key": "food-chocolate",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A neat square bar of rich dark brown chocolate wrapped at one corner in golden foil, wool-felt food prop."
+    },
+    {
+      "key": "food-ice-cream",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cheerful waffle cone holding a cream and pink double-scoop ice cream with a cherry, wool-felt food prop."
     }
   ]
 }

@@ -105,10 +105,16 @@ const ch8Cat = wordbook.buildCatalog(ch8Done, quests, vocab, assessment, voiceKe
  storyData: story,
  vocabPlan: {...vocabPlan, liveWords: gateReport.liveWords}
 });
+const ch8InProgress = engine.newTrip(quests, 'voyage-24-festival-finale');
+const ch8InProgressCat = wordbook.buildCatalog(ch8InProgress, quests, vocab, assessment, voiceKeys, {
+ storyData: story,
+ vocabPlan: {...vocabPlan, liveWords: gateReport.liveWords}
+});
 assert.ok(ch4Cat.cards.length > freshCat.cards.length, 'Ch4 unlocks more wordbook tiles than Ch1');
-assert.ok(ch8Cat.cards.length > ch4Cat.cards.length, 'Ch8 unlocks more wordbook tiles than Ch4');
-assert.ok(ch8Cat.cards.length < 482, 'Ch8 child view still hides locked Season 2 tiles');
-assert.deepEqual(ch8Cat.unlockedChapters, [1, 2, 3, 4, 5, 6, 7, 8]);
+assert.ok(ch8InProgressCat.cards.length > ch4Cat.cards.length, 'Ch8 unlocks more wordbook tiles than Ch4');
+assert.ok(ch8Cat.cards.length < 482, 'Ch9 child view still hides locked Ch10-Ch16 tiles');
+assert.deepEqual(ch8InProgressCat.unlockedChapters, [1, 2, 3, 4, 5, 6, 7, 8]);
+assert.ok(ch8Cat.unlockedChapters.includes(9), 'Completing Season 1 unlocks Season 2 Ch9 in progressive Wordbook');
 
 console.log(
  `PASS: Season 2 foundation (P21) — 2 seasons/16 chapters, 482/482 story & wordbook parity, progressive disclosure (${freshCat.cards.length} -> ${ch4Cat.cards.length} -> ${ch8Cat.cards.length} / 482), and L1/L2/L3 parent ledger`

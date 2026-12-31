@@ -51,6 +51,11 @@
  const WORD_FORM_BASE = {
   running: 'run', jumping: 'jump', swimming: 'swim', singing: 'sing', painting: 'paint',
   apples: 'apple', bananas: 'banana', oranges: 'orange', pears: 'pear',
+  grapes: 'grape', mangoes: 'mango', coconuts: 'coconut', pineapples: 'pineapple',
+  watermelons: 'watermelon', kiwis: 'kiwi', lemons: 'lemon', limes: 'lime',
+  carrots: 'carrot', tomatoes: 'tomato', potatoes: 'potato', peas: 'pea',
+  beans: 'bean', onions: 'onion', eggs: 'egg', burgers: 'burger',
+  sausages: 'sausage', pies: 'pie', 'ice-cream': 'ice cream',
   bags: 'bag', hats: 'hat', jackets: 'jacket', dresses: 'dress', shirts: 'shirt',
   shoes: 'shoe', socks: 'sock', skirts: 'skirt', books: 'book', rulers: 'ruler',
   kites: 'kite', guitars: 'guitar', buses: 'bus', trains: 'train', balloons: 'balloon', robots: 'robot',
@@ -304,21 +309,29 @@
    let extraUnknownCount = 0;
 
    for(const entry of obs.order){
-    const item = String(entry.item || '').toLowerCase();
+    const rawItem = String(entry.item || '').toLowerCase();
+    const item = WORD_FORM_BASE[rawItem] || rawItem;
     const need = Number(entry.count) || 0;
     if(!item || !need) continue;
-    const m = missMap.get(item);
-    const e = extraMap.get(item);
-    const have = m ? Number(m.have || 0) : e ? Number(e.have || 0) : (hasBasket ? (basketCounts[item] || 0) : need);
-    const itemExact = have === need;
+    const m = missMap.get(rawItem) || missMap.get(item);
+    const e = extraMap.get(rawItem) || extraMap.get(item);
+    const have = m ? Number(m.have || 0) : e ? Number(e.have || 0) : (hasBasket ? (basketCounts[rawItem] || basketCounts[item] || 0) : need);
+    const minNeed = Number(entry.min ?? need);
+    const maxNeed = Number(entry.max ?? need);
+    const itemExact = have >= minNeed && have <= maxNeed;
     const itemRecognized = have > 0;
     if(itemRecognized) anyRecognized = true;
     if(have === 0) missingZeroCount++;
-    else if(have !== need) wrongQtyCount++;
+    else if(!itemExact) wrongQtyCount++;
     pushWord(item, 'item', itemRecognized, true);
-    const numWord = NUMBER_TO_WORD[need];
-    if(numWord) pushWord(numWord, 'quantity', itemExact, true);
+    if(entry.quantifier){
+     pushWord(entry.quantifier, 'quantity', itemExact, true);
+    } else {
+     const numWord = NUMBER_TO_WORD[need];
+     if(numWord) pushWord(numWord, 'quantity', itemExact, true);
+    }
    }
+   if(obs.meal) pushWord(obs.meal, 'meal', obs.level !== 'incorrect', false);
    for(const e of extra){
     if(!obs.order.some(o => o.item === e.item)) extraUnknownCount++;
    }
@@ -502,6 +515,7 @@
    level: cls.level,
    word: trial.orderText || items.join(' '),
    basketItems: items,
+   ...(trial.meal ? {meal: trial.meal} : {}),
    order: Array.isArray(trial.order) ? trial.order.map(o => ({...o})) : [],
    questId: trial.questId,
    challengeId: trial.challengeId,

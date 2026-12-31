@@ -8,9 +8,9 @@ window.MoonlightProgressData = {
   "current": {
     "title": "月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单",
     "totalTasks": 36,
-    "doneTasks": 14,
-    "pendingTasks": 22,
-    "percent": 39,
+    "doneTasks": 15,
+    "pendingTasks": 21,
+    "percent": 42,
     "completedStations": 2,
     "totalStations": 8,
     "checkpointDone": 1,
@@ -437,15 +437,19 @@ window.MoonlightProgressData = {
           },
           {
             "code": "P22",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P21",
             "size": "L",
-            "files": [],
-            "title": "Ch9 森林农贸厨房（My favourite food 完整版）：补齐全部剩余蔬果、主食、零食与三餐（egg/fish/rice/water/burger/chips/carrot/tomato/potato/mango/watermelon/ice cream/breakfast/lunch/dinner 等 ~30 词）及 some / a lot of / lots of，复用 multi_basket 引擎并配套贴片原画与原子词块配音。",
+            "files": [
+              "art-manifest.json",
+              "tests/ch9-farm-kitchen.test.cjs",
+              "tests/ch9-farm-kitchen.cjs"
+            ],
+            "title": "Ch9 森林农贸厨房（My favourite food 完整版）：补齐全部剩余蔬果、主食、零食与三餐（egg/fish/rice/water/burger/chips/carrot/tomato/potato/mango/watermelon/ice cream/breakfast/lunch/dinner 等 ~30 词）及 some / a lot of / lots of，复用 multi_basket 引擎并配套贴片原画与原子词块配音（已完成 4 趟航程 voyage-25..28、扩展 BasketBuilder 动态 5–7 槽位/some·a lot of 量词区间/三餐标签、Ch9 全部 43/43 词上线推动总覆盖率达 145/482（30.1%），27 张无文字透明底绘本占位 .webp + 正式 art-manifest.json prompt 与 48 条 pending: true 语音占位支持离线/浏览器 TTS 朗读与后续一键增量替换，并补充 tests/ch9-farm-kitchen.test.cjs 与 tests/ch9-farm-kitchen.cjs）。",
             "note": "",
-            "raw": "P22（P21，L）Ch9 森林农贸厨房（My favourite food 完整版）：补齐全部剩余蔬果、主食、零食与三餐（egg/fish/rice/water/burger/chips/carrot/tomato/potato/mango/watermelon/ice cream/breakfast/lunch/dinner 等 ~30 词）及 some / a lot of / lots of，复用 multi_basket 引擎并配套贴片原画与原子词块配音。"
+            "raw": "P22（P21，L）Ch9 森林农贸厨房（My favourite food 完整版）：补齐全部剩余蔬果、主食、零食与三餐（egg/fish/rice/water/burger/chips/carrot/tomato/potato/mango/watermelon/ice cream/breakfast/lunch/dinner 等 ~30 词）及 some / a lot of / lots of，复用 multi_basket 引擎并配套贴片原画与原子词块配音（已完成 4 趟航程 voyage-25..28、扩展 BasketBuilder 动态 5–7 槽位/some·a lot of 量词区间/三餐标签、Ch9 全部 43/43 词上线推动总覆盖率达 145/482（30.1%），27 张无文字透明底绘本占位 .webp + 正式 art-manifest.json prompt 与 48 条 pending: true 语音占位支持离线/浏览器 TTS 朗读与后续一键增量替换，并补充 tests/ch9-farm-kitchen.test.cjs 与 tests/ch9-farm-kitchen.cjs）。"
           },
           {
             "code": "P23",
@@ -491,9 +495,9 @@ window.MoonlightProgressData = {
         "badge": "Phase 2 生活美食渡",
         "color": "#95d97c",
         "total": 5,
-        "done": 1,
-        "pending": 4,
-        "percent": 20,
+        "done": 2,
+        "pending": 3,
+        "percent": 40,
         "status": "in_progress"
       },
       {
@@ -679,7 +683,7 @@ window.MoonlightProgressData = {
   },
   "plan": {
     "title": "月光邮局 · OPPO Pad Mini 原生壳与 Starters 482 词 100% 覆盖方案",
-    "intro": "状态：Phase 0/1 工程底座与护眼时间守护已合入 `master`；第二季 Phase 2 已启动（P21 已完成，下一步推进 P22 · Ch9 森林农贸厨房）。",
+    "intro": "状态：Phase 0/1 工程底座与护眼时间守护已合入 `master`；第二季 Phase 2 推进中（P21 与 P22 · Ch9 森林农贸厨房已完成，当前覆盖 145/482，下一步推进 P23 · Ch10 河岸小屋大扫除）。",
     "priorities": [
       {
         "rank": "目标 1",
@@ -6204,8 +6208,8 @@ window.MoonlightProgressData = {
     "milestonesArchived": 18,
     "archiveDeliveredTasks": 246,
     "allTasksTotal": 282,
-    "allTasksDone": 260,
-    "allTasksPending": 22,
-    "allTasksPercent": 92
+    "allTasksDone": 261,
+    "allTasksPending": 21,
+    "allTasksPercent": 93
   }
 };
