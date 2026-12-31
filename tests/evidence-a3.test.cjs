@@ -245,7 +245,7 @@ const Wordbook = require('../src/wordbook.js');
 
  // Checkpoint A3: Replay all 12 search rounds without audio -> 0 mastered words in ParentPanel AND Wordbook!
  const silent12State = GameState.fresh(quests, 'zero');
- for(const q of quests.quests.filter(x => x.mode === 'preposition_search')){
+ for(const q of quests.quests.filter(x => x.mode === 'preposition_search' && (!x.season || x.season === 1))){
   for(let i = 0; i < q.rounds.length; i++){
    const s = SceneSearch.createSession(q, i);
    const picked = SceneSearch.inspectSpot(s, s.target.spotId);

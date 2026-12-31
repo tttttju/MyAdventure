@@ -1020,6 +1020,166 @@
       "remove_bg": true,
       "placeholder": true,
       "prompt": "A cheerful waffle cone holding a cream and pink double-scoop ice cream with a cherry, wool-felt food prop."
+    },
+    {
+      "key": "home-sofa",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy warm terracotta wool-felt storybook sofa with two plump cushions and wooden legs."
+    },
+    {
+      "key": "home-armchair",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A soft sage-green wool-felt cozy armchair with rounded armrests and wooden feet."
+    },
+    {
+      "key": "home-bed",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A miniature wooden storybook bed with a fluffy cream pillow and warm patchwork blanket."
+    },
+    {
+      "key": "home-chair",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A classic handcrafted warm timber dining chair, cozy miniature storybook furniture prop."
+    },
+    {
+      "key": "home-bookcase",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy wooden bookcase filled with tiny colorful storybook volumes, wool-felt miniature prop."
+    },
+    {
+      "key": "home-cupboard",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A rustic wooden kitchen cupboard with two neat paneled doors and brass knobs, storybook prop."
+    },
+    {
+      "key": "home-bath",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A charming white porcelain claw-foot bathtub with soft soapy bubbles, miniature storybook prop."
+    },
+    {
+      "key": "home-rug",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy oval braided wool-felt living room rug in warm red, ochre and teal rings."
+    },
+    {
+      "key": "home-mat",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A neat woven straw welcome mat with warm golden borders, miniature storybook prop."
+    },
+    {
+      "key": "home-door",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy arched wooden cottage door with a shiny brass round handle, storybook prop."
+    },
+    {
+      "key": "home-window",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy wooden-framed cottage window pane looking onto a sunny blue sky, storybook prop."
+    },
+    {
+      "key": "home-wall",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A small charming section of warm brick cottage garden wall, handcrafted storybook prop."
+    },
+    {
+      "key": "home-floor",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A small square miniature wooden floorboards tile patch with warm honey grain, storybook prop."
+    },
+    {
+      "key": "home-mirror",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "An oval vintage brass-framed wall mirror with soft sky-blue reflection, storybook prop."
+    },
+    {
+      "key": "home-painting",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy framed miniature landscape painting of green hills and golden sun, storybook prop."
+    },
+    {
+      "key": "home-phone",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cute rounded miniature dark-blue smartphone with soft sky screen, storybook prop."
+    },
+    {
+      "key": "home-watch",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A charming brown leather wristwatch with a golden round clock face, storybook prop."
+    },
+    {
+      "key": "home-tv",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy retro miniature television set with tiny bunny-ear antenna and glowing sky screen."
+    },
+    {
+      "key": "home-cat",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A friendly fluffy ginger house cat sitting cozily with warm smiling eyes, wool-felt prop."
+    },
+    {
+      "key": "home-pet",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A gentle fluffy cream house bunny pet sitting peacefully, wool-felt storybook prop."
     }
   ]
 }

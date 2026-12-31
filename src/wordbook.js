@@ -182,7 +182,7 @@
    return {
     src,
     direct: id === 'invitation' ||
-     /\/(one|two|three|food|red|blue|yellow|green|pink|purple|orange|brown|black|white|big|small|long|short)-/.test(src) ||
+     /\/(one|two|three|food|home|red|blue|yellow|green|pink|purple|orange|brown|black|white|big|small|long|short)-/.test(src) ||
      /\/(clock|radio|flower|ball|camera|shell|monster|alien)\.webp$/.test(src)
    };
   }

@@ -11,8 +11,8 @@ const GameState = require('../src/state.js');
 // ==========================================================================
 // A05: All 12 SceneSearch rounds across Ch5/6/7/8 + Voyage 18 5-path matrix
 // ==========================================================================
-const searchQuests = quests.quests.filter(q => q.mode === 'preposition_search');
-assert.equal(searchQuests.length, 4, '4 mainline preposition_search quests');
+const searchQuests = quests.quests.filter(q => q.mode === 'preposition_search' && (!q.season || q.season === 1));
+assert.equal(searchQuests.length, 4, '4 Season 1 mainline preposition_search quests');
 const totalSearchRounds = searchQuests.reduce((n, q) => n + q.rounds.length, 0);
 assert.equal(totalSearchRounds, 12, '12 total search rounds across Ch5-Ch8');
 

@@ -2905,6 +2905,150 @@
       "role": "tangtang_zh",
       "text": "山羊的晚餐甜点想要一块巧克力和一球冰淇淋。",
       "pending": true
+    },
+    {
+      "key": "ch10-v29-cat-behind-sofa",
+      "role": "tangtang_en",
+      "text": "Find the cat behind the sofa!",
+      "pending": true
+    },
+    {
+      "key": "ch10-v29-phone-in-front-cupboard",
+      "role": "tangtang_en",
+      "text": "Find the phone in front of the cupboard!",
+      "pending": true
+    },
+    {
+      "key": "ch10-v29-tv-between-chairs",
+      "role": "tangtang_en",
+      "text": "Find the television between the sofa and armchair!",
+      "pending": true
+    },
+    {
+      "key": "ch10-v29-var-cat-front-sofa",
+      "role": "tangtang_en",
+      "text": "Find the cat in front of the sofa!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch10-v29-done",
+      "role": "narrator_en",
+      "text": "The living room, kitchen and hall are so tidy! Welcome home!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch10-v29-done",
+      "role": "tangtang_zh",
+      "text": "客厅、厨房和门厅都整理好啦！继续去卧室、浴室和花园看看吧。",
+      "pending": true
+    },
+    {
+      "key": "ch10-v30-watch-on-rug",
+      "role": "tangtang_en",
+      "text": "Find the watch on the rug!",
+      "pending": true
+    },
+    {
+      "key": "ch10-v30-mirror-next-bath",
+      "role": "tangtang_en",
+      "text": "Find the mirror next to the bath!",
+      "pending": true
+    },
+    {
+      "key": "ch10-v30-pet-behind-door",
+      "role": "tangtang_en",
+      "text": "Find the pet behind the door!",
+      "pending": true
+    },
+    {
+      "key": "ch10-v30-var-mirror-on-mat",
+      "role": "tangtang_en",
+      "text": "Find the mirror on the mat!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch10-v30-done",
+      "role": "narrator_en",
+      "text": "Every room in the house where our friends live is sparkling!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch10-v30-done",
+      "role": "tangtang_zh",
+      "text": "卧室、浴室和花园的小物件全都找回来啦！",
+      "pending": true
+    },
+    {
+      "key": "ch10-v31-clean-mirror",
+      "role": "tangtang_en",
+      "text": "Find the clean mirror in the bathroom!",
+      "pending": true
+    },
+    {
+      "key": "ch10-v31-open-window",
+      "role": "tangtang_en",
+      "text": "Find the open window in the bedroom!",
+      "pending": true
+    },
+    {
+      "key": "ch10-v31-new-painting",
+      "role": "tangtang_en",
+      "text": "Find the new painting in the dining room!",
+      "pending": true
+    },
+    {
+      "key": "ch10-v31-var-old-painting",
+      "role": "tangtang_en",
+      "text": "Find the old painting in the dining room!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch10-v31-done",
+      "role": "narrator_en",
+      "text": "Clean mirrors, open windows and new paintings make the room shine!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch10-v31-done",
+      "role": "tangtang_zh",
+      "text": "干净的镜子、打开的窗户和崭新的壁画都整理妥当啦！",
+      "pending": true
+    },
+    {
+      "key": "ch10-v32-dirty-rug",
+      "role": "tangtang_en",
+      "text": "Find the dirty rug in the living room!",
+      "pending": true
+    },
+    {
+      "key": "ch10-v32-closed-cupboard",
+      "role": "tangtang_en",
+      "text": "Find the closed cupboard in the kitchen!",
+      "pending": true
+    },
+    {
+      "key": "ch10-v32-sleeping-cat",
+      "role": "tangtang_en",
+      "text": "Find the sleeping cat in the bedroom!",
+      "pending": true
+    },
+    {
+      "key": "ch10-v32-var-open-cupboard",
+      "role": "tangtang_en",
+      "text": "Find the open cupboard in the kitchen!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch10-v32-done",
+      "role": "narrator_en",
+      "text": "At night we close the door, go to bed and go to sleep. Chapter Ten complete!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch10-v32-done",
+      "role": "tangtang_zh",
+      "text": "夜深啦，关好门、上床睡觉！第十章「河岸小屋大扫除」圆满点亮！",
+      "pending": true
     }
   ]
 }

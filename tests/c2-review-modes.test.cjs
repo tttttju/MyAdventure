@@ -187,7 +187,10 @@ const pendingVoiceKeys = new Set(voiceManifest.lines.filter(l => l.pending).map(
   voiceKeys, pendingVoiceKeys, requireRecordedVoice: true
  });
  assert.equal(cov.pilotTargets.length, 12, 'All 12 pilot targets audited');
- assert.equal(cov.searchCategories.length, 4, 'All 4 search categories audited');
+ assert.ok(cov.searchCategories.length >= 4, 'All 4+ search categories audited: ' + cov.searchCategories.length);
+ for(const kind of ['preposition', 'action', 'place_time', 'guest']){
+  assert.ok(cov.searchCategories.some(c => c.clueKind === kind), 'Search category audited: ' + kind);
+ }
  assert.ok(cov.singleVoyageComboIds.length >= 20, 'Audits single-voyage-only combo IDs (' + cov.singleVoyageComboIds.length + ')');
  assert.ok(!cov.recommendedIds.includes('listen:bag:noun') && !cov.recommendedIds.includes('listen:blue:color'), 'Holdout targets NEVER enter recommendedIds');
  assert.equal(cov.pilotTargets.find(t => t.word === 'bag').status, 'holdout');

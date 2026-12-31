@@ -5827,6 +5827,27 @@ dialog.rest-guard h2:focus {
   }
 }
 
+.cottage-spot.state-dirty .spot-art {
+  filter: sepia(0.55) brightness(0.84) contrast(1.08);
+}
+.cottage-spot.state-clean .spot-art,
+.cottage-spot.state-new .spot-art {
+  filter: drop-shadow(0 0 8px rgba(255, 224, 130, 0.72));
+}
+.cottage-spot.state-old .spot-art {
+  filter: sepia(0.65) saturate(0.68) contrast(0.92);
+}
+.cottage-spot.state-closed .spot-art {
+  filter: brightness(0.86) saturate(0.82);
+}
+.cottage-spot.state-sleeping .spot-art {
+  filter: hue-rotate(-14deg) brightness(0.88);
+}
+.state-glyph {
+  font-size: 13px;
+  line-height: 1;
+}
+
 /* ==========================================================================
    Season 2 Archipelago Map Switcher & 482-Word Progressive Wordbook (P21)
    ========================================================================== */

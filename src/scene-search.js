@@ -6,7 +6,32 @@
   on: {id: 'on', en: 'on', zh: '上面', phraseEn: 'on the {landmark}', phraseZh: '在{landmark}上面'},
   under: {id: 'under', en: 'under', zh: '下面', phraseEn: 'under the {landmark}', phraseZh: '在{landmark}下面'},
   in: {id: 'in', en: 'in', zh: '里面', phraseEn: 'in the {landmark}', phraseZh: '在{landmark}里面'},
-  next_to: {id: 'next_to', en: 'next to', zh: '旁边', phraseEn: 'next to the {landmark}', phraseZh: '在{landmark}旁边'}
+  next_to: {id: 'next_to', en: 'next to', zh: '旁边', phraseEn: 'next to the {landmark}', phraseZh: '在{landmark}旁边'},
+  behind: {id: 'behind', en: 'behind', zh: '后面', phraseEn: 'behind the {landmark}', phraseZh: '在{landmark}后面'},
+  between: {id: 'between', en: 'between', zh: '中间', phraseEn: 'between the {landmark}', phraseZh: '在{landmark}中间'},
+  in_front_of: {id: 'in_front_of', en: 'in front of', zh: '前面', phraseEn: 'in front of the {landmark}', phraseZh: '在{landmark}前面'}
+ };
+
+ const STATES = {
+  clean: {id: 'clean', en: 'clean', zh: '干净的', word: 'clean', glyph: '✦'},
+  dirty: {id: 'dirty', en: 'dirty', zh: '脏脏的', word: 'dirty', glyph: '☁'},
+  open: {id: 'open', en: 'open', zh: '打开的', word: 'open', glyph: '▯'},
+  closed: {id: 'closed', en: 'closed', zh: '关着的', word: 'closed', glyph: '▮'},
+  new: {id: 'new', en: 'new', zh: '崭新的', word: 'new', glyph: '★'},
+  old: {id: 'old', en: 'old', zh: '旧旧的', word: 'old', glyph: '◌'},
+  sleeping: {id: 'sleeping', en: 'sleeping', zh: '睡着的', word: 'sleep', glyph: '☾'},
+  awake: {id: 'awake', en: 'awake', zh: '醒着的', word: 'awake', glyph: '☀'}
+ };
+
+ const ROOMS = {
+  living_room: {id: 'living_room', en: 'living room', zh: '客厅'},
+  kitchen: {id: 'kitchen', en: 'kitchen', zh: '厨房'},
+  bedroom: {id: 'bedroom', en: 'bedroom', zh: '卧室'},
+  bathroom: {id: 'bathroom', en: 'bathroom', zh: '浴室'},
+  dining_room: {id: 'dining_room', en: 'dining room', zh: '餐厅'},
+  garden: {id: 'garden', en: 'garden', zh: '花园'},
+  hall: {id: 'hall', en: 'hall', zh: '门厅'},
+  cottage_night: {id: 'cottage_night', en: 'bedroom', zh: '夜色卧室'}
  };
 
  const ACTIONS = {
@@ -109,11 +134,20 @@
  function placeMeta(id){ return PLACES[id] || PLACES.shop; }
  function traitMeta(id){ return TRAITS[id] || TRAITS.three_eyes; }
  function guestMeta(id){ return GUESTS[id] || GUESTS.monster; }
+ function stateMeta(id){ return STATES[id] || STATES.clean; }
+ function roomMeta(id){ return ROOMS[id] || null; }
 
  function formatClueEn(placement, scene, questData){
   if(!placement) return '';
   const itemMeta = questData?.items?.[placement.item];
   const itemLabel = (itemMeta?.name || placement.item || 'item').toLowerCase();
+  if(scene?.clueKind === 'item_state' || placement.itemState){
+   const st = stateMeta(placement.itemState);
+   const rm = roomMeta(placement.room);
+   return rm
+    ? 'Find the ' + st.en + ' ' + itemLabel + ' in the ' + rm.en + '!'
+    : 'Find the ' + st.en + ' ' + itemLabel + '!';
+  }
   if(scene?.clueKind === 'place_time' || placement.timeSlot){
    const pl = placeMeta(placement.place);
    const tm = timeMeta(placement.timeSlot);
@@ -138,6 +172,12 @@
 
  function formatKeywordTip(placement, scene, questData){
   if(!placement) return '';
+  if(scene?.clueKind === 'item_state' || placement.itemState){
+   const st = stateMeta(placement.itemState);
+   const im = questData?.items?.[placement.item];
+   const rm = roomMeta(placement.room);
+   return st.en + ' = ' + st.zh + ' · ' + (im?.name || placement.item) + ' = ' + (im?.zhName || placement.item) + (rm ? ' · ' + rm.en + ' = ' + rm.zh : '');
+  }
   if(scene?.clueKind === 'place_time' || placement.timeSlot){
    const pl = placeMeta(placement.place);
    const tm = timeMeta(placement.timeSlot);
@@ -162,7 +202,13 @@
   const raw = formatClueEn(placement, scene, questData);
   if(!placement) return raw;
   const targets = [];
-  if(scene?.clueKind === 'place_time' || placement.timeSlot){
+  if(scene?.clueKind === 'item_state' || placement.itemState){
+   targets.push(stateMeta(placement.itemState).en);
+   const im = questData?.items?.[placement.item];
+   if(im?.name) targets.push(im.name.toLowerCase());
+   const rm = roomMeta(placement.room);
+   if(rm?.en) targets.push(rm.en);
+  } else if(scene?.clueKind === 'place_time' || placement.timeSlot){
    targets.push(placeMeta(placement.place).en, timeMeta(placement.timeSlot).en);
   } else if(scene?.clueKind === 'guest' || placement.guest){
    targets.push(guestMeta(placement.guest).en, traitMeta(placement.trait).en);
@@ -185,6 +231,7 @@
 
  function spotVisualIcon(p){
   const get = id => global.WordWarmup?.conceptIcon?.(id) || '';
+  if(p.itemState) return '<span class="state-glyph" aria-hidden="true">' + stateMeta(p.itemState).glyph + '</span>';
   if(p.timeSlot) return get(p.timeSlot);
   if(p.guest) return get(p.trait);
   if(p.action) return get(p.action);
@@ -196,6 +243,11 @@
   if(!placement) return '';
   const itemMeta = questData?.items?.[placement.item];
   const itemZh = itemMeta?.zhName || placement.item;
+  if(scene?.clueKind === 'item_state' || placement.itemState){
+   const st = stateMeta(placement.itemState);
+   const rm = roomMeta(placement.room);
+   return (rm ? '在' + rm.zh + '里' : '') + '找找' + st.zh + itemZh + '！';
+  }
   if(scene?.clueKind === 'place_time' || placement.timeSlot){
    const pl = placeMeta(placement.place);
    const tm = timeMeta(placement.timeSlot);
@@ -243,6 +295,7 @@
    seenSpots.add(p.spotId);
    placements.push({
     ...p,
+    room: p.room || round.room || null,
     landmark: spot?.landmark || p.landmark,
     preposition: spot?.preposition || p.preposition,
     x: spot?.x ?? 50,
@@ -282,7 +335,12 @@
     return winners.length === 1 && winners[0].spotId === target.spotId;
    };
 
-   if(sceneConfig.clueKind === 'place_time' || target.timeSlot){
+   if(sceneConfig.clueKind === 'item_state' || target.itemState){
+    const sameItemDiffState = placements.some(p => p.spotId !== target.spotId && p.item === target.item && p.itemState !== target.itemState);
+    const diffItemSameState = placements.some(p => p.spotId !== target.spotId && p.item !== target.item && p.itemState === target.itemState);
+    hasContrasts = sameItemDiffState && diffItemSameState;
+    hasRepeatedFeatureLeak = checkLeak(p => p.item, p => p.itemState);
+   } else if(sceneConfig.clueKind === 'place_time' || target.timeSlot){
     const samePlaceDiffTime = placements.some(p => p.spotId !== target.spotId && p.place === target.place && p.timeSlot !== target.timeSlot);
     const diffPlaceSameTime = placements.some(p => p.spotId !== target.spotId && p.place !== target.place && p.timeSlot === target.timeSlot);
     hasContrasts = samePlaceDiffTime && diffPlaceSameTime;
@@ -365,6 +423,7 @@
    const spot = spotMap.get(p.spotId);
    return {
     ...p,
+    room: p.room || round.room || null,
     landmark: spot?.landmark || p.landmark,
     preposition: spot?.preposition || p.preposition,
     x: spot?.x ?? 50,
@@ -384,23 +443,28 @@
   }
 
   const target = placements.find(p => p.spotId === round.targetSpotId) || placements[0];
+  const isItemState = sceneConfig.clueKind === 'item_state' || Boolean(target?.itemState);
   const isPlaceTime = sceneConfig.clueKind === 'place_time' || Boolean(target?.timeSlot);
   const isGuest = sceneConfig.clueKind === 'guest' || Boolean(target?.guest);
   const isAction = sceneConfig.clueKind === 'action' || Boolean(target?.action);
-  const hasSameItemDiffSpot = isPlaceTime
-   ? placements.some(p => p.spotId !== target.spotId && p.place === target.place && p.timeSlot !== target.timeSlot)
-   : isGuest
-    ? placements.some(p => p.spotId !== target.spotId && p.guest === target.guest && p.trait !== target.trait)
-    : isAction
-     ? placements.some(p => p.spotId !== target.spotId && p.resident === target.resident && p.action !== target.action)
-     : placements.some(p => p.spotId !== target.spotId && p.item === target.item);
-  const hasDiffItemOtherSpot = isPlaceTime
-   ? placements.some(p => p.spotId !== target.spotId && p.place !== target.place)
-   : isGuest
-    ? placements.some(p => p.spotId !== target.spotId && p.guest !== target.guest)
-    : isAction
-     ? placements.some(p => p.spotId !== target.spotId && p.resident !== target.resident)
-     : placements.some(p => p.spotId !== target.spotId && p.item !== target.item);
+  const hasSameItemDiffSpot = isItemState
+   ? placements.some(p => p.spotId !== target.spotId && p.item === target.item && p.itemState !== target.itemState)
+   : isPlaceTime
+    ? placements.some(p => p.spotId !== target.spotId && p.place === target.place && p.timeSlot !== target.timeSlot)
+    : isGuest
+     ? placements.some(p => p.spotId !== target.spotId && p.guest === target.guest && p.trait !== target.trait)
+     : isAction
+      ? placements.some(p => p.spotId !== target.spotId && p.resident === target.resident && p.action !== target.action)
+      : placements.some(p => p.spotId !== target.spotId && p.item === target.item);
+  const hasDiffItemOtherSpot = isItemState
+   ? placements.some(p => p.spotId !== target.spotId && p.item !== target.item && p.itemState === target.itemState)
+   : isPlaceTime
+    ? placements.some(p => p.spotId !== target.spotId && p.place !== target.place)
+    : isGuest
+     ? placements.some(p => p.spotId !== target.spotId && p.guest !== target.guest)
+     : isAction
+      ? placements.some(p => p.spotId !== target.spotId && p.resident !== target.resident)
+      : placements.some(p => p.spotId !== target.spotId && p.item !== target.item);
 
   const restoredStatus = saved?.audioStatus === 'playing'
    ? (saved?.heard ? 'completed' : 'idle')
@@ -410,6 +474,7 @@
    sceneId: sceneConfig.id,
    roundId: round.id,
    roundIndex,
+   room: round.room || null,
    isVariant: Boolean(options.isVariant),
    voiceKey: round.voiceKey || null,
    target,
@@ -555,6 +620,25 @@
    answerShown: Boolean(trial.answerShown)
   };
 
+  if(trial.target.itemState){
+   const itemMatched = trial.selected.item === trial.target.item;
+   const stateMatched = trial.selected.itemState === trial.target.itemState;
+   let errorType = 'none';
+   if(!exact){
+    if(itemMatched && !stateMatched) errorType = 'state';
+    else if(!itemMatched && stateMatched) errorType = 'item';
+    else errorType = 'both';
+   }
+   return {
+    skill: 'listen', mode: 'item_state_search', level, exact,
+    itemMatched, stateMatched, errorType,
+    ...evidenceMeta,
+    word: trial.target.itemState + ' ' + trial.target.item,
+    target: {...trial.target}, selected: {...trial.selected},
+    time: trial.time || new Date().toISOString()
+   };
+  }
+
   if(trial.target.timeSlot){
    const placeMatched = trial.selected.place === trial.target.place;
    const timeMatched = trial.selected.timeSlot === trial.target.timeSlot;
@@ -681,7 +765,17 @@
   let zhFeedback = '找到啦！真细心！';
   let enFeedback = 'You found it! Well done!';
   if(!ok){
-   if(session.target.timeSlot){
+   if(session.target.itemState){
+    const st = stateMeta(session.target.itemState);
+    const im = questData?.items?.[session.target.item];
+    if(evaluation.errorType === 'state'){
+     zhFeedback = '物品选对啦，再看看状态：要找' + st.zh + (im?.zhName || session.target.item) + '哦！';
+     enFeedback = 'Right item, different look! Find the ' + st.en + ' ' + (im?.name || session.target.item) + '.';
+    } else {
+     zhFeedback = '差一点点，再听一次线索，找找' + st.zh + (im?.zhName || session.target.item) + '！';
+     enFeedback = 'Not quite that one — find the ' + st.en + ' ' + (im?.name || session.target.item) + '!';
+    }
+   } else if(session.target.timeSlot){
     const tm = timeMeta(session.target.timeSlot);
     const pl = placeMeta(session.target.place);
     if(evaluation.errorType === 'time'){
@@ -724,6 +818,45 @@
    }
   }
   return {session: next, ok, evaluation, zhFeedback, enFeedback};
+ }
+
+ function roomBackdropSvg(roomId){
+  const palettes = {
+   living_room: {wall1: '#f5e6cc', wall2: '#e4cca4', floor1: '#c69866', floor2: '#9a6e42', accent: '#c97856', furniture: 'sofa'},
+   kitchen: {wall1: '#eef2e2', wall2: '#d7e2c8', floor1: '#d1b58b', floor2: '#ae8f64', accent: '#6b9a72', furniture: 'cupboard'},
+   bedroom: {wall1: '#ece4f2', wall2: '#d7cbe4', floor1: '#c7a47c', floor2: '#9f7b54', accent: '#7e6fa8', furniture: 'bed'},
+   bathroom: {wall1: '#e0f0f2', wall2: '#c2dfe4', floor1: '#a8c8cf', floor2: '#82a7b0', accent: '#4e8ea0', furniture: 'bath'},
+   dining_room: {wall1: '#f6e7d4', wall2: '#e5cdb0', floor1: '#bd8f60', floor2: '#92673d', accent: '#b86c4a', furniture: 'dining'},
+   garden: {wall1: '#c4e4ee', wall2: '#e5f2d9', floor1: '#7ab06c', floor2: '#55874c', accent: '#d99a54', furniture: 'garden'},
+   hall: {wall1: '#f3e5c6', wall2: '#dfd0ad', floor1: '#ba9468', floor2: '#906c44', accent: '#8c6239', furniture: 'hall'},
+   cottage_night: {wall1: '#1d3252', wall2: '#2c486b', floor1: '#594a3d', floor2: '#3f3329', accent: '#f0cc76', furniture: 'night'}
+  };
+  const p = palettes[roomId];
+  if(!p) return null;
+  const decor = p.furniture === 'garden'
+   ? '<rect y="220" width="800" height="200" fill="url(#rFl)"/>' +
+     '<rect x="40" y="165" width="720" height="16" rx="6" fill="#a87c4f"/>' +
+     '<g fill="#b58756">' + [80, 160, 240, 320, 480, 560, 640, 720].map(x => '<rect x="' + x + '" y="138" width="18" height="92" rx="5"/>').join('') + '</g>' +
+     '<circle cx="690" cy="70" r="30" fill="#ffe07d"/>'
+   : '<rect width="800" height="295" fill="url(#rWl)"/>' +
+     '<rect y="295" width="800" height="125" fill="url(#rFl)"/>' +
+     '<line x1="0" y1="295" x2="800" y2="295" stroke="#7c5634" stroke-width="4"/>' +
+     '<rect x="70" y="56" width="124" height="124" rx="14" fill="' + (p.furniture === 'night' ? '#12223c' : '#a8d1df') + '" stroke="#7d5630" stroke-width="7"/>' +
+     (p.furniture === 'night'
+      ? '<circle cx="122" cy="100" r="22" fill="#fff0b3"/><circle cx="164" cy="84" r="3" fill="#fff5cc"/><circle cx="152" cy="128" r="2.5" fill="#fff5cc"/>'
+      : '<line x1="132" y1="56" x2="132" y2="180" stroke="#7d5630" stroke-width="4"/><line x1="70" y1="118" x2="194" y2="118" stroke="#7d5630" stroke-width="4"/>') +
+     '<rect x="596" y="76" width="130" height="218" rx="12" fill="' + p.accent + '" opacity="0.28" stroke="#7c5634" stroke-width="3.5"/>' +
+     '<ellipse cx="400" cy="356" rx="220" ry="30" fill="' + p.accent + '" opacity="0.28"/>';
+  return (
+   '<svg class="cottage-bg room-bg-' + roomId + '" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">' +
+    '<defs>' +
+     '<linearGradient id="rWl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + p.wall1 + '"/><stop offset="100%" stop-color="' + p.wall2 + '"/></linearGradient>' +
+     '<linearGradient id="rFl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + p.floor1 + '"/><stop offset="100%" stop-color="' + p.floor2 + '"/></linearGradient>' +
+    '</defs>' +
+    (p.furniture === 'garden' ? '<rect width="800" height="230" fill="url(#rWl)"/>' : '') +
+    decor +
+   '</svg>'
+  );
  }
 
  let activeStage = null;
@@ -1048,9 +1181,10 @@
 
    // Handmade miniature room, beach, street, or moonlight festival SVG + interactive felt spots
    const theme = sceneConfig.sceneTheme || 'cottage';
+   const roomBg = session.room ? roomBackdropSvg(session.room) : null;
    const room = document.createElement('div');
-   room.className = 'cottage-room ' + (theme === 'beach' ? 'beach-scene' : theme === 'street' ? 'street-scene' : theme === 'festival' ? 'festival-scene' : '');
-   room.innerHTML = theme === 'beach'
+   room.className = 'cottage-room ' + (session.room ? ('room-' + session.room) : (theme === 'beach' ? 'beach-scene' : theme === 'street' ? 'street-scene' : theme === 'festival' ? 'festival-scene' : ''));
+   room.innerHTML = roomBg || (theme === 'beach'
     ? '<svg class="cottage-bg" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">' +
        '<defs>' +
         '<linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#98d4e8"/><stop offset="100%" stop-color="#e9f4e2"/></linearGradient>' +
@@ -1127,19 +1261,26 @@
          '<rect x="618" y="274" width="102" height="72" rx="10" fill="#a97542" stroke="#65401e" stroke-width="3.5"/>' +
          '<line x1="618" y1="296" x2="720" y2="296" stroke="#65401e" stroke-width="3"/>' +
          '<circle cx="669" cy="316" r="6" fill="#e8c373" stroke="#65401e" stroke-width="2"/>' +
-        '</svg>';
+        '</svg>');
 
    for(const p of session.placements){
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'cottage-spot depth-' + p.depth +
+     (p.itemState ? (' state-' + p.itemState) : '') +
      (session.heldSpotId === p.spotId ? ' is-held' : '') +
      (((session.hintLevel || 0) >= 2 || session.answerShown) && p.spotId === session.target.spotId ? ' is-guided' : '');
     btn.dataset.spot = p.spotId;
+    if(p.itemState) btn.dataset.itemState = p.itemState;
     btn.style.left = p.x + '%';
     btn.style.top = p.y + '%';
     let badgeText;
-    if(p.timeSlot){
+    if(p.itemState){
+     const st = stateMeta(p.itemState);
+     const im = questData?.items?.[p.item];
+     badgeText = st.en;
+     btn.setAttribute('aria-label', st.en + ' ' + (im?.name || p.item));
+    } else if(p.timeSlot){
      const pl = placeMeta(p.place);
      const tm = timeMeta(p.timeSlot);
      badgeText = pl.en + ' · ' + tm.en;
@@ -1160,7 +1301,7 @@
      badgeText = prep.en;
      btn.setAttribute('aria-label', p.item + ' ' + prep.en + ' ' + (lm?.name || p.landmark));
     }
-    const direct = !p.color || p.art.includes('red-') || p.art.includes('yellow-') || p.art.includes('green-') || p.art.includes('blue-') || p.art.includes('one-') || /(clock|radio|flower|ball|camera|shell|dog|duck|frog|monkey|monster|alien)\.webp$/.test(p.art);
+    const direct = !p.color || p.art.includes('red-') || p.art.includes('yellow-') || p.art.includes('green-') || p.art.includes('blue-') || p.art.includes('one-') || p.art.includes('food-') || p.art.includes('home-') || /(clock|radio|flower|ball|camera|shell|dog|duck|frog|monkey|monster|alien)\.webp$/.test(p.art);
     const visSvg = spotVisualIcon(p);
     const showTagText = !visualOnly || session.heldSpotId === p.spotId || (session.hintLevel || 0) >= 2;
     btn.classList.toggle('is-visual-only', visualOnly && !showTagText);
@@ -1243,6 +1384,8 @@
 
  const api = {
   PREPOSITIONS,
+  STATES,
+  ROOMS,
   ACTIONS,
   TIMES,
   PLACES,
@@ -1250,6 +1393,9 @@
   GUESTS,
   DEFAULT_PROTOTYPE_SCENE,
   prepositionMeta,
+  stateMeta,
+  roomMeta,
+  roomBackdropSvg,
   actionMeta,
   timeMeta,
   placeMeta,

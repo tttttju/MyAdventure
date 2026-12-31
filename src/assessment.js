@@ -50,12 +50,15 @@
  const NUMBER_TO_WORD = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five'};
  const WORD_FORM_BASE = {
   running: 'run', jumping: 'jump', swimming: 'swim', singing: 'sing', painting: 'paint',
+  sleeping: 'sleep',
   apples: 'apple', bananas: 'banana', oranges: 'orange', pears: 'pear',
   grapes: 'grape', mangoes: 'mango', coconuts: 'coconut', pineapples: 'pineapple',
   watermelons: 'watermelon', kiwis: 'kiwi', lemons: 'lemon', limes: 'lime',
   carrots: 'carrot', tomatoes: 'tomato', potatoes: 'potato', peas: 'pea',
   beans: 'bean', onions: 'onion', eggs: 'egg', burgers: 'burger',
   sausages: 'sausage', pies: 'pie', 'ice-cream': 'ice cream',
+  tv: 'television/tv', in_front_of: 'in front of',
+  living_room: 'living room', dining_room: 'dining room',
   bags: 'bag', hats: 'hat', jackets: 'jacket', dresses: 'dress', shirts: 'shirt',
   shoes: 'shoe', socks: 'sock', skirts: 'skirt', books: 'book', rulers: 'ruler',
   kites: 'kite', guitars: 'guitar', buses: 'bus', trains: 'train', balloons: 'balloon', robots: 'robot',
@@ -213,6 +216,24 @@
    const exact = obs.exact !== undefined ? Boolean(obs.exact) : (s.spotId === t.spotId);
    const distinctItems = new Set(pl.map(p => p.item).filter(Boolean));
    const itemContrasted = distinctItems.size > 1;
+
+   if(t.itemState){
+    const hasStateContrast = pl.some(p => p.spotId !== t.spotId && p.item === t.item && p.itemState !== t.itemState);
+    const hasItemContrast = pl.some(p => p.spotId !== t.spotId && p.itemState === t.itemState && p.item !== t.item);
+    const normState = WORD_FORM_BASE[String(t.itemState).toLowerCase()] || t.itemState;
+    if(t.item) pushWord(WORD_FORM_BASE[String(t.item).toLowerCase()] || t.item, 'item', s.item === t.item, hasItemContrast);
+    pushWord(normState, 'state', s.itemState === t.itemState, hasStateContrast);
+    if(t.room){
+     const normRoom = WORD_FORM_BASE[String(t.room).toLowerCase()] || String(t.room).replace(/_/g, ' ');
+     if(normRoom !== 'cottage night') pushWord(normRoom, 'room', exact, false);
+    }
+    if(!exact){
+     if(s.item === t.item && s.itemState !== t.itemState) errorAttribution = 'state_only';
+     else if(s.itemState === t.itemState && s.item !== t.item) errorAttribution = 'item_only';
+     else errorAttribution = 'unattributable';
+    }
+    return {words: raw, errorAttribution};
+   }
 
    if(t.action){
     const hasActionContrast = pl.some(p => p.spotId !== t.spotId && p.resident === t.resident && p.action !== t.action);

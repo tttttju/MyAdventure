@@ -53,6 +53,35 @@
     add({id: 'shop', word: 'shop', zh: '小店', svg: conceptIcon('shop'), speak: 'the shop'});
     return cards;
    }
+   if(quest.clueKind === 'item_state'){
+    const seenSt = new Set();
+    const stateMeta = {
+     clean: {zh: '干净的', glyph: '✦'},
+     dirty: {zh: '脏脏的', glyph: '☁'},
+     open: {zh: '打开的', glyph: '▯'},
+     closed: {zh: '关着的', glyph: '▮'},
+     new: {zh: '崭新的', glyph: '★'},
+     old: {zh: '旧旧的', glyph: '◌'},
+     sleeping: {zh: '睡着的', glyph: '☾'},
+     awake: {zh: '醒着的', glyph: '☀'}
+    };
+    for(const r of quest.rounds || []){
+     for(const p of r.placements || []){
+      if(p.itemState && !seenSt.has(p.itemState)){
+       seenSt.add(p.itemState);
+       const meta = stateMeta[p.itemState] || {zh: '', glyph: '✦'};
+       add({
+        id: 'st-' + p.itemState,
+        word: p.itemState,
+        zh: meta.zh,
+        svg: '<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" fill="#fff4d6" stroke="#c89a4c" stroke-width="2"/><text x="18" y="23" text-anchor="middle" font-size="16" fill="#23574a">' + meta.glyph + '</text></svg>',
+        speak: p.itemState
+       });
+      }
+     }
+    }
+    return cards;
+   }
    if(quest.clueKind === 'guest'){
     add({id: 'monster', word: 'monster', zh: '小怪兽', art: 'assets/art/monster.webp', direct: true, speak: 'monster'});
     add({id: 'alien', word: 'alien', zh: '小外星人', art: 'assets/art/alien.webp', direct: true, speak: 'alien'});
@@ -203,7 +232,9 @@
     btn.setAttribute('aria-label', 'Hear ' + card.word);
     const visual = card.svg
      ? '<span class="warmup-svg" aria-hidden="true">' + card.svg + '</span>'
-     : '<img class="warmup-art ' + (card.direct ? 'direct' : (card.tint || '')) + '" src="' + card.art + '" alt="">';
+     : card.art
+      ? '<img class="warmup-art ' + (card.direct ? 'direct' : (card.tint || '')) + '" src="' + card.art + '" alt="">'
+      : '<span class="warmup-svg" aria-hidden="true">✦</span>';
     const swatch = card.pigment ? '<span class="warmup-swatch" style="background:' + card.pigment + '" aria-hidden="true"></span>' : '';
     const badge = isPlaying
      ? '<span class="warmup-check is-playing" aria-hidden="true">♪</span>'

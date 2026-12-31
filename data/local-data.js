@@ -2338,6 +2338,459 @@ window.MoonlightData = {
      "ch9-order-bird"
     ],
     "chapter": 9
+   },
+   {
+    "id": "listen:behind:preposition",
+    "word": "behind",
+    "baseWord": "behind",
+    "sense": "preposition",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-29-living-kitchen",
+    "contexts": [
+     "voyage-29-living-kitchen",
+     "voyage-30-bedroom-garden"
+    ],
+    "reusableVoices": [
+     "ch10-v29-cat-behind-sofa",
+     "ch10-v30-pet-behind-door"
+    ]
+   },
+   {
+    "id": "listen:between:preposition",
+    "word": "between",
+    "baseWord": "between",
+    "sense": "preposition",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-29-living-kitchen",
+    "contexts": [
+     "voyage-29-living-kitchen"
+    ],
+    "knownPairings": [
+     "between sofa and armchair",
+     "between chair and bookcase"
+    ],
+    "reusableVoices": [
+     "ch10-v29-tv-between-chairs"
+    ]
+   },
+   {
+    "id": "listen:in_front_of:preposition",
+    "word": "in front of",
+    "baseWord": "in front of",
+    "sense": "preposition",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-29-living-kitchen",
+    "contexts": [
+     "voyage-29-living-kitchen"
+    ],
+    "variants": [
+     "ch10-living-cat-front"
+    ],
+    "reusableVoices": [
+     "ch10-v29-phone-in-front-cupboard",
+     "ch10-v29-var-cat-front-sofa"
+    ]
+   },
+   {
+    "id": "listen:living_room:room",
+    "word": "living room",
+    "baseWord": "living room",
+    "sense": "room",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-29-living-kitchen",
+    "contexts": [
+     "voyage-29-living-kitchen",
+     "voyage-32-cozy-night"
+    ],
+    "reusableVoices": [
+     "s2-ch10-v29-done",
+     "ch10-v32-dirty-rug"
+    ]
+   },
+   {
+    "id": "listen:kitchen:room",
+    "word": "kitchen",
+    "baseWord": "kitchen",
+    "sense": "room",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-29-living-kitchen",
+    "contexts": [
+     "voyage-29-living-kitchen",
+     "voyage-32-cozy-night"
+    ],
+    "reusableVoices": [
+     "s2-ch10-v29-done",
+     "ch10-v32-closed-cupboard"
+    ]
+   },
+   {
+    "id": "listen:hall:room",
+    "word": "hall",
+    "baseWord": "hall",
+    "sense": "room",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-29-living-kitchen",
+    "contexts": [
+     "voyage-29-living-kitchen"
+    ],
+    "knownPairings": [
+     "hall tv",
+     "tidy hall"
+    ],
+    "reusableVoices": [
+     "s2-ch10-v29-done"
+    ]
+   },
+   {
+    "id": "listen:bedroom:room",
+    "word": "bedroom",
+    "baseWord": "bedroom",
+    "sense": "room",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-30-bedroom-garden",
+    "contexts": [
+     "voyage-30-bedroom-garden",
+     "voyage-31-tidy-states",
+     "voyage-32-cozy-night"
+    ],
+    "reusableVoices": [
+     "ch10-v31-open-window",
+     "ch10-v32-sleeping-cat"
+    ]
+   },
+   {
+    "id": "listen:bathroom:room",
+    "word": "bathroom",
+    "baseWord": "bathroom",
+    "sense": "room",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-30-bedroom-garden",
+    "contexts": [
+     "voyage-30-bedroom-garden",
+     "voyage-31-tidy-states"
+    ],
+    "reusableVoices": [
+     "ch10-v31-clean-mirror"
+    ]
+   },
+   {
+    "id": "listen:dining_room:room",
+    "word": "dining room",
+    "baseWord": "dining room",
+    "sense": "room",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-31-tidy-states",
+    "contexts": [
+     "voyage-31-tidy-states"
+    ],
+    "variants": [
+     "ch10-old-painting-var"
+    ],
+    "reusableVoices": [
+     "ch10-v31-new-painting",
+     "ch10-v31-var-old-painting"
+    ]
+   },
+   {
+    "id": "listen:garden:room",
+    "word": "garden",
+    "baseWord": "garden",
+    "sense": "room",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-30-bedroom-garden",
+    "contexts": [
+     "voyage-30-bedroom-garden"
+    ],
+    "knownPairings": [
+     "garden door",
+     "garden wall"
+    ],
+    "reusableVoices": [
+     "ch10-v30-pet-behind-door"
+    ]
+   },
+   {
+    "id": "listen:home:noun",
+    "word": "home",
+    "baseWord": "home",
+    "sense": "noun",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-29-living-kitchen",
+    "contexts": [
+     "voyage-29-living-kitchen",
+     "voyage-32-cozy-night"
+    ],
+    "reusableVoices": [
+     "s2-ch10-v29-done",
+     "s2-ch10-v32-done"
+    ]
+   },
+   {
+    "id": "listen:room:noun",
+    "word": "room",
+    "baseWord": "room",
+    "sense": "noun",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-30-bedroom-garden",
+    "contexts": [
+     "voyage-30-bedroom-garden",
+     "voyage-31-tidy-states"
+    ],
+    "reusableVoices": [
+     "s2-ch10-v30-done",
+     "s2-ch10-v31-done"
+    ]
+   },
+   {
+    "id": "listen:clean:state",
+    "word": "clean",
+    "baseWord": "clean",
+    "sense": "state",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-31-tidy-states",
+    "contexts": [
+     "voyage-31-tidy-states",
+     "voyage-32-cozy-night"
+    ],
+    "reusableVoices": [
+     "ch10-v31-clean-mirror",
+     "s2-ch10-v31-done"
+    ]
+   },
+   {
+    "id": "listen:dirty:state",
+    "word": "dirty",
+    "baseWord": "dirty",
+    "sense": "state",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-31-tidy-states",
+    "contexts": [
+     "voyage-31-tidy-states",
+     "voyage-32-cozy-night"
+    ],
+    "reusableVoices": [
+     "ch10-v32-dirty-rug"
+    ]
+   },
+   {
+    "id": "listen:open:state",
+    "word": "open",
+    "baseWord": "open",
+    "sense": "state",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-31-tidy-states",
+    "contexts": [
+     "voyage-31-tidy-states",
+     "voyage-32-cozy-night"
+    ],
+    "reusableVoices": [
+     "ch10-v31-open-window",
+     "ch10-v32-var-open-cupboard"
+    ]
+   },
+   {
+    "id": "listen:closed:state",
+    "word": "closed",
+    "baseWord": "closed",
+    "sense": "state",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-31-tidy-states",
+    "contexts": [
+     "voyage-31-tidy-states",
+     "voyage-32-cozy-night"
+    ],
+    "reusableVoices": [
+     "ch10-v32-closed-cupboard"
+    ]
+   },
+   {
+    "id": "listen:close:action",
+    "word": "close",
+    "baseWord": "close",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-32-cozy-night",
+    "contexts": [
+     "voyage-32-cozy-night"
+    ],
+    "knownPairings": [
+     "close the door",
+     "close the cupboard"
+    ],
+    "reusableVoices": [
+     "s2-ch10-v32-done"
+    ]
+   },
+   {
+    "id": "listen:new:state",
+    "word": "new",
+    "baseWord": "new",
+    "sense": "state",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-31-tidy-states",
+    "contexts": [
+     "voyage-31-tidy-states"
+    ],
+    "knownPairings": [
+     "new painting",
+     "new chair"
+    ],
+    "reusableVoices": [
+     "ch10-v31-new-painting"
+    ]
+   },
+   {
+    "id": "listen:old:state",
+    "word": "old",
+    "baseWord": "old",
+    "sense": "state",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-31-tidy-states",
+    "contexts": [
+     "voyage-31-tidy-states"
+    ],
+    "variants": [
+     "ch10-old-painting-var"
+    ],
+    "reusableVoices": [
+     "ch10-v31-var-old-painting"
+    ]
+   },
+   {
+    "id": "listen:night:time",
+    "word": "night",
+    "baseWord": "night",
+    "sense": "time",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-32-cozy-night",
+    "contexts": [
+     "voyage-32-cozy-night"
+    ],
+    "knownPairings": [
+     "at night",
+     "cozy night"
+    ],
+    "reusableVoices": [
+     "s2-ch10-v32-done"
+    ]
+   },
+   {
+    "id": "listen:sleep:action",
+    "word": "sleep",
+    "baseWord": "sleep",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-32-cozy-night",
+    "contexts": [
+     "voyage-32-cozy-night"
+    ],
+    "knownPairings": [
+     "sleeping cat",
+     "go to sleep"
+    ],
+    "reusableVoices": [
+     "ch10-v32-sleeping-cat",
+     "s2-ch10-v32-done"
+    ]
+   },
+   {
+    "id": "listen:go_to_bed:action",
+    "word": "go to bed",
+    "baseWord": "go to bed",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-32-cozy-night",
+    "contexts": [
+     "voyage-32-cozy-night"
+    ],
+    "knownPairings": [
+     "go to bed at night",
+     "cat goes to bed"
+    ],
+    "reusableVoices": [
+     "s2-ch10-v32-done"
+    ]
+   },
+   {
+    "id": "listen:go_to_sleep:action",
+    "word": "go to sleep",
+    "baseWord": "go to sleep",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 10,
+    "firstQuest": "voyage-32-cozy-night",
+    "contexts": [
+     "voyage-32-cozy-night"
+    ],
+    "knownPairings": [
+     "go to sleep at night",
+     "sleeping cat"
+    ],
+    "reusableVoices": [
+     "s2-ch10-v32-done"
+    ]
+   },
+   {
+    "id": "listen:live:dialogue",
+    "word": "live",
+    "baseWord": "live",
+    "sense": "dialogue",
+    "skill": "listen",
+    "tier": "L2",
+    "chapter": 10,
+    "firstQuest": "voyage-30-bedroom-garden",
+    "contexts": [
+     "voyage-29-living-kitchen",
+     "voyage-30-bedroom-garden"
+    ],
+    "reusableVoices": [
+     "s2-ch10-v30-done"
+    ]
    }
   ],
   "residents": {
@@ -3552,6 +4005,206 @@ window.MoonlightData = {
     "art": "assets/art/food-ice-cream.webp",
     "vocabWord": "ice cream",
     "inStarters": true
+   },
+   "sofa": {
+    "id": "sofa",
+    "name": "sofa",
+    "plural": "sofas",
+    "zhName": "沙发",
+    "measure": "张",
+    "art": "assets/art/home-sofa.webp",
+    "vocabWord": "sofa",
+    "inStarters": true
+   },
+   "armchair": {
+    "id": "armchair",
+    "name": "armchair",
+    "plural": "armchairs",
+    "zhName": "扶手椅",
+    "measure": "把",
+    "art": "assets/art/home-armchair.webp",
+    "vocabWord": "armchair",
+    "inStarters": true
+   },
+   "bed": {
+    "id": "bed",
+    "name": "bed",
+    "plural": "beds",
+    "zhName": "床",
+    "measure": "张",
+    "art": "assets/art/home-bed.webp",
+    "vocabWord": "bed",
+    "inStarters": true
+   },
+   "chair": {
+    "id": "chair",
+    "name": "chair",
+    "plural": "chairs",
+    "zhName": "椅子",
+    "measure": "把",
+    "art": "assets/art/home-chair.webp",
+    "vocabWord": "chair",
+    "inStarters": true
+   },
+   "bookcase": {
+    "id": "bookcase",
+    "name": "bookcase",
+    "plural": "bookcases",
+    "zhName": "书架",
+    "measure": "个",
+    "art": "assets/art/home-bookcase.webp",
+    "vocabWord": "bookcase",
+    "inStarters": true
+   },
+   "cupboard": {
+    "id": "cupboard",
+    "name": "cupboard",
+    "plural": "cupboards",
+    "zhName": "橱柜",
+    "measure": "个",
+    "art": "assets/art/home-cupboard.webp",
+    "vocabWord": "cupboard",
+    "inStarters": true
+   },
+   "bath": {
+    "id": "bath",
+    "name": "bath",
+    "plural": "baths",
+    "zhName": "浴缸",
+    "measure": "个",
+    "art": "assets/art/home-bath.webp",
+    "vocabWord": "bath",
+    "inStarters": true
+   },
+   "rug": {
+    "id": "rug",
+    "name": "rug",
+    "plural": "rugs",
+    "zhName": "地毯",
+    "measure": "块",
+    "art": "assets/art/home-rug.webp",
+    "vocabWord": "rug",
+    "inStarters": true
+   },
+   "mat": {
+    "id": "mat",
+    "name": "mat",
+    "plural": "mats",
+    "zhName": "垫子",
+    "measure": "块",
+    "art": "assets/art/home-mat.webp",
+    "vocabWord": "mat",
+    "inStarters": true
+   },
+   "door": {
+    "id": "door",
+    "name": "door",
+    "plural": "doors",
+    "zhName": "门",
+    "measure": "扇",
+    "art": "assets/art/home-door.webp",
+    "vocabWord": "door",
+    "inStarters": true
+   },
+   "window": {
+    "id": "window",
+    "name": "window",
+    "plural": "windows",
+    "zhName": "窗户",
+    "measure": "扇",
+    "art": "assets/art/home-window.webp",
+    "vocabWord": "window",
+    "inStarters": true
+   },
+   "wall": {
+    "id": "wall",
+    "name": "wall",
+    "plural": "walls",
+    "zhName": "墙",
+    "measure": "面",
+    "art": "assets/art/home-wall.webp",
+    "vocabWord": "wall",
+    "inStarters": true
+   },
+   "floor": {
+    "id": "floor",
+    "name": "floor",
+    "plural": "floors",
+    "zhName": "地板",
+    "measure": "块",
+    "art": "assets/art/home-floor.webp",
+    "vocabWord": "floor",
+    "inStarters": true
+   },
+   "mirror": {
+    "id": "mirror",
+    "name": "mirror",
+    "plural": "mirrors",
+    "zhName": "镜子",
+    "measure": "面",
+    "art": "assets/art/home-mirror.webp",
+    "vocabWord": "mirror",
+    "inStarters": true
+   },
+   "painting": {
+    "id": "painting",
+    "name": "painting",
+    "plural": "paintings",
+    "zhName": "画作",
+    "measure": "幅",
+    "art": "assets/art/home-painting.webp",
+    "vocabWord": "painting",
+    "inStarters": true
+   },
+   "phone": {
+    "id": "phone",
+    "name": "phone",
+    "plural": "phones",
+    "zhName": "电话",
+    "measure": "部",
+    "art": "assets/art/home-phone.webp",
+    "vocabWord": "phone",
+    "inStarters": true
+   },
+   "watch": {
+    "id": "watch",
+    "name": "watch",
+    "plural": "watches",
+    "zhName": "手表",
+    "measure": "块",
+    "art": "assets/art/home-watch.webp",
+    "vocabWord": "watch",
+    "inStarters": true
+   },
+   "tv": {
+    "id": "tv",
+    "name": "television",
+    "plural": "televisions",
+    "zhName": "电视机",
+    "measure": "台",
+    "art": "assets/art/home-tv.webp",
+    "vocabWord": "television/tv",
+    "inStarters": true
+   },
+   "cat": {
+    "id": "cat",
+    "name": "cat",
+    "plural": "cats",
+    "zhName": "小猫",
+    "measure": "只",
+    "art": "assets/art/home-cat.webp",
+    "vocabWord": "cat",
+    "inStarters": true
+   },
+   "pet": {
+    "id": "pet",
+    "name": "pet",
+    "plural": "pets",
+    "zhName": "宠物",
+    "measure": "只",
+    "art": "assets/art/home-pet.webp",
+    "vocabWord": "pet",
+    "inStarters": true
    }
   },
   "ui": {
@@ -3620,7 +4273,11 @@ window.MoonlightData = {
     "Open Tropical Fruit Pier": "前往热带果园篮",
     "Open Farm Veggie Basket": "前往农贸蔬菜篮",
     "Open Breakfast & Lunch Kitchen": "前往早午餐厨房",
-    "Open Starlight Dinner Feast": "前往星光晚餐大厨"
+    "Open Starlight Dinner Feast": "前往星光晚餐大厨",
+    "Open Living Room & Kitchen": "前往客厅与厨房寻物",
+    "Open Bedroom, Bath & Garden": "前往卧室浴室与花园",
+    "Open Clean, Open & New Tidy-Up": "前往洁净开关大扫除",
+    "Open Cozy Night at Home": "前往温馨小屋夜色"
    },
    "patterns": {
     "Give it to ": "交给{name}",
@@ -7235,7 +7892,913 @@ window.MoonlightData = {
      "Starlight Farm Kitchen is glowing bright! Every food and meal arrived safely.",
      "第九章森林农贸厨房圆满点亮！所有星光美食与三餐都已送达！"
     ],
-    "stamp": "Starlight Kitchen"
+    "stamp": "Starlight Kitchen",
+    "nextQuest": "voyage-29-living-kitchen"
+   },
+   {
+    "id": "voyage-29-living-kitchen",
+    "episodeId": "ep10-1-eight-rooms",
+    "season": 2,
+    "name": "Living Room & Kitchen",
+    "entryLabel": "Open Living Room & Kitchen",
+    "mode": "preposition_search",
+    "sceneTheme": "cottage",
+    "clueKind": "preposition",
+    "completeItemsLabel": "cat, phone and television",
+    "tallyUnit": "found",
+    "item": "cat",
+    "residents": [
+     "duck",
+     "bear"
+    ],
+    "landmarks": {
+     "sofa": {
+      "id": "sofa",
+      "name": "sofa",
+      "zhName": "沙发"
+     },
+     "bookcase": {
+      "id": "bookcase",
+      "name": "bookcase",
+      "zhName": "书架"
+     },
+     "cupboard": {
+      "id": "cupboard",
+      "name": "cupboard",
+      "zhName": "橱柜"
+     },
+     "chair": {
+      "id": "chair",
+      "name": "chair",
+      "zhName": "椅子"
+     },
+     "sofa-armchair": {
+      "id": "sofa-armchair",
+      "name": "sofa and armchair",
+      "zhName": "沙发和扶手椅"
+     },
+     "chair-bookcase": {
+      "id": "chair-bookcase",
+      "name": "chair and bookcase",
+      "zhName": "椅子和书架"
+     }
+    },
+    "spots": [
+     {
+      "id": "behind-sofa",
+      "landmark": "sofa",
+      "preposition": "behind",
+      "x": 24,
+      "y": 48,
+      "depth": "behind"
+     },
+     {
+      "id": "in-front-of-sofa",
+      "landmark": "sofa",
+      "preposition": "in_front_of",
+      "x": 28,
+      "y": 76,
+      "depth": "front"
+     },
+     {
+      "id": "behind-bookcase",
+      "landmark": "bookcase",
+      "preposition": "behind",
+      "x": 74,
+      "y": 46,
+      "depth": "behind"
+     },
+     {
+      "id": "in-front-of-bookcase",
+      "landmark": "bookcase",
+      "preposition": "in_front_of",
+      "x": 74,
+      "y": 76,
+      "depth": "front"
+     },
+     {
+      "id": "in-front-of-cupboard",
+      "landmark": "cupboard",
+      "preposition": "in_front_of",
+      "x": 28,
+      "y": 74,
+      "depth": "front"
+     },
+     {
+      "id": "behind-cupboard",
+      "landmark": "cupboard",
+      "preposition": "behind",
+      "x": 28,
+      "y": 44,
+      "depth": "behind"
+     },
+     {
+      "id": "in-front-of-chair",
+      "landmark": "chair",
+      "preposition": "in_front_of",
+      "x": 72,
+      "y": 74,
+      "depth": "front"
+     },
+     {
+      "id": "behind-chair",
+      "landmark": "chair",
+      "preposition": "behind",
+      "x": 72,
+      "y": 46,
+      "depth": "behind"
+     },
+     {
+      "id": "between-sofa-armchair",
+      "landmark": "sofa-armchair",
+      "preposition": "between",
+      "x": 30,
+      "y": 66,
+      "depth": "front"
+     },
+     {
+      "id": "between-chair-bookcase",
+      "landmark": "chair-bookcase",
+      "preposition": "between",
+      "x": 70,
+      "y": 66,
+      "depth": "front"
+     }
+    ],
+    "rounds": [
+     {
+      "id": "ch10-living-cat",
+      "room": "living_room",
+      "targetSpotId": "behind-sofa",
+      "voiceKey": "ch10-v29-cat-behind-sofa",
+      "placements": [
+       {
+        "spotId": "behind-sofa",
+        "item": "cat",
+        "art": "assets/art/home-cat.webp"
+       },
+       {
+        "spotId": "in-front-of-sofa",
+        "item": "cat",
+        "art": "assets/art/home-cat.webp"
+       },
+       {
+        "spotId": "behind-bookcase",
+        "item": "phone",
+        "art": "assets/art/home-phone.webp"
+       },
+       {
+        "spotId": "in-front-of-bookcase",
+        "item": "phone",
+        "art": "assets/art/home-phone.webp"
+       }
+      ]
+     },
+     {
+      "id": "ch10-kitchen-phone",
+      "room": "kitchen",
+      "targetSpotId": "in-front-of-cupboard",
+      "voiceKey": "ch10-v29-phone-in-front-cupboard",
+      "placements": [
+       {
+        "spotId": "in-front-of-cupboard",
+        "item": "phone",
+        "art": "assets/art/home-phone.webp"
+       },
+       {
+        "spotId": "behind-cupboard",
+        "item": "phone",
+        "art": "assets/art/home-phone.webp"
+       },
+       {
+        "spotId": "in-front-of-chair",
+        "item": "watch",
+        "art": "assets/art/home-watch.webp"
+       },
+       {
+        "spotId": "behind-chair",
+        "item": "watch",
+        "art": "assets/art/home-watch.webp"
+       }
+      ]
+     },
+     {
+      "id": "ch10-hall-tv",
+      "room": "hall",
+      "targetSpotId": "between-sofa-armchair",
+      "voiceKey": "ch10-v29-tv-between-chairs",
+      "placements": [
+       {
+        "spotId": "between-sofa-armchair",
+        "item": "tv",
+        "art": "assets/art/home-tv.webp"
+       },
+       {
+        "spotId": "between-chair-bookcase",
+        "item": "tv",
+        "art": "assets/art/home-tv.webp"
+       },
+       {
+        "spotId": "behind-sofa",
+        "item": "cat",
+        "art": "assets/art/home-cat.webp"
+       },
+       {
+        "spotId": "behind-bookcase",
+        "item": "cat",
+        "art": "assets/art/home-cat.webp"
+       }
+      ]
+     }
+    ],
+    "variants": [
+     {
+      "id": "ch10-living-cat-front",
+      "room": "living_room",
+      "targetSpotId": "in-front-of-sofa",
+      "voiceKey": "ch10-v29-var-cat-front-sofa",
+      "placements": [
+       {
+        "spotId": "in-front-of-sofa",
+        "item": "cat",
+        "art": "assets/art/home-cat.webp"
+       },
+       {
+        "spotId": "behind-sofa",
+        "item": "cat",
+        "art": "assets/art/home-cat.webp"
+       },
+       {
+        "spotId": "in-front-of-bookcase",
+        "item": "phone",
+        "art": "assets/art/home-phone.webp"
+       },
+       {
+        "spotId": "behind-bookcase",
+        "item": "phone",
+        "art": "assets/art/home-phone.webp"
+       }
+      ]
+     }
+    ],
+    "voices": {
+     "complete": "s2-ch10-v29-done",
+     "zhComplete": "zh-s2-ch10-v29-done"
+    },
+    "completeCopy": [
+     "Living Room & Kitchen Tidy!",
+     "You mastered behind, between and in front of! Next stop: Bedroom, Bath & Garden.",
+     "客厅、厨房和门厅都找齐啦！接下来去卧室、浴室和花园看看。"
+    ],
+    "previewLabel": "第二季 Ch10.1 · 客厅与厨房寻物（behind/between/in front of）",
+    "stamp": "Cozy Hall",
+    "nextQuest": "voyage-30-bedroom-garden"
+   },
+   {
+    "id": "voyage-30-bedroom-garden",
+    "episodeId": "ep10-1-eight-rooms",
+    "season": 2,
+    "name": "Bedroom, Bath & Garden",
+    "entryLabel": "Open Bedroom, Bath & Garden",
+    "mode": "preposition_search",
+    "sceneTheme": "cottage",
+    "clueKind": "preposition",
+    "completeItemsLabel": "watch, mirror and pet",
+    "tallyUnit": "found",
+    "item": "watch",
+    "residents": [
+     "duck",
+     "bear"
+    ],
+    "landmarks": {
+     "rug": {
+      "id": "rug",
+      "name": "rug",
+      "zhName": "地毯"
+     },
+     "bed": {
+      "id": "bed",
+      "name": "bed",
+      "zhName": "木床"
+     },
+     "bath": {
+      "id": "bath",
+      "name": "bath",
+      "zhName": "浴缸"
+     },
+     "mat": {
+      "id": "mat",
+      "name": "mat",
+      "zhName": "地垫"
+     },
+     "door": {
+      "id": "door",
+      "name": "door",
+      "zhName": "木门"
+     },
+     "wall": {
+      "id": "wall",
+      "name": "wall",
+      "zhName": "围墙"
+     }
+    },
+    "spots": [
+     {
+      "id": "on-rug",
+      "landmark": "rug",
+      "preposition": "on",
+      "x": 30,
+      "y": 76,
+      "depth": "front"
+     },
+     {
+      "id": "under-rug",
+      "landmark": "rug",
+      "preposition": "under",
+      "x": 30,
+      "y": 50,
+      "depth": "behind"
+     },
+     {
+      "id": "on-bed",
+      "landmark": "bed",
+      "preposition": "on",
+      "x": 72,
+      "y": 52,
+      "depth": "front"
+     },
+     {
+      "id": "under-bed",
+      "landmark": "bed",
+      "preposition": "under",
+      "x": 72,
+      "y": 78,
+      "depth": "behind"
+     },
+     {
+      "id": "next-to-bath",
+      "landmark": "bath",
+      "preposition": "next_to",
+      "x": 28,
+      "y": 68,
+      "depth": "front"
+     },
+     {
+      "id": "on-bath",
+      "landmark": "bath",
+      "preposition": "on",
+      "x": 28,
+      "y": 44,
+      "depth": "front"
+     },
+     {
+      "id": "next-to-mat",
+      "landmark": "mat",
+      "preposition": "next_to",
+      "x": 72,
+      "y": 74,
+      "depth": "front"
+     },
+     {
+      "id": "on-mat",
+      "landmark": "mat",
+      "preposition": "on",
+      "x": 72,
+      "y": 48,
+      "depth": "front"
+     },
+     {
+      "id": "behind-door",
+      "landmark": "door",
+      "preposition": "behind",
+      "x": 28,
+      "y": 48,
+      "depth": "behind"
+     },
+     {
+      "id": "in-front-of-door",
+      "landmark": "door",
+      "preposition": "in_front_of",
+      "x": 28,
+      "y": 76,
+      "depth": "front"
+     },
+     {
+      "id": "behind-wall",
+      "landmark": "wall",
+      "preposition": "behind",
+      "x": 72,
+      "y": 48,
+      "depth": "behind"
+     },
+     {
+      "id": "in-front-of-wall",
+      "landmark": "wall",
+      "preposition": "in_front_of",
+      "x": 72,
+      "y": 76,
+      "depth": "front"
+     }
+    ],
+    "rounds": [
+     {
+      "id": "ch10-bedroom-watch",
+      "room": "bedroom",
+      "targetSpotId": "on-rug",
+      "voiceKey": "ch10-v30-watch-on-rug",
+      "placements": [
+       {
+        "spotId": "on-rug",
+        "item": "watch",
+        "art": "assets/art/home-watch.webp"
+       },
+       {
+        "spotId": "under-rug",
+        "item": "watch",
+        "art": "assets/art/home-watch.webp"
+       },
+       {
+        "spotId": "on-bed",
+        "item": "pet",
+        "art": "assets/art/home-pet.webp"
+       },
+       {
+        "spotId": "under-bed",
+        "item": "pet",
+        "art": "assets/art/home-pet.webp"
+       }
+      ]
+     },
+     {
+      "id": "ch10-bath-mirror",
+      "room": "bathroom",
+      "targetSpotId": "next-to-bath",
+      "voiceKey": "ch10-v30-mirror-next-bath",
+      "placements": [
+       {
+        "spotId": "next-to-bath",
+        "item": "mirror",
+        "art": "assets/art/home-mirror.webp"
+       },
+       {
+        "spotId": "on-bath",
+        "item": "mirror",
+        "art": "assets/art/home-mirror.webp"
+       },
+       {
+        "spotId": "next-to-mat",
+        "item": "phone",
+        "art": "assets/art/home-phone.webp"
+       },
+       {
+        "spotId": "on-mat",
+        "item": "phone",
+        "art": "assets/art/home-phone.webp"
+       }
+      ]
+     },
+     {
+      "id": "ch10-garden-pet",
+      "room": "garden",
+      "targetSpotId": "behind-door",
+      "voiceKey": "ch10-v30-pet-behind-door",
+      "placements": [
+       {
+        "spotId": "behind-door",
+        "item": "pet",
+        "art": "assets/art/home-pet.webp"
+       },
+       {
+        "spotId": "in-front-of-door",
+        "item": "pet",
+        "art": "assets/art/home-pet.webp"
+       },
+       {
+        "spotId": "behind-wall",
+        "item": "cat",
+        "art": "assets/art/home-cat.webp"
+       },
+       {
+        "spotId": "in-front-of-wall",
+        "item": "cat",
+        "art": "assets/art/home-cat.webp"
+       }
+      ]
+     }
+    ],
+    "variants": [
+     {
+      "id": "ch10-bath-mirror-mat",
+      "room": "bathroom",
+      "targetSpotId": "on-mat",
+      "voiceKey": "ch10-v30-var-mirror-on-mat",
+      "placements": [
+       {
+        "spotId": "on-mat",
+        "item": "mirror",
+        "art": "assets/art/home-mirror.webp"
+       },
+       {
+        "spotId": "next-to-mat",
+        "item": "mirror",
+        "art": "assets/art/home-mirror.webp"
+       },
+       {
+        "spotId": "on-bath",
+        "item": "watch",
+        "art": "assets/art/home-watch.webp"
+       },
+       {
+        "spotId": "next-to-bath",
+        "item": "watch",
+        "art": "assets/art/home-watch.webp"
+       }
+      ]
+     }
+    ],
+    "voices": {
+     "complete": "s2-ch10-v30-done",
+     "zhComplete": "zh-s2-ch10-v30-done"
+    },
+    "completeCopy": [
+     "Eight Rooms Explored!",
+     "Bedroom, bathroom and garden are tidy! Now let us sort clean, open and new items.",
+     "卧室、浴室和花园的小物件都找到啦！接下来进入洁净开关大扫除。"
+    ],
+    "stamp": "Garden Cottage",
+    "nextQuest": "voyage-31-tidy-states"
+   },
+   {
+    "id": "voyage-31-tidy-states",
+    "episodeId": "ep10-2-clean-and-open",
+    "season": 2,
+    "name": "Clean, Open & New Tidy-Up",
+    "entryLabel": "Open Clean, Open & New Tidy-Up",
+    "mode": "preposition_search",
+    "sceneTheme": "cottage",
+    "clueKind": "item_state",
+    "completeItemsLabel": "clean mirror, open window and new painting",
+    "tallyUnit": "found",
+    "item": "mirror",
+    "residents": [
+     "duck",
+     "bear"
+    ],
+    "spots": [
+     {
+      "id": "slot-tl",
+      "x": 26,
+      "y": 46,
+      "depth": "front"
+     },
+     {
+      "id": "slot-tr",
+      "x": 74,
+      "y": 46,
+      "depth": "front"
+     },
+     {
+      "id": "slot-bl",
+      "x": 26,
+      "y": 74,
+      "depth": "front"
+     },
+     {
+      "id": "slot-br",
+      "x": 74,
+      "y": 74,
+      "depth": "front"
+     }
+    ],
+    "rounds": [
+     {
+      "id": "ch10-clean-mirror",
+      "room": "bathroom",
+      "targetSpotId": "slot-tl",
+      "voiceKey": "ch10-v31-clean-mirror",
+      "placements": [
+       {
+        "spotId": "slot-tl",
+        "item": "mirror",
+        "itemState": "clean",
+        "art": "assets/art/home-mirror.webp"
+       },
+       {
+        "spotId": "slot-tr",
+        "item": "mirror",
+        "itemState": "dirty",
+        "art": "assets/art/home-mirror.webp"
+       },
+       {
+        "spotId": "slot-bl",
+        "item": "mat",
+        "itemState": "clean",
+        "art": "assets/art/home-mat.webp"
+       },
+       {
+        "spotId": "slot-br",
+        "item": "mat",
+        "itemState": "dirty",
+        "art": "assets/art/home-mat.webp"
+       }
+      ]
+     },
+     {
+      "id": "ch10-open-window",
+      "room": "bedroom",
+      "targetSpotId": "slot-tr",
+      "voiceKey": "ch10-v31-open-window",
+      "placements": [
+       {
+        "spotId": "slot-tr",
+        "item": "window",
+        "itemState": "open",
+        "art": "assets/art/home-window.webp"
+       },
+       {
+        "spotId": "slot-tl",
+        "item": "window",
+        "itemState": "closed",
+        "art": "assets/art/home-window.webp"
+       },
+       {
+        "spotId": "slot-br",
+        "item": "door",
+        "itemState": "open",
+        "art": "assets/art/home-door.webp"
+       },
+       {
+        "spotId": "slot-bl",
+        "item": "door",
+        "itemState": "closed",
+        "art": "assets/art/home-door.webp"
+       }
+      ]
+     },
+     {
+      "id": "ch10-new-painting",
+      "room": "dining_room",
+      "targetSpotId": "slot-bl",
+      "voiceKey": "ch10-v31-new-painting",
+      "placements": [
+       {
+        "spotId": "slot-bl",
+        "item": "painting",
+        "itemState": "new",
+        "art": "assets/art/home-painting.webp"
+       },
+       {
+        "spotId": "slot-br",
+        "item": "painting",
+        "itemState": "old",
+        "art": "assets/art/home-painting.webp"
+       },
+       {
+        "spotId": "slot-tl",
+        "item": "chair",
+        "itemState": "new",
+        "art": "assets/art/home-chair.webp"
+       },
+       {
+        "spotId": "slot-tr",
+        "item": "chair",
+        "itemState": "old",
+        "art": "assets/art/home-chair.webp"
+       }
+      ]
+     }
+    ],
+    "variants": [
+     {
+      "id": "ch10-old-painting-var",
+      "room": "dining_room",
+      "targetSpotId": "slot-br",
+      "voiceKey": "ch10-v31-var-old-painting",
+      "placements": [
+       {
+        "spotId": "slot-br",
+        "item": "painting",
+        "itemState": "old",
+        "art": "assets/art/home-painting.webp"
+       },
+       {
+        "spotId": "slot-bl",
+        "item": "painting",
+        "itemState": "new",
+        "art": "assets/art/home-painting.webp"
+       },
+       {
+        "spotId": "slot-tr",
+        "item": "floor",
+        "itemState": "old",
+        "art": "assets/art/home-floor.webp"
+       },
+       {
+        "spotId": "slot-tl",
+        "item": "floor",
+        "itemState": "new",
+        "art": "assets/art/home-floor.webp"
+       }
+      ]
+     }
+    ],
+    "voices": {
+     "complete": "s2-ch10-v31-done",
+     "zhComplete": "zh-s2-ch10-v31-done"
+    },
+    "completeCopy": [
+     "Sparkling Clean Cottage!",
+     "Clean, open and new items sorted! Dusk is falling — time for Cozy Night at Home.",
+     "洁净与开关整理完毕！夜色降临，一起收尾温馨小屋夜色吧。"
+    ],
+    "previewLabel": "第二季 Ch10.2 · 洁净开关大扫除（clean/dirty/open/closed/new/old）",
+    "stamp": "Sparkling Home",
+    "nextQuest": "voyage-32-cozy-night"
+   },
+   {
+    "id": "voyage-32-cozy-night",
+    "episodeId": "ep10-2-clean-and-open",
+    "season": 2,
+    "name": "Cozy Night at Home",
+    "entryLabel": "Open Cozy Night at Home",
+    "mode": "preposition_search",
+    "sceneTheme": "cottage",
+    "clueKind": "item_state",
+    "completeItemsLabel": "dirty rug, closed cupboard and sleeping cat",
+    "tallyUnit": "found",
+    "item": "rug",
+    "residents": [
+     "duck",
+     "bear"
+    ],
+    "spots": [
+     {
+      "id": "slot-tl",
+      "x": 26,
+      "y": 46,
+      "depth": "front"
+     },
+     {
+      "id": "slot-tr",
+      "x": 74,
+      "y": 46,
+      "depth": "front"
+     },
+     {
+      "id": "slot-bl",
+      "x": 26,
+      "y": 74,
+      "depth": "front"
+     },
+     {
+      "id": "slot-br",
+      "x": 74,
+      "y": 74,
+      "depth": "front"
+     }
+    ],
+    "rounds": [
+     {
+      "id": "ch10-dirty-rug",
+      "room": "living_room",
+      "targetSpotId": "slot-tl",
+      "voiceKey": "ch10-v32-dirty-rug",
+      "placements": [
+       {
+        "spotId": "slot-tl",
+        "item": "rug",
+        "itemState": "dirty",
+        "art": "assets/art/home-rug.webp"
+       },
+       {
+        "spotId": "slot-tr",
+        "item": "rug",
+        "itemState": "clean",
+        "art": "assets/art/home-rug.webp"
+       },
+       {
+        "spotId": "slot-bl",
+        "item": "sofa",
+        "itemState": "dirty",
+        "art": "assets/art/home-sofa.webp"
+       },
+       {
+        "spotId": "slot-br",
+        "item": "sofa",
+        "itemState": "clean",
+        "art": "assets/art/home-sofa.webp"
+       }
+      ]
+     },
+     {
+      "id": "ch10-closed-cupboard",
+      "room": "kitchen",
+      "targetSpotId": "slot-br",
+      "voiceKey": "ch10-v32-closed-cupboard",
+      "placements": [
+       {
+        "spotId": "slot-br",
+        "item": "cupboard",
+        "itemState": "closed",
+        "art": "assets/art/home-cupboard.webp"
+       },
+       {
+        "spotId": "slot-bl",
+        "item": "cupboard",
+        "itemState": "open",
+        "art": "assets/art/home-cupboard.webp"
+       },
+       {
+        "spotId": "slot-tr",
+        "item": "armchair",
+        "itemState": "closed",
+        "art": "assets/art/home-armchair.webp"
+       },
+       {
+        "spotId": "slot-tl",
+        "item": "armchair",
+        "itemState": "open",
+        "art": "assets/art/home-armchair.webp"
+       }
+      ]
+     },
+     {
+      "id": "ch10-sleeping-cat",
+      "room": "cottage_night",
+      "targetSpotId": "slot-bl",
+      "voiceKey": "ch10-v32-sleeping-cat",
+      "placements": [
+       {
+        "spotId": "slot-bl",
+        "item": "cat",
+        "itemState": "sleeping",
+        "art": "assets/art/home-cat.webp"
+       },
+       {
+        "spotId": "slot-br",
+        "item": "cat",
+        "itemState": "awake",
+        "art": "assets/art/home-cat.webp"
+       },
+       {
+        "spotId": "slot-tl",
+        "item": "pet",
+        "itemState": "sleeping",
+        "art": "assets/art/home-pet.webp"
+       },
+       {
+        "spotId": "slot-tr",
+        "item": "pet",
+        "itemState": "awake",
+        "art": "assets/art/home-pet.webp"
+       }
+      ]
+     }
+    ],
+    "variants": [
+     {
+      "id": "ch10-open-cupboard-var",
+      "room": "kitchen",
+      "targetSpotId": "slot-bl",
+      "voiceKey": "ch10-v32-var-open-cupboard",
+      "placements": [
+       {
+        "spotId": "slot-bl",
+        "item": "cupboard",
+        "itemState": "open",
+        "art": "assets/art/home-cupboard.webp"
+       },
+       {
+        "spotId": "slot-br",
+        "item": "cupboard",
+        "itemState": "closed",
+        "art": "assets/art/home-cupboard.webp"
+       },
+       {
+        "spotId": "slot-tl",
+        "item": "bookcase",
+        "itemState": "open",
+        "art": "assets/art/home-bookcase.webp"
+       },
+       {
+        "spotId": "slot-tr",
+        "item": "bookcase",
+        "itemState": "closed",
+        "art": "assets/art/home-bookcase.webp"
+       }
+      ]
+     }
+    ],
+    "voices": {
+     "complete": "s2-ch10-v32-done",
+     "zhComplete": "zh-s2-ch10-v32-done"
+    },
+    "completeCopy": [
+     "Chapter 10 Complete!",
+     "All eight rooms of Riverside Cottage are warm, clean and tucked in for the night!",
+     "第十章「河岸小屋大扫除」圆满点亮！八个房间整洁温馨，小猫安心入睡啦！"
+    ],
+    "stamp": "Tidy Cottage"
    }
   ]
  },
@@ -8163,8 +9726,8 @@ window.MoonlightData = {
       "order": 1,
       "title": "Eight Cozy Rooms",
       "zhTitle": "八个房间找家具",
-      "status": "planned",
-      "questId": null,
+      "status": "playable",
+      "questId": "voyage-29-living-kitchen",
       "mechanic": "scene_search_rooms_prepositions",
       "newVocab": [
        "home",
@@ -8201,15 +9764,29 @@ window.MoonlightData = {
        "next to"
       ],
       "letterExample": "Look behind the sofa in the living room!",
-      "replyPreview": "Every room in our cottage feels cozy again!"
+      "replyPreview": "Every room in our cottage feels cozy again!",
+      "segments": [
+       {
+        "id": "voyage-29-living-kitchen",
+        "questId": "voyage-29-living-kitchen",
+        "status": "playable",
+        "title": "Living Room & Kitchen"
+       },
+       {
+        "id": "voyage-30-bedroom-garden",
+        "questId": "voyage-30-bedroom-garden",
+        "status": "playable",
+        "title": "Bedroom, Bath & Garden"
+       }
+      ]
      },
      {
       "id": "ep10-2-clean-and-open",
       "order": 2,
       "title": "Clean Mirrors & Open Windows",
       "zhTitle": "干净房间与夜色小物",
-      "status": "planned",
-      "questId": null,
+      "status": "playable",
+      "questId": "voyage-31-tidy-states",
       "mechanic": "scene_search_states",
       "newVocab": [
        "door",
@@ -8244,7 +9821,21 @@ window.MoonlightData = {
        "dog"
       ],
       "letterExample": "Put the clean mirror next to the open window!",
-      "replyPreview": "Good night, tidy cottage! New neighbours arrive tomorrow!"
+      "replyPreview": "Good night, tidy cottage! New neighbours arrive tomorrow!",
+      "segments": [
+       {
+        "id": "voyage-31-tidy-states",
+        "questId": "voyage-31-tidy-states",
+        "status": "playable",
+        "title": "Clean, Open & New Tidy-Up"
+       },
+       {
+        "id": "voyage-32-cozy-night",
+        "questId": "voyage-32-cozy-night",
+        "status": "playable",
+        "title": "Cozy Night at Home"
+       }
+      ]
      }
     ]
    },
@@ -10191,17 +11782,25 @@ window.MoonlightData = {
    "alien",
    "and",
    "apple",
+   "armchair",
    "bag",
    "ball",
    "balloon",
    "banana",
+   "bath",
+   "bathroom",
    "bean",
    "bear",
+   "bed",
+   "bedroom",
+   "behind",
+   "between",
    "big",
    "bird",
    "black",
    "blue",
    "book",
+   "bookcase",
    "box",
    "bread",
    "breakfast",
@@ -10211,15 +11810,24 @@ window.MoonlightData = {
    "cake",
    "camera",
    "carrot",
+   "cat",
+   "chair",
    "chicken",
    "chips",
    "chocolate",
+   "clean",
    "clock",
+   "close",
+   "closed",
    "coconut",
    "cow",
    "crocodile",
+   "cupboard",
+   "dining room",
    "dinner",
+   "dirty",
    "dog",
+   "door",
    "dress",
    "drink",
    "duck",
@@ -10231,6 +11839,7 @@ window.MoonlightData = {
    "eye",
    "fish",
    "five",
+   "floor",
    "flower",
    "food",
    "for",
@@ -10238,54 +11847,72 @@ window.MoonlightData = {
    "frog",
    "from",
    "fruit",
+   "garden",
    "giraffe",
    "glasses",
+   "go to bed",
+   "go to sleep",
    "goat",
    "grape",
    "green",
    "guitar",
    "hair",
+   "hall",
    "hat",
    "hippo",
+   "home",
    "horse",
    "house",
    "ice cream",
    "in",
+   "in front of",
    "jacket",
    "juice",
    "jump",
+   "kitchen",
    "kite",
    "kiwi",
    "lamp",
    "lemon",
    "lemonade",
    "lime",
+   "live",
+   "living room",
    "long",
    "lots",
    "lots of",
    "lunch",
    "mango",
    "many",
+   "mat",
    "meat",
    "meatballs",
    "milk",
+   "mirror",
    "monkey",
    "monster",
    "morning",
    "mouse",
    "mouse/mice",
+   "new",
    "next to",
+   "night",
    "now",
    "of",
    "oh",
+   "old",
    "on",
    "one",
    "onion",
+   "open",
    "or",
    "orange",
+   "painting",
    "park",
    "pea",
    "pear",
+   "pet",
+   "phone",
    "pie",
    "pineapple",
    "pink",
@@ -10296,6 +11923,8 @@ window.MoonlightData = {
    "rice",
    "right",
    "robot",
+   "room",
+   "rug",
    "ruler",
    "run",
    "sausage",
@@ -10306,25 +11935,32 @@ window.MoonlightData = {
    "shop",
    "short",
    "skirt",
+   "sleep",
    "small",
    "snake",
    "sock",
+   "sofa",
    "some",
    "swim",
    "table",
    "tail",
+   "television/tv",
    "the",
    "three",
    "tiger",
    "to",
    "tomato",
    "train",
+   "tv/television",
    "two",
    "under",
+   "wall",
    "want",
+   "watch",
    "water",
    "watermelon",
    "white",
+   "window",
    "with",
    "would like",
    "yellow"
@@ -13780,7 +15416,31 @@ window.MoonlightData = {
    "ch9-order-dog",
    "zh-ch9-order-dog",
    "ch9-order-goat",
-   "zh-ch9-order-goat"
+   "zh-ch9-order-goat",
+   "ch10-v29-cat-behind-sofa",
+   "ch10-v29-phone-in-front-cupboard",
+   "ch10-v29-tv-between-chairs",
+   "ch10-v29-var-cat-front-sofa",
+   "s2-ch10-v29-done",
+   "zh-s2-ch10-v29-done",
+   "ch10-v30-watch-on-rug",
+   "ch10-v30-mirror-next-bath",
+   "ch10-v30-pet-behind-door",
+   "ch10-v30-var-mirror-on-mat",
+   "s2-ch10-v30-done",
+   "zh-s2-ch10-v30-done",
+   "ch10-v31-clean-mirror",
+   "ch10-v31-open-window",
+   "ch10-v31-new-painting",
+   "ch10-v31-var-old-painting",
+   "s2-ch10-v31-done",
+   "zh-s2-ch10-v31-done",
+   "ch10-v32-dirty-rug",
+   "ch10-v32-closed-cupboard",
+   "ch10-v32-sleeping-cat",
+   "ch10-v32-var-open-cupboard",
+   "s2-ch10-v32-done",
+   "zh-s2-ch10-v32-done"
   ],
   "pendingTexts": {
    "s2-ch9-fruit-mail": "Welcome to Starlight Farm Kitchen! Let us pack fresh tropical fruit baskets.",
@@ -13830,7 +15490,31 @@ window.MoonlightData = {
    "ch9-order-dog": "For dinner, I want one plate of meat and a lot of meatballs, please! Lots of meatballs!",
    "zh-ch9-order-dog": "小狗的晚餐想要一盘肉和很多肉丸（4到5份）。",
    "ch9-order-goat": "For dinner dessert, one bar of chocolate and one scoop of ice cream, please!",
-   "zh-ch9-order-goat": "山羊的晚餐甜点想要一块巧克力和一球冰淇淋。"
+   "zh-ch9-order-goat": "山羊的晚餐甜点想要一块巧克力和一球冰淇淋。",
+   "ch10-v29-cat-behind-sofa": "Find the cat behind the sofa!",
+   "ch10-v29-phone-in-front-cupboard": "Find the phone in front of the cupboard!",
+   "ch10-v29-tv-between-chairs": "Find the television between the sofa and armchair!",
+   "ch10-v29-var-cat-front-sofa": "Find the cat in front of the sofa!",
+   "s2-ch10-v29-done": "The living room, kitchen and hall are so tidy! Welcome home!",
+   "zh-s2-ch10-v29-done": "客厅、厨房和门厅都整理好啦！继续去卧室、浴室和花园看看吧。",
+   "ch10-v30-watch-on-rug": "Find the watch on the rug!",
+   "ch10-v30-mirror-next-bath": "Find the mirror next to the bath!",
+   "ch10-v30-pet-behind-door": "Find the pet behind the door!",
+   "ch10-v30-var-mirror-on-mat": "Find the mirror on the mat!",
+   "s2-ch10-v30-done": "Every room in the house where our friends live is sparkling!",
+   "zh-s2-ch10-v30-done": "卧室、浴室和花园的小物件全都找回来啦！",
+   "ch10-v31-clean-mirror": "Find the clean mirror in the bathroom!",
+   "ch10-v31-open-window": "Find the open window in the bedroom!",
+   "ch10-v31-new-painting": "Find the new painting in the dining room!",
+   "ch10-v31-var-old-painting": "Find the old painting in the dining room!",
+   "s2-ch10-v31-done": "Clean mirrors, open windows and new paintings make the room shine!",
+   "zh-s2-ch10-v31-done": "干净的镜子、打开的窗户和崭新的壁画都整理妥当啦！",
+   "ch10-v32-dirty-rug": "Find the dirty rug in the living room!",
+   "ch10-v32-closed-cupboard": "Find the closed cupboard in the kitchen!",
+   "ch10-v32-sleeping-cat": "Find the sleeping cat in the bedroom!",
+   "ch10-v32-var-open-cupboard": "Find the open cupboard in the kitchen!",
+   "s2-ch10-v32-done": "At night we close the door, go to bed and go to sleep. Chapter Ten complete!",
+   "zh-s2-ch10-v32-done": "夜深啦，关好门、上床睡觉！第十章「河岸小屋大扫除」圆满点亮！"
   },
   "keys": [
    "duck-blue-lamp",

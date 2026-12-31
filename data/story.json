@@ -922,8 +922,8 @@
           "order": 1,
           "title": "Eight Cozy Rooms",
           "zhTitle": "八个房间找家具",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-29-living-kitchen",
           "mechanic": "scene_search_rooms_prepositions",
           "newVocab": [
             "home",
@@ -960,15 +960,29 @@
             "next to"
           ],
           "letterExample": "Look behind the sofa in the living room!",
-          "replyPreview": "Every room in our cottage feels cozy again!"
+          "replyPreview": "Every room in our cottage feels cozy again!",
+          "segments": [
+            {
+              "id": "voyage-29-living-kitchen",
+              "questId": "voyage-29-living-kitchen",
+              "status": "playable",
+              "title": "Living Room & Kitchen"
+            },
+            {
+              "id": "voyage-30-bedroom-garden",
+              "questId": "voyage-30-bedroom-garden",
+              "status": "playable",
+              "title": "Bedroom, Bath & Garden"
+            }
+          ]
         },
         {
           "id": "ep10-2-clean-and-open",
           "order": 2,
           "title": "Clean Mirrors & Open Windows",
           "zhTitle": "干净房间与夜色小物",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-31-tidy-states",
           "mechanic": "scene_search_states",
           "newVocab": [
             "door",
@@ -1003,7 +1017,21 @@
             "dog"
           ],
           "letterExample": "Put the clean mirror next to the open window!",
-          "replyPreview": "Good night, tidy cottage! New neighbours arrive tomorrow!"
+          "replyPreview": "Good night, tidy cottage! New neighbours arrive tomorrow!",
+          "segments": [
+            {
+              "id": "voyage-31-tidy-states",
+              "questId": "voyage-31-tidy-states",
+              "status": "playable",
+              "title": "Clean, Open & New Tidy-Up"
+            },
+            {
+              "id": "voyage-32-cozy-night",
+              "questId": "voyage-32-cozy-night",
+              "status": "playable",
+              "title": "Cozy Night at Home"
+            }
+          ]
         }
       ]
     },

@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'moonlight-post-v48';
+const CACHE_NAME = 'moonlight-post-v49';
 const CORE_ASSETS = [
  './',
  './index.html',

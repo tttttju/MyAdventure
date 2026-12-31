@@ -8,9 +8,9 @@ window.MoonlightProgressData = {
   "current": {
     "title": "月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单",
     "totalTasks": 36,
-    "doneTasks": 15,
-    "pendingTasks": 21,
-    "percent": 42,
+    "doneTasks": 16,
+    "pendingTasks": 20,
+    "percent": 44,
     "completedStations": 2,
     "totalStations": 8,
     "checkpointDone": 1,
@@ -453,17 +453,20 @@ window.MoonlightProgressData = {
           },
           {
             "code": "P23",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P21",
             "size": "L",
             "files": [
-              "scene-search.js"
+              "scene-search.js",
+              "art-manifest.json",
+              "tests/ch10-cottage-tidy.test.cjs",
+              "tests/ch10-cottage-tidy.cjs"
             ],
-            "title": "Ch10 河岸小屋大扫除（At home 完整版）：新增 8 个居家房间底图 + 20+ 家具贴片（kitchen/bedroom/bathroom/living room/dining room/garden/hall/sofa/bed/chair/armchair/cupboard/bookcase/mirror/rug/bath/tv/phone 等 ~35 词），扩展 scene-search.js 支持 behind / between / in front of 及 clean/dirty、open/closed、new/old 程序化无泄题布景。",
+            "title": "Ch10 河岸小屋大扫除（At home 完整版）：新增 8 个居家房间底图 + 20+ 家具贴片（kitchen/bedroom/bathroom/living room/dining room/garden/hall/sofa/bed/chair/armchair/cupboard/bookcase/mirror/rug/bath/tv/phone 等 ~35 词），扩展 scene-search.js 支持 behind / between / in front of 及 clean/dirty、open/closed、new/old 程序化无泄题布景（已完成 4 趟航程 voyage-29..32 含 12 主线轮与 4 变式 0% 泄题、8 房间绘本 SVG 底图、item_state 对立引擎与定向状态反馈、Ch10 全部 45/45 词上线推动总覆盖率达 190/482（39.4%），20 张无文字透明底居家占位 .webp + 正式 art-manifest.json prompt 与 24 条 pending: true 语音占位，并补充 tests/ch10-cottage-tidy.test.cjs 与 tests/ch10-cottage-tidy.cjs）。",
             "note": "",
-            "raw": "P23（P21，L）Ch10 河岸小屋大扫除（At home 完整版）：新增 8 个居家房间底图 + 20+ 家具贴片（kitchen/bedroom/bathroom/living room/dining room/garden/hall/sofa/bed/chair/armchair/cupboard/bookcase/mirror/rug/bath/tv/phone 等 ~35 词），扩展 scene-search.js 支持 behind / between / in front of 及 clean/dirty、open/closed、new/old 程序化无泄题布景。"
+            "raw": "P23（P21，L）Ch10 河岸小屋大扫除（At home 完整版）：新增 8 个居家房间底图 + 20+ 家具贴片（kitchen/bedroom/bathroom/living room/dining room/garden/hall/sofa/bed/chair/armchair/cupboard/bookcase/mirror/rug/bath/tv/phone 等 ~35 词），扩展 scene-search.js 支持 behind / between / in front of 及 clean/dirty、open/closed、new/old 程序化无泄题布景（已完成 4 趟航程 voyage-29..32 含 12 主线轮与 4 变式 0% 泄题、8 房间绘本 SVG 底图、item_state 对立引擎与定向状态反馈、Ch10 全部 45/45 词上线推动总覆盖率达 190/482（39.4%），20 张无文字透明底居家占位 .webp + 正式 art-manifest.json prompt 与 24 条 pending: true 语音占位，并补充 tests/ch10-cottage-tidy.test.cjs 与 tests/ch10-cottage-tidy.cjs）。"
           },
           {
             "code": "P24",
@@ -495,9 +498,9 @@ window.MoonlightProgressData = {
         "badge": "Phase 2 生活美食渡",
         "color": "#95d97c",
         "total": 5,
-        "done": 2,
-        "pending": 3,
-        "percent": 40,
+        "done": 3,
+        "pending": 2,
+        "percent": 60,
         "status": "in_progress"
       },
       {
@@ -683,7 +686,7 @@ window.MoonlightProgressData = {
   },
   "plan": {
     "title": "月光邮局 · OPPO Pad Mini 原生壳与 Starters 482 词 100% 覆盖方案",
-    "intro": "状态：Phase 0/1 工程底座与护眼时间守护已合入 `master`；第二季 Phase 2 推进中（P21 与 P22 · Ch9 森林农贸厨房已完成，当前覆盖 145/482，下一步推进 P23 · Ch10 河岸小屋大扫除）。",
+    "intro": "状态：Phase 0/1 工程底座与护眼时间守护已合入 `master`；第二季 Phase 2 推进中（P21、P22 与 P23 · Ch10 河岸小屋大扫除已完成，当前覆盖 190/482，下一步推进 P24 · Ch11 动物园与衣帽间新客）。",
     "priorities": [
       {
         "rank": "目标 1",
@@ -6208,8 +6211,8 @@ window.MoonlightProgressData = {
     "milestonesArchived": 18,
     "archiveDeliveredTasks": 246,
     "allTasksTotal": 282,
-    "allTasksDone": 261,
-    "allTasksPending": 21,
+    "allTasksDone": 262,
+    "allTasksPending": 20,
     "allTasksPercent": 93
   }
 };

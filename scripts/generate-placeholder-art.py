@@ -271,6 +271,172 @@ def draw_food_ice_cream(d: ImageDraw.ImageDraw):
     d.ellipse((152, 52, 172, 72), fill=(220, 58, 62, 255))
 
 
+def draw_home_sofa(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((46, 114, 274, 224), radius=24, fill=(184, 118, 86, 255), outline=(122, 72, 48, 255), width=6)
+    d.rounded_rectangle((68, 128, 158, 194), radius=16, fill=(214, 146, 108, 255), outline=(136, 82, 54, 255), width=4)
+    d.rounded_rectangle((162, 128, 252, 194), radius=16, fill=(214, 146, 108, 255), outline=(136, 82, 54, 255), width=4)
+    d.rounded_rectangle((40, 156, 78, 232), radius=16, fill=(166, 102, 72, 255), outline=(112, 64, 42, 255), width=5)
+    d.rounded_rectangle((242, 156, 280, 232), radius=16, fill=(166, 102, 72, 255), outline=(112, 64, 42, 255), width=5)
+    d.rounded_rectangle((66, 192, 254, 234), radius=12, fill=(198, 132, 96, 255), outline=(122, 72, 48, 255), width=5)
+    d.rectangle((72, 234, 92, 260), fill=(116, 76, 46, 255))
+    d.rectangle((228, 234, 248, 260), fill=(116, 76, 46, 255))
+
+
+def draw_home_armchair(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((84, 92, 236, 224), radius=28, fill=(96, 148, 128, 255), outline=(56, 98, 82, 255), width=6)
+    d.rounded_rectangle((64, 152, 104, 232), radius=18, fill=(82, 132, 112, 255), outline=(50, 88, 74, 255), width=5)
+    d.rounded_rectangle((216, 152, 256, 232), radius=18, fill=(82, 132, 112, 255), outline=(50, 88, 74, 255), width=5)
+    d.rounded_rectangle((96, 184, 224, 230), radius=14, fill=(124, 174, 154, 255), outline=(56, 98, 82, 255), width=4)
+    d.rectangle((92, 230, 110, 262), fill=(118, 78, 46, 255))
+    d.rectangle((210, 230, 228, 262), fill=(118, 78, 46, 255))
+
+
+def draw_home_bed(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((46, 118, 74, 254), radius=8, fill=(154, 104, 62, 255), outline=(98, 62, 34, 255), width=5)
+    d.rounded_rectangle((246, 162, 274, 254), radius=8, fill=(154, 104, 62, 255), outline=(98, 62, 34, 255), width=5)
+    d.rounded_rectangle((70, 156, 136, 194), radius=16, fill=(252, 246, 232, 255), outline=(188, 174, 146, 255), width=4)
+    d.rounded_rectangle((70, 182, 250, 236), radius=12, fill=(114, 158, 196, 255), outline=(66, 102, 138, 255), width=5)
+    d.rounded_rectangle((132, 180, 250, 234), radius=12, fill=(236, 182, 104, 255), outline=(168, 116, 48, 255), width=5)
+
+
+def draw_home_chair(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((106, 70, 214, 176), radius=12, fill=(176, 124, 74, 255), outline=(112, 74, 38, 255), width=6)
+    d.rounded_rectangle((124, 92, 196, 156), radius=6, fill=(246, 232, 204, 180))
+    d.rounded_rectangle((94, 174, 226, 200), radius=10, fill=(192, 138, 84, 255), outline=(112, 74, 38, 255), width=5)
+    d.rectangle((108, 200, 124, 268), fill=(144, 96, 52, 255))
+    d.rectangle((196, 200, 212, 268), fill=(144, 96, 52, 255))
+
+
+def draw_home_bookcase(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((74, 58, 246, 266), radius=10, fill=(158, 108, 62, 255), outline=(98, 62, 34, 255), width=6)
+    colors = [(214, 88, 72, 255), (84, 152, 116, 255), (86, 134, 184, 255), (234, 184, 74, 255)]
+    for row_y in (74, 140, 204):
+        d.rectangle((88, row_y, 232, row_y + 46), fill=(240, 224, 194, 255))
+        for i in range(5):
+            bx = 96 + i * 26
+            d.rounded_rectangle((bx, row_y + 6, bx + 20, row_y + 44), radius=3, fill=colors[(i + row_y) % 4], outline=(64, 48, 36, 200), width=2)
+
+
+def draw_home_cupboard(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((74, 66, 246, 262), radius=12, fill=(182, 136, 86, 255), outline=(114, 78, 44, 255), width=6)
+    d.line((160, 72, 160, 256), fill=(114, 78, 44, 255), width=5)
+    d.rounded_rectangle((88, 84, 148, 240), radius=8, fill=(208, 162, 108, 255), outline=(132, 92, 54, 255), width=3)
+    d.rounded_rectangle((172, 84, 232, 240), radius=8, fill=(208, 162, 108, 255), outline=(132, 92, 54, 255), width=3)
+    d.ellipse((134, 156, 148, 170), fill=(238, 196, 98, 255), outline=(124, 86, 36, 255), width=2)
+    d.ellipse((172, 156, 186, 170), fill=(238, 196, 98, 255), outline=(124, 86, 36, 255), width=2)
+
+
+def draw_home_bath(d: ImageDraw.ImageDraw):
+    d.line((236, 104, 236, 154), fill=(144, 162, 174, 255), width=10)
+    d.arc((212, 96, 244, 128), 180, 360, fill=(144, 162, 174, 255), width=8)
+    d.chord((54, 118, 266, 252), 0, 180, fill=(246, 250, 252, 255), outline=(124, 156, 172, 255), width=6)
+    d.rounded_rectangle((46, 152, 274, 176), radius=10, fill=(236, 246, 250, 255), outline=(124, 156, 172, 255), width=5)
+    for bx, by, r in [(104, 142, 14), (134, 134, 18), (168, 140, 15), (196, 136, 13)]:
+        d.ellipse((bx - r, by - r, bx + r, by + r), fill=(214, 242, 252, 225), outline=(154, 206, 226, 210), width=3)
+
+
+def draw_home_rug(d: ImageDraw.ImageDraw):
+    d.ellipse((44, 104, 276, 236), fill=(198, 92, 74, 255), outline=(136, 54, 42, 255), width=6)
+    d.ellipse((68, 122, 252, 218), fill=(238, 186, 98, 255), outline=(172, 118, 44, 255), width=5)
+    d.ellipse((98, 142, 222, 198), fill=(86, 146, 132, 255), outline=(52, 98, 86, 255), width=4)
+
+
+def draw_home_mat(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((56, 118, 264, 224), radius=14, fill=(198, 154, 96, 255), outline=(132, 96, 52, 255), width=6)
+    d.rounded_rectangle((74, 134, 246, 208), radius=8, fill=(224, 184, 126, 255), outline=(152, 112, 62, 255), width=4)
+    for y in (152, 171, 190):
+        d.line((90, y, 230, y), fill=(166, 122, 68, 190), width=4)
+
+
+def draw_home_door(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((94, 52, 226, 268), radius=12, fill=(154, 102, 58, 255), outline=(92, 56, 28, 255), width=6)
+    d.rounded_rectangle((112, 72, 208, 148), radius=8, fill=(182, 128, 78, 255), outline=(108, 68, 36, 255), width=4)
+    d.rounded_rectangle((112, 166, 208, 246), radius=8, fill=(182, 128, 78, 255), outline=(108, 68, 36, 255), width=4)
+    d.ellipse((190, 152, 208, 170), fill=(242, 202, 94, 255), outline=(134, 94, 34, 255), width=3)
+
+
+def draw_home_window(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((68, 68, 252, 252), radius=14, fill=(152, 212, 238, 255), outline=(128, 86, 48, 255), width=10)
+    d.ellipse((178, 92, 222, 136), fill=(255, 232, 128, 230))
+    d.line((160, 72, 160, 248), fill=(128, 86, 48, 255), width=8)
+    d.line((72, 160, 248, 160), fill=(128, 86, 48, 255), width=8)
+
+
+def draw_home_wall(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((56, 86, 264, 240), radius=10, fill=(214, 134, 102, 255), outline=(138, 76, 52, 255), width=6)
+    for row, y in enumerate((86, 124, 162, 200)):
+        d.line((58, y, 262, y), fill=(242, 226, 204, 220), width=5)
+        offset = 34 if row % 2 else 0
+        for x in range(96 + offset, 250, 68):
+            d.line((x, y, x, min(238, y + 38)), fill=(242, 226, 204, 220), width=5)
+
+
+def draw_home_floor(d: ImageDraw.ImageDraw):
+    d.polygon([(52, 198), (268, 198), (292, 248), (28, 248)], fill=(196, 146, 88, 255), outline=(124, 84, 44, 255))
+    d.polygon([(74, 144), (246, 144), (268, 198), (52, 198)], fill=(214, 166, 108, 255), outline=(124, 84, 44, 255))
+    for x in (118, 160, 202):
+        d.line((x, 144, x + (x - 160) * 0.35, 248), fill=(134, 92, 48, 210), width=4)
+
+
+def draw_home_mirror(d: ImageDraw.ImageDraw):
+    d.ellipse((84, 52, 236, 264), fill=(216, 174, 92, 255), outline=(146, 106, 42, 255), width=7)
+    d.ellipse((100, 68, 220, 248), fill=(208, 238, 248, 255), outline=(146, 186, 204, 255), width=4)
+    d.line((122, 114, 172, 86), fill=(255, 255, 255, 215), width=9)
+    d.line((126, 152, 194, 114), fill=(255, 255, 255, 190), width=6)
+
+
+def draw_home_painting(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((58, 74, 262, 244), radius=10, fill=(176, 128, 66, 255), outline=(112, 74, 34, 255), width=6)
+    d.rectangle((76, 92, 244, 226), fill=(176, 218, 234, 255))
+    d.ellipse((190, 106, 224, 140), fill=(252, 216, 94, 255))
+    d.polygon([(76, 226), (144, 148), (210, 226)], fill=(96, 152, 108, 255))
+    d.polygon([(148, 226), (202, 162), (244, 226)], fill=(74, 128, 92, 255))
+
+
+def draw_home_phone(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((102, 54, 218, 266), radius=24, fill=(64, 86, 108, 255), outline=(36, 52, 68, 255), width=6)
+    d.rounded_rectangle((116, 78, 204, 226), radius=10, fill=(184, 224, 238, 255))
+    d.ellipse((150, 238, 170, 258), fill=(228, 236, 242, 235))
+
+
+def draw_home_watch(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((132, 46, 188, 274), radius=14, fill=(148, 96, 58, 255), outline=(92, 56, 32, 255), width=5)
+    d.ellipse((98, 100, 222, 220), fill=(232, 192, 98, 255), outline=(146, 106, 38, 255), width=6)
+    d.ellipse((112, 114, 208, 206), fill=(255, 252, 242, 255))
+    d.line((160, 160, 160, 126), fill=(48, 54, 62, 255), width=6)
+    d.line((160, 160, 188, 168), fill=(188, 72, 56, 255), width=5)
+
+
+def draw_home_tv(d: ImageDraw.ImageDraw):
+    d.line((132, 68, 152, 98), fill=(82, 92, 102, 255), width=6)
+    d.line((188, 68, 168, 98), fill=(82, 92, 102, 255), width=6)
+    d.rounded_rectangle((56, 94, 264, 236), radius=16, fill=(76, 96, 112, 255), outline=(44, 58, 70, 255), width=6)
+    d.rounded_rectangle((74, 112, 224, 218), radius=10, fill=(176, 224, 236, 255))
+    d.ellipse((234, 128, 250, 144), fill=(238, 194, 92, 255))
+    d.ellipse((234, 156, 250, 172), fill=(224, 114, 88, 255))
+    d.rectangle((112, 236, 208, 252), fill=(62, 78, 92, 255))
+
+
+def draw_home_cat(d: ImageDraw.ImageDraw):
+    d.polygon([(94, 116), (112, 66), (144, 102)], fill=(236, 168, 86, 255), outline=(156, 98, 42, 255))
+    d.polygon([(226, 116), (208, 66), (176, 102)], fill=(236, 168, 86, 255), outline=(156, 98, 42, 255))
+    d.ellipse((86, 96, 234, 242), fill=(242, 182, 102, 255), outline=(156, 98, 42, 255), width=6)
+    d.ellipse((124, 146, 142, 164), fill=(48, 38, 32, 255))
+    d.ellipse((178, 146, 196, 164), fill=(48, 38, 32, 255))
+    d.polygon([(152, 172), (168, 172), (160, 184)], fill=(214, 112, 108, 255))
+    d.line((74, 176, 118, 180), fill=(134, 84, 42, 255), width=4)
+    d.line((202, 180, 246, 176), fill=(134, 84, 42, 255), width=4)
+
+
+def draw_home_pet(d: ImageDraw.ImageDraw):
+    d.ellipse((98, 64, 142, 152), fill=(238, 224, 206, 255), outline=(156, 134, 112, 255), width=5)
+    d.ellipse((178, 64, 222, 152), fill=(238, 224, 206, 255), outline=(156, 134, 112, 255), width=5)
+    d.ellipse((92, 116, 228, 246), fill=(248, 238, 224, 255), outline=(156, 134, 112, 255), width=6)
+    d.ellipse((128, 162, 144, 178), fill=(48, 38, 34, 255))
+    d.ellipse((176, 162, 192, 178), fill=(48, 38, 34, 255))
+    d.ellipse((152, 184, 168, 196), fill=(224, 132, 136, 255))
+
+
 PAINTERS = {
     "food-grape": draw_food_grape,
     "food-mango": draw_food_mango,
@@ -299,6 +465,26 @@ PAINTERS = {
     "food-meatballs": draw_food_meatballs,
     "food-chocolate": draw_food_chocolate,
     "food-ice-cream": draw_food_ice_cream,
+    "home-sofa": draw_home_sofa,
+    "home-armchair": draw_home_armchair,
+    "home-bed": draw_home_bed,
+    "home-chair": draw_home_chair,
+    "home-bookcase": draw_home_bookcase,
+    "home-cupboard": draw_home_cupboard,
+    "home-bath": draw_home_bath,
+    "home-rug": draw_home_rug,
+    "home-mat": draw_home_mat,
+    "home-door": draw_home_door,
+    "home-window": draw_home_window,
+    "home-wall": draw_home_wall,
+    "home-floor": draw_home_floor,
+    "home-mirror": draw_home_mirror,
+    "home-painting": draw_home_painting,
+    "home-phone": draw_home_phone,
+    "home-watch": draw_home_watch,
+    "home-tv": draw_home_tv,
+    "home-cat": draw_home_cat,
+    "home-pet": draw_home_pet,
 }
 
 

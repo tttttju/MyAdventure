@@ -6,7 +6,7 @@ const SceneSearch = require('../src/scene-search.js');
 const BasketBuilder = require('../src/basket-builder.js');
 
 const byKey = new Map(manifest.lines.map(l => [l.key, l]));
-const isSeason2Key = key => /^(s2-|zh-s2-|ch9-|zh-ch9-)/.test(String(key || ''));
+const isSeason2Key = key => /^(s2-|zh-s2-|ch9-|zh-ch9-|ch10-|zh-ch10-)/.test(String(key || ''));
 const s1Lines = manifest.lines.filter(l => !isSeason2Key(l.key));
 const pendingLines = s1Lines.filter(l => l.pending);
 const enPending = pendingLines.filter(l => !l.key.startsWith('zh-'));
@@ -15,7 +15,7 @@ const zhPending = pendingLines.filter(l => l.key.startsWith('zh-'));
 // 1. Exact B07 batch breakdown: 96 original B3 EN lines (12 search + 4 lunch + 64 combo + 16 guide/ending) + 14 C07 variants = 110 EN pending
 const searchMainKeys = new Set();
 const searchVariantKeys = new Set();
-for(const q of quests.quests.filter(x => x.mode === 'preposition_search')){
+for(const q of quests.quests.filter(x => x.mode === 'preposition_search' && (!x.season || x.season === 1))){
  for(const r of q.rounds || []) if(r.voiceKey) searchMainKeys.add(r.voiceKey);
  for(const v of q.variants || []) if(v.voiceKey) searchVariantKeys.add(v.voiceKey);
 }
@@ -78,7 +78,7 @@ for(const qid of ['voyage-17-school', 'voyage-19-beach-parcels', 'voyage-21-town
 }
 
 // 4. All 26 search lines (12 mainline + 14 variants) match SceneSearch.formatClueEn exactly
-for(const q of quests.quests.filter(x => x.mode === 'preposition_search')){
+for(const q of quests.quests.filter(x => x.mode === 'preposition_search' && (!x.season || x.season === 1))){
  const spotMap = new Map((q.spots || []).map(s => [s.id, s]));
  for(const r of [...(q.rounds || []), ...(q.variants || [])]){
   const line = byKey.get(r.voiceKey);
