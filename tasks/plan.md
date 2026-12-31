@@ -2,7 +2,7 @@
 
 [3D 进度沙盘](progress-3d.html) · [执行清单](todo.md) · [上一轮归档](archive/listening-mastery-v1/plan.md) · [游戏设计](../DESIGN.md) · [剧情圣经](../STORY.md) · [Starters 词表](../data/starters-vocab.json) · [家庭试玩指南](playtest-guide.md)
 
-> 状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24）、Phase 3（P31–P34）与 Phase 4 前两项（P41 · `WhoWhoseMail` 引擎；P42 · Ch15 小镇家庭与 19 位邮友 4 趟航程，实证覆盖 **437/482 · 90.7%** 且 **L1 344/344 达 100%**）已完成；下一步推进 P43（`src/dialogue-reply.js` 码头回信对话站）。
+> 状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24）、Phase 3（P31–P34）与 Phase 4 前三项（P41 · `WhoWhoseMail` 引擎；P42 · Ch15 小镇家庭与 19 位邮友 4 趟航程，实证覆盖 **437/482 · 90.7%** 且 **L1 344/344 达 100%**；P43 · `DialogueReply` 码头回信对话站引擎与可选离线 ASR 回信接入）已完成；下一步推进 P44（Ch16 星光邮局嘉年华 — 482 词终章收官）。
 
 ---
 

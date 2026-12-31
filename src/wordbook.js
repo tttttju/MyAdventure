@@ -314,7 +314,7 @@
     addSeenWord(mem.guest);
     continue;
    }
-   if(mem.type === 'desk_task_done' || mem.type === 'who_whose_done'){
+   if(mem.type === 'desk_task_done' || mem.type === 'who_whose_done' || mem.type === 'dialogue_done'){
     for(const tw of mem.targetWords || []) addSeenWord(tw);
     continue;
    }

@@ -219,6 +219,18 @@
    return done + ' / ' + total + ' ' + (quest.tallyUnit || 'letters');
   }
  });
+ register('dialogue_reply', {
+  ...baseColorHandler,
+  isComboLike: false,
+  isDialogueReply: true,
+  supportsEcho: false,
+  usesPrototypeEngine: 'DialogueReply',
+  tally(quest, state){
+   const total = quest.rounds?.length || 1;
+   const done = state.phase === 'complete' ? total : Math.min(state.dialogueRound || 0, total);
+   return done + ' / ' + total + ' ' + (quest.tallyUnit || 'replies');
+  }
+ });
 
  const api = {register, get, resolve, list};
  if(typeof module !== 'undefined' && module.exports) module.exports = api;

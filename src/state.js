@@ -298,7 +298,7 @@
    listenOnly: tier === 'challenge',
    basket: [],
    sender: null, dest: null, cargo: null, help: emptyHelp(questData),
-   slowHelp: {}, firstChoice: {}, firstChoiceSnapshot: {}, basketTextRevealed: {}, searchProgress: {}, deskRound: 0, deskProgress: {}, mailRound: 0, mailProgress: {},
+   slowHelp: {}, firstChoice: {}, firstChoiceSnapshot: {}, basketTextRevealed: {}, searchProgress: {}, deskRound: 0, deskProgress: {}, mailRound: 0, mailProgress: {}, dialogueRound: 0, dialogueProgress: {},
    heard: {}, exposed: {}, corrected: {}, speechHelp: 0, trialPlayback: {},
    item: firstQuest.item, lit: [], stamp: false, memories: [], observations: [], commitments: {},
    legacyLamp: false, legacyReview: false, reviewPerson: null, reviewDone: false, crossing: null,
@@ -314,21 +314,22 @@
   const prepSearch = quest.mode === 'preposition_search';
   const nearFarDesk = quest.mode === 'near_far_desk';
   const whoWhose = quest.mode === 'who_whose_mail';
+  const dialogueReply = quest.mode === 'dialogue_reply';
   let requests = {}, comboChoices = {};
   if(multiBasket){
    for(const round of quest.rounds || []){
     if(round.resident) requests[round.resident] = round.id;
    }
-  } else if(!prepSearch && !nearFarDesk && !whoWhose){
+  } else if(!prepSearch && !nearFarDesk && !whoWhose && !dialogueReply){
    ({requests, comboChoices} = mailbag.deal(quest, shuffle, drawFrom));
   }
   return {...state, questId:quest.id, adaptiveQuest:null, item:quest.item, requests, comboChoices,
-   basket: [], basketFeedback: null, searchRound: 0, deskRound: 0, mailRound: 0,
+   basket: [], basketFeedback: null, searchRound: 0, deskRound: 0, mailRound: 0, dialogueRound: 0,
    letterOrder:quest.sealed ? shuffle(quest.residents) : null, routeAttempts:{},
    unlockedResidents:[...new Set([...state.unlockedResidents, ...quest.residents])],
    sender:null, dest:parcel ? quest.residents[0] : null, cargo:parcel ? quest.item : null,
-   phase:parcel ? 'bridge' : prepSearch ? 'search' : nearFarDesk ? 'desk' : whoWhose ? 'who_whose' : 'mail', crossing:null, bagRun:null, dailyReview:null,
-   heard:{}, played:{}, help:{}, slowHelp:{}, firstChoice:{}, firstChoiceSnapshot:{}, basketTextRevealed:{}, searchProgress:{}, deskProgress:{}, mailProgress:{}, exposed:{}, corrected:{}, playbackFailed:{}, operationHelp:{}, trialPlayback:{}, speechHelp:0};
+   phase:parcel ? 'bridge' : prepSearch ? 'search' : nearFarDesk ? 'desk' : whoWhose ? 'who_whose' : dialogueReply ? 'dialogue' : 'mail', crossing:null, bagRun:null, dailyReview:null,
+   heard:{}, played:{}, help:{}, slowHelp:{}, firstChoice:{}, firstChoiceSnapshot:{}, basketTextRevealed:{}, searchProgress:{}, deskProgress:{}, mailProgress:{}, dialogueProgress:{}, exposed:{}, corrected:{}, playbackFailed:{}, operationHelp:{}, trialPlayback:{}, speechHelp:0};
  }
 
  function startReplayBag(state, quest){
@@ -839,7 +840,7 @@
   const q = (questData?.quests || []).find(item => item.id === targetQuestId);
   if(!q) return {...state, dailyReview: null, adaptiveQuest: null, revisitReturnQuest: null};
   const alreadyDone = (state.completedQuests || []).includes(q.id);
-  const restoredPhase = dr?.returnPhase || (alreadyDone ? 'complete' : (q.mode === 'preposition_search' ? 'search' : q.mode === 'near_far_desk' ? 'desk' : q.mode === 'who_whose_mail' ? 'who_whose' : 'mail'));
+  const restoredPhase = dr?.returnPhase || (alreadyDone ? 'complete' : (q.mode === 'preposition_search' ? 'search' : q.mode === 'near_far_desk' ? 'desk' : q.mode === 'who_whose_mail' ? 'who_whose' : q.mode === 'dialogue_reply' ? 'dialogue' : 'mail'));
   return {
    ...state,
    questId: q.id,
@@ -1254,6 +1255,7 @@
   const searchRound = Number.isInteger(saved.searchRound) ? saved.searchRound : 0;
   const deskRound = Number.isInteger(saved.deskRound) ? saved.deskRound : 0;
   const mailRound = Number.isInteger(saved.mailRound) ? saved.mailRound : 0;
+  const dialogueRound = Number.isInteger(saved.dialogueRound) ? saved.dialogueRound : 0;
   const trialPlayback = saved.trialPlayback && typeof saved.trialPlayback === 'object' ? saved.trialPlayback : {};
   const firstChoice = saved.firstChoice && typeof saved.firstChoice === 'object' ? saved.firstChoice : {};
   const firstChoiceSnapshot = saved.firstChoiceSnapshot && typeof saved.firstChoiceSnapshot === 'object' ? saved.firstChoiceSnapshot : {};
@@ -1262,6 +1264,7 @@
   const searchProgress = saved.searchProgress && typeof saved.searchProgress === 'object' ? saved.searchProgress : {};
   const deskProgress = saved.deskProgress && typeof saved.deskProgress === 'object' ? saved.deskProgress : {};
   const mailProgress = saved.mailProgress && typeof saved.mailProgress === 'object' ? saved.mailProgress : {};
+  const dialogueProgress = saved.dialogueProgress && typeof saved.dialogueProgress === 'object' ? saved.dialogueProgress : {};
   const familyHoldout = Array.isArray(saved.familyHoldout) ? saved.familyHoldout : [];
   const reviewSkippedDate = typeof saved.reviewSkippedDate === 'string' ? saved.reviewSkippedDate : null;
   const parentTierOverride = saved.parentTierOverride && typeof saved.parentTierOverride === 'object' ? saved.parentTierOverride : null;
@@ -1284,7 +1287,7 @@
    const completedQuests = Array.isArray(saved.completedQuests)
     ? saved.completedQuests.filter(id => knownQuestIds.has(id))
     : base.completedQuests;
-   return {...base, ...saved, completedQuests, observations, commitments, englishLevel, learningTier, listenOnly, basket, searchRound, deskRound, mailRound, trialPlayback, firstChoice, firstChoiceSnapshot, basketTextRevealed, slowHelp, searchProgress, deskProgress, mailProgress, familyHoldout, reviewSkippedDate, parentTierOverride, reverseOrderDone, season2Unlocked, questId:quest.id, item:quest.item};
+   return {...base, ...saved, completedQuests, observations, commitments, englishLevel, learningTier, listenOnly, basket, searchRound, deskRound, mailRound, dialogueRound, trialPlayback, firstChoice, firstChoiceSnapshot, basketTextRevealed, slowHelp, searchProgress, deskProgress, mailProgress, dialogueProgress, familyHoldout, reviewSkippedDate, parentTierOverride, reverseOrderDone, season2Unlocked, questId:quest.id, item:quest.item};
   }
   const firstQuest = startQuest(questData);
   const mappedRequests = {};

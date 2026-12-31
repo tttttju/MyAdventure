@@ -28,7 +28,7 @@ const drawColor = () => GameState.drawFrom(colorList());
 const fresh = () => GameState.fresh(questData);
 
 const previewId = new URLSearchParams(location.search).get('preview');
-const protoMode = ['basket-proto', 'preposition-proto', 'desk-proto', 'who-whose-proto'].includes(previewId) ? previewId : null;
+const protoMode = ['basket-proto', 'preposition-proto', 'desk-proto', 'who-whose-proto', 'dialogue-proto'].includes(previewId) ? previewId : null;
 const preview = protoMode ? false : (previewId === 'reed-cove' || questData.quests.some(q => q.previewLabel && q.id === previewId) ? previewId : false);
 const saveScope = protoMode || preview;
 const modeOf = (q = activeQuest()) => window.ChallengeModes ? ChallengeModes.resolve(q) : null;
@@ -37,6 +37,7 @@ const multiBasket = () => activeQuest().mode === 'multi_basket';
 const prepSearch = () => ['preposition_search', 'search_review'].includes(activeQuest().mode);
 const nearFarDesk = () => activeQuest().mode === 'near_far_desk';
 const whoWhoseMail = () => activeQuest().mode === 'who_whose_mail';
+const dialogueReply = () => activeQuest().mode === 'dialogue_reply';
 const basketRound = (person = state.sender || state.dest) => multiBasket() ? (activeQuest().rounds || []).find(r => r.resident === person) || null : null;
 const candidate = id => activeQuest().candidates?.find(c => c.id === id);
 function nextQuest(){
@@ -205,13 +206,13 @@ function phaseVoice(language = guideLang()){
  const q = activeQuest();
  if(state.phase === 'mail' && q.voices?.mail && q.residents.every(available)) return language === 'zh' ? q.voices.zhMail : q.voices.mail;
  if((combo() || multiBasket()) && state.phase === 'load') return language === 'zh' ? q.voices.zhLoad : q.voices.load;
- if((combo() || multiBasket() || prepSearch() || nearFarDesk() || whoWhoseMail()) && state.phase === 'complete') return language === 'zh' ? q.voices.zhComplete : q.voices.complete;
+ if((combo() || multiBasket() || prepSearch() || nearFarDesk() || whoWhoseMail() || dialogueReply()) && state.phase === 'complete') return language === 'zh' ? q.voices.zhComplete : q.voices.complete;
  if(q.mode === 'fixed_parcel' && state.phase === 'thanks' && language === 'guide') return q.voices.thanks;
  return language + '-' + guideKey();
 }
 function sayDefaultGuidance(){
  const phase = state.phase, zero = phaseScaffoldOn(phase);
- if(phase === 'desk' || phase === 'who_whose') return;
+ if(phase === 'desk' || phase === 'who_whose' || phase === 'dialogue') return;
  if(phase === 'route'){
   if(zero){ firstTimeAuto('route'); saySequence(['zh-route', 'where']); }
   else say('where');
@@ -902,7 +903,7 @@ function startDailyReview(){
    // P0-2: Never spoil target review words on the child screen before listening!
    note = 'Daily Post is ready! Open a letter and listen closely.';
    update();
-   if(!['search', 'desk', 'who_whose'].includes(state.phase)) sayDefaultGuidance();
+   if(!['search', 'desk', 'who_whose', 'dialogue'].includes(state.phase)) sayDefaultGuidance();
    return true;
   }
  }
@@ -982,7 +983,7 @@ function home(){
   const nextQ = activeQuest();
   if(nextQ) preloadFor(nextQ);
   update();
-  if(!['search', 'desk', 'who_whose'].includes(state.phase)) sayDefaultGuidance();
+  if(!['search', 'desk', 'who_whose', 'dialogue'].includes(state.phase)) sayDefaultGuidance();
   return;
  }
  state.phase = questDone ? 'complete' : 'mail';
@@ -1200,7 +1201,7 @@ function instructions(language){
   note = language === 'zh' ? phaseCopy()[3] : '';
   event('instructions', {phase:state.phase, language}); update(); say(key); return;
  }
- if(state.phase === 'desk' || state.phase === 'who_whose'){
+ if(state.phase === 'desk' || state.phase === 'who_whose' || state.phase === 'dialogue'){
   note = language === 'zh' ? phaseCopy()[3] : '';
   event('instructions', {phase: state.phase, language}); update(); return;
  }
@@ -1262,6 +1263,8 @@ function phaseCopy(){
   return ['Tangtang', activeQuest().name || 'Forest School Art Studio', 'Sort this/that on the desk, or use the stamp sketchbook!', '听听画室英文指令，在近远整理台或邮戳画板上完成任务交给糖糖！'];
  case 'who_whose':
   return ['Tangtang', activeQuest().name || 'Town Family Mailboxes', 'Listen for who or whose, then deliver to the right family mailbox!', '听听是谁的信或失物（who / whose 与人称物主代词），投入对应的家庭邮筒！'];
+ case 'dialogue':
+  return ['Tangtang', activeQuest().name || 'Harbour Reply Dock', 'Listen to your friend and choose or speak a polite reply!', '听听码头朋友说了什么，试听并选出最礼貌的回信（也可自选开口回答）！'];
  case 'invitation': return ['Frog', 'A birthday invitation!', 'A bird and a cake! Our next letter is for Bird.', '邀请函上画着小鸟和蛋糕。下一趟要给小鸟送信。'];
  case 'mail':
   if(activeQuest().mailCopy && peopleList().every(available)) return ['Tangtang', ...activeQuest().mailCopy];
@@ -1432,10 +1435,12 @@ function syncProtoStage(){
  const mainSearch = !protoMode && prepSearch() && state.phase === 'search';
  const mainDesk = !protoMode && nearFarDesk() && state.phase === 'desk';
  const mainWhoWhose = !protoMode && whoWhoseMail() && state.phase === 'who_whose';
+ const mainDialogue = !protoMode && dialogueReply() && state.phase === 'dialogue';
  const activeKey = protoMode
   || (mainSearch ? 'main-search:' + state.questId + ':' + (state.bagRun?.runId || 'main') : null)
   || (mainDesk ? 'main-desk:' + state.questId + ':' + (state.bagRun?.runId || 'main') : null)
-  || (mainWhoWhose ? 'main-ww:' + state.questId + ':' + (state.bagRun?.runId || 'main') : null);
+  || (mainWhoWhose ? 'main-ww:' + state.questId + ':' + (state.bagRun?.runId || 'main') : null)
+  || (mainDialogue ? 'main-dlg:' + state.questId + ':' + (state.bagRun?.runId || 'main') : null);
  $('world').classList.toggle('in-proto', Boolean(activeKey));
  if(!activeKey){
   if(mountedProto){
@@ -1443,6 +1448,7 @@ function syncProtoStage(){
    window.SceneSearch?.close?.();
    window.NearFarDesk?.close?.();
    window.WhoWhoseMail?.close?.();
+   window.DialogueReply?.close?.();
    mountedProto = null;
   }
   container.hidden = true;
@@ -1456,6 +1462,83 @@ function syncProtoStage(){
   url.searchParams.delete('preview');
   location.href = url.href;
  };
+ if(mainDialogue && window.DialogueReply){
+  const q = activeQuest();
+  const tierCfg = GameState.tierConfig(state.learningTier);
+  const runId = activeRunId(q.id);
+  const scopeKey = q.id + ':' + (runId || 'main');
+  DialogueReply.mount(container, {
+   dialogueConfig: q,
+   questData,
+   scaffoldOn: scaffoldOn(),
+   hideLabels: Boolean(tierCfg.hideSpotLabels || state.listenOnly),
+   hideWarmup: Boolean(state.dailyReview),
+   warmupCollapsed: !tierCfg.showWarmup,
+   onWarmupHeard: card => { event('warmup_heard', {word: card.word, cardId: card.id, questId: state.questId}); store(); },
+   startRoundIndex: state.dialogueRound || 0,
+   isMainline: true,
+   savedRounds: state.dialogueProgress?.[scopeKey] || null,
+   onSessionChange: (roundId, snap) => {
+    state.dialogueProgress ??= {};
+    state.dialogueProgress[scopeKey] ??= {};
+    state.dialogueProgress[scopeKey][roundId] = snap;
+    store();
+   },
+   say,
+   sfx,
+   onRoundDone: ({roundId, evaluation}) => {
+    state.dialogueRound = (state.dialogueRound || 0) + 1;
+    event('dialogue_done', {
+     questId: state.questId,
+     roundId,
+     replyMethod: evaluation?.replyMethod || 'tap',
+     targetWords: Array.isArray(evaluation?.targetWords) ? [...evaluation.targetWords] : []
+    });
+    if(evaluation && !state.bagRun){
+     const reviewRun = state.dailyReview?.questId === state.questId ? state.dailyReview.runId : null;
+     const commitKey = (reviewRun ? 'review:' + reviewRun + ':' : '') + state.questId + ':' + roundId;
+     const trialId = GameState.trialKey(state, questData, roundId);
+     if(!state.commitments[commitKey]){
+      const dlgTrial = {
+       recordVersion: 2,
+       ...evaluation,
+       questId: state.questId,
+       challengeId: reviewRun ? roundId + ':review:' + reviewRun : roundId,
+       trialId,
+       person: q.residents?.[0] || 'tangtang',
+       item: q.item || '',
+       excluded: !evaluation.eligible,
+       exclusionReason: evaluation.exclusionReason || null
+      };
+      state.commitments[commitKey] = dlgTrial;
+      const alreadyObs = state.observations.some(o => o.trialId && o.trialId === trialId);
+      const obs = alreadyObs ? null : Assessment.evaluateDialogueTrial(dlgTrial, null);
+      if(obs) state.observations.push(obs);
+     }
+    }
+    const total = q.rounds?.length || 1;
+    $('count').textContent = Math.min(state.dialogueRound, total) + ' / ' + total + ' ' + (q.tallyUnit || 'replies');
+    store();
+   },
+   onAllDone: () => {
+    const runIdDone = activeRunId(state.questId);
+    event('delivery', {
+     person: q.residents?.[0] || 'duck',
+     questId: state.questId,
+     item: q.item,
+     orderText: q.completeItemsLabel || 'harbour replies',
+     ...(runIdDone ? {reviewRun: runIdDone} : {})
+    });
+    finishQuest();
+    state.phase = 'complete';
+    state.dialogueRound = 0;
+    note = '';
+    update();
+    sayDefaultGuidance();
+   }
+  });
+  return;
+ }
  if(mainWhoWhose && window.WhoWhoseMail){
   const q = activeQuest();
   const tierCfg = GameState.tierConfig(state.learningTier);
@@ -1699,7 +1782,7 @@ function syncProtoStage(){
       ? '下一项跨日复习准备好啦，仔细听一听再选吧！'
       : '单题寻物复习完成，已回到主线航程！';
      update();
-     if(!['search', 'desk', 'who_whose'].includes(state.phase)) sayDefaultGuidance();
+     if(!['search', 'desk', 'who_whose', 'dialogue'].includes(state.phase)) sayDefaultGuidance();
      return;
     }
     const runId = activeRunId(state.questId);
@@ -1769,6 +1852,19 @@ function syncProtoStage(){
    sfx,
    onRoundDone: ({roundId, evaluation}) => { event('proto_ww_round', {roundId, level: evaluation?.level}); store(); },
    onAllDone: () => { note = '小镇家庭邮筒与失物招领原型已完成！'; $('status').textContent = note; },
+   onExit: exitToMain
+  });
+ } else if(protoMode === 'dialogue-proto' && window.DialogueReply){
+  const tierCfg = GameState.tierConfig(state.learningTier);
+  DialogueReply.mount(container, {
+   questData,
+   scaffoldOn: scaffoldOn(),
+   hideLabels: Boolean(tierCfg.hideSpotLabels || state.listenOnly),
+   warmupCollapsed: !tierCfg.showWarmup,
+   say,
+   sfx,
+   onRoundDone: ({roundId, evaluation}) => { event('proto_dlg_round', {roundId, level: evaluation?.level, method: evaluation?.replyMethod}); store(); },
+   onAllDone: () => { note = '码头回信对话站原型已完成！'; $('status').textContent = note; },
    onExit: exitToMain
   });
  }
@@ -2204,7 +2300,7 @@ function render(){
   }
   choose('River Map', openRiverMap);
   choose('Journal', journal);
- } else if(state.phase === 'desk' || state.phase === 'who_whose'){
+ } else if(state.phase === 'desk' || state.phase === 'who_whose' || state.phase === 'dialogue'){
   choose('River Map', openRiverMap);
   choose('Journal', journal);
  } else if(state.phase === 'invitation'){
@@ -2551,7 +2647,7 @@ function playCurrentPhase(){
  }
  else if(state.phase === 'strap') say(coveQuest().voices.peek);
  else if(state.phase === 'invitation') say(coveQuest().voices.reveal);
- else if(state.phase === 'desk' || state.phase === 'who_whose') return;
+ else if(state.phase === 'desk' || state.phase === 'who_whose' || state.phase === 'dialogue') return;
  else sayDefaultGuidance();
 }
 
@@ -2593,17 +2689,21 @@ function openInviteDialog(){
     ? '近远整理台与邮戳画板（P31 原型）'
     : protoMode === 'who-whose-proto'
      ? '小镇家庭邮筒与失物招领（P41 原型）'
-     : '小屋方位找物（Ch5 原型）';
+     : protoMode === 'dialogue-proto'
+      ? '码头回信对话站（P43 原型）'
+      : '小屋方位找物（Ch5 原型）';
   const body = protoMode === 'basket-proto'
    ? '听听动物们点了几份水果，点按下方水果装进野餐篮，装满后送出校验吧！'
    : protoMode === 'desk-proto'
     ? '听听画室指令，体验 this/that/these/those 近远单复整理、OPPO Pencil/手指邮戳画板、数数加法与拼词！'
     : protoMode === 'who-whose-proto'
      ? '听听小镇广场的失物招领线索，分辨 he/she/they/him/her/them/we/us、mine/yours/his/hers/ours/theirs 与 who/whose！'
-     : '听听线索，点按桌子下面、木箱里面、椅子上面或旁边，找出藏好的物件交给糖糖！';
+     : protoMode === 'dialogue-proto'
+      ? '听听码头朋友的问候与提问，点选礼貌回信气泡，或用端侧离线语音直接开口回答！'
+      : '听听线索，点按桌子下面、木箱里面、椅子上面或旁边，找出藏好的物件交给糖糖！';
   const noteText = protoMode === 'desk-proto'
    ? 'Phase 3 互动引擎原型 · 进度不影响主线存档。'
-   : protoMode === 'who-whose-proto'
+   : (protoMode === 'who-whose-proto' || protoMode === 'dialogue-proto')
     ? 'Phase 4 互动引擎原型 · 进度不影响主线存档。'
     : '阶段二互动原型 · 进度不影响主线存档。';
   show(title, [body, {text: noteText, className: 'invite-preview'}], [

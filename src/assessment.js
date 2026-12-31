@@ -231,8 +231,8 @@
    return {words: raw, errorAttribution};
   }
 
-  // 0.5 NearFarDesk & WhoWhoseMail observations (P31 / P41)
-  if((obs.mode === 'near_far_desk' || obs.mode === 'who_whose_mail') && obs.wordEvidence){
+  // 0.5 NearFarDesk, WhoWhoseMail & DialogueReply observations (P31 / P41 / P43)
+  if((obs.mode === 'near_far_desk' || obs.mode === 'who_whose_mail' || obs.mode === 'dialogue_reply') && obs.wordEvidence){
    for(const c of obs.wordEvidence.contrasted || []){
     pushWord(c.word, c.part || 'desk', c.correct, true);
    }
@@ -704,6 +704,48 @@
    exact: Boolean(trial.exact),
    errorType: trial.errorType || 'none',
    word: trial.word || trial.pronoun || '',
+   questId: trial.questId,
+   challengeId: trial.challengeId,
+   ...(trial.trialId ? {trialId: trial.trialId} : {}),
+   person: trial.person || 'tangtang',
+   item: trial.item || '',
+   targetWords: Array.isArray(trial.targetWords) ? [...trial.targetWords] : [],
+   wordEvidence: trial.wordEvidence ? {
+    contrasted: Array.isArray(trial.wordEvidence.contrasted) ? trial.wordEvidence.contrasted.map(c => ({...c})) : [],
+    exposure: Array.isArray(trial.wordEvidence.exposure) ? trial.wordEvidence.exposure.map(e => ({...e})) : []
+   } : {contrasted: [], exposure: []},
+   heard: true,
+   repeat: trial.repeat === true,
+   slowPlay: trial.slowPlay === true,
+   clueRevealed: trial.clueRevealed === true,
+   textRevealed: trial.textRevealed === true,
+   answerShown: trial.answerShown === true,
+   ...(trial.audioStatus ? {audioStatus: trial.audioStatus} : {}),
+   ...(trial.audioSource ? {audioSource: trial.audioSource} : {}),
+   ...(trial.audioPlayId ? {audioPlayId: trial.audioPlayId} : {}),
+   time: trial.time || new Date().toISOString()
+  };
+  obs.errorAttribution = analyzeWordEvidence(obs).errorAttribution;
+  return obs;
+ }
+
+ function evaluateDialogueTrial(trial, priorCommitment){
+  if(!trial?.questId || !trial?.challengeId || priorCommitment) return null;
+  const cls = classifyListeningTrial({
+   ...trial,
+   hasValidContrast: trial.hasContrasts !== false,
+   exact: Boolean(trial.exact)
+  });
+  if(cls.level === 'excluded') return null;
+  const obs = {
+   recordVersion: EVIDENCE_VERSION,
+   skill: 'listen',
+   mode: 'dialogue_reply',
+   level: cls.level,
+   exact: Boolean(trial.exact),
+   errorType: trial.errorType || 'none',
+   replyMethod: trial.replyMethod || 'tap',
+   word: trial.word || '',
    questId: trial.questId,
    challengeId: trial.challengeId,
    ...(trial.trialId ? {trialId: trial.trialId} : {}),
@@ -1285,6 +1327,7 @@
   evaluateSearchTrial,
   evaluateDeskTrial,
   evaluateWhoWhoseTrial,
+  evaluateDialogueTrial,
   summarizeListeningEvidence,
   summarizeSpeakingEvidence,
   summarizeByFamiliarity,

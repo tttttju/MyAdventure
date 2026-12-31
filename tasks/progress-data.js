@@ -8,9 +8,9 @@ window.MoonlightProgressData = {
   "current": {
     "title": "月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单",
     "totalTasks": 36,
-    "doneTasks": 23,
-    "pendingTasks": 13,
-    "percent": 64,
+    "doneTasks": 24,
+    "pendingTasks": 12,
+    "percent": 67,
     "completedStations": 2,
     "totalStations": 8,
     "checkpointDone": 1,
@@ -649,18 +649,23 @@ window.MoonlightProgressData = {
           },
           {
             "code": "P43",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P12",
             "size": "L",
             "files": [
               "src/dialogue-reply.js",
-              "src/challenge-modes.js"
+              "src/challenge-modes.js",
+              "game.js",
+              "sw.js",
+              "style.css",
+              "tests/dialogue-reply.test.cjs",
+              "tests/dialogue-reply.cjs"
             ],
-            "title": "新建 src/dialogue-reply.js 并注册至 src/challenge-modes.js：实现码头回信对话站（纯听辨 2–3 选 1 语音回应 + 可选离线 ASR 直接开口），承载全部礼貌交际词、疑问词与情态句型",
-            "note": "`hello/hi/goodbye/see you/sorry/pardon/don't worry/please/thank you/me too/well done/how old/what/where/which/would like/like/love/know/understand`",
-            "raw": "P43（P12，L）新建 src/dialogue-reply.js 并注册至 src/challenge-modes.js：实现码头回信对话站（纯听辨 2–3 选 1 语音回应 + 可选离线 ASR 直接开口），承载全部礼貌交际词、疑问词与情态句型（hello/hi/goodbye/see you/sorry/pardon/don't worry/please/thank you/me too/well done/how old/what/where/which/would like/like/love/know/understand）。"
+            "title": "新建 src/dialogue-reply.js 并注册至 src/challenge-modes.js：实现码头回信对话站（纯听辨 2–3 选 1 语音回应 + 可选离线 ASR 直接开口），承载全部礼貌交际词、疑问词与情态句型（hello/hi/goodbye/see you/sorry/pardon/don't worry/please/thank you/me too/well done/how old/what/where/which/would like/like/love/know/understand）",
+            "note": "已完成 `DialogueReply` 交际回信引擎、6 轮 `?preview=dialogue-proto` 原型与纯内存语义匹配/离线 ASR `CaptainSpeech.listenUtterance` 接入、零强制开口与零发音打分红线、零转写/零录音持久化清理、`ChallengeModes` `dialogue_reply` 注册、`GameState` / `Assessment` / `Wordbook` / `game.js` / `ParentPanel` / `sw.js` 全链路接入、`style.css` 双端 3:2 适配，并补充 `tests/dialogue-reply.test.cjs` 与 `tests/dialogue-reply.cjs`",
+            "raw": "P43（P12，L）新建 src/dialogue-reply.js 并注册至 src/challenge-modes.js：实现码头回信对话站（纯听辨 2–3 选 1 语音回应 + 可选离线 ASR 直接开口），承载全部礼貌交际词、疑问词与情态句型（hello/hi/goodbye/see you/sorry/pardon/don't worry/please/thank you/me too/well done/how old/what/where/which/would like/like/love/know/understand）（已完成 DialogueReply 交际回信引擎、6 轮 ?preview=dialogue-proto 原型与纯内存语义匹配/离线 ASR CaptainSpeech.listenUtterance 接入、零强制开口与零发音打分红线、零转写/零录音持久化清理、ChallengeModes dialogue_reply 注册、GameState / Assessment / Wordbook / game.js / ParentPanel / sw.js 全链路接入、style.css 双端 3:2 适配，并补充 tests/dialogue-reply.test.cjs 与 tests/dialogue-reply.cjs）。"
           },
           {
             "code": "P44",
@@ -694,9 +699,9 @@ window.MoonlightProgressData = {
         "badge": "Phase 4 满词嘉年华",
         "color": "#68d89b",
         "total": 5,
-        "done": 2,
-        "pending": 3,
-        "percent": 40,
+        "done": 3,
+        "pending": 2,
+        "percent": 60,
         "status": "in_progress"
       }
     ],
@@ -717,7 +722,7 @@ window.MoonlightProgressData = {
   },
   "plan": {
     "title": "月光邮局 · OPPO Pad Mini 原生壳与 Starters 482 词 100% 覆盖方案",
-    "intro": "状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24）、Phase 3（P31–P34）与 Phase 4 前两项（P41 · `WhoWhoseMail` 引擎；P42 · Ch15 小镇家庭与 19 位邮友 4 趟航程，实证覆盖 437/482 · 90.7% 且 L1 344/344 达 100%）已完成；下一步推进 P43（`src/dialogue-reply.js` 码头回信对话站）。",
+    "intro": "状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24）、Phase 3（P31–P34）与 Phase 4 前三项（P41 · `WhoWhoseMail` 引擎；P42 · Ch15 小镇家庭与 19 位邮友 4 趟航程，实证覆盖 437/482 · 90.7% 且 L1 344/344 达 100%；P43 · `DialogueReply` 码头回信对话站引擎与可选离线 ASR 回信接入）已完成；下一步推进 P44（Ch16 星光邮局嘉年华 — 482 词终章收官）。",
     "priorities": [
       {
         "rank": "目标 1",
@@ -6242,8 +6247,8 @@ window.MoonlightProgressData = {
     "milestonesArchived": 18,
     "archiveDeliveredTasks": 246,
     "allTasksTotal": 282,
-    "allTasksDone": 269,
-    "allTasksPending": 13,
-    "allTasksPercent": 95
+    "allTasksDone": 270,
+    "allTasksPending": 12,
+    "allTasksPercent": 96
   }
 };
