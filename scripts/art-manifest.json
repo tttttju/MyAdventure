@@ -1692,6 +1692,166 @@
       "remove_bg": true,
       "placeholder": true,
       "prompt": "A cozy wooden fishing rod dangling a tiny sky-blue felt fish, handcrafted miniature storybook prop, no text."
+    },
+    {
+      "key": "red-car",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A charming warm red miniature town car with round wheels, handcrafted wool-felt vehicle prop, no text."
+    },
+    {
+      "key": "blue-car",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A charming soft blue miniature town car with round wheels, handcrafted wool-felt vehicle prop, no text."
+    },
+    {
+      "key": "red-bike",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy warm red miniature bicycle with brown leather saddle, handcrafted wool-felt vehicle prop, no text."
+    },
+    {
+      "key": "blue-bike",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy soft blue miniature bicycle with brown leather saddle, handcrafted wool-felt vehicle prop, no text."
+    },
+    {
+      "key": "yellow-plane",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cheerful sunny yellow miniature propeller aeroplane with round windows, handcrafted wool-felt prop, no text."
+    },
+    {
+      "key": "green-plane",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cheerful forest green miniature propeller aeroplane with round windows, handcrafted wool-felt prop, no text."
+    },
+    {
+      "key": "yellow-ship",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A sturdy sunny yellow harbour ferry ship with cream cabin and portholes, wool-felt miniature prop, no text."
+    },
+    {
+      "key": "green-ship",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A sturdy forest green harbour ferry ship with cream cabin and portholes, wool-felt miniature prop, no text."
+    },
+    {
+      "key": "blue-lorry",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A friendly soft blue cargo delivery lorry truck with cream cab, handcrafted wool-felt miniature vehicle, no text."
+    },
+    {
+      "key": "yellow-lorry",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A friendly sunny yellow cargo delivery lorry truck with cream cab, handcrafted wool-felt miniature vehicle, no text."
+    },
+    {
+      "key": "blue-helicopter",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cute soft blue rescue island helicopter with spinning top rotor, handcrafted wool-felt miniature prop, no text."
+    },
+    {
+      "key": "yellow-helicopter",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cute sunny yellow rescue island helicopter with spinning top rotor, handcrafted wool-felt miniature prop, no text."
+    },
+    {
+      "key": "red-bookshop",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy warm red-roofed harbour corner bookshop with books displayed in the window, wool-felt miniature building, no text."
+    },
+    {
+      "key": "green-bookshop",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy forest green-roofed harbour corner bookshop with books displayed in the window, wool-felt miniature building, no text."
+    },
+    {
+      "key": "red-shop",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A charming little island shop store with red-and-cream striped awning, handcrafted wool-felt miniature building, no text."
+    },
+    {
+      "key": "green-shop",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A charming little island shop store with green-and-cream striped awning, handcrafted wool-felt miniature building, no text."
+    },
+    {
+      "key": "transit-motorbike",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A zippy coral-red miniature courier motorbike with golden headlight, handcrafted wool-felt vehicle prop, no text."
+    },
+    {
+      "key": "transit-boat",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A wooden harbour sailboat with cream and golden sails on gentle waves, handcrafted wool-felt prop, no text."
+    },
+    {
+      "key": "transit-street",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A sunny miniature cobblestone town street lined with cozy cottages, handcrafted wool-felt diorama prop, no text."
+    },
+    {
+      "key": "transit-tree",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A lush leafy green roadside oak tree with warm brown trunk, handcrafted wool-felt miniature prop, no text."
     }
   ]
 }

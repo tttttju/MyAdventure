@@ -3688,6 +3688,218 @@
         "s2-ch13-v41-done",
         "s2-ch13-v43-done"
       ]
+    },
+    {
+      "id": "listen:drive:action",
+      "word": "drive",
+      "baseWord": "drive",
+      "sense": "action",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 14,
+      "firstQuest": "voyage-45-roads-and-bikes",
+      "contexts": [
+        "voyage-45-roads-and-bikes",
+        "voyage-47-lorries-and-helipads"
+      ],
+      "reusableVoices": [
+        "s2-ch14-v45-mail",
+        "s2-ch14-v47-mail"
+      ]
+    },
+    {
+      "id": "listen:ride:action",
+      "word": "ride",
+      "baseWord": "ride",
+      "sense": "action",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 14,
+      "firstQuest": "voyage-45-roads-and-bikes",
+      "contexts": [
+        "voyage-45-roads-and-bikes",
+        "voyage-47-lorries-and-helipads"
+      ],
+      "reusableVoices": [
+        "s2-ch14-v45-mail"
+      ]
+    },
+    {
+      "id": "listen:fly:action",
+      "word": "fly",
+      "baseWord": "fly",
+      "sense": "action",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 14,
+      "firstQuest": "voyage-46-sky-and-harbour",
+      "contexts": [
+        "voyage-46-sky-and-harbour",
+        "voyage-47-lorries-and-helipads"
+      ],
+      "reusableVoices": [
+        "s2-ch14-v46-mail",
+        "s2-ch14-v47-mail"
+      ]
+    },
+    {
+      "id": "listen:stop:action",
+      "word": "stop",
+      "baseWord": "stop",
+      "sense": "action",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 14,
+      "firstQuest": "voyage-45-roads-and-bikes",
+      "contexts": [
+        "voyage-45-roads-and-bikes",
+        "voyage-47-lorries-and-helipads"
+      ],
+      "reusableVoices": [
+        "s2-ch14-v45-done",
+        "s2-ch14-v47-done"
+      ]
+    },
+    {
+      "id": "listen:day:time",
+      "word": "day",
+      "baseWord": "day",
+      "sense": "time",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 14,
+      "firstQuest": "voyage-46-sky-and-harbour",
+      "contexts": [
+        "voyage-46-sky-and-harbour",
+        "voyage-47-lorries-and-helipads"
+      ],
+      "reusableVoices": [
+        "s2-ch14-v46-done",
+        "s2-ch14-v47-mail"
+      ]
+    },
+    {
+      "id": "listen:today:time",
+      "word": "today",
+      "baseWord": "today",
+      "sense": "time",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 14,
+      "firstQuest": "voyage-45-roads-and-bikes",
+      "contexts": [
+        "voyage-45-roads-and-bikes",
+        "voyage-47-lorries-and-helipads"
+      ],
+      "reusableVoices": [
+        "s2-ch14-v45-mail",
+        "s2-ch14-v47-done"
+      ]
+    },
+    {
+      "id": "listen:year:time",
+      "word": "year",
+      "baseWord": "year",
+      "sense": "time",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 14,
+      "firstQuest": "voyage-48-harbour-bookshop",
+      "contexts": [
+        "voyage-47-lorries-and-helipads",
+        "voyage-48-harbour-bookshop"
+      ],
+      "reusableVoices": [
+        "s2-ch14-v48-done"
+      ]
+    },
+    {
+      "id": "listen:end:time",
+      "word": "end",
+      "baseWord": "end",
+      "sense": "time",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 14,
+      "firstQuest": "voyage-47-lorries-and-helipads",
+      "contexts": [
+        "voyage-47-lorries-and-helipads",
+        "voyage-48-harbour-bookshop"
+      ],
+      "reusableVoices": [
+        "s2-ch14-v47-mail"
+      ]
+    },
+    {
+      "id": "listen:come:dialogue",
+      "word": "come",
+      "baseWord": "come",
+      "sense": "dialogue",
+      "skill": "listen",
+      "tier": "L2",
+      "chapter": 14,
+      "firstQuest": "voyage-45-roads-and-bikes",
+      "contexts": [
+        "voyage-45-roads-and-bikes",
+        "voyage-48-harbour-bookshop"
+      ],
+      "reusableVoices": [
+        "s2-ch14-v45-mail",
+        "s2-ch14-v48-mail"
+      ]
+    },
+    {
+      "id": "listen:get:dialogue",
+      "word": "get",
+      "baseWord": "get",
+      "sense": "dialogue",
+      "skill": "listen",
+      "tier": "L2",
+      "chapter": 14,
+      "firstQuest": "voyage-47-lorries-and-helipads",
+      "contexts": [
+        "voyage-47-lorries-and-helipads",
+        "voyage-48-harbour-bookshop"
+      ],
+      "reusableVoices": [
+        "s2-ch14-v47-mail"
+      ]
+    },
+    {
+      "id": "listen:give:dialogue",
+      "word": "give",
+      "baseWord": "give",
+      "sense": "dialogue",
+      "skill": "listen",
+      "tier": "L2",
+      "chapter": 14,
+      "firstQuest": "voyage-46-sky-and-harbour",
+      "contexts": [
+        "voyage-46-sky-and-harbour",
+        "voyage-48-harbour-bookshop"
+      ],
+      "reusableVoices": [
+        "s2-ch14-v46-mail",
+        "s2-ch14-v48-mail"
+      ]
+    },
+    {
+      "id": "listen:go:dialogue",
+      "word": "go",
+      "baseWord": "go",
+      "sense": "dialogue",
+      "skill": "listen",
+      "tier": "L2",
+      "chapter": 14,
+      "firstQuest": "voyage-45-roads-and-bikes",
+      "contexts": [
+        "voyage-45-roads-and-bikes",
+        "voyage-46-sky-and-harbour"
+      ],
+      "reusableVoices": [
+        "s2-ch14-v45-mail",
+        "s2-ch14-v46-done"
+      ]
     }
   ],
   "residents": {
@@ -5771,6 +5983,130 @@
       "art": "assets/art/sport-fishing.webp",
       "vocabWord": "fishing",
       "inStarters": true
+    },
+    "car": {
+      "id": "car",
+      "name": "Car",
+      "plural": "cars",
+      "zhName": "小汽车",
+      "measure": "辆",
+      "art": "assets/art/red-car.webp",
+      "vocabWord": "car",
+      "inStarters": true
+    },
+    "bike": {
+      "id": "bike",
+      "name": "Bike",
+      "plural": "bikes",
+      "zhName": "自行车",
+      "measure": "辆",
+      "art": "assets/art/red-bike.webp",
+      "vocabWord": "bike",
+      "inStarters": true
+    },
+    "motorbike": {
+      "id": "motorbike",
+      "name": "Motorbike",
+      "plural": "motorbikes",
+      "zhName": "摩托车",
+      "measure": "辆",
+      "art": "assets/art/transit-motorbike.webp",
+      "vocabWord": "motorbike",
+      "inStarters": true
+    },
+    "plane": {
+      "id": "plane",
+      "name": "Plane",
+      "plural": "planes",
+      "zhName": "飞机",
+      "measure": "架",
+      "art": "assets/art/yellow-plane.webp",
+      "vocabWord": "plane",
+      "inStarters": true
+    },
+    "helicopter": {
+      "id": "helicopter",
+      "name": "Helicopter",
+      "plural": "helicopters",
+      "zhName": "直升机",
+      "measure": "架",
+      "art": "assets/art/blue-helicopter.webp",
+      "vocabWord": "helicopter",
+      "inStarters": true
+    },
+    "ship": {
+      "id": "ship",
+      "name": "Ship",
+      "plural": "ships",
+      "zhName": "轮船",
+      "measure": "艘",
+      "art": "assets/art/yellow-ship.webp",
+      "vocabWord": "ship",
+      "inStarters": true
+    },
+    "boat": {
+      "id": "boat",
+      "name": "Boat",
+      "plural": "boats",
+      "zhName": "小船",
+      "measure": "艘",
+      "art": "assets/art/transit-boat.webp",
+      "vocabWord": "boat",
+      "inStarters": true
+    },
+    "lorry": {
+      "id": "lorry",
+      "name": "Lorry",
+      "usName": "Truck",
+      "plural": "lorries",
+      "usPlural": "trucks",
+      "zhName": "大货车",
+      "measure": "辆",
+      "art": "assets/art/blue-lorry.webp",
+      "vocabWord": "lorry",
+      "inStarters": true
+    },
+    "bookshop": {
+      "id": "bookshop",
+      "name": "Bookshop",
+      "plural": "bookshops",
+      "zhName": "书店",
+      "measure": "家",
+      "art": "assets/art/red-bookshop.webp",
+      "vocabWord": "bookshop",
+      "inStarters": true
+    },
+    "shop": {
+      "id": "shop",
+      "name": "Shop",
+      "usName": "Store",
+      "plural": "shops",
+      "usPlural": "stores",
+      "zhName": "小店",
+      "measure": "家",
+      "art": "assets/art/red-shop.webp",
+      "vocabWord": "shop",
+      "inStarters": true
+    },
+    "street": {
+      "id": "street",
+      "name": "Street",
+      "plural": "streets",
+      "zhName": "街道",
+      "measure": "条",
+      "art": "assets/art/transit-street.webp",
+      "vocabWord": "street",
+      "inStarters": true
+    },
+    "tree": {
+      "id": "tree",
+      "name": "Tree",
+      "plural": "trees",
+      "zhName": "大树",
+      "measure": "棵",
+      "art": "assets/art/transit-tree.webp",
+      "vocabWord": "tree",
+      "inStarters": true
     }
   },
   "ui": {
@@ -5855,7 +6191,11 @@
       "Open Balls & Rackets Pier": "前往球类与球拍运动场",
       "Open Skateboards, Toys & Hobbies": "前往滑板钓鱼与玩具角",
       "Open Seaside Piano Concert": "前往海风钢琴音乐会",
-      "Open Sun, Sand & Sea Finale": "前往阳光海滩绘画收官"
+      "Open Sun, Sand & Sea Finale": "前往阳光海滩绘画收官",
+      "Open Cars, Bikes & Island Roads": "前往公路汽车与单车快递",
+      "Open Planes & Harbour Ships": "前往海陆空飞机与轮船",
+      "Open Lorries & Helipads": "前往货车与直升机停机坪",
+      "Open Harbour Bookshop & Street": "前往海港书店与街角小店"
     },
     "patterns": {
       "Give it to ": "交给{name}",
@@ -12503,7 +12843,456 @@
             }
           ]
         }
-      ]
+      ],
+      "nextQuest": "voyage-45-roads-and-bikes"
+    },
+    {
+      "id": "voyage-45-roads-and-bikes",
+      "episodeId": "ep14-1-sea-and-sky",
+      "season": 2,
+      "name": "Cars, Bikes & Island Roads",
+      "entryLabel": "Open Cars, Bikes & Island Roads",
+      "previewLabel": "试玩第十四章·环岛交通枢纽（lorry/truck 与 shop/store）",
+      "mode": "combo_delivery",
+      "region": "upriver",
+      "uniqueOrders": true,
+      "tallyUnit": "parcels",
+      "item": "car",
+      "residents": [
+        "horse",
+        "zebra",
+        "dog",
+        "monkey"
+      ],
+      "colors": [
+        "red",
+        "blue"
+      ],
+      "candidates": [
+        {
+          "id": "red-car",
+          "color": "red",
+          "item": "car",
+          "art": "assets/art/red-car.webp"
+        },
+        {
+          "id": "blue-car",
+          "color": "blue",
+          "item": "car",
+          "art": "assets/art/blue-car.webp"
+        },
+        {
+          "id": "red-bike",
+          "color": "red",
+          "item": "bike",
+          "art": "assets/art/red-bike.webp"
+        },
+        {
+          "id": "blue-bike",
+          "color": "blue",
+          "item": "bike",
+          "art": "assets/art/blue-bike.webp"
+        }
+      ],
+      "voices": {
+        "messages": {
+          "horse": {
+            "red-car": "ch14-v45-horse-red-car",
+            "blue-car": "ch14-v45-horse-blue-car",
+            "red-bike": "ch14-v45-horse-red-bike",
+            "blue-bike": "ch14-v45-horse-blue-bike"
+          },
+          "zebra": {
+            "red-car": "ch14-v45-zebra-red-car",
+            "blue-car": "ch14-v45-zebra-blue-car",
+            "red-bike": "ch14-v45-zebra-red-bike",
+            "blue-bike": "ch14-v45-zebra-blue-bike"
+          },
+          "dog": {
+            "red-car": "ch14-v45-dog-red-car",
+            "blue-car": "ch14-v45-dog-blue-car",
+            "red-bike": "ch14-v45-dog-red-bike",
+            "blue-bike": "ch14-v45-dog-blue-bike"
+          },
+          "monkey": {
+            "red-car": "ch14-v45-monkey-red-car",
+            "blue-car": "ch14-v45-monkey-blue-car",
+            "red-bike": "ch14-v45-monkey-red-bike",
+            "blue-bike": "ch14-v45-monkey-blue-bike"
+          }
+        },
+        "answers": {
+          "red-car": "zh-ch14-red-car",
+          "blue-car": "zh-ch14-blue-car",
+          "red-bike": "zh-ch14-red-bike",
+          "blue-bike": "zh-ch14-blue-bike"
+        },
+        "destinations": {
+          "horse": "dock-horse",
+          "zebra": "ch11-dock-zebra",
+          "dog": "dock-dog",
+          "monkey": "dock-monkey"
+        },
+        "thanks": {
+          "horse": "dock-thanks",
+          "zebra": "dock-thanks",
+          "dog": "dock-thanks",
+          "monkey": "dock-thanks"
+        },
+        "mail": "s2-ch14-v45-mail",
+        "zhMail": "zh-s2-ch14-v45-mail",
+        "load": "combo-load",
+        "zhLoad": "zh-combo-load",
+        "complete": "s2-ch14-v45-done",
+        "zhComplete": "zh-s2-ch14-v45-done"
+      },
+      "mailCopy": [
+        "Cars, Bikes & Island Roads",
+        "Drive a car or ride a bike! Listen for red or blue cars and bikes.",
+        "环岛公路快递开始啦！听清红色还是蓝色的小汽车和自行车。"
+      ],
+      "completeCopy": [
+        "Island Roads Connected!",
+        "Now yellow and green planes and ships are waiting at Sea & Sky Hub!",
+        "公路段送达啦！飞机和轮船正在海空码头等着我们！"
+      ],
+      "stamp": "Island Roads",
+      "nextQuest": "voyage-46-sky-and-harbour"
+    },
+    {
+      "id": "voyage-46-sky-and-harbour",
+      "episodeId": "ep14-1-sea-and-sky",
+      "season": 2,
+      "name": "Planes & Harbour Ships",
+      "entryLabel": "Open Planes & Harbour Ships",
+      "mode": "combo_delivery",
+      "region": "upriver",
+      "uniqueOrders": true,
+      "tallyUnit": "parcels",
+      "item": "plane",
+      "residents": [
+        "bird",
+        "polar-bear",
+        "duck",
+        "frog"
+      ],
+      "colors": [
+        "yellow",
+        "green"
+      ],
+      "candidates": [
+        {
+          "id": "yellow-plane",
+          "color": "yellow",
+          "item": "plane",
+          "art": "assets/art/yellow-plane.webp"
+        },
+        {
+          "id": "green-plane",
+          "color": "green",
+          "item": "plane",
+          "art": "assets/art/green-plane.webp"
+        },
+        {
+          "id": "yellow-ship",
+          "color": "yellow",
+          "item": "ship",
+          "art": "assets/art/yellow-ship.webp"
+        },
+        {
+          "id": "green-ship",
+          "color": "green",
+          "item": "ship",
+          "art": "assets/art/green-ship.webp"
+        }
+      ],
+      "voices": {
+        "messages": {
+          "bird": {
+            "yellow-plane": "ch14-v46-bird-yellow-plane",
+            "green-plane": "ch14-v46-bird-green-plane",
+            "yellow-ship": "ch14-v46-bird-yellow-ship",
+            "green-ship": "ch14-v46-bird-green-ship"
+          },
+          "polar-bear": {
+            "yellow-plane": "ch14-v46-polar-bear-yellow-plane",
+            "green-plane": "ch14-v46-polar-bear-green-plane",
+            "yellow-ship": "ch14-v46-polar-bear-yellow-ship",
+            "green-ship": "ch14-v46-polar-bear-green-ship"
+          },
+          "duck": {
+            "yellow-plane": "ch14-v46-duck-yellow-plane",
+            "green-plane": "ch14-v46-duck-green-plane",
+            "yellow-ship": "ch14-v46-duck-yellow-ship",
+            "green-ship": "ch14-v46-duck-green-ship"
+          },
+          "frog": {
+            "yellow-plane": "ch14-v46-frog-yellow-plane",
+            "green-plane": "ch14-v46-frog-green-plane",
+            "yellow-ship": "ch14-v46-frog-yellow-ship",
+            "green-ship": "ch14-v46-frog-green-ship"
+          }
+        },
+        "answers": {
+          "yellow-plane": "zh-ch14-yellow-plane",
+          "green-plane": "zh-ch14-green-plane",
+          "yellow-ship": "zh-ch14-yellow-ship",
+          "green-ship": "zh-ch14-green-ship"
+        },
+        "destinations": {
+          "bird": "bird",
+          "polar-bear": "ch11-dock-polar-bear",
+          "duck": "duck",
+          "frog": "frog"
+        },
+        "thanks": {
+          "bird": "dock-thanks",
+          "polar-bear": "dock-thanks",
+          "duck": "dock-thanks",
+          "frog": "dock-thanks"
+        },
+        "mail": "s2-ch14-v46-mail",
+        "zhMail": "zh-s2-ch14-v46-mail",
+        "load": "combo-load",
+        "zhLoad": "zh-combo-load",
+        "complete": "s2-ch14-v46-done",
+        "zhComplete": "zh-s2-ch14-v46-done"
+      },
+      "mailCopy": [
+        "Planes & Harbour Ships",
+        "Fly in the sky or sail the sea! Pack yellow or green planes and ships.",
+        "海空航站楼急件！听清黄色还是绿色的飞机和轮船。"
+      ],
+      "completeCopy": [
+        "Sea & Sky Hub Ready!",
+        "Time to meet blue and yellow lorries and helicopters on the helipad!",
+        "海空枢纽点亮啦！接下来给大货车与直升机停机坪送信！"
+      ],
+      "stamp": "Sea & Sky Hub",
+      "nextQuest": "voyage-47-lorries-and-helipads"
+    },
+    {
+      "id": "voyage-47-lorries-and-helipads",
+      "episodeId": "ep14-2-harbour-bookshop",
+      "season": 2,
+      "name": "Lorries & Helipads",
+      "entryLabel": "Open Lorries & Helipads",
+      "mode": "combo_delivery",
+      "region": "upriver",
+      "uniqueOrders": true,
+      "tallyUnit": "parcels",
+      "item": "lorry",
+      "residents": [
+        "donkey",
+        "bear",
+        "elephant",
+        "giraffe"
+      ],
+      "colors": [
+        "blue",
+        "yellow"
+      ],
+      "candidates": [
+        {
+          "id": "blue-lorry",
+          "color": "blue",
+          "item": "lorry",
+          "art": "assets/art/blue-lorry.webp"
+        },
+        {
+          "id": "yellow-lorry",
+          "color": "yellow",
+          "item": "lorry",
+          "art": "assets/art/yellow-lorry.webp"
+        },
+        {
+          "id": "blue-helicopter",
+          "color": "blue",
+          "item": "helicopter",
+          "art": "assets/art/blue-helicopter.webp"
+        },
+        {
+          "id": "yellow-helicopter",
+          "color": "yellow",
+          "item": "helicopter",
+          "art": "assets/art/yellow-helicopter.webp"
+        }
+      ],
+      "voices": {
+        "messages": {
+          "donkey": {
+            "blue-lorry": "ch14-v47-donkey-blue-lorry",
+            "yellow-lorry": "ch14-v47-donkey-yellow-lorry",
+            "blue-helicopter": "ch14-v47-donkey-blue-helicopter",
+            "yellow-helicopter": "ch14-v47-donkey-yellow-helicopter"
+          },
+          "bear": {
+            "blue-lorry": "ch14-v47-bear-blue-lorry",
+            "yellow-lorry": "ch14-v47-bear-yellow-lorry",
+            "blue-helicopter": "ch14-v47-bear-blue-helicopter",
+            "yellow-helicopter": "ch14-v47-bear-yellow-helicopter"
+          },
+          "elephant": {
+            "blue-lorry": "ch14-v47-elephant-blue-lorry",
+            "yellow-lorry": "ch14-v47-elephant-yellow-lorry",
+            "blue-helicopter": "ch14-v47-elephant-blue-helicopter",
+            "yellow-helicopter": "ch14-v47-elephant-yellow-helicopter"
+          },
+          "giraffe": {
+            "blue-lorry": "ch14-v47-giraffe-blue-lorry",
+            "yellow-lorry": "ch14-v47-giraffe-yellow-lorry",
+            "blue-helicopter": "ch14-v47-giraffe-blue-helicopter",
+            "yellow-helicopter": "ch14-v47-giraffe-yellow-helicopter"
+          }
+        },
+        "answers": {
+          "blue-lorry": "zh-ch14-blue-lorry",
+          "yellow-lorry": "zh-ch14-yellow-lorry",
+          "blue-helicopter": "zh-ch14-blue-helicopter",
+          "yellow-helicopter": "zh-ch14-yellow-helicopter"
+        },
+        "destinations": {
+          "donkey": "ch11-dock-donkey",
+          "bear": "bear",
+          "elephant": "dock-elephant",
+          "giraffe": "dock-giraffe"
+        },
+        "thanks": {
+          "donkey": "dock-thanks",
+          "bear": "dock-thanks",
+          "elephant": "dock-thanks",
+          "giraffe": "dock-thanks"
+        },
+        "mail": "s2-ch14-v47-mail",
+        "zhMail": "zh-s2-ch14-v47-mail",
+        "load": "combo-load",
+        "zhLoad": "zh-combo-load",
+        "complete": "s2-ch14-v47-done",
+        "zhComplete": "zh-s2-ch14-v47-done"
+      },
+      "mailCopy": [
+        "Lorries & Helipads",
+        "Deliver blue or yellow lorries (US: trucks) and helicopters to the pier!",
+        "停机坪与货车码头来信！支持英美切换 lorry / truck。"
+      ],
+      "completeCopy": [
+        "Harbour Express Complete!",
+        "Now visit the harbour bookshop and street shop under the big green tree!",
+        "货车和直升机全部就位！最后一站去海港书店和街角小店！"
+      ],
+      "stamp": "Harbour Express",
+      "nextQuest": "voyage-48-harbour-bookshop"
+    },
+    {
+      "id": "voyage-48-harbour-bookshop",
+      "episodeId": "ep14-2-harbour-bookshop",
+      "season": 2,
+      "name": "Harbour Bookshop & Street",
+      "entryLabel": "Open Harbour Bookshop & Street",
+      "mode": "combo_delivery",
+      "region": "upriver",
+      "uniqueOrders": true,
+      "tallyUnit": "parcels",
+      "item": "bookshop",
+      "residents": [
+        "duck",
+        "monkey",
+        "cow",
+        "goat"
+      ],
+      "colors": [
+        "red",
+        "green"
+      ],
+      "candidates": [
+        {
+          "id": "red-bookshop",
+          "color": "red",
+          "item": "bookshop",
+          "art": "assets/art/red-bookshop.webp"
+        },
+        {
+          "id": "green-bookshop",
+          "color": "green",
+          "item": "bookshop",
+          "art": "assets/art/green-bookshop.webp"
+        },
+        {
+          "id": "red-shop",
+          "color": "red",
+          "item": "shop",
+          "art": "assets/art/red-shop.webp"
+        },
+        {
+          "id": "green-shop",
+          "color": "green",
+          "item": "shop",
+          "art": "assets/art/green-shop.webp"
+        }
+      ],
+      "voices": {
+        "messages": {
+          "duck": {
+            "red-bookshop": "ch14-v48-duck-red-bookshop",
+            "green-bookshop": "ch14-v48-duck-green-bookshop",
+            "red-shop": "ch14-v48-duck-red-shop",
+            "green-shop": "ch14-v48-duck-green-shop"
+          },
+          "monkey": {
+            "red-bookshop": "ch14-v48-monkey-red-bookshop",
+            "green-bookshop": "ch14-v48-monkey-green-bookshop",
+            "red-shop": "ch14-v48-monkey-red-shop",
+            "green-shop": "ch14-v48-monkey-green-shop"
+          },
+          "cow": {
+            "red-bookshop": "ch14-v48-cow-red-bookshop",
+            "green-bookshop": "ch14-v48-cow-green-bookshop",
+            "red-shop": "ch14-v48-cow-red-shop",
+            "green-shop": "ch14-v48-cow-green-shop"
+          },
+          "goat": {
+            "red-bookshop": "ch14-v48-goat-red-bookshop",
+            "green-bookshop": "ch14-v48-goat-green-bookshop",
+            "red-shop": "ch14-v48-goat-red-shop",
+            "green-shop": "ch14-v48-goat-green-shop"
+          }
+        },
+        "answers": {
+          "red-bookshop": "zh-ch14-red-bookshop",
+          "green-bookshop": "zh-ch14-green-bookshop",
+          "red-shop": "zh-ch14-red-shop",
+          "green-shop": "zh-ch14-green-shop"
+        },
+        "destinations": {
+          "duck": "duck",
+          "monkey": "dock-monkey",
+          "cow": "dock-cow",
+          "goat": "dock-goat"
+        },
+        "thanks": {
+          "duck": "dock-thanks",
+          "monkey": "dock-thanks",
+          "cow": "dock-thanks",
+          "goat": "dock-thanks"
+        },
+        "mail": "s2-ch14-v48-mail",
+        "zhMail": "zh-s2-ch14-v48-mail",
+        "load": "combo-load",
+        "zhLoad": "zh-combo-load",
+        "complete": "s2-ch14-v48-done",
+        "zhComplete": "zh-s2-ch14-v48-done"
+      },
+      "mailCopy": [
+        "Harbour Bookshop & Street",
+        "Find the red or green bookshop and shop (US: store) along Harbour Street!",
+        "海港街巷与书店收官！支持英美切换 shop / store。"
+      ],
+      "completeCopy": [
+        "Island Transit Hub Complete!",
+        "Every road, boat, plane and harbour shop is lit! Next up: Town Families!",
+        "环岛交通枢纽全面贯通！准备好认识小镇家庭与 19 位邮友啦！"
+      ],
+      "stamp": "Island Transit Hub"
     }
   ]
 }

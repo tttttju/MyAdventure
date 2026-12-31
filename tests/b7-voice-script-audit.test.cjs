@@ -6,7 +6,7 @@ const SceneSearch = require('../src/scene-search.js');
 const BasketBuilder = require('../src/basket-builder.js');
 
 const byKey = new Map(manifest.lines.map(l => [l.key, l]));
-const isSeason2Key = key => /^(s2-|zh-s2-|ch9-|zh-ch9-|ch10-|zh-ch10-|ch11-|zh-ch11-|ch12-|zh-ch12-|ch13-|zh-ch13-)/.test(String(key || ''));
+const isSeason2Key = key => /^(s2-|zh-s2-|ch9-|zh-ch9-|ch10-|zh-ch10-|ch11-|zh-ch11-|ch12-|zh-ch12-|ch13-|zh-ch13-|ch14-|zh-ch14-)/.test(String(key || ''));
 const s1Lines = manifest.lines.filter(l => !isSeason2Key(l.key));
 const pendingLines = s1Lines.filter(l => l.pending);
 const enPending = pendingLines.filter(l => !l.key.startsWith('zh-'));

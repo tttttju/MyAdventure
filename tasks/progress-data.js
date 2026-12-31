@@ -8,9 +8,9 @@ window.MoonlightProgressData = {
   "current": {
     "title": "月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单",
     "totalTasks": 36,
-    "doneTasks": 20,
-    "pendingTasks": 16,
-    "percent": 56,
+    "doneTasks": 21,
+    "pendingTasks": 15,
+    "percent": 58,
     "completedStations": 2,
     "totalStations": 8,
     "checkpointDone": 1,
@@ -568,15 +568,19 @@ window.MoonlightProgressData = {
           },
           {
             "code": "P34",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P21",
             "size": "M",
-            "files": [],
-            "title": "Ch14 环岛交通枢纽（My street 完整版）：补齐全部交通工具、街道与出行动词（car/bike/motorbike/plane/helicopter/ship/lorry/truck/bookshop/store/street/drive/ride/fly/stop/go），切换英/美口音真实对照 lorry vs truck、shop vs store。",
+            "files": [
+              "art-manifest.json",
+              "tests/ch14-transit-hub.test.cjs",
+              "tests/ch14-transit-hub.cjs"
+            ],
+            "title": "Ch14 环岛交通枢纽（My street 完整版）：补齐全部交通工具、街道与出行动词（car/bike/motorbike/plane/helicopter/ship/lorry/truck/bookshop/store/street/drive/ride/fly/stop/go），切换英/美口音真实对照 lorry vs truck、shop vs store（已完成 4 趟 2×2 无泄题 combo_delivery 航程 voyage-45..48、12 项交通/街景实体、20 张无文字透明底占位 .webp + 正式 art-manifest.json prompt 与 96 条 pending: true 语音占位、实时 en-GB: lorry/shop ↔ en-US: truck/store 切换；Ch14 23/25 词立刻上线推动实证门禁由 325/482 增至 348/482（72.2%），仅 truck/store 诚实等待正式美音补录；并补充 tests/ch14-transit-hub.test.cjs 与 tests/ch14-transit-hub.cjs）。",
             "note": "",
-            "raw": "P34（P21，M）Ch14 环岛交通枢纽（My street 完整版）：补齐全部交通工具、街道与出行动词（car/bike/motorbike/plane/helicopter/ship/lorry/truck/bookshop/store/street/drive/ride/fly/stop/go），切换英/美口音真实对照 lorry vs truck、shop vs store。"
+            "raw": "P34（P21，M）Ch14 环岛交通枢纽（My street 完整版）：补齐全部交通工具、街道与出行动词（car/bike/motorbike/plane/helicopter/ship/lorry/truck/bookshop/store/street/drive/ride/fly/stop/go），切换英/美口音真实对照 lorry vs truck、shop vs store（已完成 4 趟 2×2 无泄题 combo_delivery 航程 voyage-45..48、12 项交通/街景实体、20 张无文字透明底占位 .webp + 正式 art-manifest.json prompt 与 96 条 pending: true 语音占位、实时 en-GB: lorry/shop ↔ en-US: truck/store 切换；Ch14 23/25 词立刻上线推动实证门禁由 325/482 增至 348/482（72.2%），仅 truck/store 诚实等待正式美音补录；并补充 tests/ch14-transit-hub.test.cjs 与 tests/ch14-transit-hub.cjs）。"
           },
           {
             "code": "检查点 P3",
@@ -586,9 +590,9 @@ window.MoonlightProgressData = {
             "deps": "",
             "size": "检查点",
             "files": [],
-            "title": "vocab-coverage 门禁突破 350 / 482；OPPO Pad Mini 实测手写笔/手指邮戳画板零冲突、动作寻人无泄题且单测/E2E 全绿。",
+            "title": "vocab-coverage 门禁突破 350 / 482；OPPO Pad Mini 实测手写笔/手指邮戳画板零冲突、动作寻人无泄题且单测/E2E 全绿（本机工程与自动化验证已完成：P31–P34 全部落地，实证门禁由 217/482 增至 348/482（72.2%），覆盖 Phase 3 规划 131/134 词，含 40 个单测与 30 个 E2E 全绿；待补齐正式美音 gray/eraser/truck/store 即可突破 352/482，并于 OPPO Pad Mini 实测手写笔/手指无冲突后勾闭）。",
             "note": "",
-            "raw": "检查点 P3 · vocab-coverage 门禁突破 350 / 482；OPPO Pad Mini 实测手写笔/手指邮戳画板零冲突、动作寻人无泄题且单测/E2E 全绿。"
+            "raw": "检查点 P3 · vocab-coverage 门禁突破 350 / 482；OPPO Pad Mini 实测手写笔/手指邮戳画板零冲突、动作寻人无泄题且单测/E2E 全绿（本机工程与自动化验证已完成：P31–P34 全部落地，实证门禁由 217/482 增至 348/482（72.2%），覆盖 Phase 3 规划 131/134 词，含 40 个单测与 30 个 E2E 全绿；待补齐正式美音 gray/eraser/truck/store 即可突破 352/482，并于 OPPO Pad Mini 实测手写笔/手指无冲突后勾闭）。"
           }
         ],
         "biome": "windmill-dock",
@@ -596,9 +600,9 @@ window.MoonlightProgressData = {
         "badge": "Phase 3 画室环岛渡",
         "color": "#f5a962",
         "total": 5,
-        "done": 3,
-        "pending": 2,
-        "percent": 60,
+        "done": 4,
+        "pending": 1,
+        "percent": 80,
         "status": "in_progress"
       },
       {
@@ -704,7 +708,7 @@ window.MoonlightProgressData = {
   },
   "plan": {
     "title": "月光邮局 · OPPO Pad Mini 原生壳与 Starters 482 词 100% 覆盖方案",
-    "intro": "状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24，Ch9–Ch11）与 Phase 3 前三项（P31 · `NearFarDesk` 引擎；P32 · Ch12 森林学校画室；P33 · Ch13 阳光运动会与音乐会，实证覆盖 325/482 · 67.4%）已完成；下一步推进 P34（Ch14 环岛交通枢纽）。",
+    "intro": "状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24，Ch9–Ch11）与 Phase 3 全部工程任务（P31–P34：NearFarDesk 压感引擎 + Ch12–Ch14 共 12 趟新航程，实证覆盖 348/482 · 72.2%）已完成；下一步推进 Phase 4（P41 · `src/who-whose-mail.js` 与 Ch15 小镇家庭与 19 位邮友）。",
     "priorities": [
       {
         "rank": "目标 1",
@@ -6229,8 +6233,8 @@ window.MoonlightProgressData = {
     "milestonesArchived": 18,
     "archiveDeliveredTasks": 246,
     "allTasksTotal": 282,
-    "allTasksDone": 266,
-    "allTasksPending": 16,
-    "allTasksPercent": 94
+    "allTasksDone": 267,
+    "allTasksPending": 15,
+    "allTasksPercent": 95
   }
 };

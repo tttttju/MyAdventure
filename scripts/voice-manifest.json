@@ -3949,6 +3949,582 @@
       "role": "tangtang_zh",
       "text": "第十三章「阳光运动会与音乐会」圆满点亮！准备好前往环岛交通枢纽吧！",
       "pending": true
+    },
+    {
+      "key": "zh-ch14-red-car",
+      "role": "tangtang_zh",
+      "text": "要送的是红色小汽车。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch14-blue-car",
+      "role": "tangtang_zh",
+      "text": "要送的是蓝色小汽车。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch14-red-bike",
+      "role": "tangtang_zh",
+      "text": "要送的是红色自行车。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch14-blue-bike",
+      "role": "tangtang_zh",
+      "text": "要送的是蓝色自行车。",
+      "pending": true
+    },
+    {
+      "key": "ch14-v45-horse-red-car",
+      "role": "narrator_en",
+      "text": "A red car for Horse, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v45-horse-blue-car",
+      "role": "narrator_en",
+      "text": "A blue car for Horse, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v45-horse-red-bike",
+      "role": "narrator_en",
+      "text": "A red bike for Horse, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v45-horse-blue-bike",
+      "role": "narrator_en",
+      "text": "A blue bike for Horse, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v45-zebra-red-car",
+      "role": "narrator_en",
+      "text": "A red car for Zebra, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v45-zebra-blue-car",
+      "role": "narrator_en",
+      "text": "A blue car for Zebra, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v45-zebra-red-bike",
+      "role": "narrator_en",
+      "text": "A red bike for Zebra, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v45-zebra-blue-bike",
+      "role": "narrator_en",
+      "text": "A blue bike for Zebra, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v45-dog-red-car",
+      "role": "narrator_en",
+      "text": "A red car for Dog, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v45-dog-blue-car",
+      "role": "narrator_en",
+      "text": "A blue car for Dog, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v45-dog-red-bike",
+      "role": "narrator_en",
+      "text": "A red bike for Dog, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v45-dog-blue-bike",
+      "role": "narrator_en",
+      "text": "A blue bike for Dog, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v45-monkey-red-car",
+      "role": "narrator_en",
+      "text": "A red car for Monkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v45-monkey-blue-car",
+      "role": "narrator_en",
+      "text": "A blue car for Monkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v45-monkey-red-bike",
+      "role": "narrator_en",
+      "text": "A red bike for Monkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v45-monkey-blue-bike",
+      "role": "narrator_en",
+      "text": "A blue bike for Monkey, please!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch14-v45-mail",
+      "role": "narrator_en",
+      "text": "Come and go! Drive a car or ride a bike down the sunny island road today!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch14-v45-mail",
+      "role": "tangtang_zh",
+      "text": "环岛公路开通啦！听听小马、斑马、小狗和猴子要红色还是蓝色的小汽车与自行车。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch14-v45-done",
+      "role": "narrator_en",
+      "text": "Stop and cheer! Every red and blue car and bike reached the road pier today!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch14-v45-done",
+      "role": "tangtang_zh",
+      "text": "公路汽车和自行车全都送达啦！接下来去海陆空航站楼看看飞机和轮船！",
+      "pending": true
+    },
+    {
+      "key": "zh-ch14-yellow-plane",
+      "role": "tangtang_zh",
+      "text": "要送的是黄色飞机。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch14-green-plane",
+      "role": "tangtang_zh",
+      "text": "要送的是绿色飞机。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch14-yellow-ship",
+      "role": "tangtang_zh",
+      "text": "要送的是黄色轮船。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch14-green-ship",
+      "role": "tangtang_zh",
+      "text": "要送的是绿色轮船。",
+      "pending": true
+    },
+    {
+      "key": "ch14-v46-bird-yellow-plane",
+      "role": "narrator_en",
+      "text": "A yellow plane for Bird, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v46-bird-green-plane",
+      "role": "narrator_en",
+      "text": "A green plane for Bird, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v46-bird-yellow-ship",
+      "role": "narrator_en",
+      "text": "A yellow ship for Bird, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v46-bird-green-ship",
+      "role": "narrator_en",
+      "text": "A green ship for Bird, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v46-polar-bear-yellow-plane",
+      "role": "narrator_en",
+      "text": "A yellow plane for Polar Bear, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v46-polar-bear-green-plane",
+      "role": "narrator_en",
+      "text": "A green plane for Polar Bear, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v46-polar-bear-yellow-ship",
+      "role": "narrator_en",
+      "text": "A yellow ship for Polar Bear, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v46-polar-bear-green-ship",
+      "role": "narrator_en",
+      "text": "A green ship for Polar Bear, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v46-duck-yellow-plane",
+      "role": "narrator_en",
+      "text": "A yellow plane for Duck, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v46-duck-green-plane",
+      "role": "narrator_en",
+      "text": "A green plane for Duck, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v46-duck-yellow-ship",
+      "role": "narrator_en",
+      "text": "A yellow ship for Duck, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v46-duck-green-ship",
+      "role": "narrator_en",
+      "text": "A green ship for Duck, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v46-frog-yellow-plane",
+      "role": "narrator_en",
+      "text": "A yellow plane for Frog, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v46-frog-green-plane",
+      "role": "narrator_en",
+      "text": "A green plane for Frog, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v46-frog-yellow-ship",
+      "role": "narrator_en",
+      "text": "A yellow ship for Frog, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v46-frog-green-ship",
+      "role": "narrator_en",
+      "text": "A green ship for Frog, please!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch14-v46-mail",
+      "role": "narrator_en",
+      "text": "Fly a plane or sail a big ship! Give each friend a yellow or green plane or ship.",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch14-v46-mail",
+      "role": "tangtang_zh",
+      "text": "海陆空邮包转运！听听小鸟、北极熊、小鸭和青蛙要黄色还是绿色的飞机与轮船。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch14-v46-done",
+      "role": "narrator_en",
+      "text": "Great day at Sea and Sky Hub! All planes, boats and ships can go on time!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch14-v46-done",
+      "role": "tangtang_zh",
+      "text": "飞机和轮船全都准时出发啦！下一站前往大货车与直升机停机坪！",
+      "pending": true
+    },
+    {
+      "key": "zh-ch14-blue-lorry",
+      "role": "tangtang_zh",
+      "text": "要送的是蓝色大货车。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch14-yellow-lorry",
+      "role": "tangtang_zh",
+      "text": "要送的是黄色大货车。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch14-blue-helicopter",
+      "role": "tangtang_zh",
+      "text": "要送的是蓝色直升机。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch14-yellow-helicopter",
+      "role": "tangtang_zh",
+      "text": "要送的是黄色直升机。",
+      "pending": true
+    },
+    {
+      "key": "ch14-v47-donkey-blue-lorry",
+      "role": "narrator_en",
+      "text": "A blue lorry for Donkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v47-donkey-yellow-lorry",
+      "role": "narrator_en",
+      "text": "A yellow lorry for Donkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v47-donkey-blue-helicopter",
+      "role": "narrator_en",
+      "text": "A blue helicopter for Donkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v47-donkey-yellow-helicopter",
+      "role": "narrator_en",
+      "text": "A yellow helicopter for Donkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v47-bear-blue-lorry",
+      "role": "narrator_en",
+      "text": "A blue lorry for Bear, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v47-bear-yellow-lorry",
+      "role": "narrator_en",
+      "text": "A yellow lorry for Bear, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v47-bear-blue-helicopter",
+      "role": "narrator_en",
+      "text": "A blue helicopter for Bear, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v47-bear-yellow-helicopter",
+      "role": "narrator_en",
+      "text": "A yellow helicopter for Bear, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v47-elephant-blue-lorry",
+      "role": "narrator_en",
+      "text": "A blue lorry for Elephant, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v47-elephant-yellow-lorry",
+      "role": "narrator_en",
+      "text": "A yellow lorry for Elephant, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v47-elephant-blue-helicopter",
+      "role": "narrator_en",
+      "text": "A blue helicopter for Elephant, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v47-elephant-yellow-helicopter",
+      "role": "narrator_en",
+      "text": "A yellow helicopter for Elephant, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v47-giraffe-blue-lorry",
+      "role": "narrator_en",
+      "text": "A blue lorry for Giraffe, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v47-giraffe-yellow-lorry",
+      "role": "narrator_en",
+      "text": "A yellow lorry for Giraffe, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v47-giraffe-blue-helicopter",
+      "role": "narrator_en",
+      "text": "A blue helicopter for Giraffe, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v47-giraffe-yellow-helicopter",
+      "role": "narrator_en",
+      "text": "A yellow helicopter for Giraffe, please!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch14-v47-mail",
+      "role": "narrator_en",
+      "text": "Get ready! Drive the blue or yellow lorry—or fly the helicopter before the end of the day!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch14-v47-mail",
+      "role": "tangtang_zh",
+      "text": "货车与直升机停机坪急件！听听要蓝色还是黄色的大货车（美式 truck）与直升机。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch14-v47-done",
+      "role": "narrator_en",
+      "text": "Stop at the helipad! Every lorry, motorbike and helicopter got its parcel today!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch14-v47-done",
+      "role": "tangtang_zh",
+      "text": "大货车与直升机全都交付完毕！最后一站驶向海港书店与街角小店！",
+      "pending": true
+    },
+    {
+      "key": "zh-ch14-red-bookshop",
+      "role": "tangtang_zh",
+      "text": "要送的是红色书店。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch14-green-bookshop",
+      "role": "tangtang_zh",
+      "text": "要送的是绿色书店。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch14-red-shop",
+      "role": "tangtang_zh",
+      "text": "要送的是红色小店。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch14-green-shop",
+      "role": "tangtang_zh",
+      "text": "要送的是绿色小店。",
+      "pending": true
+    },
+    {
+      "key": "ch14-v48-duck-red-bookshop",
+      "role": "narrator_en",
+      "text": "A red bookshop for Duck, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v48-duck-green-bookshop",
+      "role": "narrator_en",
+      "text": "A green bookshop for Duck, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v48-duck-red-shop",
+      "role": "narrator_en",
+      "text": "A red shop for Duck, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v48-duck-green-shop",
+      "role": "narrator_en",
+      "text": "A green shop for Duck, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v48-monkey-red-bookshop",
+      "role": "narrator_en",
+      "text": "A red bookshop for Monkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v48-monkey-green-bookshop",
+      "role": "narrator_en",
+      "text": "A green bookshop for Monkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v48-monkey-red-shop",
+      "role": "narrator_en",
+      "text": "A red shop for Monkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v48-monkey-green-shop",
+      "role": "narrator_en",
+      "text": "A green shop for Monkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v48-cow-red-bookshop",
+      "role": "narrator_en",
+      "text": "A red bookshop for Cow, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v48-cow-green-bookshop",
+      "role": "narrator_en",
+      "text": "A green bookshop for Cow, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v48-cow-red-shop",
+      "role": "narrator_en",
+      "text": "A red shop for Cow, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v48-cow-green-shop",
+      "role": "narrator_en",
+      "text": "A green shop for Cow, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v48-goat-red-bookshop",
+      "role": "narrator_en",
+      "text": "A red bookshop for Goat, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v48-goat-green-bookshop",
+      "role": "narrator_en",
+      "text": "A green bookshop for Goat, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v48-goat-red-shop",
+      "role": "narrator_en",
+      "text": "A red shop for Goat, please!",
+      "pending": true
+    },
+    {
+      "key": "ch14-v48-goat-green-shop",
+      "role": "narrator_en",
+      "text": "A green shop for Goat, please!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch14-v48-mail",
+      "role": "narrator_en",
+      "text": "Come down the street by the tall tree! Give parcels to the red or green bookshop and shop!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch14-v48-mail",
+      "role": "tangtang_zh",
+      "text": "海港街巷收官！听清红色还是绿色的书店与小店（美式 store）。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch14-v48-done",
+      "role": "narrator_en",
+      "text": "Chapter Fourteen complete! All year long, every street, bookshop and shop on the island is connected!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch14-v48-done",
+      "role": "tangtang_zh",
+      "text": "第十四章「环岛交通枢纽」圆满点亮！全岛海陆空邮路与街角书店全都连通啦！",
+      "pending": true
     }
   ]
 }

@@ -1102,6 +1102,185 @@ PAINTERS.update({
     "sport-fishing": draw_sport_fishing,
 })
 
+TRANSIT_COLORS = {
+    "red": ((214, 78, 66, 255), (138, 42, 34, 255)),
+    "blue": ((66, 134, 192, 255), (36, 78, 122, 255)),
+    "yellow": ((244, 194, 64, 255), (168, 120, 26, 255)),
+    "green": ((78, 158, 96, 255), (42, 98, 56, 255)),
+}
+
+
+def make_car_painter(color_key: str):
+    fill, out = TRANSIT_COLORS[color_key]
+    def paint(d: ImageDraw.ImageDraw):
+        d.rounded_rectangle((46, 146, 274, 220), radius=24, fill=fill, outline=out, width=6)
+        d.polygon([(88, 148), (118, 96), (206, 96), (236, 148)], fill=fill, outline=out)
+        d.polygon([(104, 144), (126, 108), (198, 108), (220, 144)], fill=(214, 236, 246, 255), outline=out)
+        d.ellipse((74, 194, 128, 248), fill=(52, 54, 58, 255), outline=(28, 30, 32, 255), width=5)
+        d.ellipse((192, 194, 246, 248), fill=(52, 54, 58, 255), outline=(28, 30, 32, 255), width=5)
+        d.ellipse((92, 212, 110, 230), fill=(232, 226, 210, 255))
+        d.ellipse((210, 212, 228, 230), fill=(232, 226, 210, 255))
+    return paint
+
+
+def make_bike_painter(color_key: str):
+    fill, out = TRANSIT_COLORS[color_key]
+    def paint(d: ImageDraw.ImageDraw):
+        d.ellipse((52, 166, 134, 248), outline=(56, 58, 62, 255), width=9)
+        d.ellipse((186, 166, 268, 248), outline=(56, 58, 62, 255), width=9)
+        d.line((93, 207, 152, 144), fill=fill, width=10)
+        d.line((152, 144, 208, 144), fill=fill, width=10)
+        d.line((152, 144, 164, 207), fill=fill, width=9)
+        d.line((93, 207, 164, 207), fill=fill, width=9)
+        d.line((164, 207, 208, 144), fill=fill, width=9)
+        d.line((204, 114, 227, 207), fill=out, width=9)
+        d.line((186, 114, 224, 114), fill=out, width=9)
+        d.rounded_rectangle((128, 126, 168, 140), radius=6, fill=(138, 92, 48, 255))
+    return paint
+
+
+def make_plane_painter(color_key: str):
+    fill, out = TRANSIT_COLORS[color_key]
+    def paint(d: ImageDraw.ImageDraw):
+        d.polygon([(46, 158), (242, 122), (274, 148), (236, 178), (58, 184)], fill=fill, outline=out)
+        d.polygon([(128, 142), (174, 72), (206, 78), (178, 146)], fill=fill, outline=out)
+        d.polygon([(122, 176), (168, 242), (198, 236), (174, 174)], fill=fill, outline=out)
+        d.polygon([(52, 158), (38, 110), (74, 116), (92, 154)], fill=out)
+        for cx in [148, 182, 214]:
+            d.ellipse((cx - 9, 142, cx + 9, 160), fill=(224, 242, 250, 255), outline=out, width=3)
+    return paint
+
+
+def make_ship_painter(color_key: str):
+    fill, out = TRANSIT_COLORS[color_key]
+    def paint(d: ImageDraw.ImageDraw):
+        d.rounded_rectangle((106, 108, 216, 168), radius=10, fill=(252, 248, 236, 255), outline=out, width=5)
+        d.rounded_rectangle((138, 66, 182, 112), radius=8, fill=fill, outline=out, width=5)
+        d.polygon([(44, 166), (276, 166), (244, 236), (76, 236)], fill=fill, outline=out)
+        for cx in [128, 160, 192]:
+            d.ellipse((cx - 10, 126, cx + 10, 146), fill=(176, 220, 236, 255), outline=out, width=3)
+        d.arc((40, 224, 124, 256), 0, 180, fill=(68, 162, 186, 255), width=8)
+        d.arc((118, 224, 202, 256), 0, 180, fill=(68, 162, 186, 255), width=8)
+        d.arc((196, 224, 280, 256), 0, 180, fill=(68, 162, 186, 255), width=8)
+    return paint
+
+
+def make_lorry_painter(color_key: str):
+    fill, out = TRANSIT_COLORS[color_key]
+    def paint(d: ImageDraw.ImageDraw):
+        d.rounded_rectangle((46, 102, 196, 210), radius=12, fill=fill, outline=out, width=6)
+        d.rounded_rectangle((196, 134, 268, 210), radius=12, fill=(246, 238, 214, 255), outline=out, width=6)
+        d.rounded_rectangle((210, 146, 256, 178), radius=6, fill=(178, 222, 238, 255), outline=out, width=3)
+        d.ellipse((74, 192, 124, 242), fill=(52, 54, 58, 255), outline=(28, 30, 32, 255), width=5)
+        d.ellipse((202, 192, 252, 242), fill=(52, 54, 58, 255), outline=(28, 30, 32, 255), width=5)
+        d.ellipse((90, 208, 108, 226), fill=(232, 226, 210, 255))
+        d.ellipse((218, 208, 236, 226), fill=(232, 226, 210, 255))
+    return paint
+
+
+def make_helicopter_painter(color_key: str):
+    fill, out = TRANSIT_COLORS[color_key]
+    def paint(d: ImageDraw.ImageDraw):
+        d.line((76, 86, 256, 86), fill=(72, 76, 82, 255), width=9)
+        d.line((166, 86, 166, 124), fill=(72, 76, 82, 255), width=8)
+        d.line((60, 164, 130, 164), fill=fill, width=16)
+        d.line((58, 136, 58, 192), fill=out, width=8)
+        d.ellipse((116, 118, 258, 208), fill=fill, outline=out, width=6)
+        d.pieslice((164, 126, 250, 196), 270, 360, fill=(214, 238, 248, 255), outline=out, width=4)
+        d.line((138, 206, 138, 232), fill=(72, 76, 82, 255), width=7)
+        d.line((218, 206, 218, 232), fill=(72, 76, 82, 255), width=7)
+        d.line((114, 232, 248, 232), fill=(72, 76, 82, 255), width=9)
+    return paint
+
+
+def make_bookshop_painter(color_key: str):
+    fill, out = TRANSIT_COLORS[color_key]
+    def paint(d: ImageDraw.ImageDraw):
+        d.rounded_rectangle((62, 122, 258, 252), radius=12, fill=(248, 236, 206, 255), outline=out, width=6)
+        d.polygon([(46, 128), (160, 68), (274, 128)], fill=fill, outline=out)
+        # Awning & open-book emblem (text-free)
+        d.rounded_rectangle((74, 126, 246, 152), radius=6, fill=fill, outline=out, width=4)
+        d.rounded_rectangle((84, 168, 152, 224), radius=8, fill=(182, 222, 236, 255), outline=out, width=4)
+        d.rounded_rectangle((176, 172, 234, 252), radius=8, fill=(148, 102, 58, 255), outline=(92, 58, 28, 255), width=4)
+        # Tiny book icon inside shop window
+        d.rectangle((98, 184, 118, 212), fill=(216, 82, 66, 255))
+        d.rectangle((120, 184, 140, 212), fill=(72, 144, 186, 255))
+    return paint
+
+
+def make_shop_painter(color_key: str):
+    fill, out = TRANSIT_COLORS[color_key]
+    def paint(d: ImageDraw.ImageDraw):
+        d.rounded_rectangle((66, 134, 254, 252), radius=12, fill=(252, 244, 222, 255), outline=out, width=6)
+        for i in range(4):
+            x = 58 + i * 51
+            col = fill if i % 2 == 0 else (252, 246, 228, 255)
+            d.rounded_rectangle((x, 96, x + 51, 142), radius=8, fill=col, outline=out, width=4)
+        d.rounded_rectangle((88, 166, 160, 226), radius=8, fill=(198, 232, 242, 255), outline=out, width=4)
+        d.rounded_rectangle((178, 168, 234, 252), radius=8, fill=fill, outline=out, width=4)
+        d.ellipse((190, 206, 202, 218), fill=(248, 214, 96, 255))
+    return paint
+
+
+def draw_transit_motorbike(d: ImageDraw.ImageDraw):
+    d.ellipse((48, 170, 132, 250), fill=(52, 56, 62, 255), outline=(28, 30, 34, 255), width=6)
+    d.ellipse((188, 170, 272, 250), fill=(52, 56, 62, 255), outline=(28, 30, 34, 255), width=6)
+    d.ellipse((74, 194, 106, 226), fill=(224, 220, 206, 255))
+    d.ellipse((214, 194, 246, 226), fill=(224, 220, 206, 255))
+    d.polygon([(84, 196), (132, 136), (210, 138), (232, 196)], fill=(216, 86, 62, 255), outline=(138, 46, 32, 255))
+    d.rounded_rectangle((112, 124, 176, 148), radius=8, fill=(58, 52, 48, 255))
+    d.line((196, 106, 226, 198), fill=(94, 102, 112, 255), width=10)
+    d.ellipse((220, 116, 246, 142), fill=(252, 224, 106, 255), outline=(168, 132, 42, 255), width=4)
+
+
+def draw_transit_boat(d: ImageDraw.ImageDraw):
+    d.polygon([(156, 56), (156, 178), (244, 178)], fill=(252, 248, 232, 255), outline=(168, 144, 104, 255))
+    d.polygon([(148, 76), (148, 178), (82, 178)], fill=(244, 196, 78, 255), outline=(164, 118, 34, 255))
+    d.polygon([(54, 182), (266, 182), (234, 238), (86, 238)], fill=(176, 116, 62, 255), outline=(108, 66, 32, 255))
+    d.arc((52, 226, 134, 258), 0, 180, fill=(68, 162, 186, 255), width=7)
+    d.arc((126, 226, 208, 258), 0, 180, fill=(68, 162, 186, 255), width=7)
+    d.arc((198, 226, 274, 258), 0, 180, fill=(68, 162, 186, 255), width=7)
+
+
+def draw_transit_street(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((46, 64, 274, 254), radius=20, fill=(176, 218, 236, 255), outline=(112, 144, 162, 255), width=6)
+    d.polygon([(128, 138), (192, 138), (258, 250), (62, 250)], fill=(118, 122, 128, 255))
+    for y in [156, 188, 220]:
+        d.line((160, y, 160, y + 18), fill=(252, 246, 224, 255), width=7)
+    d.rounded_rectangle((62, 102, 114, 174), radius=8, fill=(238, 198, 138, 255), outline=(146, 104, 58, 255), width=4)
+    d.rounded_rectangle((206, 102, 258, 174), radius=8, fill=(224, 124, 98, 255), outline=(142, 68, 48, 255), width=4)
+
+
+def draw_transit_tree(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((138, 174, 182, 264), radius=8, fill=(148, 98, 54, 255), outline=(92, 58, 28, 255), width=5)
+    d.ellipse((74, 86, 192, 196), fill=(76, 156, 86, 255), outline=(44, 102, 52, 255), width=5)
+    d.ellipse((128, 86, 246, 196), fill=(88, 168, 96, 255), outline=(44, 102, 52, 255), width=5)
+    d.ellipse((100, 52, 220, 166), fill=(102, 178, 104, 255), outline=(48, 110, 56, 255), width=5)
+
+
+PAINTERS.update({
+    "red-car": make_car_painter("red"),
+    "blue-car": make_car_painter("blue"),
+    "red-bike": make_bike_painter("red"),
+    "blue-bike": make_bike_painter("blue"),
+    "yellow-plane": make_plane_painter("yellow"),
+    "green-plane": make_plane_painter("green"),
+    "yellow-ship": make_ship_painter("yellow"),
+    "green-ship": make_ship_painter("green"),
+    "blue-lorry": make_lorry_painter("blue"),
+    "yellow-lorry": make_lorry_painter("yellow"),
+    "blue-helicopter": make_helicopter_painter("blue"),
+    "yellow-helicopter": make_helicopter_painter("yellow"),
+    "red-bookshop": make_bookshop_painter("red"),
+    "green-bookshop": make_bookshop_painter("green"),
+    "red-shop": make_shop_painter("red"),
+    "green-shop": make_shop_painter("green"),
+    "transit-motorbike": draw_transit_motorbike,
+    "transit-boat": draw_transit_boat,
+    "transit-street": draw_transit_street,
+    "transit-tree": draw_transit_tree,
+})
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate text-free placeholder WebP sprites.")

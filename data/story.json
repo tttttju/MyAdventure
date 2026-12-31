@@ -1459,8 +1459,8 @@
           "order": 1,
           "title": "Planes, Ships & Motorbikes",
           "zhTitle": "海陆空邮包转运",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-45-roads-and-bikes",
           "mechanic": "combo_delivery_transport_dual_accent",
           "newVocab": [
             "car",
@@ -1489,15 +1489,29 @@
             "small"
           ],
           "letterExample": "Take the parcel to the yellow lorry—or the yellow truck!",
-          "replyPreview": "Every plane, bike and ship is right on time!"
+          "replyPreview": "Every plane, bike and ship is right on time!",
+          "segments": [
+            {
+              "id": "voyage-45-roads-and-bikes",
+              "questId": "voyage-45-roads-and-bikes",
+              "status": "playable",
+              "title": "Cars, Bikes & Island Roads"
+            },
+            {
+              "id": "voyage-46-sky-and-harbour",
+              "questId": "voyage-46-sky-and-harbour",
+              "status": "playable",
+              "title": "Planes & Harbour Ships"
+            }
+          ]
         },
         {
           "id": "ep14-2-harbour-bookshop",
           "order": 2,
           "title": "Street, Bookshop & Harbour Days",
           "zhTitle": "海港街巷与书店急件",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-47-lorries-and-helipads",
           "mechanic": "combo_delivery_street_dual_accent",
           "newVocab": [
             "street",
@@ -1522,7 +1536,21 @@
             "book"
           ],
           "letterExample": "Come to the bookshop on the street today!",
-          "replyPreview": "The harbour road leads right to the Town Families Square!"
+          "replyPreview": "The harbour road leads right to the Town Families Square!",
+          "segments": [
+            {
+              "id": "voyage-47-lorries-and-helipads",
+              "questId": "voyage-47-lorries-and-helipads",
+              "status": "playable",
+              "title": "Lorries & Helipads"
+            },
+            {
+              "id": "voyage-48-harbour-bookshop",
+              "questId": "voyage-48-harbour-bookshop",
+              "status": "playable",
+              "title": "Harbour Bookshop & Street"
+            }
+          ]
         }
       ]
     },
