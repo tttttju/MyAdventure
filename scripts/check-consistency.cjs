@@ -180,6 +180,16 @@ for (const quest of data.quests) {
    for (const r of round.regions || []) if (r.art) checkArt(r.art);
   }
  }
+ if (quest.mode === 'who_whose_mail') {
+  const WhoWhoseMail = require('../src/who-whose-mail.js');
+  const audit = WhoWhoseMail.auditMailQuest(quest);
+  if (!audit.ok) errors.push(...audit.errors.map(e => 'Invalid who_whose_mail round: ' + quest.id + '/' + e));
+  for (const round of quest.rounds || []) {
+   if (round.voiceKey) checkVoice(round.voiceKey);
+   if (round.itemArt) checkArt(round.itemArt);
+   for (const mb of round.mailboxes || []) if (mb.art) checkArt(mb.art);
+  }
+ }
  if (['all_residents','review_single'].includes(quest.mode)) {
   for (const person of quest.residents) for (const color of quest.colors) {
    for (const key of [person, person + '-thanks', person + '-' + color, person + '-' + color + '-' + quest.item, 'zh-' + color + '-' + quest.item]) checkVoice(key);

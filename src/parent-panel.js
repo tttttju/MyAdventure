@@ -683,7 +683,8 @@
   for(const [id, label] of [
    ['basket-proto', '阶段二原型 · 多件拼装野餐篮（Ch4.2）'],
    ['preposition-proto', '阶段二原型 · 方位找物小屋（Ch5）'],
-   ['desk-proto', '第三阶段原型 · 近远整理台与邮戳画板（P31）']
+   ['desk-proto', '第三阶段原型 · 近远整理台与邮戳画板（P31）'],
+   ['who-whose-proto', '第四阶段原型 · 小镇家庭邮筒与失物招领（P41）']
   ]){
    body.append(ctx.action(label, () => {
     const url = new URL(location.href);

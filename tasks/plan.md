@@ -2,7 +2,7 @@
 
 [3D 进度沙盘](progress-3d.html) · [执行清单](todo.md) · [上一轮归档](archive/listening-mastery-v1/plan.md) · [游戏设计](../DESIGN.md) · [剧情圣经](../STORY.md) · [Starters 词表](../data/starters-vocab.json) · [家庭试玩指南](playtest-guide.md)
 
-> 状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24，Ch9–Ch11）与 Phase 3 全部工程任务（P31–P34：NearFarDesk 压感引擎 + Ch12–Ch14 共 12 趟新航程，实证覆盖 **348/482 · 72.2%**）已完成；下一步推进 Phase 4（P41 · `src/who-whose-mail.js` 与 Ch15 小镇家庭与 19 位邮友）。
+> 状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24）、Phase 3（P31–P34，实证覆盖 **348/482 · 72.2%**）与 Phase 4 引擎底座（P41 · `src/who-whose-mail.js` 小镇家庭邮筒与失物招领引擎）已完成；下一步推进 P42（Ch15 小镇家庭与 19 位邮友）。
 
 ---
 

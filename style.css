@@ -6647,7 +6647,100 @@ dialog.rest-guard h2:focus {
 }
 @media (prefers-reduced-motion: reduce) {
   .desk-spot,
-  .desk-region {
+  .desk-region,
+  .ww-mailbox {
     transition: none;
+  }
+}
+
+/* Phase 4 · P41: Town Family Mailboxes & Lost-and-Found */
+.ww-stage {
+  gap: 10px;
+}
+.ww-mailbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ww-mailbox {
+  position: relative;
+  padding: 10px 10px 9px;
+  border-radius: 18px 18px 14px 14px;
+  border: 2px solid #c39a58;
+  background: linear-gradient(180deg, #fffbf0, #f5e5c2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 10px rgba(45, 30, 12, 0.1);
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+.ww-mailbox:hover {
+  transform: translateY(-2px);
+}
+.ww-mailbox-slot {
+  width: 48%;
+  height: 7px;
+  border-radius: 999px;
+  background: #5b4328;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+.ww-mailbox-portrait {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.ww-portrait-svg {
+  width: min(124px, 100%);
+  height: auto;
+  display: block;
+}
+.ww-mailbox-art {
+  width: 74px;
+  height: 74px;
+  object-fit: contain;
+}
+.ww-mailbox-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #23473c;
+  color: #fff3d1;
+  font-size: 12px;
+  font-weight: 800;
+}
+.ww-mailbox-tag.is-hidden-word {
+  background: rgba(182, 138, 72, 0.28);
+  color: #6b4c20;
+}
+.ww-mailbox.is-selected {
+  border-color: #1f6653;
+  background: linear-gradient(180deg, #ffffff, #e6f5ed);
+  box-shadow: 0 0 0 4px rgba(31, 102, 83, 0.3);
+  transform: translateY(-2px) scale(1.01);
+}
+.ww-mailbox.is-guided {
+  border-color: #e49c24;
+  box-shadow: 0 0 0 4px rgba(242, 186, 72, 0.54);
+}
+
+@media (max-width: 960px) and (max-height: 620px) and (orientation: landscape) {
+  .ww-mailbox-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ww-mailbox {
+    padding: 7px 6px;
+    gap: 4px;
+  }
+  .ww-portrait-svg {
+    width: min(96px, 100%);
+  }
+}
+@media (max-width: 420px) {
+  .ww-mailbox {
+    padding: 8px 6px;
+  }
+  .ww-portrait-svg {
+    width: 92px;
   }
 }

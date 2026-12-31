@@ -58,7 +58,7 @@
 
 ## Phase 4 · 第二季 Ch15–Ch16：家庭、19 位邮友与交际收官（~350 → 482 词 100%）
 
-- [ ] P41（P21，L）新建 `src/who-whose-mail.js` 并注册至 `src/challenge-modes.js`：实现小镇家庭邮筒与失物招领引擎，以双人/群体同场信息差严格对比人称代词（`he/she/they/him/her/them/we/us`）、物主代词（`my/mine/your/yours/his/her/hers/our/ours/their/theirs`）与 `who / whose`。
+- [x] P41（P21，L）新建 `src/who-whose-mail.js` 并注册至 `src/challenge-modes.js`：实现小镇家庭邮筒与失物招领引擎，以双人/群体同场信息差严格对比人称代词（`he/she/they/him/her/them/we/us`）、物主代词（`my/mine/your/yours/his/her/hers/our/ours/their/theirs`）与 `who / whose`（已完成 `WhoWhoseMail` 三大信息差子任务与无文字绘本角色 SVG 肖像、防重复特征泄题校验器、`ChallengeModes` `who_whose_mail` 注册、`GameState` / `Assessment` / `Wordbook` / `game.js` / `ParentPanel` 与 `?preview=who-whose-proto` 原型接入、`style.css` 双端 3:2 适配，并补充 `tests/who-whose-mail.test.cjs` 与 `tests/who-whose-mail.cjs`）。
 - [ ] P42（P41，L）**Ch15 小镇家庭与 19 位邮友（Family, Body & Names 完整版）**：引入 19 位 Starters 官方人名（`Alex`–`Tom`）、家庭树称谓（`mum/mother/dad/father/grandma/grandmother/grandpa/grandfather/sister/brother/baby/cousin/boy/girl/man/woman/child/person`）、完整身体五官与表情性格（`head/face/nose/mouth/arm/hand/leg/foot/happy/sad/angry/young/old/beautiful/ugly/funny/scary/silly`）。
 - [ ] P43（P12，L）新建 `src/dialogue-reply.js` 并注册至 `src/challenge-modes.js`：实现码头回信对话站（纯听辨 2–3 选 1 语音回应 + 可选离线 ASR 直接开口），承载全部礼貌交际词、疑问词与情态句型（`hello/hi/goodbye/see you/sorry/pardon/don't worry/please/thank you/me too/well done/how old/what/where/which/would like/like/love/know/understand`）。
 - [ ] P44（P42、P43，M）**Ch16 星光邮局嘉年华（482 词终章收官）**：完成全部 L3 虚词/连词/感叹词语流登记与双口音覆盖核查，确保跨日复习调度覆盖全 16 章全部 L1 目标且保留家庭保留组过滤机制。

@@ -8,9 +8,9 @@ window.MoonlightProgressData = {
   "current": {
     "title": "月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单",
     "totalTasks": 36,
-    "doneTasks": 21,
-    "pendingTasks": 15,
-    "percent": 58,
+    "doneTasks": 22,
+    "pendingTasks": 14,
+    "percent": 61,
     "completedStations": 2,
     "totalStations": 8,
     "checkpointDone": 1,
@@ -613,18 +613,22 @@ window.MoonlightProgressData = {
         "tasks": [
           {
             "code": "P41",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P21",
             "size": "L",
             "files": [
               "src/who-whose-mail.js",
-              "src/challenge-modes.js"
+              "src/challenge-modes.js",
+              "game.js",
+              "style.css",
+              "tests/who-whose-mail.test.cjs",
+              "tests/who-whose-mail.cjs"
             ],
-            "title": "新建 src/who-whose-mail.js 并注册至 src/challenge-modes.js：实现小镇家庭邮筒与失物招领引擎，以双人/群体同场信息差严格对比人称代词（he/she/they/him/her/them/we/us）、物主代词（my/mine/your/yours/his/her/hers/our/ours/their/theirs）与 who / whose。",
-            "note": "",
-            "raw": "P41（P21，L）新建 src/who-whose-mail.js 并注册至 src/challenge-modes.js：实现小镇家庭邮筒与失物招领引擎，以双人/群体同场信息差严格对比人称代词（he/she/they/him/her/them/we/us）、物主代词（my/mine/your/yours/his/her/hers/our/ours/their/theirs）与 who / whose。"
+            "title": "新建 src/who-whose-mail.js 并注册至 src/challenge-modes.js：实现小镇家庭邮筒与失物招领引擎，以双人/群体同场信息差严格对比人称代词（he/she/they/him/her/them/we/us）、物主代词（my/mine/your/yours/his/her/hers/our/ours/their/theirs）与 who / whose",
+            "note": "已完成 `WhoWhoseMail` 三大信息差子任务与无文字绘本角色 SVG 肖像、防重复特征泄题校验器、`ChallengeModes` `who_whose_mail` 注册、`GameState` / `Assessment` / `Wordbook` / `game.js` / `ParentPanel` 与 `?preview=who-whose-proto` 原型接入、`style.css` 双端 3:2 适配，并补充 `tests/who-whose-mail.test.cjs` 与 `tests/who-whose-mail.cjs`",
+            "raw": "P41（P21，L）新建 src/who-whose-mail.js 并注册至 src/challenge-modes.js：实现小镇家庭邮筒与失物招领引擎，以双人/群体同场信息差严格对比人称代词（he/she/they/him/her/them/we/us）、物主代词（my/mine/your/yours/his/her/hers/our/ours/their/theirs）与 who / whose（已完成 WhoWhoseMail 三大信息差子任务与无文字绘本角色 SVG 肖像、防重复特征泄题校验器、ChallengeModes who_whose_mail 注册、GameState / Assessment / Wordbook / game.js / ParentPanel 与 ?preview=who-whose-proto 原型接入、style.css 双端 3:2 适配，并补充 tests/who-whose-mail.test.cjs 与 tests/who-whose-mail.cjs）。"
           },
           {
             "code": "P42",
@@ -685,10 +689,10 @@ window.MoonlightProgressData = {
         "badge": "Phase 4 满词嘉年华",
         "color": "#68d89b",
         "total": 5,
-        "done": 0,
-        "pending": 5,
-        "percent": 0,
-        "status": "pending"
+        "done": 1,
+        "pending": 4,
+        "percent": 20,
+        "status": "in_progress"
       }
     ],
     "rules": [
@@ -708,7 +712,7 @@ window.MoonlightProgressData = {
   },
   "plan": {
     "title": "月光邮局 · OPPO Pad Mini 原生壳与 Starters 482 词 100% 覆盖方案",
-    "intro": "状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24，Ch9–Ch11）与 Phase 3 全部工程任务（P31–P34：NearFarDesk 压感引擎 + Ch12–Ch14 共 12 趟新航程，实证覆盖 348/482 · 72.2%）已完成；下一步推进 Phase 4（P41 · `src/who-whose-mail.js` 与 Ch15 小镇家庭与 19 位邮友）。",
+    "intro": "状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24）、Phase 3（P31–P34，实证覆盖 348/482 · 72.2%）与 Phase 4 引擎底座（P41 · `src/who-whose-mail.js` 小镇家庭邮筒与失物招领引擎）已完成；下一步推进 P42（Ch15 小镇家庭与 19 位邮友）。",
     "priorities": [
       {
         "rank": "目标 1",
@@ -6233,8 +6237,8 @@ window.MoonlightProgressData = {
     "milestonesArchived": 18,
     "archiveDeliveredTasks": 246,
     "allTasksTotal": 282,
-    "allTasksDone": 267,
-    "allTasksPending": 15,
+    "allTasksDone": 268,
+    "allTasksPending": 14,
     "allTasksPercent": 95
   }
 };

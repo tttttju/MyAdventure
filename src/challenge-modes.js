@@ -207,6 +207,18 @@
    return done + ' / ' + total + ' ' + (quest.tallyUnit || 'tasks');
   }
  });
+ register('who_whose_mail', {
+  ...baseColorHandler,
+  isComboLike: false,
+  isWhoWhose: true,
+  supportsEcho: false,
+  usesPrototypeEngine: 'WhoWhoseMail',
+  tally(quest, state){
+   const total = quest.rounds?.length || 1;
+   const done = state.phase === 'complete' ? total : Math.min(state.mailRound || 0, total);
+   return done + ' / ' + total + ' ' + (quest.tallyUnit || 'letters');
+  }
+ });
 
  const api = {register, get, resolve, list};
  if(typeof module !== 'undefined' && module.exports) module.exports = api;
