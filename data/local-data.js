@@ -6108,13 +6108,43 @@ window.MoonlightData = {
   ]
  },
  "story": {
-  "version": 1,
-  "title": "Moonlight Post: Lighting Up the River",
-  "zhTitle": "月光邮局：把月光河重新连起来",
+  "version": 2,
+  "title": "Moonlight Post: Moonlight River & Starlight Archipelago",
+  "zhTitle": "月光邮局：月光河与星光群岛邮路",
   "curriculum": "Cambridge Pre A1 Starters Wordlist Picture Book (2025)",
+  "seasons": [
+   {
+    "id": "season-1",
+    "season": 1,
+    "title": "Season 1 · Moonlight River",
+    "zhTitle": "第一季 · 月光河主线",
+    "heroTitle": "点亮月光河 · 前往满月生日庆典",
+    "subtitle": "从河岸灯塔到满月岛生日庆典（Ch 1–8）",
+    "chapterRange": [
+     1,
+     8
+    ],
+    "arcSummary": "An evening breeze blew out the river lights; reconnect eight Moonlight River docks to celebrate the Moonlight Birthday Festival."
+   },
+   {
+    "id": "season-2",
+    "season": 2,
+    "title": "Season 2 · Starlight Archipelago",
+    "zhTitle": "第二季 · 星光群岛邮路",
+    "heroTitle": "驶向星光群岛 · 集齐 482 枚 Starters 邮票",
+    "subtitle": "跨海八座星光群岛：农贸厨房、木屋、画室与 19 位邮友（Ch 9–16）",
+    "chapterRange": [
+     9,
+     16
+    ],
+    "arcSummary": "After the full-moon lights reach the bay, eight Starlight Archipelago islands send bottle letters inviting Tangtang and the Captain to open sea-post routes across all 482 Starters words."
+   }
+  ],
   "storyArc": {
    "incitingIncident": "An evening breeze blew out the river lights and scattered festival items across Moonlight Forest.",
    "goal": "Deliver letters and parcels chapter by chapter to reconnect the river docks and celebrate the Moonlight Birthday Festival.",
+   "season2IncitingIncident": "The full-moon festival beacons shine out across the bay; eight Starlight Archipelago islands float bottle invitations to Moonlight Post.",
+   "season2Goal": "Open eight island post routes with kitchens, tidy cottages, art desks, sports piers, town families and dialogue docks to master all 482 Starters words.",
    "protagonists": [
     {
      "id": "postie",
@@ -6139,6 +6169,7 @@ window.MoonlightData = {
   "chapters": [
    {
     "id": "ch1-river-lights",
+    "season": 1,
     "order": 1,
     "title": "Lights on the River",
     "zhTitle": "点亮月光河",
@@ -6198,6 +6229,7 @@ window.MoonlightData = {
    },
    {
     "id": "ch2-windy-wardrobe",
+    "season": 1,
     "order": 2,
     "title": "The Windy Wardrobe",
     "zhTitle": "风里的衣箱",
@@ -6335,6 +6367,7 @@ window.MoonlightData = {
    },
    {
     "id": "ch3-animal-docks",
+    "season": 1,
     "order": 3,
     "title": "Busy Animal Docks",
     "zhTitle": "热闹的新码头",
@@ -6444,6 +6477,7 @@ window.MoonlightData = {
    },
    {
     "id": "ch4-picnic-baskets",
+    "season": 1,
     "order": 4,
     "title": "River Picnic Baskets",
     "zhTitle": "河岸野餐篮",
@@ -6522,6 +6556,7 @@ window.MoonlightData = {
    },
    {
     "id": "ch5-forest-school",
+    "season": 1,
     "order": 5,
     "title": "Post for Forest School",
     "zhTitle": "森林学校急件",
@@ -6603,6 +6638,7 @@ window.MoonlightData = {
    },
    {
     "id": "ch6-sunny-beach",
+    "season": 1,
     "order": 6,
     "title": "Down to Sunny Beach",
     "zhTitle": "阳光下游海滩",
@@ -6677,6 +6713,7 @@ window.MoonlightData = {
    },
    {
     "id": "ch7-town-street",
+    "season": 1,
     "order": 7,
     "title": "Connecting the Street",
     "zhTitle": "接通森林小镇",
@@ -6751,6 +6788,7 @@ window.MoonlightData = {
    },
    {
     "id": "ch8-birthday-festival",
+    "season": 1,
     "order": 8,
     "title": "Moonlight Birthday Festival",
     "zhTitle": "星光生日庆典",
@@ -6761,7 +6799,9 @@ window.MoonlightData = {
     "previousHook": "The full moon rises! Every dock is lit and friends gather on Moonlight Island for the big birthday party.",
     "worldChange": "All river lights shimmer together, balloons float over the island, and the full story journal is complete.",
     "unlocks": [
-     "festival-ending"
+     "festival-ending",
+     "season-2-archipelago",
+     "ch9-farm-kitchen"
     ],
     "episodes": [
      {
@@ -6835,6 +6875,892 @@ window.MoonlightData = {
       ],
       "letterExample": "Give the robot to the monster with three eyes!",
       "replyPreview": "Best Moonlight Festival ever!"
+     }
+    ]
+   },
+   {
+    "id": "ch9-farm-kitchen",
+    "season": 2,
+    "order": 9,
+    "title": "Starlight Farm Kitchen",
+    "zhTitle": "森林农贸厨房",
+    "startersThemes": [
+     "My favourite food"
+    ],
+    "previousHook": "Morning after the festival, eight bottle letters drift in from Starlight Archipelago. Bear opens the island farm kitchen for breakfast, lunch and dinner baskets!",
+    "worldChange": "The farm pier lights up with fruit crates, warm soup pots and tropical market stalls.",
+    "unlocks": [
+     "island-kitchen",
+     "ch10-cottage-tidy"
+    ],
+    "episodes": [
+     {
+      "id": "ep9-1-farm-harvest",
+      "order": 1,
+      "title": "Tropical Fruit & Farm Veggies",
+      "zhTitle": "热带果蔬与四五篮",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "multi_basket_quantities",
+      "newVocab": [
+       "four",
+       "five",
+       "fruit",
+       "food",
+       "bean",
+       "carrot",
+       "coconut",
+       "grape",
+       "kiwi",
+       "lemon",
+       "lime",
+       "mango",
+       "onion",
+       "pea",
+       "pineapple",
+       "potato",
+       "tomato",
+       "watermelon",
+       "some",
+       "a lot",
+       "a lot of"
+      ],
+      "reviewVocab": [
+       "apple",
+       "banana",
+       "orange",
+       "pear",
+       "one",
+       "two",
+       "three"
+      ],
+      "letterExample": "Four carrots and some grapes, please!",
+      "replyPreview": "Fresh from the Starlight Farm Pier!"
+     },
+     {
+      "id": "ep9-2-three-meals",
+      "order": 2,
+      "title": "Breakfast, Lunch & Dinner Express",
+      "zhTitle": "早午晚餐大厨房",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "multi_basket_meals",
+      "newVocab": [
+       "breakfast",
+       "lunch",
+       "dinner",
+       "eat",
+       "drink",
+       "egg",
+       "fish",
+       "rice",
+       "water",
+       "burger",
+       "chips",
+       "chocolate",
+       "ice cream",
+       "lemonade",
+       "meat",
+       "meatballs",
+       "pie",
+       "sausage",
+       "want",
+       "would like",
+       "lots",
+       "lots of"
+      ],
+      "reviewVocab": [
+       "bread",
+       "cake",
+       "milk",
+       "juice",
+       "bear",
+       "monkey"
+      ],
+      "letterExample": "I would like fish, rice and lemonade for lunch!",
+      "replyPreview": "Delicious! Now we have energy to tidy the cottages!"
+     }
+    ]
+   },
+   {
+    "id": "ch10-cottage-tidy",
+    "season": 2,
+    "order": 10,
+    "title": "Riverside Cottage Tidy-Up",
+    "zhTitle": "河岸小屋大扫除",
+    "startersThemes": [
+     "At home"
+    ],
+    "previousHook": "Sea breezes tumbled eight cozy rooms across Cottage Island! Friends need help finding furniture and tidying up every room.",
+    "worldChange": "All eight island cottage rooms glow neatly with lamps, rugs, clean mirrors and open garden windows.",
+    "unlocks": [
+     "island-cottage",
+     "ch11-zoo-wardrobe"
+    ],
+    "episodes": [
+     {
+      "id": "ep10-1-eight-rooms",
+      "order": 1,
+      "title": "Eight Cozy Rooms",
+      "zhTitle": "八个房间找家具",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "scene_search_rooms_prepositions",
+      "newVocab": [
+       "home",
+       "room",
+       "kitchen",
+       "bedroom",
+       "bathroom",
+       "living room",
+       "dining room",
+       "garden",
+       "hall",
+       "sofa",
+       "armchair",
+       "bed",
+       "chair",
+       "bookcase",
+       "cupboard",
+       "bath",
+       "rug",
+       "mat",
+       "behind",
+       "between",
+       "in front of",
+       "live"
+      ],
+      "reviewVocab": [
+       "table",
+       "box",
+       "clock",
+       "lamp",
+       "in",
+       "on",
+       "under",
+       "next to"
+      ],
+      "letterExample": "Look behind the sofa in the living room!",
+      "replyPreview": "Every room in our cottage feels cozy again!"
+     },
+     {
+      "id": "ep10-2-clean-and-open",
+      "order": 2,
+      "title": "Clean Mirrors & Open Windows",
+      "zhTitle": "干净房间与夜色小物",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "scene_search_states",
+      "newVocab": [
+       "door",
+       "window",
+       "wall",
+       "floor",
+       "mirror",
+       "painting",
+       "phone",
+       "watch",
+       "television/tv",
+       "tv/television",
+       "cat",
+       "pet",
+       "clean",
+       "dirty",
+       "open",
+       "close",
+       "closed",
+       "new",
+       "old",
+       "night",
+       "sleep",
+       "go to bed",
+       "go to sleep"
+      ],
+      "reviewVocab": [
+       "radio",
+       "flower",
+       "book",
+       "bag",
+       "dog"
+      ],
+      "letterExample": "Put the clean mirror next to the open window!",
+      "replyPreview": "Good night, tidy cottage! New neighbours arrive tomorrow!"
+     }
+    ]
+   },
+   {
+    "id": "ch11-zoo-wardrobe",
+    "season": 2,
+    "order": 11,
+    "title": "Archipelago Zoo & Wardrobe",
+    "zhTitle": "动物园与衣帽间新客",
+    "startersThemes": [
+     "At the zoo",
+     "At the clothes shop"
+    ],
+    "previousHook": "New animal neighbours move into Archipelago Zoo Pier, and the island wardrobe opens for breezy sea outfits.",
+    "worldChange": "Zebra, Polar Bear and friends settle into bright zoo coves wearing island caps, boots and T-shirts.",
+    "unlocks": [
+     "island-zoo",
+     "ch12-art-studio"
+    ],
+    "episodes": [
+     {
+      "id": "ep11-1-island-zoo",
+      "order": 1,
+      "title": "New Friends at Zoo Pier",
+      "zhTitle": "海岛动物园新客",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "combo_delivery_zoo",
+      "newVocab": [
+       "zoo",
+       "animal",
+       "zebra",
+       "polar bear",
+       "donkey",
+       "lizard",
+       "spider",
+       "bee",
+       "jellyfish",
+       "look",
+       "look at",
+       "see",
+       "find"
+      ],
+      "reviewVocab": [
+       "monkey",
+       "elephant",
+       "giraffe",
+       "hippo",
+       "tiger",
+       "snake"
+      ],
+      "letterExample": "Look at the polar bear! A grey scarf and boots, please.",
+      "replyPreview": "Welcome to Archipelago Zoo Pier!"
+     },
+     {
+      "id": "ep11-2-sea-wardrobe",
+      "order": 2,
+      "title": "Caps, Boots & Grey Jeans",
+      "zhTitle": "换季衣帽间快递",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "combo_delivery_clothes_dual_accent",
+      "newVocab": [
+       "clothes",
+       "wear",
+       "t-shirt",
+       "trousers",
+       "jeans",
+       "shorts",
+       "boots",
+       "baseball cap",
+       "handbag",
+       "grey",
+       "gray",
+       "colour",
+       "double",
+       "have",
+       "have got"
+      ],
+      "reviewVocab": [
+       "hat",
+       "jacket",
+       "dress",
+       "shirt",
+       "shoe",
+       "sock",
+       "skirt",
+       "glasses"
+      ],
+      "letterExample": "A grey baseball cap and blue jeans, please!",
+      "replyPreview": "We love our new outfits! Let's visit the school art studio!"
+     }
+    ]
+   },
+   {
+    "id": "ch12-art-studio",
+    "season": 2,
+    "order": 12,
+    "title": "Forest School Art Studio",
+    "zhTitle": "森林学校画室",
+    "startersThemes": [
+     "At school"
+    ],
+    "previousHook": "Island students open a seaside art studio to make travel logbooks! Tangtang sets up a near-and-far sorting desk and stamp sketchbook.",
+    "worldChange": "The school studio walls fill with alphabet posters, coloured maps and stamped postcards.",
+    "unlocks": [
+     "near-far-desk",
+     "ch13-sports-music"
+    ],
+    "episodes": [
+     {
+      "id": "ep12-1-near-far-desk",
+      "order": 1,
+      "title": "This Desk & Those Crayons",
+      "zhTitle": "近远整理台与文具",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "near_far_desk_demonstratives",
+      "newVocab": [
+       "school",
+       "classroom",
+       "class",
+       "classmate",
+       "teacher",
+       "lesson",
+       "desk",
+       "board",
+       "pen",
+       "pencil",
+       "crayon",
+       "rubber",
+       "eraser",
+       "paper",
+       "page",
+       "picture",
+       "poster",
+       "computer",
+       "keyboard",
+       "tablet",
+       "this",
+       "that",
+       "these",
+       "those",
+       "here",
+       "there",
+       "pick up",
+       "put",
+       "point",
+       "show",
+       "thing"
+      ],
+      "reviewVocab": [
+       "book",
+       "ruler",
+       "bag",
+       "chair",
+       "table"
+      ],
+      "letterExample": "Pick up these crayons here and put that rubber on the desk!",
+      "replyPreview": "Our studio desk is ready for drawing and spelling!"
+     },
+     {
+      "id": "ep12-2-stamp-sketchbook",
+      "order": 2,
+      "title": "Tick, Draw & Spell the Post",
+      "zhTitle": "邮戳画板与课堂口令",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "near_far_desk_sketchbook",
+      "newVocab": [
+       "alphabet",
+       "word",
+       "sentence",
+       "story",
+       "number",
+       "line",
+       "part",
+       "drawing",
+       "draw",
+       "write",
+       "read",
+       "spell",
+       "count",
+       "add",
+       "tick",
+       "cross",
+       "choose",
+       "complete",
+       "correct",
+       "answer",
+       "question",
+       "example",
+       "english",
+       "learn",
+       "listen",
+       "make",
+       "start",
+       "try",
+       "do",
+       "can",
+       "how many",
+       "yes",
+       "no",
+       "not"
+      ],
+      "reviewVocab": [
+       "one",
+       "two",
+       "three",
+       "four",
+       "five",
+       "red",
+       "blue"
+      ],
+      "letterExample": "How many pencils can you count? Tick the picture and draw a line!",
+      "replyPreview": "Class is out! Time for the Sunny Sports & Music Pier!"
+     }
+    ]
+   },
+   {
+    "id": "ch13-sports-music",
+    "season": 2,
+    "order": 13,
+    "title": "Sunny Sports & Music Pier",
+    "zhTitle": "阳光运动会与音乐会",
+    "startersThemes": [
+     "At the beach"
+    ],
+    "previousHook": "After studio class, cheers echo from Sports & Music Island! Deliver rackets, balls and instruments to players and musicians in action.",
+    "worldChange": "The playground pier comes alive with badminton nets, skate ramps, fishing boats and a seaside piano stage.",
+    "unlocks": [
+     "sports-pier",
+     "ch14-transit-hub"
+    ],
+    "episodes": [
+     {
+      "id": "ep13-1-playground-games",
+      "order": 1,
+      "title": "Balls, Rackets & Skateboards",
+      "zhTitle": "阳光运动场道具派送",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "scene_search_sports_actions",
+      "newVocab": [
+       "sport",
+       "playground",
+       "game",
+       "board game",
+       "badminton",
+       "baseball",
+       "basketball",
+       "tennis",
+       "tennis racket",
+       "table tennis",
+       "hockey",
+       "skateboard",
+       "skateboarding",
+       "fishing",
+       "hobby",
+       "toy",
+       "doll",
+       "teddy",
+       "play",
+       "kick",
+       "throw",
+       "catch",
+       "hit",
+       "bounce"
+      ],
+      "reviewVocab": [
+       "ball",
+       "kite",
+       "run",
+       "jump",
+       "swim"
+      ],
+      "letterExample": "Give the tennis racket to the friend who is bouncing the ball!",
+      "replyPreview": "Great shot! Now the seaside music stage is warming up!"
+     },
+     {
+      "id": "ep13-2-music-and-beach",
+      "order": 2,
+      "title": "Sing, Clap & Paint by the Sea",
+      "zhTitle": "海风音乐会与动作寻人",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "scene_search_music_actions",
+      "newVocab": [
+       "music",
+       "piano",
+       "song",
+       "sing",
+       "clap",
+       "wave",
+       "hold",
+       "sit",
+       "stand",
+       "walk",
+       "paint",
+       "photo",
+       "beach",
+       "sand",
+       "sea",
+       "sun",
+       "cool",
+       "enjoy",
+       "fun",
+       "great"
+      ],
+      "reviewVocab": [
+       "guitar",
+       "camera",
+       "shell",
+       "monkey",
+       "frog",
+       "bird"
+      ],
+      "letterExample": "Look! Who is clapping and singing by the piano?",
+      "replyPreview": "What a fun concert! The island buses and trains are arriving!"
+     }
+    ]
+   },
+   {
+    "id": "ch14-transit-hub",
+    "season": 2,
+    "order": 14,
+    "title": "Island Transit Hub",
+    "zhTitle": "环岛交通枢纽",
+    "startersThemes": [
+     "My street"
+    ],
+    "previousHook": "Roads, bridges and runways link all eight islands! Sort express parcels for bikes, planes, ships, lorries and the harbour bookshop.",
+    "worldChange": "The Island Transit Hub glows with coastal trams, harbour ferries, helipads and a warm corner bookshop.",
+    "unlocks": [
+     "transit-hub",
+     "ch15-town-families"
+    ],
+    "episodes": [
+     {
+      "id": "ep14-1-sea-and-sky",
+      "order": 1,
+      "title": "Planes, Ships & Motorbikes",
+      "zhTitle": "海陆空邮包转运",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "combo_delivery_transport_dual_accent",
+      "newVocab": [
+       "car",
+       "bike",
+       "motorbike",
+       "plane",
+       "helicopter",
+       "ship",
+       "boat",
+       "lorry",
+       "truck",
+       "drive",
+       "ride",
+       "fly",
+       "stop",
+       "go"
+      ],
+      "reviewVocab": [
+       "bus",
+       "train",
+       "red",
+       "blue",
+       "yellow",
+       "green",
+       "big",
+       "small"
+      ],
+      "letterExample": "Take the parcel to the yellow lorry—or the yellow truck!",
+      "replyPreview": "Every plane, bike and ship is right on time!"
+     },
+     {
+      "id": "ep14-2-harbour-bookshop",
+      "order": 2,
+      "title": "Street, Bookshop & Harbour Days",
+      "zhTitle": "海港街巷与书店急件",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "combo_delivery_street_dual_accent",
+      "newVocab": [
+       "street",
+       "bookshop",
+       "store",
+       "tree",
+       "day",
+       "today",
+       "year",
+       "end",
+       "come",
+       "get",
+       "give"
+      ],
+      "reviewVocab": [
+       "shop",
+       "park",
+       "house",
+       "morning",
+       "afternoon",
+       "evening",
+       "book"
+      ],
+      "letterExample": "Come to the bookshop on the street today!",
+      "replyPreview": "The harbour road leads right to the Town Families Square!"
+     }
+    ]
+   },
+   {
+    "id": "ch15-town-families",
+    "season": 2,
+    "order": 15,
+    "title": "Town Families & 19 Pen Pals",
+    "zhTitle": "小镇家庭与 19 位邮友",
+    "startersThemes": [
+     "My body",
+     "My friend's birthday"
+    ],
+    "previousHook": "Nineteen pen pals and their big families gather at Harbour Square with a full Lost & Found mailbag! Match faces, families and owners.",
+    "worldChange": "All nineteen family mailboxes light up along Harbour Square with smiling portraits and returned keepsakes.",
+    "unlocks": [
+     "who-whose-mail",
+     "ch16-starlight-carnival"
+    ],
+    "episodes": [
+     {
+      "id": "ep15-1-family-mailboxes",
+      "order": 1,
+      "title": "Meet the 19 Pen Pals & Families",
+      "zhTitle": "19 位邮友与家庭邮筒",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "who_whose_family_and_names",
+      "newVocab": [
+       "family",
+       "friend",
+       "birthday",
+       "name",
+       "mum",
+       "mother",
+       "dad",
+       "father",
+       "grandma",
+       "grandmother",
+       "grandpa",
+       "grandfather",
+       "sister",
+       "brother",
+       "baby",
+       "cousin",
+       "boy",
+       "girl",
+       "man/men",
+       "woman/women",
+       "child/children",
+       "person/people",
+       "kid",
+       "alex",
+       "alice",
+       "ann/anna",
+       "ben",
+       "bill",
+       "dan",
+       "eva",
+       "grace",
+       "hugo",
+       "jill",
+       "kim",
+       "lucy",
+       "mark",
+       "matt",
+       "nick",
+       "pat",
+       "sam",
+       "sue",
+       "tom",
+       "who",
+       "good",
+       "nice"
+      ],
+      "reviewVocab": [
+       "balloon",
+       "cake",
+       "hat",
+       "bag",
+       "book"
+      ],
+      "letterExample": "Who is Ben? He is Lucy's brother!",
+      "replyPreview": "Every family mailbox is glowing warmly!"
+     },
+     {
+      "id": "ep15-2-lost-and-found",
+      "order": 2,
+      "title": "Whose Keepsake Is This?",
+      "zhTitle": "表情五官与失物招领",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "who_whose_pronouns_and_body",
+      "newVocab": [
+       "whose",
+       "i",
+       "me",
+       "my poss",
+       "mine",
+       "you",
+       "your poss",
+       "yours",
+       "he",
+       "him",
+       "his poss",
+       "she",
+       "her poss",
+       "hers",
+       "it",
+       "its poss",
+       "we",
+       "us",
+       "our poss",
+       "ours",
+       "they",
+       "them",
+       "their poss",
+       "theirs",
+       "body",
+       "head",
+       "face",
+       "nose",
+       "mouth",
+       "arm",
+       "hand",
+       "leg",
+       "foot",
+       "foot/feet",
+       "smile",
+       "happy",
+       "sad",
+       "angry",
+       "young",
+       "beautiful",
+       "ugly",
+       "funny",
+       "scary",
+       "silly"
+      ],
+      "reviewVocab": [
+       "eye",
+       "ear",
+       "hair",
+       "big",
+       "small",
+       "long",
+       "short"
+      ],
+      "letterExample": "Whose red bag is this? It is hers—she has a happy smile!",
+      "replyPreview": "Every keepsake is home! Let's sail to the Starlight Post Carnival!"
+     }
+    ]
+   },
+   {
+    "id": "ch16-starlight-carnival",
+    "season": 2,
+    "order": 16,
+    "title": "Starlight Post Carnival",
+    "zhTitle": "星光邮局嘉年华",
+    "startersThemes": [
+     "My friend's birthday",
+     "My street"
+    ],
+    "previousHook": "All eight Starlight islands glow across the bay! Open the Harbour Reply Dock to greet friends, answer letters and complete all 482 stamps.",
+    "worldChange": "Moonlight River and Starlight Archipelago unite in a glowing 482-stamp lantern carnival!",
+    "unlocks": [
+     "starlight-carnival-finale",
+     "starters-482-complete"
+    ],
+    "episodes": [
+     {
+      "id": "ep16-1-reply-dock",
+      "order": 1,
+      "title": "Greetings & Polite Replies",
+      "zhTitle": "码头回信对话站",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "dialogue_reply_polite",
+      "newVocab": [
+       "hello",
+       "hi",
+       "bye",
+       "goodbye",
+       "see you",
+       "please",
+       "thank you",
+       "thanks",
+       "sorry",
+       "pardon",
+       "don’t worry",
+       "me too",
+       "well done",
+       "hooray",
+       "oh dear",
+       "ok",
+       "wow",
+       "let’s",
+       "ask",
+       "say",
+       "talk",
+       "tell",
+       "be",
+       "like",
+       "love",
+       "know",
+       "understand",
+       "how",
+       "how old",
+       "what",
+       "where",
+       "which"
+      ],
+      "reviewVocab": [
+       "happy",
+       "birthday",
+       "friend",
+       "yes",
+       "no",
+       "who",
+       "whose"
+      ],
+      "letterExample": "Hello! How old are you? — Thank you! See you at the carnival!",
+      "replyPreview": "Hooray! Everyone understood each other across the bay!"
+     },
+     {
+      "id": "ep16-2-starlight-finale",
+      "order": 2,
+      "title": "The 482-Stamp Lantern Parade",
+      "zhTitle": "482 词星光灯河总巡游",
+      "status": "planned",
+      "questId": null,
+      "mechanic": "dialogue_reply_immersion_finale",
+      "newVocab": [
+       "a",
+       "an",
+       "the",
+       "and",
+       "but",
+       "or",
+       "of",
+       "for",
+       "from",
+       "to",
+       "with",
+       "about",
+       "again",
+       "many",
+       "now",
+       "oh",
+       "really",
+       "right",
+       "so",
+       "then",
+       "too",
+       "very",
+       "well"
+      ],
+      "reviewVocab": [
+       "duck",
+       "bear",
+       "frog",
+       "bird",
+       "monkey",
+       "elephant",
+       "lamp",
+       "balloon"
+      ],
+      "letterExample": "Now all our friends from the forest and the islands are here again!",
+      "replyPreview": "Well done, Starlight Postman! All 482 Starters stamps shine bright!"
      }
     ]
    }
@@ -8068,6 +8994,3533 @@ window.MoonlightData = {
    "zoo": [
     1
    ]
+  }
+ },
+ "vocabPlan": {
+  "version": 1,
+  "totalWords": 482,
+  "tiers": {
+   "L1": "独立听辨考核词（必须有防泄题最小对立题，计入独立听辨掌握率）",
+   "L2": "真实交际与人名指令词（通过专属信息差互动或离线口语完成）",
+   "L3": "语流浸润与双口音/同义映射词（追踪真实播音接触或英美变体联动）"
+  },
+  "chapters": {
+   "1": "Ch1 点亮月光河",
+   "2": "Ch2 风里的衣箱",
+   "3": "Ch3 热闹的新码头",
+   "4": "Ch4 河岸野餐篮",
+   "5": "Ch5 森林学校急件",
+   "6": "Ch6 阳光下游海滩",
+   "7": "Ch7 接通森林小镇",
+   "8": "Ch8 星光生日庆典",
+   "9": "Ch9 森林农贸厨房（第二季）",
+   "10": "Ch10 河岸小屋大扫除（第二季）",
+   "11": "Ch11 动物园与衣帽间新客（第二季）",
+   "12": "Ch12 森林学校画室（第二季）",
+   "13": "Ch13 阳光运动会与音乐会（第二季）",
+   "14": "Ch14 环岛交通枢纽（第二季）",
+   "15": "Ch15 小镇家庭与 19 位邮友（第二季）",
+   "16": "Ch16 星光邮局嘉年华（第二季）"
+  },
+  "liveWords": [
+   "a",
+   "afternoon",
+   "again",
+   "alien",
+   "and",
+   "apple",
+   "bag",
+   "ball",
+   "balloon",
+   "banana",
+   "bear",
+   "big",
+   "bird",
+   "black",
+   "blue",
+   "book",
+   "box",
+   "bread",
+   "brown",
+   "bus",
+   "cake",
+   "camera",
+   "chicken",
+   "clock",
+   "cow",
+   "crocodile",
+   "dog",
+   "dress",
+   "duck",
+   "ear",
+   "elephant",
+   "evening",
+   "eye",
+   "flower",
+   "for",
+   "frog",
+   "from",
+   "giraffe",
+   "glasses",
+   "goat",
+   "green",
+   "guitar",
+   "hair",
+   "hat",
+   "hippo",
+   "horse",
+   "house",
+   "in",
+   "jacket",
+   "juice",
+   "jump",
+   "kite",
+   "lamp",
+   "long",
+   "many",
+   "milk",
+   "monkey",
+   "monster",
+   "morning",
+   "mouse",
+   "mouse/mice",
+   "next to",
+   "now",
+   "of",
+   "oh",
+   "on",
+   "one",
+   "or",
+   "orange",
+   "park",
+   "pear",
+   "pink",
+   "purple",
+   "radio",
+   "red",
+   "right",
+   "robot",
+   "ruler",
+   "run",
+   "sheep",
+   "shell",
+   "shirt",
+   "shoe",
+   "shop",
+   "short",
+   "skirt",
+   "small",
+   "snake",
+   "sock",
+   "swim",
+   "table",
+   "tail",
+   "the",
+   "three",
+   "tiger",
+   "to",
+   "train",
+   "two",
+   "under",
+   "white",
+   "with",
+   "yellow"
+  ],
+  "words": {
+   "a": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "a lot": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "a lot of": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "about": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "add": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "afternoon": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 7,
+    "engine": "scene_search",
+    "category": "my_street"
+   },
+   "again": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "alex": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "alice": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "alien": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 8,
+    "engine": "scene_search",
+    "category": "my_friend_s_birthday"
+   },
+   "alphabet": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "an": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "and": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "angry": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "animal": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "ann/anna": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "answer": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "apple": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 4,
+    "engine": "combo_delivery",
+    "category": "my_favourite_food"
+   },
+   "arm": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "armchair": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "ask": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "baby": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "badminton": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "bag": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 1,
+    "engine": "combo_delivery",
+    "category": "at_the_clothes_shop"
+   },
+   "ball": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 6,
+    "engine": "scene_search",
+    "category": "at_the_beach"
+   },
+   "balloon": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 8,
+    "engine": "combo_delivery",
+    "category": "my_friend_s_birthday"
+   },
+   "banana": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 4,
+    "engine": "combo_delivery",
+    "category": "my_favourite_food"
+   },
+   "baseball": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "baseball cap": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "basketball": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "bath": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "bathroom": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "be": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "beach": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "bean": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "bear": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 1,
+    "engine": "all_residents",
+    "category": "season1_core"
+   },
+   "beautiful": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "bed": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "bedroom": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "bee": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "behind": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "ben": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "between": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "big": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "season1_core"
+   },
+   "bike": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "bill": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "bird": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_zoo"
+   },
+   "birthday": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "black": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_clothes_shop"
+   },
+   "blue": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 1,
+    "engine": "all_residents",
+    "category": "at_the_clothes_shop"
+   },
+   "board": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "board game": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "boat": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "body": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "book": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 5,
+    "engine": "combo_delivery",
+    "category": "my_body"
+   },
+   "bookcase": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "bookshop": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "boots": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "bounce": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "box": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 5,
+    "engine": "scene_search",
+    "category": "at_home"
+   },
+   "boy": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "bread": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 4,
+    "engine": "multi_basket",
+    "category": "my_favourite_food"
+   },
+   "breakfast": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "brother": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "brown": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_clothes_shop"
+   },
+   "burger": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "bus": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 7,
+    "engine": "combo_delivery",
+    "category": "my_street"
+   },
+   "but": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "bye": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "cake": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 4,
+    "engine": "multi_basket",
+    "category": "my_favourite_food"
+   },
+   "camera": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 6,
+    "engine": "scene_search",
+    "category": "at_the_beach"
+   },
+   "can": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "car": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "carrot": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "cat": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "catch": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "chair": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "chicken": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "at_the_zoo"
+   },
+   "child/children": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "chips": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "chocolate": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "choose": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "clap": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "class": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "classmate": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "classroom": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "clean": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "clock": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 5,
+    "engine": "scene_search",
+    "category": "at_home"
+   },
+   "close": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "closed": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "clothes": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "coconut": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "colour": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "come": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "complete": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "computer": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "cool": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "correct": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "count": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "cousin": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "cow": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "at_the_zoo"
+   },
+   "crayon": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "crocodile": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "at_the_zoo"
+   },
+   "cross": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "cupboard": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "dad": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "dan": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "day": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "desk": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "dining room": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "dinner": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "dirty": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "do": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "dog": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "at_the_zoo"
+   },
+   "doll": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "donkey": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "don’t worry": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "door": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "double": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "draw": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "drawing": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "dress": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_clothes_shop"
+   },
+   "drink": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "drive": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "duck": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 1,
+    "engine": "all_residents",
+    "category": "at_the_zoo"
+   },
+   "ear": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 8,
+    "engine": "scene_search",
+    "category": "my_body"
+   },
+   "eat": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "egg": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "elephant": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "at_the_zoo"
+   },
+   "end": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "english": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "enjoy": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "eraser": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 12,
+    "engine": "immersion_alias",
+    "category": "dual_accent_variant",
+    "aliasOf": "rubber",
+    "dualAccent": true
+   },
+   "eva": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "evening": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 7,
+    "engine": "scene_search",
+    "category": "my_street"
+   },
+   "example": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "eye": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 8,
+    "engine": "scene_search",
+    "category": "my_body"
+   },
+   "face": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "family": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "father": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 15,
+    "engine": "immersion_alias",
+    "category": "synonym_or_plural_alias",
+    "aliasOf": "dad"
+   },
+   "find": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "fish": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "fishing": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "five": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "floor": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "flower": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 5,
+    "engine": "scene_search",
+    "category": "at_home"
+   },
+   "fly": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "food": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "foot": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "foot/feet": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 15,
+    "engine": "immersion_alias",
+    "category": "synonym_or_plural_alias",
+    "aliasOf": "foot"
+   },
+   "for": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "four": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "friend": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "frog": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_zoo"
+   },
+   "from": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "fruit": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "fun": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "funny": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "game": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "garden": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "get": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "giraffe": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "at_the_zoo"
+   },
+   "girl": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "give": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "glasses": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_clothes_shop"
+   },
+   "go": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "go to bed": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "go to sleep": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "goat": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "at_the_zoo"
+   },
+   "good": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "goodbye": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "synonym_or_plural_alias",
+    "aliasOf": "bye"
+   },
+   "grace": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "grandfather": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 15,
+    "engine": "immersion_alias",
+    "category": "synonym_or_plural_alias",
+    "aliasOf": "grandpa"
+   },
+   "grandma": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "grandmother": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 15,
+    "engine": "immersion_alias",
+    "category": "synonym_or_plural_alias",
+    "aliasOf": "grandma"
+   },
+   "grandpa": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "grape": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "gray": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 11,
+    "engine": "immersion_alias",
+    "category": "dual_accent_variant",
+    "aliasOf": "grey",
+    "dualAccent": true
+   },
+   "great": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "green": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_clothes_shop"
+   },
+   "grey": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "guitar": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 6,
+    "engine": "combo_delivery",
+    "category": "at_the_beach"
+   },
+   "hair": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 8,
+    "engine": "scene_search",
+    "category": "my_body"
+   },
+   "hall": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "hand": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "handbag": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "happy": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "hat": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 1,
+    "engine": "all_residents",
+    "category": "at_the_clothes_shop"
+   },
+   "have": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "have got": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "he": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "head": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "helicopter": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "hello": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "her poss": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "here": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "hers": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "hi": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "synonym_or_plural_alias",
+    "aliasOf": "hello"
+   },
+   "him": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "hippo": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "at_the_zoo"
+   },
+   "his poss": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "hit": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "hobby": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "hockey": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "hold": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "home": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "hooray": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "horse": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "at_the_zoo"
+   },
+   "house": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 7,
+    "engine": "scene_search",
+    "category": "at_home"
+   },
+   "how": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "how many": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "how old": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "hugo": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "i": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "ice cream": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "in": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 5,
+    "engine": "scene_search",
+    "category": "season1_core"
+   },
+   "in front of": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "it": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "its poss": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "jacket": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_clothes_shop"
+   },
+   "jeans": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "jellyfish": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "jill": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "juice": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 4,
+    "engine": "multi_basket",
+    "category": "my_favourite_food"
+   },
+   "jump": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 6,
+    "engine": "scene_search",
+    "category": "at_the_beach"
+   },
+   "keyboard": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "kick": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "kid": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "kim": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "kitchen": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "kite": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 6,
+    "engine": "combo_delivery",
+    "category": "at_the_beach"
+   },
+   "kiwi": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "know": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "lamp": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 1,
+    "engine": "all_residents",
+    "category": "at_home"
+   },
+   "learn": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "leg": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "lemon": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "lemonade": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "lesson": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "let’s": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "like": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "lime": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "line": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "listen": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "live": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "living room": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "lizard": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "long": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "season1_core"
+   },
+   "look": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "look at": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "lorry": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "lots": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 9,
+    "engine": "immersion_alias",
+    "category": "synonym_or_plural_alias",
+    "aliasOf": "a lot"
+   },
+   "lots of": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 9,
+    "engine": "immersion_alias",
+    "category": "synonym_or_plural_alias",
+    "aliasOf": "a lot of"
+   },
+   "love": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "lucy": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "lunch": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "make": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "man/men": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "mango": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "many": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "mark": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "mat": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "matt": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "me": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "me too": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "meat": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "meatballs": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "milk": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 4,
+    "engine": "multi_basket",
+    "category": "my_favourite_food"
+   },
+   "mine": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "mirror": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "monkey": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "at_the_zoo"
+   },
+   "monster": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 8,
+    "engine": "scene_search",
+    "category": "my_friend_s_birthday"
+   },
+   "morning": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 7,
+    "engine": "scene_search",
+    "category": "my_street"
+   },
+   "mother": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 15,
+    "engine": "immersion_alias",
+    "category": "synonym_or_plural_alias",
+    "aliasOf": "mum"
+   },
+   "motorbike": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "mouse": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "season1_core"
+   },
+   "mouse/mice": {
+    "tier": "L3",
+    "season": 1,
+    "chapter": 3,
+    "engine": "immersion_alias",
+    "category": "synonym_or_plural_alias",
+    "aliasOf": "mouse"
+   },
+   "mouth": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "mum": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "music": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "my poss": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "name": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "new": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "next to": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 5,
+    "engine": "scene_search",
+    "category": "season1_core"
+   },
+   "nice": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "nick": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "night": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "no": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "nose": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "not": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "now": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "number": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "of": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "oh": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "oh dear": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "ok": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "old": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "on": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 5,
+    "engine": "scene_search",
+    "category": "season1_core"
+   },
+   "one": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 4,
+    "engine": "combo_delivery",
+    "category": "season1_core"
+   },
+   "onion": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "open": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "or": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "orange": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_clothes_shop"
+   },
+   "our poss": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "ours": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "page": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "paint": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "painting": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "paper": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "pardon": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "park": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 7,
+    "engine": "scene_search",
+    "category": "my_friend_s_birthday"
+   },
+   "part": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "pat": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "pea": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "pear": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 4,
+    "engine": "combo_delivery",
+    "category": "my_favourite_food"
+   },
+   "pen": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "pencil": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "person/people": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "pet": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "phone": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "photo": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "piano": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "pick up": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "picture": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "pie": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "pineapple": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "pink": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_clothes_shop"
+   },
+   "plane": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "play": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "playground": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "please": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "point": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "polar bear": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "poster": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "potato": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "purple": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_clothes_shop"
+   },
+   "put": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "question": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "radio": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 5,
+    "engine": "scene_search",
+    "category": "at_home"
+   },
+   "read": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "really": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "red": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 1,
+    "engine": "all_residents",
+    "category": "at_the_clothes_shop"
+   },
+   "rice": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "ride": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "right": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "robot": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 8,
+    "engine": "combo_delivery",
+    "category": "my_friend_s_birthday"
+   },
+   "room": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "rubber": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "rug": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "ruler": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 5,
+    "engine": "combo_delivery",
+    "category": "at_school"
+   },
+   "run": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 6,
+    "engine": "scene_search",
+    "category": "season1_core"
+   },
+   "sad": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "sam": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "sand": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "sausage": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "say": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "scary": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "school": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "sea": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "see": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "see you": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "sentence": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "she": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "sheep": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "season1_core"
+   },
+   "shell": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 6,
+    "engine": "scene_search",
+    "category": "at_the_beach"
+   },
+   "ship": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "shirt": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_clothes_shop"
+   },
+   "shoe": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_clothes_shop"
+   },
+   "shop": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 7,
+    "engine": "scene_search",
+    "category": "at_the_clothes_shop"
+   },
+   "short": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "season1_core"
+   },
+   "shorts": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "show": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "silly": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "sing": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "sister": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "sit": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "skateboard": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "skateboarding": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "skirt": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_clothes_shop"
+   },
+   "sleep": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "small": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "season1_core"
+   },
+   "smile": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "snake": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "at_the_zoo"
+   },
+   "so": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "sock": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_clothes_shop"
+   },
+   "sofa": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "some": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "song": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "sorry": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "spell": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "spider": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "sport": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "stand": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "start": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "stop": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "store": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 14,
+    "engine": "immersion_alias",
+    "category": "dual_accent_variant",
+    "aliasOf": "shop",
+    "dualAccent": true
+   },
+   "story": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "street": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "sue": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "sun": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "swim": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 6,
+    "engine": "scene_search",
+    "category": "at_the_beach"
+   },
+   "t-shirt": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "table": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 5,
+    "engine": "scene_search",
+    "category": "at_home"
+   },
+   "table tennis": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "tablet": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "tail": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "at_the_zoo"
+   },
+   "talk": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "teacher": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "teddy": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "television/tv": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "tell": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "tennis": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "tennis racket": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "thank you": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "thanks": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "synonym_or_plural_alias",
+    "aliasOf": "thank you"
+   },
+   "that": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "the": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "their poss": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "theirs": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "them": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "then": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "there": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "these": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "they": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "thing": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "this": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "those": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "three": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 4,
+    "engine": "combo_delivery",
+    "category": "season1_core"
+   },
+   "throw": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "tick": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "tiger": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 3,
+    "engine": "combo_delivery",
+    "category": "at_the_zoo"
+   },
+   "to": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "today": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "tom": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "official_names"
+   },
+   "tomato": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "too": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "toy": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "train": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 7,
+    "engine": "combo_delivery",
+    "category": "my_street"
+   },
+   "tree": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "trousers": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "truck": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 14,
+    "engine": "immersion_alias",
+    "category": "dual_accent_variant",
+    "aliasOf": "lorry",
+    "dualAccent": true
+   },
+   "try": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "tv/television": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 10,
+    "engine": "immersion_alias",
+    "category": "synonym_or_plural_alias",
+    "aliasOf": "television/tv"
+   },
+   "two": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 4,
+    "engine": "combo_delivery",
+    "category": "season1_core"
+   },
+   "ugly": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "under": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 5,
+    "engine": "scene_search",
+    "category": "season1_core"
+   },
+   "understand": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "us": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "very": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "walk": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "wall": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "want": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "watch": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "water": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "watermelon": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "wave": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 13,
+    "engine": "scene_search",
+    "category": "sports_hobbies_actions"
+   },
+   "we": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "wear": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "well": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "well done": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "what": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "where": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "which": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "white": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_clothes_shop"
+   },
+   "who": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "whose": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "window": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 10,
+    "engine": "scene_search",
+    "category": "home_and_rooms"
+   },
+   "with": {
+    "tier": "L3",
+    "season": 2,
+    "chapter": 16,
+    "engine": "immersion_alias",
+    "category": "function_immersion"
+   },
+   "woman/women": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "word": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "would like": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 9,
+    "engine": "multi_basket",
+    "category": "food_and_meals"
+   },
+   "wow": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 16,
+    "engine": "dialogue_reply",
+    "category": "communicative_dialogue"
+   },
+   "write": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "school_and_desk"
+   },
+   "year": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 14,
+    "engine": "combo_delivery",
+    "category": "street_and_transport"
+   },
+   "yellow": {
+    "tier": "L1",
+    "season": 1,
+    "chapter": 2,
+    "engine": "combo_delivery",
+    "category": "at_the_zoo"
+   },
+   "yes": {
+    "tier": "L2",
+    "season": 2,
+    "chapter": 12,
+    "engine": "near_far_desk",
+    "category": "classroom_instructions"
+   },
+   "you": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "young": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "your poss": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "yours": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 15,
+    "engine": "who_whose_mail",
+    "category": "family_body_names_pronouns"
+   },
+   "zebra": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   },
+   "zoo": {
+    "tier": "L1",
+    "season": 2,
+    "chapter": 11,
+    "engine": "combo_delivery",
+    "category": "zoo_and_clothes"
+   }
   }
  },
  "voiceIndex": {

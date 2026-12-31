@@ -13,7 +13,7 @@ async function checkScaffold(browser, viewport, reducedMotion){
  const voicesRequested = [];
  page.on('pageerror', e => errors.push(e.message));
  page.on('response', r => { if(r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
- page.on('request', r => { if(r.url().includes('/assets/voice/')) voicesRequested.push(r.url()); });
+ page.on('request', r => { if(r.url().includes('/assets/voice/')) voicesRequested.push({url: r.url(), referer: r.headers()['referer'] || ''}); });
  const click = name => page.getByRole('button', {name, exact: true})[viewport.width <= 420 ? 'tap' : 'click']();
  try {
   await page.goto(url);
@@ -30,7 +30,7 @@ async function checkScaffold(browser, viewport, reducedMotion){
   assert.equal(startText, invite.button + ' ▶ ' + invite.buttonEn);
   assert(!(await page.evaluate(() => GameAudio.isPending('zh-invite'))));
   assert(voiceManifest.lines.find(line => line.key === 'zh-invite')?.pending === undefined);
-  assert(voicesRequested.some(src => src.includes('zh-invite')), 'Recorded invitation voice must be requested');
+  assert(voicesRequested.some(req => req.url.includes('zh-invite')), 'Recorded invitation voice must be requested');
   await click('Play');
   await page.locator('#dialog').waitFor({state:'hidden'});
 
@@ -95,7 +95,7 @@ async function checkScaffold(browser, viewport, reducedMotion){
   const previewStart = page.getByRole('button', {name:'Play', exact:true});
   const previewStartText = (await previewStart.innerText()).replace(/\s+/g, ' ').trim();
   assert.equal(previewStartText, previewInvite.button + ' ▶ ' + previewInvite.buttonEn);
-  assert(!voicesRequested.some(src => src.includes('zh-invite')), 'Preview must not reuse the chapter-one invitation clip');
+  assert(!voicesRequested.some(req => req.url.includes('zh-invite') && req.referer.includes('preview=reed-cove')), 'Preview must not reuse the chapter-one invitation clip');
   await click('Play');
   await page.locator('#dialog').waitFor({state:'hidden'});
 

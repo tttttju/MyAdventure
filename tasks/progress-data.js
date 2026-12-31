@@ -8,9 +8,9 @@ window.MoonlightProgressData = {
   "current": {
     "title": "月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单",
     "totalTasks": 36,
-    "doneTasks": 13,
-    "pendingTasks": 23,
-    "percent": 36,
+    "doneTasks": 14,
+    "pendingTasks": 22,
+    "percent": 39,
     "completedStations": 2,
     "totalStations": 8,
     "checkpointDone": 1,
@@ -416,7 +416,7 @@ window.MoonlightProgressData = {
         "tasks": [
           {
             "code": "P21",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P02",
@@ -425,11 +425,15 @@ window.MoonlightProgressData = {
               "STORY.md",
               "data/story.json",
               "src/river-map.js",
-              "src/wordbook.js"
+              "src/wordbook.js",
+              "scripts/build-local-data.cjs",
+              "src/parent-panel.js",
+              "tests/season2-foundation.test.cjs",
+              "tests/season2-foundation.cjs"
             ],
-            "title": "STORY.md、data/story.json、src/river-map.js 落盘第二季「星光群岛邮路」总弧与 Ch9–Ch16 章节树，升级航线总图支持第一/二季切换；src/wordbook.js 升级为 9 大主题 482 词渐进图鉴",
-            "note": "儿童仅见已解锁章节，家长可见全量 L1/L2/L3 进度",
-            "raw": "P21（P02，M）STORY.md、data/story.json、src/river-map.js 落盘第二季「星光群岛邮路」总弧与 Ch9–Ch16 章节树，升级航线总图支持第一/二季切换；src/wordbook.js 升级为 9 大主题 482 词渐进图鉴（儿童仅见已解锁章节，家长可见全量 L1/L2/L3 进度）。"
+            "title": "STORY.md、data/story.json、src/river-map.js 落盘第二季「星光群岛邮路」总弧与 Ch9–Ch16 章节树，升级航线总图支持第一/二季切换；src/wordbook.js 升级为 9 大主题 482 词渐进图鉴（儿童仅见已解锁章节，家长可见全量 L1/L2/L3 进度）",
+            "note": "已完成 `STORY.md` V2.0、`data/story.json` v2 双季 16 章与 394 词精确对齐、`scripts/build-local-data.cjs` 打包 `vocabPlan`、`src/river-map.js` 第一/二季切换与星光海图、`src/wordbook.js` 渐进图鉴与家长 482 词 L1/L2/L3 全量明细抽屉、`src/parent-panel.js` 第二季家长解锁开关，并补充 `tests/season2-foundation.test.cjs` 与 `tests/season2-foundation.cjs`",
+            "raw": "P21（P02，M）STORY.md、data/story.json、src/river-map.js 落盘第二季「星光群岛邮路」总弧与 Ch9–Ch16 章节树，升级航线总图支持第一/二季切换；src/wordbook.js 升级为 9 大主题 482 词渐进图鉴（儿童仅见已解锁章节，家长可见全量 L1/L2/L3 进度）（已完成 STORY.md V2.0、data/story.json v2 双季 16 章与 394 词精确对齐、scripts/build-local-data.cjs 打包 vocabPlan、src/river-map.js 第一/二季切换与星光海图、src/wordbook.js 渐进图鉴与家长 482 词 L1/L2/L3 全量明细抽屉、src/parent-panel.js 第二季家长解锁开关，并补充 tests/season2-foundation.test.cjs 与 tests/season2-foundation.cjs）。"
           },
           {
             "code": "P22",
@@ -487,10 +491,10 @@ window.MoonlightProgressData = {
         "badge": "Phase 2 生活美食渡",
         "color": "#95d97c",
         "total": 5,
-        "done": 0,
-        "pending": 5,
-        "percent": 0,
-        "status": "pending"
+        "done": 1,
+        "pending": 4,
+        "percent": 20,
+        "status": "in_progress"
       },
       {
         "id": "station-7",
@@ -675,7 +679,7 @@ window.MoonlightProgressData = {
   },
   "plan": {
     "title": "月光邮局 · OPPO Pad Mini 原生壳与 Starters 482 词 100% 覆盖方案",
-    "intro": "状态：方案已获批落盘（2026-12-30）· 暂未启动 Phase 0 编码实施。",
+    "intro": "状态：Phase 0/1 工程底座与护眼时间守护已合入 `master`；第二季 Phase 2 已启动（P21 已完成，下一步推进 P22 · Ch9 森林农贸厨房）。",
     "priorities": [
       {
         "rank": "目标 1",
@@ -6200,8 +6204,8 @@ window.MoonlightProgressData = {
     "milestonesArchived": 18,
     "archiveDeliveredTasks": 246,
     "allTasksTotal": 282,
-    "allTasksDone": 259,
-    "allTasksPending": 23,
+    "allTasksDone": 260,
+    "allTasksPending": 22,
     "allTasksPercent": 92
   }
 };

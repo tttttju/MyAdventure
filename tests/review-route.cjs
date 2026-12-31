@@ -20,7 +20,7 @@ const data = engine.DEFAULT_QUESTS;
   await click('家长');
   await page.getByLabel('验证答案').fill('42');
   await click('进入');
-  assert.equal(await page.locator('meter').count(),2);
+  assert.equal(await page.locator('meter[aria-label*="独立听辨"]').count(),2);
   await click('开启今日智能复习邮袋');
   const started = await page.evaluate(()=>window.state);
   const reviewPeople = Object.keys(started.requests);

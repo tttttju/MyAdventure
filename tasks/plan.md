@@ -2,7 +2,7 @@
 
 [3D 进度沙盘](progress-3d.html) · [执行清单](todo.md) · [上一轮归档](archive/listening-mastery-v1/plan.md) · [游戏设计](../DESIGN.md) · [剧情圣经](../STORY.md) · [Starters 词表](../data/starters-vocab.json) · [家庭试玩指南](playtest-guide.md)
 
-> 状态：方案已获批落盘（2026-12-30）· 暂未启动 Phase 0 编码实施。
+> 状态：Phase 0/1 工程底座与护眼时间守护已合入 `master`；第二季 Phase 2 已启动（P21 已完成，下一步推进 P22 · Ch9 森林农贸厨房）。
 
 ---
 

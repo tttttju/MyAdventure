@@ -1,11 +1,35 @@
 {
-  "version": 1,
-  "title": "Moonlight Post: Lighting Up the River",
-  "zhTitle": "月光邮局：把月光河重新连起来",
+  "version": 2,
+  "title": "Moonlight Post: Moonlight River & Starlight Archipelago",
+  "zhTitle": "月光邮局：月光河与星光群岛邮路",
   "curriculum": "Cambridge Pre A1 Starters Wordlist Picture Book (2025)",
+  "seasons": [
+    {
+      "id": "season-1",
+      "season": 1,
+      "title": "Season 1 · Moonlight River",
+      "zhTitle": "第一季 · 月光河主线",
+      "heroTitle": "点亮月光河 · 前往满月生日庆典",
+      "subtitle": "从河岸灯塔到满月岛生日庆典（Ch 1–8）",
+      "chapterRange": [1, 8],
+      "arcSummary": "An evening breeze blew out the river lights; reconnect eight Moonlight River docks to celebrate the Moonlight Birthday Festival."
+    },
+    {
+      "id": "season-2",
+      "season": 2,
+      "title": "Season 2 · Starlight Archipelago",
+      "zhTitle": "第二季 · 星光群岛邮路",
+      "heroTitle": "驶向星光群岛 · 集齐 482 枚 Starters 邮票",
+      "subtitle": "跨海八座星光群岛：农贸厨房、木屋、画室与 19 位邮友（Ch 9–16）",
+      "chapterRange": [9, 16],
+      "arcSummary": "After the full-moon lights reach the bay, eight Starlight Archipelago islands send bottle letters inviting Tangtang and the Captain to open sea-post routes across all 482 Starters words."
+    }
+  ],
   "storyArc": {
     "incitingIncident": "An evening breeze blew out the river lights and scattered festival items across Moonlight Forest.",
     "goal": "Deliver letters and parcels chapter by chapter to reconnect the river docks and celebrate the Moonlight Birthday Festival.",
+    "season2IncitingIncident": "The full-moon festival beacons shine out across the bay; eight Starlight Archipelago islands float bottle invitations to Moonlight Post.",
+    "season2Goal": "Open eight island post routes with kitchens, tidy cottages, art desks, sports piers, town families and dialogue docks to master all 482 Starters words.",
     "protagonists": [
       { "id": "postie", "name": "Little Postman", "zhName": "小小邮差（孩子）", "role": "player" },
       { "id": "tangtang", "name": "Tangtang", "zhName": "糖糖", "role": "companion_helper" },
@@ -15,6 +39,7 @@
   "chapters": [
     {
       "id": "ch1-river-lights",
+      "season": 1,
       "order": 1,
       "title": "Lights on the River",
       "zhTitle": "点亮月光河",
@@ -53,6 +78,7 @@
     },
     {
       "id": "ch2-windy-wardrobe",
+      "season": 1,
       "order": 2,
       "title": "The Windy Wardrobe",
       "zhTitle": "风里的衣箱",
@@ -101,6 +127,7 @@
     },
     {
       "id": "ch3-animal-docks",
+      "season": 1,
       "order": 3,
       "title": "Busy Animal Docks",
       "zhTitle": "热闹的新码头",
@@ -141,6 +168,7 @@
     },
     {
       "id": "ch4-picnic-baskets",
+      "season": 1,
       "order": 4,
       "title": "River Picnic Baskets",
       "zhTitle": "河岸野餐篮",
@@ -179,6 +207,7 @@
     },
     {
       "id": "ch5-forest-school",
+      "season": 1,
       "order": 5,
       "title": "Post for Forest School",
       "zhTitle": "森林学校急件",
@@ -217,6 +246,7 @@
     },
     {
       "id": "ch6-sunny-beach",
+      "season": 1,
       "order": 6,
       "title": "Down to Sunny Beach",
       "zhTitle": "阳光下游海滩",
@@ -255,6 +285,7 @@
     },
     {
       "id": "ch7-town-street",
+      "season": 1,
       "order": 7,
       "title": "Connecting the Street",
       "zhTitle": "接通森林小镇",
@@ -293,13 +324,14 @@
     },
     {
       "id": "ch8-birthday-festival",
+      "season": 1,
       "order": 8,
       "title": "Moonlight Birthday Festival",
       "zhTitle": "星光生日庆典",
       "startersThemes": ["My friend's birthday", "My body"],
       "previousHook": "The full moon rises! Every dock is lit and friends gather on Moonlight Island for the big birthday party.",
       "worldChange": "All river lights shimmer together, balloons float over the island, and the full story journal is complete.",
-      "unlocks": ["festival-ending"],
+      "unlocks": ["festival-ending", "season-2-archipelago", "ch9-farm-kitchen"],
       "episodes": [
         {
           "id": "ep8-1-family-gifts",
@@ -326,6 +358,318 @@
           "reviewVocab": ["one", "two", "three", "big", "small", "long", "short", "green", "purple"],
           "letterExample": "Give the robot to the monster with three eyes!",
           "replyPreview": "Best Moonlight Festival ever!"
+        }
+      ]
+    },
+    {
+      "id": "ch9-farm-kitchen",
+      "season": 2,
+      "order": 9,
+      "title": "Starlight Farm Kitchen",
+      "zhTitle": "森林农贸厨房",
+      "startersThemes": ["My favourite food"],
+      "previousHook": "Morning after the festival, eight bottle letters drift in from Starlight Archipelago. Bear opens the island farm kitchen for breakfast, lunch and dinner baskets!",
+      "worldChange": "The farm pier lights up with fruit crates, warm soup pots and tropical market stalls.",
+      "unlocks": ["island-kitchen", "ch10-cottage-tidy"],
+      "episodes": [
+        {
+          "id": "ep9-1-farm-harvest",
+          "order": 1,
+          "title": "Tropical Fruit & Farm Veggies",
+          "zhTitle": "热带果蔬与四五篮",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "multi_basket_quantities",
+          "newVocab": ["four", "five", "fruit", "food", "bean", "carrot", "coconut", "grape", "kiwi", "lemon", "lime", "mango", "onion", "pea", "pineapple", "potato", "tomato", "watermelon", "some", "a lot", "a lot of"],
+          "reviewVocab": ["apple", "banana", "orange", "pear", "one", "two", "three"],
+          "letterExample": "Four carrots and some grapes, please!",
+          "replyPreview": "Fresh from the Starlight Farm Pier!"
+        },
+        {
+          "id": "ep9-2-three-meals",
+          "order": 2,
+          "title": "Breakfast, Lunch & Dinner Express",
+          "zhTitle": "早午晚餐大厨房",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "multi_basket_meals",
+          "newVocab": ["breakfast", "lunch", "dinner", "eat", "drink", "egg", "fish", "rice", "water", "burger", "chips", "chocolate", "ice cream", "lemonade", "meat", "meatballs", "pie", "sausage", "want", "would like", "lots", "lots of"],
+          "reviewVocab": ["bread", "cake", "milk", "juice", "bear", "monkey"],
+          "letterExample": "I would like fish, rice and lemonade for lunch!",
+          "replyPreview": "Delicious! Now we have energy to tidy the cottages!"
+        }
+      ]
+    },
+    {
+      "id": "ch10-cottage-tidy",
+      "season": 2,
+      "order": 10,
+      "title": "Riverside Cottage Tidy-Up",
+      "zhTitle": "河岸小屋大扫除",
+      "startersThemes": ["At home"],
+      "previousHook": "Sea breezes tumbled eight cozy rooms across Cottage Island! Friends need help finding furniture and tidying up every room.",
+      "worldChange": "All eight island cottage rooms glow neatly with lamps, rugs, clean mirrors and open garden windows.",
+      "unlocks": ["island-cottage", "ch11-zoo-wardrobe"],
+      "episodes": [
+        {
+          "id": "ep10-1-eight-rooms",
+          "order": 1,
+          "title": "Eight Cozy Rooms",
+          "zhTitle": "八个房间找家具",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "scene_search_rooms_prepositions",
+          "newVocab": ["home", "room", "kitchen", "bedroom", "bathroom", "living room", "dining room", "garden", "hall", "sofa", "armchair", "bed", "chair", "bookcase", "cupboard", "bath", "rug", "mat", "behind", "between", "in front of", "live"],
+          "reviewVocab": ["table", "box", "clock", "lamp", "in", "on", "under", "next to"],
+          "letterExample": "Look behind the sofa in the living room!",
+          "replyPreview": "Every room in our cottage feels cozy again!"
+        },
+        {
+          "id": "ep10-2-clean-and-open",
+          "order": 2,
+          "title": "Clean Mirrors & Open Windows",
+          "zhTitle": "干净房间与夜色小物",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "scene_search_states",
+          "newVocab": ["door", "window", "wall", "floor", "mirror", "painting", "phone", "watch", "television/tv", "tv/television", "cat", "pet", "clean", "dirty", "open", "close", "closed", "new", "old", "night", "sleep", "go to bed", "go to sleep"],
+          "reviewVocab": ["radio", "flower", "book", "bag", "dog"],
+          "letterExample": "Put the clean mirror next to the open window!",
+          "replyPreview": "Good night, tidy cottage! New neighbours arrive tomorrow!"
+        }
+      ]
+    },
+    {
+      "id": "ch11-zoo-wardrobe",
+      "season": 2,
+      "order": 11,
+      "title": "Archipelago Zoo & Wardrobe",
+      "zhTitle": "动物园与衣帽间新客",
+      "startersThemes": ["At the zoo", "At the clothes shop"],
+      "previousHook": "New animal neighbours move into Archipelago Zoo Pier, and the island wardrobe opens for breezy sea outfits.",
+      "worldChange": "Zebra, Polar Bear and friends settle into bright zoo coves wearing island caps, boots and T-shirts.",
+      "unlocks": ["island-zoo", "ch12-art-studio"],
+      "episodes": [
+        {
+          "id": "ep11-1-island-zoo",
+          "order": 1,
+          "title": "New Friends at Zoo Pier",
+          "zhTitle": "海岛动物园新客",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "combo_delivery_zoo",
+          "newVocab": ["zoo", "animal", "zebra", "polar bear", "donkey", "lizard", "spider", "bee", "jellyfish", "look", "look at", "see", "find"],
+          "reviewVocab": ["monkey", "elephant", "giraffe", "hippo", "tiger", "snake"],
+          "letterExample": "Look at the polar bear! A grey scarf and boots, please.",
+          "replyPreview": "Welcome to Archipelago Zoo Pier!"
+        },
+        {
+          "id": "ep11-2-sea-wardrobe",
+          "order": 2,
+          "title": "Caps, Boots & Grey Jeans",
+          "zhTitle": "换季衣帽间快递",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "combo_delivery_clothes_dual_accent",
+          "newVocab": ["clothes", "wear", "t-shirt", "trousers", "jeans", "shorts", "boots", "baseball cap", "handbag", "grey", "gray", "colour", "double", "have", "have got"],
+          "reviewVocab": ["hat", "jacket", "dress", "shirt", "shoe", "sock", "skirt", "glasses"],
+          "letterExample": "A grey baseball cap and blue jeans, please!",
+          "replyPreview": "We love our new outfits! Let's visit the school art studio!"
+        }
+      ]
+    },
+    {
+      "id": "ch12-art-studio",
+      "season": 2,
+      "order": 12,
+      "title": "Forest School Art Studio",
+      "zhTitle": "森林学校画室",
+      "startersThemes": ["At school"],
+      "previousHook": "Island students open a seaside art studio to make travel logbooks! Tangtang sets up a near-and-far sorting desk and stamp sketchbook.",
+      "worldChange": "The school studio walls fill with alphabet posters, coloured maps and stamped postcards.",
+      "unlocks": ["near-far-desk", "ch13-sports-music"],
+      "episodes": [
+        {
+          "id": "ep12-1-near-far-desk",
+          "order": 1,
+          "title": "This Desk & Those Crayons",
+          "zhTitle": "近远整理台与文具",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "near_far_desk_demonstratives",
+          "newVocab": ["school", "classroom", "class", "classmate", "teacher", "lesson", "desk", "board", "pen", "pencil", "crayon", "rubber", "eraser", "paper", "page", "picture", "poster", "computer", "keyboard", "tablet", "this", "that", "these", "those", "here", "there", "pick up", "put", "point", "show", "thing"],
+          "reviewVocab": ["book", "ruler", "bag", "chair", "table"],
+          "letterExample": "Pick up these crayons here and put that rubber on the desk!",
+          "replyPreview": "Our studio desk is ready for drawing and spelling!"
+        },
+        {
+          "id": "ep12-2-stamp-sketchbook",
+          "order": 2,
+          "title": "Tick, Draw & Spell the Post",
+          "zhTitle": "邮戳画板与课堂口令",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "near_far_desk_sketchbook",
+          "newVocab": ["alphabet", "word", "sentence", "story", "number", "line", "part", "drawing", "draw", "write", "read", "spell", "count", "add", "tick", "cross", "choose", "complete", "correct", "answer", "question", "example", "english", "learn", "listen", "make", "start", "try", "do", "can", "how many", "yes", "no", "not"],
+          "reviewVocab": ["one", "two", "three", "four", "five", "red", "blue"],
+          "letterExample": "How many pencils can you count? Tick the picture and draw a line!",
+          "replyPreview": "Class is out! Time for the Sunny Sports & Music Pier!"
+        }
+      ]
+    },
+    {
+      "id": "ch13-sports-music",
+      "season": 2,
+      "order": 13,
+      "title": "Sunny Sports & Music Pier",
+      "zhTitle": "阳光运动会与音乐会",
+      "startersThemes": ["At the beach"],
+      "previousHook": "After studio class, cheers echo from Sports & Music Island! Deliver rackets, balls and instruments to players and musicians in action.",
+      "worldChange": "The playground pier comes alive with badminton nets, skate ramps, fishing boats and a seaside piano stage.",
+      "unlocks": ["sports-pier", "ch14-transit-hub"],
+      "episodes": [
+        {
+          "id": "ep13-1-playground-games",
+          "order": 1,
+          "title": "Balls, Rackets & Skateboards",
+          "zhTitle": "阳光运动场道具派送",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "scene_search_sports_actions",
+          "newVocab": ["sport", "playground", "game", "board game", "badminton", "baseball", "basketball", "tennis", "tennis racket", "table tennis", "hockey", "skateboard", "skateboarding", "fishing", "hobby", "toy", "doll", "teddy", "play", "kick", "throw", "catch", "hit", "bounce"],
+          "reviewVocab": ["ball", "kite", "run", "jump", "swim"],
+          "letterExample": "Give the tennis racket to the friend who is bouncing the ball!",
+          "replyPreview": "Great shot! Now the seaside music stage is warming up!"
+        },
+        {
+          "id": "ep13-2-music-and-beach",
+          "order": 2,
+          "title": "Sing, Clap & Paint by the Sea",
+          "zhTitle": "海风音乐会与动作寻人",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "scene_search_music_actions",
+          "newVocab": ["music", "piano", "song", "sing", "clap", "wave", "hold", "sit", "stand", "walk", "paint", "photo", "beach", "sand", "sea", "sun", "cool", "enjoy", "fun", "great"],
+          "reviewVocab": ["guitar", "camera", "shell", "monkey", "frog", "bird"],
+          "letterExample": "Look! Who is clapping and singing by the piano?",
+          "replyPreview": "What a fun concert! The island buses and trains are arriving!"
+        }
+      ]
+    },
+    {
+      "id": "ch14-transit-hub",
+      "season": 2,
+      "order": 14,
+      "title": "Island Transit Hub",
+      "zhTitle": "环岛交通枢纽",
+      "startersThemes": ["My street"],
+      "previousHook": "Roads, bridges and runways link all eight islands! Sort express parcels for bikes, planes, ships, lorries and the harbour bookshop.",
+      "worldChange": "The Island Transit Hub glows with coastal trams, harbour ferries, helipads and a warm corner bookshop.",
+      "unlocks": ["transit-hub", "ch15-town-families"],
+      "episodes": [
+        {
+          "id": "ep14-1-sea-and-sky",
+          "order": 1,
+          "title": "Planes, Ships & Motorbikes",
+          "zhTitle": "海陆空邮包转运",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "combo_delivery_transport_dual_accent",
+          "newVocab": ["car", "bike", "motorbike", "plane", "helicopter", "ship", "boat", "lorry", "truck", "drive", "ride", "fly", "stop", "go"],
+          "reviewVocab": ["bus", "train", "red", "blue", "yellow", "green", "big", "small"],
+          "letterExample": "Take the parcel to the yellow lorry—or the yellow truck!",
+          "replyPreview": "Every plane, bike and ship is right on time!"
+        },
+        {
+          "id": "ep14-2-harbour-bookshop",
+          "order": 2,
+          "title": "Street, Bookshop & Harbour Days",
+          "zhTitle": "海港街巷与书店急件",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "combo_delivery_street_dual_accent",
+          "newVocab": ["street", "bookshop", "store", "tree", "day", "today", "year", "end", "come", "get", "give"],
+          "reviewVocab": ["shop", "park", "house", "morning", "afternoon", "evening", "book"],
+          "letterExample": "Come to the bookshop on the street today!",
+          "replyPreview": "The harbour road leads right to the Town Families Square!"
+        }
+      ]
+    },
+    {
+      "id": "ch15-town-families",
+      "season": 2,
+      "order": 15,
+      "title": "Town Families & 19 Pen Pals",
+      "zhTitle": "小镇家庭与 19 位邮友",
+      "startersThemes": ["My body", "My friend's birthday"],
+      "previousHook": "Nineteen pen pals and their big families gather at Harbour Square with a full Lost & Found mailbag! Match faces, families and owners.",
+      "worldChange": "All nineteen family mailboxes light up along Harbour Square with smiling portraits and returned keepsakes.",
+      "unlocks": ["who-whose-mail", "ch16-starlight-carnival"],
+      "episodes": [
+        {
+          "id": "ep15-1-family-mailboxes",
+          "order": 1,
+          "title": "Meet the 19 Pen Pals & Families",
+          "zhTitle": "19 位邮友与家庭邮筒",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "who_whose_family_and_names",
+          "newVocab": ["family", "friend", "birthday", "name", "mum", "mother", "dad", "father", "grandma", "grandmother", "grandpa", "grandfather", "sister", "brother", "baby", "cousin", "boy", "girl", "man/men", "woman/women", "child/children", "person/people", "kid", "alex", "alice", "ann/anna", "ben", "bill", "dan", "eva", "grace", "hugo", "jill", "kim", "lucy", "mark", "matt", "nick", "pat", "sam", "sue", "tom", "who", "good", "nice"],
+          "reviewVocab": ["balloon", "cake", "hat", "bag", "book"],
+          "letterExample": "Who is Ben? He is Lucy's brother!",
+          "replyPreview": "Every family mailbox is glowing warmly!"
+        },
+        {
+          "id": "ep15-2-lost-and-found",
+          "order": 2,
+          "title": "Whose Keepsake Is This?",
+          "zhTitle": "表情五官与失物招领",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "who_whose_pronouns_and_body",
+          "newVocab": ["whose", "i", "me", "my poss", "mine", "you", "your poss", "yours", "he", "him", "his poss", "she", "her poss", "hers", "it", "its poss", "we", "us", "our poss", "ours", "they", "them", "their poss", "theirs", "body", "head", "face", "nose", "mouth", "arm", "hand", "leg", "foot", "foot/feet", "smile", "happy", "sad", "angry", "young", "beautiful", "ugly", "funny", "scary", "silly"],
+          "reviewVocab": ["eye", "ear", "hair", "big", "small", "long", "short"],
+          "letterExample": "Whose red bag is this? It is hers—she has a happy smile!",
+          "replyPreview": "Every keepsake is home! Let's sail to the Starlight Post Carnival!"
+        }
+      ]
+    },
+    {
+      "id": "ch16-starlight-carnival",
+      "season": 2,
+      "order": 16,
+      "title": "Starlight Post Carnival",
+      "zhTitle": "星光邮局嘉年华",
+      "startersThemes": ["My friend's birthday", "My street"],
+      "previousHook": "All eight Starlight islands glow across the bay! Open the Harbour Reply Dock to greet friends, answer letters and complete all 482 stamps.",
+      "worldChange": "Moonlight River and Starlight Archipelago unite in a glowing 482-stamp lantern carnival!",
+      "unlocks": ["starlight-carnival-finale", "starters-482-complete"],
+      "episodes": [
+        {
+          "id": "ep16-1-reply-dock",
+          "order": 1,
+          "title": "Greetings & Polite Replies",
+          "zhTitle": "码头回信对话站",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "dialogue_reply_polite",
+          "newVocab": ["hello", "hi", "bye", "goodbye", "see you", "please", "thank you", "thanks", "sorry", "pardon", "don’t worry", "me too", "well done", "hooray", "oh dear", "ok", "wow", "let’s", "ask", "say", "talk", "tell", "be", "like", "love", "know", "understand", "how", "how old", "what", "where", "which"],
+          "reviewVocab": ["happy", "birthday", "friend", "yes", "no", "who", "whose"],
+          "letterExample": "Hello! How old are you? — Thank you! See you at the carnival!",
+          "replyPreview": "Hooray! Everyone understood each other across the bay!"
+        },
+        {
+          "id": "ep16-2-starlight-finale",
+          "order": 2,
+          "title": "The 482-Stamp Lantern Parade",
+          "zhTitle": "482 词星光灯河总巡游",
+          "status": "planned",
+          "questId": null,
+          "mechanic": "dialogue_reply_immersion_finale",
+          "newVocab": ["a", "an", "the", "and", "but", "or", "of", "for", "from", "to", "with", "about", "again", "many", "now", "oh", "really", "right", "so", "then", "too", "very", "well"],
+          "reviewVocab": ["duck", "bear", "frog", "bird", "monkey", "elephant", "lamp", "balloon"],
+          "letterExample": "Now all our friends from the forest and the islands are here again!",
+          "replyPreview": "Well done, Starlight Postman! All 482 Starters stamps shine bright!"
         }
       ]
     }

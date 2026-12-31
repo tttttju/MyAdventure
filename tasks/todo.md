@@ -42,7 +42,7 @@
 
 ## Phase 2 · 第二季 Ch9–Ch11：生活、美食、家居与动物服饰（~115 → ~230 词）
 
-- [ ] P21（P02，M）`STORY.md`、`data/story.json`、`src/river-map.js` 落盘第二季「星光群岛邮路」总弧与 Ch9–Ch16 章节树，升级航线总图支持第一/二季切换；`src/wordbook.js` 升级为 9 大主题 482 词渐进图鉴（儿童仅见已解锁章节，家长可见全量 L1/L2/L3 进度）。
+- [x] P21（P02，M）`STORY.md`、`data/story.json`、`src/river-map.js` 落盘第二季「星光群岛邮路」总弧与 Ch9–Ch16 章节树，升级航线总图支持第一/二季切换；`src/wordbook.js` 升级为 9 大主题 482 词渐进图鉴（儿童仅见已解锁章节，家长可见全量 L1/L2/L3 进度）（已完成 `STORY.md` V2.0、`data/story.json` v2 双季 16 章与 394 词精确对齐、`scripts/build-local-data.cjs` 打包 `vocabPlan`、`src/river-map.js` 第一/二季切换与星光海图、`src/wordbook.js` 渐进图鉴与家长 482 词 L1/L2/L3 全量明细抽屉、`src/parent-panel.js` 第二季家长解锁开关，并补充 `tests/season2-foundation.test.cjs` 与 `tests/season2-foundation.cjs`）。
 - [ ] P22（P21，L）**Ch9 森林农贸厨房（My favourite food 完整版）**：补齐全部剩余蔬果、主食、零食与三餐（`egg/fish/rice/water/burger/chips/carrot/tomato/potato/mango/watermelon/ice cream/breakfast/lunch/dinner` 等 ~30 词）及 `some / a lot of / lots of`，复用 `multi_basket` 引擎并配套贴片原画与原子词块配音。
 - [ ] P23（P21，L）**Ch10 河岸小屋大扫除（At home 完整版）**：新增 8 个居家房间底图 + 20+ 家具贴片（`kitchen/bedroom/bathroom/living room/dining room/garden/hall/sofa/bed/chair/armchair/cupboard/bookcase/mirror/rug/bath/tv/phone` 等 ~35 词），扩展 `scene-search.js` 支持 `behind / between / in front of` 及 `clean/dirty`、`open/closed`、`new/old` 程序化无泄题布景。
 - [ ] P24（P21，M）**Ch11 动物园与衣帽间新客（Zoo & Clothes 完整版）**：补齐剩余动物（`zebra/polar bear/donkey/lizard/spider/bee/jellyfish`）与服饰配饰（`t-shirt/trousers/jeans/shorts/boots/baseball cap/handbag/watch/gray/grey`），落实英美同义映射与双口音配音。

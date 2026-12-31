@@ -5,6 +5,7 @@
  const DEFAULT_QUESTS = global.MoonlightData?.quests || require('../data/quests.json');
  const DEFAULT_STORY = global.MoonlightData?.story || require('../data/story.json');
  const DEFAULT_VOCAB = global.MoonlightData?.vocab || require('../data/starters-vocab.json');
+ const DEFAULT_VOCAB_PLAN = global.MoonlightData?.vocabPlan || require('../data/vocab-plan.json');
 
  function dateKey(){
   return new Date().toLocaleDateString('sv-SE');
@@ -302,7 +303,7 @@
    item: firstQuest.item, lit: [], stamp: false, memories: [], observations: [], commitments: {},
    legacyLamp: false, legacyReview: false, reviewPerson: null, reviewDone: false, crossing: null,
    completedQuests: [], unlockedResidents:[...firstQuest.residents], comboChoices:{}, birdInvited:false,
-   strapSeen: false, cove: null, invitationOpened: false,
+   strapSeen: false, cove: null, invitationOpened: false, season2Unlocked: false,
    familyHoldout: [], reviewSkippedDate: null, parentTierOverride: null, reverseOrderDone: {}
   };
  }
@@ -364,12 +365,30 @@
   return chain[Math.max(0, bestIdx)].id;
  }
 
+ function isSeason2Unlocked(state, questData = DEFAULT_QUESTS){
+  if(!state) return false;
+  if(state.season2Unlocked) return true;
+  if((state.completedQuests || []).includes('voyage-24-festival-finale')) return true;
+  const cur = (questData?.quests || []).find(q => q.id === state.questId);
+  return Boolean(cur && Number(cur.season) >= 2);
+ }
+
  function isQuestUnlocked(state, questData = DEFAULT_QUESTS, questId){
   if(!questId) return false;
   const chain = questChain(questData);
   const targetIdx = chain.findIndex(q => q.id === questId);
   if(targetIdx < 0) return false;
   if(state?.questId === questId || (state?.completedQuests || []).includes(questId)) return true;
+  const targetQuest = chain[targetIdx];
+  if(Number(targetQuest?.season) >= 2 && isSeason2Unlocked(state, questData)){
+   const s2Chain = chain.filter(q => Number(q.season) >= 2);
+   const s2Idx = s2Chain.findIndex(q => q.id === questId);
+   if(s2Idx === 0) return true;
+   if(s2Idx > 0){
+    const prev = s2Chain[s2Idx - 1];
+    if(prev && ((state?.completedQuests || []).includes(prev.id) || state?.questId === prev.id)) return true;
+   }
+  }
   const frontierIdx = chain.findIndex(q => q.id === frontierQuestId(state, questData));
   return targetIdx <= frontierIdx;
  }
@@ -1235,6 +1254,7 @@
   const reviewSkippedDate = typeof saved.reviewSkippedDate === 'string' ? saved.reviewSkippedDate : null;
   const parentTierOverride = saved.parentTierOverride && typeof saved.parentTierOverride === 'object' ? saved.parentTierOverride : null;
   const reverseOrderDone = saved.reverseOrderDone && typeof saved.reverseOrderDone === 'object' ? saved.reverseOrderDone : {};
+  const season2Unlocked = Boolean(saved.season2Unlocked);
   const tagLegacyObs = row => {
    if(!row || row.skill !== 'listen') return row;
    if(Number(row.recordVersion) >= 2) return row;
@@ -1252,7 +1272,7 @@
    const completedQuests = Array.isArray(saved.completedQuests)
     ? saved.completedQuests.filter(id => knownQuestIds.has(id))
     : base.completedQuests;
-   return {...base, ...saved, completedQuests, observations, commitments, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, firstChoice, firstChoiceSnapshot, basketTextRevealed, slowHelp, searchProgress, familyHoldout, reviewSkippedDate, parentTierOverride, reverseOrderDone, questId:quest.id, item:quest.item};
+   return {...base, ...saved, completedQuests, observations, commitments, englishLevel, learningTier, listenOnly, basket, searchRound, trialPlayback, firstChoice, firstChoiceSnapshot, basketTextRevealed, slowHelp, searchProgress, familyHoldout, reviewSkippedDate, parentTierOverride, reverseOrderDone, season2Unlocked, questId:quest.id, item:quest.item};
   }
   const firstQuest = startQuest(questData);
   const mappedRequests = {};
@@ -1381,9 +1401,9 @@
  }
 
  const api = {
-  SAVE_KEY, DEFAULT_QUESTS, DEFAULT_STORY, DEFAULT_VOCAB,
+  SAVE_KEY, DEFAULT_QUESTS, DEFAULT_STORY, DEFAULT_VOCAB, DEFAULT_VOCAB_PLAN,
   dateKey, shuffle, drawFrom, startQuest, buildComboChoices, buildPairChoices, emptyHelp, activeQuest, cargoName, cargoZh,
-  fresh, newTrip, startDelivery, startReplayBag, questChain, frontierQuestId, isQuestUnlocked, jumpToQuest,
+  fresh, newTrip, startDelivery, startReplayBag, questChain, frontierQuestId, isSeason2Unlocked, isQuestUnlocked, jumpToQuest,
   reviewPlan, startDailyReview,
   TARGET_INTERVALS, computeTargetSchedules, skipTargetReview, returnToMainTrip, startSingleSearchReview, startBasketReview, startTargetReview, advanceTargetReview,
   scaffoldConfig, operationStreaks, scaffoldStatus,

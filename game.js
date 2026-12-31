@@ -4,6 +4,7 @@ const $ = id => document.getElementById(id);
 const questData = GameState.DEFAULT_QUESTS;
 const storyData = GameState.DEFAULT_STORY;
 const startersVocab = GameState.DEFAULT_VOCAB;
+const vocabPlan = GameState.DEFAULT_VOCAB_PLAN;
 
 const residentsMap = () => questData.residents;
 const itemsMap = () => questData.items;
@@ -2057,7 +2058,7 @@ function show(title, body, actions = []){
 function journal(){
  if(window.JournalView){
   JournalView.render({
-   state, questData, startersVocab, assessment: Assessment,
+   state, questData, storyData, startersVocab, vocabPlan, assessment: Assessment,
    voiceKeys: window.MoonlightData?.voiceIndex?.keys || null,
    scaffoldOn: scaffoldOn(),
    show, say, sfx,
@@ -2086,7 +2087,7 @@ function openRiverMap(){
  if(!window.RiverMapView) return;
  sfx('map');
  RiverMapView.render({
-  state, storyData, questData, engine: GameState,
+  state, storyData, questData, vocabPlan, engine: GameState,
   dialogBody: $('dialogBody'),
   show, sfx,
   closeDialog: () => $('dialog').close(),
@@ -2137,7 +2138,8 @@ function renderCoplayBar(){
 function openAdultPanel(){
  timeGuard?.setPauseReason?.('parent_panel', true);
  ParentPanel.openGate({
-  state, questData, startersVocab, assessment: Assessment, timeGuard,
+  state, questData, storyData, startersVocab, vocabPlan, assessment: Assessment, timeGuard,
+  voiceKeys: window.MoonlightData?.voiceIndex?.keys || null,
   dialogBody: $('dialogBody'),
   show, action, store, depart, review, restartDialog, activeQuest, residentZh,
   recordEvent: event,
@@ -2145,6 +2147,11 @@ function openAdultPanel(){
   availablePeople: () => peopleList().filter(available),
   accentNames:GameAudio.accentNames, availableAccents:GameAudio.availableAccents,
   currentAccent:GameAudio.accent, setAccent:GameAudio.setAccent,
+  season2Unlocked: () => GameState.isSeason2Unlocked(state, questData),
+  setSeason2Unlocked: enabled => {
+   state.season2Unlocked = Boolean(enabled);
+   store();
+  },
   learningTier: () => GameState.tierOr(state.learningTier),
   setLearningTier: (tier, opts = {}) => {
    const cfg = GameState.tierConfig(tier);

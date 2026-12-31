@@ -304,6 +304,10 @@
    body.append(bars);
   }
 
+  if(global.WordbookView?.renderParentOverview){
+   global.WordbookView.renderParentOverview(body, ctx);
+  }
+
   const words = state.memories.filter(e => e.type === 'spontaneous_word');
   if(words.length){
    const line = document.createElement('p');
@@ -436,6 +440,25 @@
     svBox.textContent = '✦ 减负建议：' + svRec.reason;
     body.append(svBox);
    }
+  }
+
+  if(typeof ctx.setSeason2Unlocked === 'function'){
+   const s2Row = document.createElement('p');
+   s2Row.className = 'parent-season2-row';
+   const s2Lbl = document.createElement('label');
+   const cb = document.createElement('input');
+   cb.type = 'checkbox';
+   cb.checked = Boolean(state.season2Unlocked);
+   cb.onchange = () => {
+    ctx.setSeason2Unlocked(cb.checked);
+    renderPanel(ctx);
+   };
+   const finishedS1 = (state.completedQuests || []).includes('voyage-24-festival-finale');
+   s2Lbl.append(cb, finishedS1
+    ? ' 第二季「星光群岛」航图已随满月庆典自动解锁（Ch 9–16）'
+    : ' 提前开放第二季「星光群岛」航图（Ch 9–16，家长可按孩子水平自由解锁）');
+   s2Row.append(s2Lbl);
+   body.append(s2Row);
   }
 
   if(typeof ctx.listenOnly === 'function' && typeof ctx.setListenOnly === 'function'){

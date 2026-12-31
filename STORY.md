@@ -1,8 +1,8 @@
 # 糖糖的月光森林 · 连续剧情设计（Story Bible）
 
-> 状态：V1.2 · 日期：2026-12-02
-> 结构化数据文件：[data/story.json](data/story.json)（与 [data/quests.json](data/quests.json)、[data/starters-vocab.json](data/starters-vocab.json) 联动）  
-> 核心原则：沿用 [DESIGN.md](DESIGN.md) 的 **“英语即信息”** 与 **“世界持久化”**——每一章的送信都会真实改变月光森林的样子，旧角色和旧词汇在后续章节自然回归。
+> 状态：V2.0 · 日期：2026-12-31
+> 结构化数据文件：[data/story.json](data/story.json)（与 [data/quests.json](data/quests.json)、[data/starters-vocab.json](data/starters-vocab.json)、[data/vocab-plan.json](data/vocab-plan.json) 联动）  
+> 核心原则：沿用 [DESIGN.md](DESIGN.md) 的 **“英语即信息”** 与 **“世界持久化”**——每一章的送信都会真实改变月光森林与星光群岛的样子，旧角色和旧词汇在后续章节自然回归。
 
 ---
 
@@ -102,4 +102,29 @@ scripts/art-manifest.json    ← 美术清单（generate-art.py 增量生成统�
 
 ### 第四章 · 河岸野餐篮
 
-小熊在河岸开了森林厨房。第一趟给猴子、大象、长颈鹿和小狗送果篮，听清是一个还是两个、苹果还是香蕉；第二趟给奶牛、马、绵羊和山羊送橙子和梨，数量加到三个。孩子第一次要分辨 one apple 和 two apples。送完两趟，手帐里多一枚 Picnic Fruit 邮票。芒果、柠檬、西瓜和 four、five 留到午餐快递那一集。
+小熊在河岸开了森林厨房。第一趟给猴子、大象、长颈鹿和小狗送果篮，听清是一个还是两个、苹果还是香蕉；第二趟给奶牛、马、绵羊和山羊送橙子和梨，数量加到三个。孩子第一次要分辨 one apple 和 two apples。送完两趟，手帐里多一枚 Picnic Fruit 邮票。芒果、柠檬、西瓜和 four、five 留到午餐快递与第二季农贸厨房。
+
+---
+
+## 五、第二季主线总弧：星光群岛邮路（Starlight Archipelago Post · Ch9–Ch16）
+
+**起因（Season 2 Inciting Incident）**：  
+满月生日庆典点亮了整条月光河，河口灯塔的光一直照向海湾外的八座**星光群岛（Starlight Archipelago）**。第二天清晨，八只系着丝带的漂流瓶顺潮漂进月光邮局码头——原来群岛上的农贸厨房、河岸小屋、动植物园、森林画室、阳光运动场、环岛车站与海湾小镇的 19 位邮友，都在邀请小邮差、糖糖和船长开通跨海邮路！
+
+**课程与玩法演进目标**：
+- 在第一季 8 章完整闭环的基础上，分 8 章（Ch9–Ch16）循序覆盖 Cambridge Pre A1 Starters 2025 全表剩余词汇，最终达成 **482 / 482（100%：L1 独立听辨 + L2 交际与指令 + L3 语流与双口音映射）** 零遗漏；
+- 坚守五维儿童设计红线：不靠单词卡刷题，而是通过复用 `multi_basket`、`scene_search`、`combo_delivery` 与新增 `near_far_desk`（近远单复数整理台与邮戳画板）、`who_whose_mail`（家庭邮筒与失物招领）、`dialogue_reply`（码头回信对话站）让每一个功能词、人名和交际句型都成为“办成一件事”的真实线索；
+- 航线总图（[src/river-map.js](src/river-map.js)）支持第一季/第二季航图切换；有声集邮册（[src/wordbook.js](src/wordbook.js)）按儿童已解锁章节渐进展开，避免 482 个灰格压迫感，同时在家长面板提供完整 `X / 482` 及 L1/L2/L3 细分进度。
+
+| 章节 | 标题 | 剧情衔接（承上 → 启下） | 对应 Starters 主题 | 规划词汇量（对齐 `vocab-plan.json`） | 核心引擎与信息差玩法 |
+|---|---|---|---|---|---|
+| **第 9 章** | **森林农贸厨房**<br/>*Starlight Farm Kitchen* | 满月庆典后的清晨，小熊在群岛首站开了农贸大厨房，大家点早午晚餐和热带水果篮，筹备开航补给。 | *My favourite food* | **43 词**（L1 39 / L2 2 / L3 2）：`egg/fish/rice/water/burger/chips/carrot/tomato/potato/mango/watermelon/ice cream/breakfast/lunch/dinner/four/five/some/a lot of/lots of` 等 | 复用 `multi_basket`：三餐组合配餐 + 数量对比（`some` vs `a lot of`） |
+| **第 10 章** | **河岸小屋大扫除**<br/>*Riverside Cottage Tidy-Up* | 吃饱喝足后，海风吹乱了群岛木屋的八个房间！帮居民在各房间按方位与洁净/开关状态找回家具物件。 | *At home* | **45 词**（L1 43 / L2 1 / L3 1）：8 房间 + 20+ 家具、`behind/between/in front of`、`clean/dirty`、`open/closed`、`new/old`、`television/tv` | 扩展 `scene_search`：多房间底图 + 透明贴片程序化无泄题布景 |
+| **第 11 章** | **动物园与衣帽间新客**<br/>*Archipelago Zoo & Wardrobe* | 整理好的小屋迎来新邻居：群岛动物园的新动物和换季衣帽间都寄来包裹订单，并开始出现英美拼写对照。 | *At the zoo* + *At the clothes shop* | **28 词**（L1 19 / L2 8 / L3 1）：`zebra/polar bear/donkey/lizard/spider/bee/jellyfish`、`t-shirt/trousers/jeans/shorts/boots/baseball cap/handbag/watch`、`grey`/`gray` | 复用 `combo_delivery`：服饰/动物组合对比 + `grey`↔`gray` 双口音对照 |
+| **第 12 章** | **森林学校画室**<br/>*Forest School Art Studio* | 新邻居的孩子们走进群岛画室写航行日志！糖糖架起近/远邮局整理台与邮戳画板，用真实口令帮大家整理文具与画画。 | *At school* | **65 词**（L1 36 / L2 28 / L3 1）：文具课堂词、`this/that/these/those/here/there`、`open/close/pick up/put/tick/cross/draw/write/count/spell/how many/can`、`rubber`/`eraser` | 新增 `near_far_desk`：近远单复数整理台 + 支持手指/OPPO Pencil 的邮戳画板 |
+| **第 13 章** | **阳光运动会与音乐会**<br/>*Sunny Sports & Music Pier* | 下课铃响，岛上举行阳光运动会与海风音乐会！按球类、乐器与正在进行的动作找到领奖和领道具的伙伴。 | *At the beach* | **44 词**（L1 40 / L2 4）：`badminton/baseball/basketball/tennis/table tennis/hockey/skateboard/fishing/piano/song/music` 与 `kick/throw/catch/hit/bounce/clap/wave/sit/stand/walk/sing/paint` 等 | 扩展 `scene_search`：运动场与音乐舞台动作寻人，同人异动/同动异人对比 |
+| **第 14 章** | **环岛交通枢纽**<br/>*Island Transit Hub* | 运动会结束，环岛公路、铁轨和停机坪全面接通！按车种、书店/商店与出行动词转运急件，体验英美双词切换。 | *My street* | **25 词**（L1 19 / L2 4 / L3 2）：`car/bike/motorbike/plane/helicopter/ship/lorry/truck/bookshop/store/street/drive/ride/fly/stop/go` 等 | 复用 `combo_delivery`：交通工具与动词信息差 + `lorry`↔`truck`、`shop`↔`store` |
+| **第 15 章** | **小镇家庭与 19 位邮友**<br/>*Town Families & 19 Pen Pals* | 交通接通后，海湾小镇的大家庭与 19 位官方邮友寄来厚厚一叠失物与家书！靠人名、称谓、五官表情与归属代词精准送达。 | *My body* + *My friend's birthday* | **89 词**（L1 61 / L2 23 / L3 5）：`Alex`–`Tom` 19 位官方人名、家庭树称谓、身体五官与情绪、全部人称与物主代词、`who/whose` | 新增 `who_whose_mail`：家庭邮筒与失物招领，双人/群体同场信息差对比 |
+| **第 16 章** | **星光邮局嘉年华**<br/>*Starlight Post Carnival* | 八座星光岛灯火相连！码头回信对话站开张，与老朋友礼貌寒暄、自由应答或开口聊天，集齐 482 枚 Starters 邮票。 | 综合复习与交际 | **55 词**（L2 29 / L3 26）：`hello/goodbye/sorry/pardon/don't worry/please/thank you/me too/well done/how old/what/where/which/like/love` 及全量 L3 语流虚词 | 新增 `dialogue_reply`：码头回信对话站（纯听辨 2–3 选 1 + 可选离线 ASR） |
+
+> 校验规则：第二季各章在 `data/story.json` 中的 `newVocab` 严格与 [data/vocab-plan.json](data/vocab-plan.json) 的章节分配对齐，并由 `npm run check` 强制验证全部词汇存在于 [data/starters-vocab.json](data/starters-vocab.json)。

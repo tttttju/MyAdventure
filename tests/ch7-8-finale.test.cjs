@@ -8,10 +8,12 @@ const assessment = require('../src/assessment.js');
 const SceneSearch = require('../src/scene-search.js');
 const riverMap = require('../src/river-map.js');
 
-// 1. Full 8-chapter 24-voyage chain with zero planned episodes remaining
-for(const ch of story.chapters){
+// 1. Season 1 full 8-chapter 24-voyage chain with zero planned episodes remaining
+const season1Chapters = story.chapters.filter(ch => (ch.season || 1) === 1);
+assert.equal(season1Chapters.length, 8, 'Season 1 has 8 chapters');
+for(const ch of season1Chapters){
  for(const ep of ch.episodes){
-  assert.equal(ep.status, 'playable', 'Every episode across all 8 chapters is playable: ' + ep.id);
+  assert.equal(ep.status, 'playable', 'Every episode across Season 1 (all 8 chapters) is playable: ' + ep.id);
   assert.ok(ep.questId, 'Every episode binds a questId: ' + ep.id);
  }
 }
