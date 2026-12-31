@@ -210,6 +210,7 @@ function phaseVoice(language = guideLang()){
 }
 function sayDefaultGuidance(){
  const phase = state.phase, zero = phaseScaffoldOn(phase);
+ if(phase === 'desk') return;
  if(phase === 'route'){
   if(zero){ firstTimeAuto('route'); saySequence(['zh-route', 'where']); }
   else say('where');
@@ -980,7 +981,7 @@ function home(){
   const nextQ = activeQuest();
   if(nextQ) preloadFor(nextQ);
   update();
-  if(state.phase !== 'search') sayDefaultGuidance();
+  if(!['search', 'desk'].includes(state.phase)) sayDefaultGuidance();
   return;
  }
  state.phase = questDone ? 'complete' : 'mail';
@@ -1197,6 +1198,10 @@ function instructions(language){
   else key = state.phase === 'strap' ? q.voices.peek : q.voices.reveal;
   note = language === 'zh' ? phaseCopy()[3] : '';
   event('instructions', {phase:state.phase, language}); update(); say(key); return;
+ }
+ if(state.phase === 'desk'){
+  note = language === 'zh' ? phaseCopy()[3] : '';
+  event('instructions', {phase: state.phase, language}); update(); return;
  }
  if(combo() && state.phase === 'load') state.operationHelp[state.sender] = true;
  if(language === 'guide' && state.phase === 'route') state.speechHelp = Math.max(state.speechHelp, 1);
@@ -1476,6 +1481,7 @@ function syncProtoStage(){
      roundId,
      taskKind: evaluation?.taskKind || '',
      instruction: evaluation?.instruction || '',
+     targetWords: Array.isArray(evaluation?.targetWords) ? [...evaluation.targetWords] : [],
      inputType: evaluation?.inputType || null
     });
     if(evaluation && !state.bagRun){

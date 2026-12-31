@@ -3013,6 +3013,288 @@
         "s2-ch11-v33-mail",
         "s2-ch11-v34-mail"
       ]
+    },
+    {
+      "id": "listen:this:demonstrative",
+      "word": "this",
+      "baseWord": "this",
+      "sense": "demonstrative",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 12,
+      "firstQuest": "voyage-37-studio-desk",
+      "contexts": [
+        "voyage-37-studio-desk",
+        "voyage-38-classroom-tech"
+      ],
+      "reusableVoices": [
+        "ch12-v37-r1",
+        "ch12-v38-r2"
+      ]
+    },
+    {
+      "id": "listen:that:demonstrative",
+      "word": "that",
+      "baseWord": "that",
+      "sense": "demonstrative",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 12,
+      "firstQuest": "voyage-37-studio-desk",
+      "contexts": [
+        "voyage-37-studio-desk",
+        "voyage-38-classroom-tech"
+      ],
+      "reusableVoices": [
+        "ch12-v37-r2",
+        "ch12-v38-r1"
+      ]
+    },
+    {
+      "id": "listen:these:demonstrative",
+      "word": "these",
+      "baseWord": "these",
+      "sense": "demonstrative",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 12,
+      "firstQuest": "voyage-37-studio-desk",
+      "contexts": [
+        "voyage-37-studio-desk",
+        "voyage-38-classroom-tech"
+      ],
+      "reusableVoices": [
+        "ch12-v37-r3"
+      ]
+    },
+    {
+      "id": "listen:those:demonstrative",
+      "word": "those",
+      "baseWord": "those",
+      "sense": "demonstrative",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 12,
+      "firstQuest": "voyage-37-studio-desk",
+      "contexts": [
+        "voyage-37-studio-desk",
+        "voyage-38-classroom-tech"
+      ],
+      "reusableVoices": [
+        "ch12-v37-r4",
+        "ch12-v38-r3"
+      ]
+    },
+    {
+      "id": "listen:here:zone",
+      "word": "here",
+      "baseWord": "here",
+      "sense": "zone",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 12,
+      "firstQuest": "voyage-37-studio-desk",
+      "contexts": [
+        "voyage-37-studio-desk",
+        "voyage-38-classroom-tech",
+        "voyage-39-stamp-sketchbook",
+        "voyage-40-count-spell-class"
+      ],
+      "reusableVoices": [
+        "ch12-v37-r1",
+        "ch12-v38-r2",
+        "ch12-v40-r1"
+      ]
+    },
+    {
+      "id": "listen:there:zone",
+      "word": "there",
+      "baseWord": "there",
+      "sense": "zone",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 12,
+      "firstQuest": "voyage-37-studio-desk",
+      "contexts": [
+        "voyage-37-studio-desk",
+        "voyage-38-classroom-tech"
+      ],
+      "reusableVoices": [
+        "ch12-v37-r2",
+        "ch12-v38-r1",
+        "ch12-v38-r3"
+      ]
+    },
+    {
+      "id": "listen:class:school",
+      "word": "class",
+      "baseWord": "class",
+      "sense": "school",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 12,
+      "firstQuest": "voyage-38-classroom-tech",
+      "contexts": [
+        "voyage-38-classroom-tech",
+        "voyage-40-count-spell-class"
+      ],
+      "reusableVoices": [
+        "ch12-v38-r3"
+      ]
+    },
+    {
+      "id": "listen:lesson:school",
+      "word": "lesson",
+      "baseWord": "lesson",
+      "sense": "school",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 12,
+      "firstQuest": "voyage-38-classroom-tech",
+      "contexts": [
+        "voyage-38-classroom-tech",
+        "voyage-40-count-spell-class"
+      ],
+      "reusableVoices": [
+        "ch12-v38-r2"
+      ]
+    },
+    {
+      "id": "listen:line:sketch",
+      "word": "line",
+      "baseWord": "line",
+      "sense": "sketch",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 12,
+      "firstQuest": "voyage-39-stamp-sketchbook",
+      "contexts": [
+        "voyage-39-stamp-sketchbook",
+        "voyage-40-count-spell-class"
+      ],
+      "reusableVoices": [
+        "ch12-v39-r3"
+      ]
+    },
+    {
+      "id": "listen:draw:action",
+      "word": "draw",
+      "baseWord": "draw",
+      "sense": "action",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 12,
+      "firstQuest": "voyage-39-stamp-sketchbook",
+      "contexts": [
+        "voyage-39-stamp-sketchbook",
+        "voyage-40-count-spell-class"
+      ],
+      "reusableVoices": [
+        "ch12-v39-r3"
+      ]
+    },
+    {
+      "id": "listen:number:count",
+      "word": "number",
+      "baseWord": "number",
+      "sense": "count",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 12,
+      "firstQuest": "voyage-40-count-spell-class",
+      "contexts": [
+        "voyage-37-studio-desk",
+        "voyage-40-count-spell-class"
+      ],
+      "reusableVoices": [
+        "ch12-v40-r1"
+      ]
+    },
+    {
+      "id": "listen:read:action",
+      "word": "read",
+      "baseWord": "read",
+      "sense": "action",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 12,
+      "firstQuest": "voyage-40-count-spell-class",
+      "contexts": [
+        "voyage-38-classroom-tech",
+        "voyage-40-count-spell-class"
+      ],
+      "reusableVoices": [
+        "ch12-v40-r2"
+      ]
+    },
+    {
+      "id": "listen:write:action",
+      "word": "write",
+      "baseWord": "write",
+      "sense": "action",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 12,
+      "firstQuest": "voyage-40-count-spell-class",
+      "contexts": [
+        "voyage-39-stamp-sketchbook",
+        "voyage-40-count-spell-class"
+      ],
+      "reusableVoices": [
+        "ch12-v40-r3"
+      ]
+    },
+    {
+      "id": "listen:word:school",
+      "word": "word",
+      "baseWord": "word",
+      "sense": "school",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 12,
+      "firstQuest": "voyage-40-count-spell-class",
+      "contexts": [
+        "voyage-39-stamp-sketchbook",
+        "voyage-40-count-spell-class"
+      ],
+      "reusableVoices": [
+        "ch12-v40-r3",
+        "ch12-v40-r4"
+      ]
+    },
+    {
+      "id": "listen:sentence:school",
+      "word": "sentence",
+      "baseWord": "sentence",
+      "sense": "school",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 12,
+      "firstQuest": "voyage-40-count-spell-class",
+      "contexts": [
+        "voyage-38-classroom-tech",
+        "voyage-40-count-spell-class"
+      ],
+      "reusableVoices": [
+        "ch12-v40-r4"
+      ]
+    },
+    {
+      "id": "listen:part:school",
+      "word": "part",
+      "baseWord": "part",
+      "sense": "school",
+      "skill": "listen",
+      "tier": "L1",
+      "chapter": 12,
+      "firstQuest": "voyage-40-count-spell-class",
+      "contexts": [
+        "voyage-39-stamp-sketchbook",
+        "voyage-40-count-spell-class"
+      ],
+      "reusableVoices": [
+        "ch12-v40-r4"
+      ]
     }
   ],
   "residents": {
@@ -4674,6 +4956,208 @@
       "art": "assets/art/grey-handbag.webp",
       "vocabWord": "handbag",
       "inStarters": true
+    },
+    "pen": {
+      "id": "pen",
+      "name": "Pen",
+      "plural": "pens",
+      "zhName": "钢笔",
+      "measure": "支",
+      "art": "assets/art/school-pen.webp",
+      "vocabWord": "pen",
+      "inStarters": true
+    },
+    "pencil": {
+      "id": "pencil",
+      "name": "Pencil",
+      "plural": "pencils",
+      "zhName": "铅笔",
+      "measure": "支",
+      "art": "assets/art/school-pencil.webp",
+      "vocabWord": "pencil",
+      "inStarters": true
+    },
+    "crayon": {
+      "id": "crayon",
+      "name": "Crayon",
+      "plural": "crayons",
+      "zhName": "蜡笔",
+      "measure": "支",
+      "art": "assets/art/school-crayon.webp",
+      "vocabWord": "crayon",
+      "inStarters": true
+    },
+    "rubber": {
+      "id": "rubber",
+      "name": "Rubber",
+      "usName": "Eraser",
+      "plural": "rubbers",
+      "usPlural": "erasers",
+      "zhName": "橡皮",
+      "measure": "块",
+      "art": "assets/art/school-rubber.webp",
+      "vocabWord": "rubber",
+      "inStarters": true
+    },
+    "desk": {
+      "id": "desk",
+      "name": "Desk",
+      "plural": "desks",
+      "zhName": "课桌",
+      "measure": "张",
+      "art": "assets/art/school-desk.webp",
+      "vocabWord": "desk",
+      "inStarters": true
+    },
+    "board": {
+      "id": "board",
+      "name": "Board",
+      "plural": "boards",
+      "zhName": "黑板",
+      "measure": "块",
+      "art": "assets/art/school-board.webp",
+      "vocabWord": "board",
+      "inStarters": true
+    },
+    "classroom": {
+      "id": "classroom",
+      "name": "Classroom",
+      "plural": "classrooms",
+      "zhName": "教室",
+      "measure": "间",
+      "art": "assets/art/school-classroom.webp",
+      "vocabWord": "classroom",
+      "inStarters": true
+    },
+    "teacher": {
+      "id": "teacher",
+      "name": "Teacher",
+      "plural": "teachers",
+      "zhName": "老师",
+      "measure": "位",
+      "art": "assets/art/school-teacher.webp",
+      "vocabWord": "teacher",
+      "inStarters": true
+    },
+    "classmate": {
+      "id": "classmate",
+      "name": "Classmate",
+      "plural": "classmates",
+      "zhName": "同学",
+      "measure": "位",
+      "art": "assets/art/school-classmate.webp",
+      "vocabWord": "classmate",
+      "inStarters": true
+    },
+    "computer": {
+      "id": "computer",
+      "name": "Computer",
+      "plural": "computers",
+      "zhName": "电脑",
+      "measure": "台",
+      "art": "assets/art/school-computer.webp",
+      "vocabWord": "computer",
+      "inStarters": true
+    },
+    "keyboard": {
+      "id": "keyboard",
+      "name": "Keyboard",
+      "plural": "keyboards",
+      "zhName": "键盘",
+      "measure": "个",
+      "art": "assets/art/school-keyboard.webp",
+      "vocabWord": "keyboard",
+      "inStarters": true
+    },
+    "tablet": {
+      "id": "tablet",
+      "name": "Tablet",
+      "plural": "tablets",
+      "zhName": "平板电脑",
+      "measure": "台",
+      "art": "assets/art/school-tablet.webp",
+      "vocabWord": "tablet",
+      "inStarters": true
+    },
+    "paper": {
+      "id": "paper",
+      "name": "Paper",
+      "plural": "papers",
+      "zhName": "纸",
+      "measure": "张",
+      "art": "assets/art/school-paper.webp",
+      "vocabWord": "paper",
+      "inStarters": true
+    },
+    "page": {
+      "id": "page",
+      "name": "Page",
+      "plural": "pages",
+      "zhName": "书页",
+      "measure": "页",
+      "art": "assets/art/school-page.webp",
+      "vocabWord": "page",
+      "inStarters": true
+    },
+    "picture": {
+      "id": "picture",
+      "name": "Picture",
+      "plural": "pictures",
+      "zhName": "图画",
+      "measure": "幅",
+      "art": "assets/art/school-picture.webp",
+      "vocabWord": "picture",
+      "inStarters": true
+    },
+    "poster": {
+      "id": "poster",
+      "name": "Poster",
+      "plural": "posters",
+      "zhName": "海报",
+      "measure": "张",
+      "art": "assets/art/school-poster.webp",
+      "vocabWord": "poster",
+      "inStarters": true
+    },
+    "drawing": {
+      "id": "drawing",
+      "name": "Drawing",
+      "plural": "drawings",
+      "zhName": "素描画",
+      "measure": "张",
+      "art": "assets/art/school-drawing.webp",
+      "vocabWord": "drawing",
+      "inStarters": true
+    },
+    "story": {
+      "id": "story",
+      "name": "Story",
+      "plural": "stories",
+      "zhName": "故事书",
+      "measure": "本",
+      "art": "assets/art/school-story.webp",
+      "vocabWord": "story",
+      "inStarters": true
+    },
+    "alphabet": {
+      "id": "alphabet",
+      "name": "Alphabet",
+      "plural": "alphabets",
+      "zhName": "字母表",
+      "measure": "套",
+      "art": "assets/art/school-alphabet.webp",
+      "vocabWord": "alphabet",
+      "inStarters": true
+    },
+    "school": {
+      "id": "school",
+      "name": "School",
+      "plural": "schools",
+      "zhName": "学校",
+      "measure": "所",
+      "art": "assets/art/school-school.webp",
+      "vocabWord": "school",
+      "inStarters": true
     }
   },
   "ui": {
@@ -4750,7 +5234,11 @@
       "Open Zoo Pier T-shirts": "前往动物园 T 恤快递",
       "Open Reef & Meadow Jeans": "前往海岛牛仔与短裤",
       "Open Boots & Caps Wardrobe": "前往靴子与棒球帽衣帽间",
-      "Open Sea Breeze Handbags": "前往海风手提包收官"
+      "Open Sea Breeze Handbags": "前往海风手提包收官",
+      "Open This Desk & Those Crayons": "前往近远整理台与文具",
+      "Open Classroom, Board & Tablet": "前往教室黑板与平板",
+      "Open Stamp Sketchbook Workshop": "前往邮戳画板指令工坊",
+      "Open Count, Can & Spell Class": "前往数数问答与拼词课"
     },
     "patterns": {
       "Give it to ": "交给{name}",
@@ -9721,7 +10209,903 @@
         "Archipelago Zoo & Wardrobe is glowing bright! Phase 2 islands are all lit!",
         "第十一章圆满点亮！第二季前三座岛屿（美食、木屋、动物衣帽间）全部亮灯！"
       ],
-      "stamp": "Sea Wardrobe"
+      "stamp": "Sea Wardrobe",
+      "nextQuest": "voyage-37-studio-desk"
+    },
+    {
+      "id": "voyage-37-studio-desk",
+      "season": 2,
+      "episodeId": "ep12-1-near-far-desk",
+      "name": "This Desk & Those Crayons",
+      "entryLabel": "Open This Desk & Those Crayons",
+      "previewLabel": "试玩第十二章·近远整理台与文具",
+      "stamp": "Studio Desk",
+      "tallyUnit": "tasks",
+      "mode": "near_far_desk",
+      "item": "pencil",
+      "residents": [
+        "duck"
+      ],
+      "nextQuest": "voyage-38-classroom-tech",
+      "completeItemsLabel": "pencils, rubbers, crayons and pens",
+      "targetWords": [
+        "this",
+        "that",
+        "these",
+        "those",
+        "here",
+        "there",
+        "pick up",
+        "put",
+        "show",
+        "thing",
+        "pencil",
+        "rubber",
+        "crayon",
+        "pen",
+        "desk",
+        "paper"
+      ],
+      "voices": {
+        "complete": "s2-ch12-v37-done",
+        "zhComplete": "zh-s2-ch12-v37-done"
+      },
+      "rounds": [
+        {
+          "id": "v37-r1-this-pencil",
+          "taskKind": "demonstrative_sort",
+          "instruction": "pick_up",
+          "demonstrative": "this",
+          "targetSpotId": "near-single-pencil",
+          "voiceKey": "ch12-v37-r1",
+          "promptEn": "Pick up this pencil here!",
+          "promptZh": "请拿起近处桌面上的这支铅笔！",
+          "keywordTip": "pick up = 拿起 · this = 近处这个 · here = 这里 · pencil = 铅笔",
+          "targetWords": [
+            "pick up",
+            "this",
+            "here",
+            "pencil"
+          ],
+          "spots": [
+            {
+              "id": "near-single-pencil",
+              "zone": "near",
+              "count": 1,
+              "item": "pencil",
+              "art": "assets/art/school-pencil.webp"
+            },
+            {
+              "id": "far-single-pencil",
+              "zone": "far",
+              "count": 1,
+              "item": "pencil",
+              "art": "assets/art/school-pencil.webp"
+            },
+            {
+              "id": "near-plural-pencil",
+              "zone": "near",
+              "count": 2,
+              "item": "pencil",
+              "art": "assets/art/school-pencil.webp"
+            },
+            {
+              "id": "far-plural-pencil",
+              "zone": "far",
+              "count": 2,
+              "item": "pencil",
+              "art": "assets/art/school-pencil.webp"
+            }
+          ]
+        },
+        {
+          "id": "v37-r2-that-rubber",
+          "taskKind": "demonstrative_sort",
+          "instruction": "pick_up",
+          "demonstrative": "that",
+          "targetSpotId": "far-single-rubber",
+          "voiceKey": "ch12-v37-r2",
+          "promptEn": "Pick up that rubber there!",
+          "promptZh": "请拿起远处架子上的那块橡皮！",
+          "keywordTip": "that = 远处那个 · there = 那里 · rubber = 橡皮（美式 eraser）",
+          "targetWords": [
+            "pick up",
+            "that",
+            "there",
+            "rubber"
+          ],
+          "spots": [
+            {
+              "id": "near-single-rubber",
+              "zone": "near",
+              "count": 1,
+              "item": "rubber",
+              "art": "assets/art/school-rubber.webp"
+            },
+            {
+              "id": "far-single-rubber",
+              "zone": "far",
+              "count": 1,
+              "item": "rubber",
+              "art": "assets/art/school-rubber.webp"
+            },
+            {
+              "id": "near-plural-rubber",
+              "zone": "near",
+              "count": 2,
+              "item": "rubber",
+              "art": "assets/art/school-rubber.webp"
+            },
+            {
+              "id": "far-plural-rubber",
+              "zone": "far",
+              "count": 2,
+              "item": "rubber",
+              "art": "assets/art/school-rubber.webp"
+            }
+          ]
+        },
+        {
+          "id": "v37-r3-these-crayons",
+          "taskKind": "demonstrative_sort",
+          "instruction": "show",
+          "demonstrative": "these",
+          "targetSpotId": "near-plural-crayon",
+          "voiceKey": "ch12-v37-r3",
+          "promptEn": "Show these crayons here!",
+          "promptZh": "给糖糖看看近处桌面上的这些蜡笔！",
+          "keywordTip": "show = 展示 · these = 近处这些 · here = 这里 · crayons = 蜡笔",
+          "targetWords": [
+            "show",
+            "these",
+            "here",
+            "crayon"
+          ],
+          "spots": [
+            {
+              "id": "near-single-crayon",
+              "zone": "near",
+              "count": 1,
+              "item": "crayon",
+              "art": "assets/art/school-crayon.webp"
+            },
+            {
+              "id": "far-single-crayon",
+              "zone": "far",
+              "count": 1,
+              "item": "crayon",
+              "art": "assets/art/school-crayon.webp"
+            },
+            {
+              "id": "near-plural-crayon",
+              "zone": "near",
+              "count": 2,
+              "item": "crayon",
+              "art": "assets/art/school-crayon.webp"
+            },
+            {
+              "id": "far-plural-crayon",
+              "zone": "far",
+              "count": 2,
+              "item": "crayon",
+              "art": "assets/art/school-crayon.webp"
+            }
+          ]
+        },
+        {
+          "id": "v37-r4-those-pens",
+          "taskKind": "demonstrative_sort",
+          "instruction": "put",
+          "demonstrative": "those",
+          "targetSpotId": "far-plural-pen",
+          "targetZone": "near",
+          "voiceKey": "ch12-v37-r4",
+          "promptEn": "Put those pens here on the desk!",
+          "promptZh": "选中远处那些钢笔，放到近处桌面上（Put here）！",
+          "keywordTip": "put = 放好 · those = 远处那些 · here = 近处 · pen = 钢笔 · desk = 课桌",
+          "targetWords": [
+            "put",
+            "those",
+            "here",
+            "pen",
+            "desk",
+            "thing"
+          ],
+          "spots": [
+            {
+              "id": "near-single-pen",
+              "zone": "near",
+              "count": 1,
+              "item": "pen",
+              "art": "assets/art/school-pen.webp"
+            },
+            {
+              "id": "far-single-pen",
+              "zone": "far",
+              "count": 1,
+              "item": "pen",
+              "art": "assets/art/school-pen.webp"
+            },
+            {
+              "id": "near-plural-pen",
+              "zone": "near",
+              "count": 2,
+              "item": "pen",
+              "art": "assets/art/school-pen.webp"
+            },
+            {
+              "id": "far-plural-pen",
+              "zone": "far",
+              "count": 2,
+              "item": "pen",
+              "art": "assets/art/school-pen.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voyage-38-classroom-tech",
+      "season": 2,
+      "episodeId": "ep12-1-near-far-desk",
+      "name": "Classroom, Board & Tablet",
+      "entryLabel": "Open Classroom, Board & Tablet",
+      "stamp": "Tech Classroom",
+      "tallyUnit": "tasks",
+      "mode": "near_far_desk",
+      "item": "tablet",
+      "residents": [
+        "bear"
+      ],
+      "nextQuest": "voyage-39-stamp-sketchbook",
+      "completeItemsLabel": "computers, tablets, keyboards and classroom cards",
+      "targetWords": [
+        "point",
+        "choose",
+        "listen",
+        "learn",
+        "school",
+        "classroom",
+        "class",
+        "classmate",
+        "teacher",
+        "lesson",
+        "computer",
+        "keyboard",
+        "tablet",
+        "board",
+        "poster"
+      ],
+      "voices": {
+        "complete": "s2-ch12-v38-done",
+        "zhComplete": "zh-s2-ch12-v38-done"
+      },
+      "rounds": [
+        {
+          "id": "v38-r1-point-computer",
+          "taskKind": "demonstrative_sort",
+          "instruction": "point",
+          "demonstrative": "that",
+          "targetSpotId": "far-single-computer",
+          "voiceKey": "ch12-v38-r1",
+          "promptEn": "Point to that computer there!",
+          "promptZh": "请指出远处架子上的那台电脑！",
+          "keywordTip": "point = 指出 · that = 远处那个 · computer = 电脑",
+          "targetWords": [
+            "point",
+            "that",
+            "there",
+            "computer"
+          ],
+          "spots": [
+            {
+              "id": "near-single-computer",
+              "zone": "near",
+              "count": 1,
+              "item": "computer",
+              "art": "assets/art/school-computer.webp"
+            },
+            {
+              "id": "far-single-computer",
+              "zone": "far",
+              "count": 1,
+              "item": "computer",
+              "art": "assets/art/school-computer.webp"
+            },
+            {
+              "id": "near-plural-computer",
+              "zone": "near",
+              "count": 2,
+              "item": "computer",
+              "art": "assets/art/school-computer.webp"
+            },
+            {
+              "id": "far-plural-computer",
+              "zone": "far",
+              "count": 2,
+              "item": "computer",
+              "art": "assets/art/school-computer.webp"
+            }
+          ]
+        },
+        {
+          "id": "v38-r2-open-tablet",
+          "taskKind": "demonstrative_sort",
+          "instruction": "open",
+          "demonstrative": "this",
+          "targetSpotId": "near-single-tablet",
+          "voiceKey": "ch12-v38-r2",
+          "promptEn": "Open this tablet here for the lesson!",
+          "promptZh": "请打开近处桌面上的这台平板开始上课！",
+          "keywordTip": "open = 打开 · this = 近处这个 · tablet = 平板 · lesson = 课",
+          "targetWords": [
+            "open",
+            "this",
+            "here",
+            "tablet",
+            "lesson"
+          ],
+          "spots": [
+            {
+              "id": "near-single-tablet",
+              "zone": "near",
+              "count": 1,
+              "item": "tablet",
+              "art": "assets/art/school-tablet.webp"
+            },
+            {
+              "id": "far-single-tablet",
+              "zone": "far",
+              "count": 1,
+              "item": "tablet",
+              "art": "assets/art/school-tablet.webp"
+            },
+            {
+              "id": "near-plural-tablet",
+              "zone": "near",
+              "count": 2,
+              "item": "tablet",
+              "art": "assets/art/school-tablet.webp"
+            },
+            {
+              "id": "far-plural-tablet",
+              "zone": "far",
+              "count": 2,
+              "item": "tablet",
+              "art": "assets/art/school-tablet.webp"
+            }
+          ]
+        },
+        {
+          "id": "v38-r3-choose-keyboards",
+          "taskKind": "demonstrative_sort",
+          "instruction": "choose",
+          "demonstrative": "those",
+          "targetSpotId": "far-plural-keyboard",
+          "voiceKey": "ch12-v38-r3",
+          "promptEn": "Choose those keyboards there for our class!",
+          "promptZh": "帮班级选出远处架子上的那些键盘！",
+          "keywordTip": "choose = 选择 · those = 远处那些 · keyboard = 键盘 · class = 班级",
+          "targetWords": [
+            "choose",
+            "those",
+            "there",
+            "keyboard",
+            "class"
+          ],
+          "spots": [
+            {
+              "id": "near-single-keyboard",
+              "zone": "near",
+              "count": 1,
+              "item": "keyboard",
+              "art": "assets/art/school-keyboard.webp"
+            },
+            {
+              "id": "far-single-keyboard",
+              "zone": "far",
+              "count": 1,
+              "item": "keyboard",
+              "art": "assets/art/school-keyboard.webp"
+            },
+            {
+              "id": "near-plural-keyboard",
+              "zone": "near",
+              "count": 2,
+              "item": "keyboard",
+              "art": "assets/art/school-keyboard.webp"
+            },
+            {
+              "id": "far-plural-keyboard",
+              "zone": "far",
+              "count": 2,
+              "item": "keyboard",
+              "art": "assets/art/school-keyboard.webp"
+            }
+          ]
+        },
+        {
+          "id": "v38-r4-tick-teacher",
+          "taskKind": "sketch_mark",
+          "instruction": "tick",
+          "markType": "tick",
+          "targetRegionId": "r-teacher",
+          "voiceKey": "ch12-v38-r4",
+          "promptEn": "Listen! Tick the teacher in the school classroom!",
+          "promptZh": "听一听！在学校教室卡片上给老师打个勾 ✓！",
+          "keywordTip": "listen = 听 · tick = 打勾 ✓ · teacher = 老师 · school = 学校 · classroom = 教室",
+          "targetWords": [
+            "listen",
+            "tick",
+            "teacher",
+            "classmate",
+            "classroom",
+            "school"
+          ],
+          "regions": [
+            {
+              "id": "r-teacher",
+              "item": "teacher",
+              "label": "teacher",
+              "art": "assets/art/school-teacher.webp",
+              "x": 10,
+              "y": 12,
+              "w": 36,
+              "h": 36
+            },
+            {
+              "id": "r-classmate",
+              "item": "classmate",
+              "label": "classmate",
+              "art": "assets/art/school-classmate.webp",
+              "x": 54,
+              "y": 12,
+              "w": 36,
+              "h": 36
+            },
+            {
+              "id": "r-classroom",
+              "item": "classroom",
+              "label": "classroom",
+              "art": "assets/art/school-classroom.webp",
+              "x": 10,
+              "y": 54,
+              "w": 36,
+              "h": 36
+            },
+            {
+              "id": "r-school",
+              "item": "school",
+              "label": "school",
+              "art": "assets/art/school-school.webp",
+              "x": 54,
+              "y": 54,
+              "w": 36,
+              "h": 36
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voyage-39-stamp-sketchbook",
+      "season": 2,
+      "episodeId": "ep12-2-stamp-sketchbook",
+      "name": "Stamp Sketchbook Workshop",
+      "entryLabel": "Open Stamp Sketchbook Workshop",
+      "stamp": "Stamp Sketchbook",
+      "tallyUnit": "tasks",
+      "mode": "near_far_desk",
+      "item": "drawing",
+      "residents": [
+        "frog"
+      ],
+      "nextQuest": "voyage-40-count-spell-class",
+      "completeItemsLabel": "ticked pages, crossed rubbers, lines and drawings",
+      "targetWords": [
+        "tick",
+        "cross",
+        "draw",
+        "line",
+        "make",
+        "start",
+        "try",
+        "example",
+        "paper",
+        "page",
+        "picture",
+        "poster",
+        "board",
+        "drawing",
+        "rubber"
+      ],
+      "voices": {
+        "complete": "s2-ch12-v39-done",
+        "zhComplete": "zh-s2-ch12-v39-done"
+      },
+      "rounds": [
+        {
+          "id": "v39-r1-tick-page",
+          "taskKind": "sketch_mark",
+          "instruction": "tick",
+          "markType": "tick",
+          "targetRegionId": "r-page",
+          "voiceKey": "ch12-v39-r1",
+          "promptEn": "Start here! Tick the open page!",
+          "promptZh": "从这里开始！给翻开的书页打个勾 ✓！",
+          "keywordTip": "start = 开始 · tick = 打勾 ✓ · page = 书页 · paper = 纸",
+          "targetWords": [
+            "start",
+            "tick",
+            "page",
+            "paper"
+          ],
+          "regions": [
+            {
+              "id": "r-page",
+              "item": "page",
+              "label": "page",
+              "art": "assets/art/school-page.webp",
+              "x": 10,
+              "y": 12,
+              "w": 36,
+              "h": 36
+            },
+            {
+              "id": "r-paper",
+              "item": "paper",
+              "label": "paper",
+              "art": "assets/art/school-paper.webp",
+              "x": 54,
+              "y": 12,
+              "w": 36,
+              "h": 36
+            },
+            {
+              "id": "r-picture",
+              "item": "picture",
+              "label": "picture",
+              "art": "assets/art/school-picture.webp",
+              "x": 10,
+              "y": 54,
+              "w": 36,
+              "h": 36
+            },
+            {
+              "id": "r-poster",
+              "item": "poster",
+              "label": "poster",
+              "art": "assets/art/school-poster.webp",
+              "x": 54,
+              "y": 54,
+              "w": 36,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "id": "v39-r2-cross-rubber",
+          "taskKind": "sketch_mark",
+          "instruction": "cross",
+          "markType": "cross",
+          "targetRegionId": "r-rubber",
+          "voiceKey": "ch12-v39-r2",
+          "promptEn": "Try the cross stamp! Cross the rubber!",
+          "promptZh": "试试画叉邮戳！在橡皮上画一个叉 ✕！",
+          "keywordTip": "try = 试一试 · cross = 画叉 ✕ · rubber = 橡皮（美式 eraser）",
+          "targetWords": [
+            "try",
+            "cross",
+            "rubber"
+          ],
+          "regions": [
+            {
+              "id": "r-rubber",
+              "item": "rubber",
+              "label": "rubber",
+              "art": "assets/art/school-rubber.webp",
+              "x": 10,
+              "y": 12,
+              "w": 36,
+              "h": 36
+            },
+            {
+              "id": "r-pencil",
+              "item": "pencil",
+              "label": "pencil",
+              "art": "assets/art/school-pencil.webp",
+              "x": 54,
+              "y": 12,
+              "w": 36,
+              "h": 36
+            },
+            {
+              "id": "r-pen",
+              "item": "pen",
+              "label": "pen",
+              "art": "assets/art/school-pen.webp",
+              "x": 10,
+              "y": 54,
+              "w": 36,
+              "h": 36
+            },
+            {
+              "id": "r-crayon",
+              "item": "crayon",
+              "label": "crayon",
+              "art": "assets/art/school-crayon.webp",
+              "x": 54,
+              "y": 54,
+              "w": 36,
+              "h": 36
+            }
+          ]
+        },
+        {
+          "id": "v39-r3-line-poster-board",
+          "taskKind": "sketch_mark",
+          "instruction": "line",
+          "fromId": "from-poster",
+          "toId": "to-board",
+          "voiceKey": "ch12-v39-r3",
+          "promptEn": "Draw a line from the poster to the board!",
+          "promptZh": "画一条线，把海报连到黑板！",
+          "keywordTip": "draw = 画 · line = 线条 · poster = 海报 · board = 黑板",
+          "targetWords": [
+            "draw",
+            "line",
+            "poster",
+            "board",
+            "example"
+          ],
+          "regions": [
+            {
+              "id": "from-poster",
+              "side": "left",
+              "item": "poster",
+              "label": "poster",
+              "art": "assets/art/school-poster.webp",
+              "x": 8,
+              "y": 12,
+              "w": 30,
+              "h": 34
+            },
+            {
+              "id": "from-picture",
+              "side": "left",
+              "item": "picture",
+              "label": "picture",
+              "art": "assets/art/school-picture.webp",
+              "x": 8,
+              "y": 54,
+              "w": 30,
+              "h": 34
+            },
+            {
+              "id": "to-board",
+              "side": "right",
+              "item": "board",
+              "label": "board",
+              "art": "assets/art/school-board.webp",
+              "x": 62,
+              "y": 12,
+              "w": 30,
+              "h": 34
+            },
+            {
+              "id": "to-desk",
+              "side": "right",
+              "item": "desk",
+              "label": "desk",
+              "art": "assets/art/school-desk.webp",
+              "x": 62,
+              "y": 54,
+              "w": 30,
+              "h": 34
+            }
+          ]
+        },
+        {
+          "id": "v39-r4-colour-drawing",
+          "taskKind": "sketch_mark",
+          "instruction": "colour",
+          "targetRegionId": "c-drawing",
+          "targetColor": "green",
+          "colors": [
+            "red",
+            "blue",
+            "green",
+            "yellow"
+          ],
+          "voiceKey": "ch12-v39-r4",
+          "promptEn": "Make it bright! Colour the drawing green!",
+          "promptZh": "让画作亮起来！用绿色蜡笔给素描画涂色！",
+          "keywordTip": "make = 制作/使 · colour = 涂色 · drawing = 素描画 · green = 绿色",
+          "targetWords": [
+            "make",
+            "drawing",
+            "picture",
+            "green"
+          ],
+          "regions": [
+            {
+              "id": "c-drawing",
+              "item": "drawing",
+              "label": "drawing",
+              "art": "assets/art/school-drawing.webp",
+              "x": 10,
+              "y": 20,
+              "w": 36,
+              "h": 60
+            },
+            {
+              "id": "c-picture",
+              "item": "picture",
+              "label": "picture",
+              "art": "assets/art/school-picture.webp",
+              "x": 54,
+              "y": 20,
+              "w": 36,
+              "h": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voyage-40-count-spell-class",
+      "season": 2,
+      "episodeId": "ep12-2-stamp-sketchbook",
+      "name": "Count, Can & Spell Class",
+      "entryLabel": "Open Count, Can & Spell Class",
+      "stamp": "Forest Art Studio",
+      "tallyUnit": "tasks",
+      "mode": "near_far_desk",
+      "item": "story",
+      "residents": [
+        "bird"
+      ],
+      "completeItemsLabel": "counted pencils, class answers and spelled words",
+      "targetWords": [
+        "add",
+        "how many",
+        "count",
+        "number",
+        "can",
+        "question",
+        "answer",
+        "yes",
+        "no",
+        "not",
+        "do",
+        "read",
+        "story",
+        "alphabet",
+        "spell",
+        "word",
+        "write",
+        "sentence",
+        "complete",
+        "correct",
+        "english",
+        "part"
+      ],
+      "voices": {
+        "complete": "s2-ch12-v40-done",
+        "zhComplete": "zh-s2-ch12-v40-done"
+      },
+      "rounds": [
+        {
+          "id": "v40-r1-add-pencils",
+          "taskKind": "count_add",
+          "instruction": "add",
+          "item": "pencil",
+          "art": "assets/art/school-pencil.webp",
+          "initialCount": 3,
+          "addCount": 2,
+          "targetCount": 5,
+          "maxCount": 6,
+          "numberChoices": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "voiceKey": "ch12-v40-r1",
+          "promptEn": "Add two pencils here! How many pencils can you count?",
+          "promptZh": "再添上两支铅笔！数一数一共有几支？",
+          "keywordTip": "add = 添上 · how many = 有多少 · count = 数一数 · number = 数字 5",
+          "targetWords": [
+            "add",
+            "how many",
+            "count",
+            "can",
+            "number",
+            "pencil"
+          ]
+        },
+        {
+          "id": "v40-r2-can-read-story",
+          "taskKind": "count_add",
+          "instruction": "can_check",
+          "subject": "bird",
+          "subjectArt": "assets/art/bird.webp",
+          "action": "read",
+          "expectedAnswer": "no",
+          "voiceKey": "ch12-v40-r2",
+          "promptEn": "Here is a question: Can a bird read a story? Answer yes or no!",
+          "promptZh": "听一个小问题：小鸟会读故事书吗？选 Yes 或 No！",
+          "keywordTip": "question = 问题 · can = 会/能 · read = 读 · story = 故事 · answer = 回答 · no/not = 不会",
+          "targetWords": [
+            "question",
+            "can",
+            "read",
+            "story",
+            "answer",
+            "yes",
+            "no",
+            "not",
+            "do"
+          ]
+        },
+        {
+          "id": "v40-r3-spell-pen",
+          "taskKind": "spell_tiles",
+          "instruction": "spell",
+          "item": "pen",
+          "art": "assets/art/school-pen.webp",
+          "targetWord": "pen",
+          "tiles": [
+            "p",
+            "e",
+            "n",
+            "a",
+            "b"
+          ],
+          "voiceKey": "ch12-v40-r3",
+          "promptEn": "Use the alphabet! Spell the English word: pen!",
+          "promptZh": "用字母邮戳拼出英语单词 pen！",
+          "keywordTip": "alphabet = 字母表 · spell = 拼写 · english = 英语 · word = 单词 · write = 写",
+          "targetWords": [
+            "alphabet",
+            "spell",
+            "english",
+            "word",
+            "write",
+            "complete",
+            "correct",
+            "pen"
+          ]
+        },
+        {
+          "id": "v40-r4-spell-desk",
+          "taskKind": "spell_tiles",
+          "instruction": "spell",
+          "item": "desk",
+          "art": "assets/art/school-desk.webp",
+          "targetWord": "desk",
+          "tiles": [
+            "d",
+            "e",
+            "s",
+            "k",
+            "p",
+            "r"
+          ],
+          "voiceKey": "ch12-v40-r4",
+          "promptEn": "Complete the last part of the sentence! Spell the word: desk!",
+          "promptZh": "完成句子最后一部分！拼出单词 desk！",
+          "keywordTip": "complete = 完成 · part = 部分 · sentence = 句子 · desk = 课桌",
+          "targetWords": [
+            "complete",
+            "part",
+            "sentence",
+            "spell",
+            "word",
+            "desk"
+          ]
+        }
+      ]
     }
   ]
 }

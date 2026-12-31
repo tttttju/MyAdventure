@@ -8,9 +8,9 @@ window.MoonlightProgressData = {
   "current": {
     "title": "月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单",
     "totalTasks": 36,
-    "doneTasks": 18,
-    "pendingTasks": 18,
-    "percent": 50,
+    "doneTasks": 19,
+    "pendingTasks": 17,
+    "percent": 53,
     "completedStations": 2,
     "totalStations": 8,
     "checkpointDone": 1,
@@ -534,15 +534,20 @@ window.MoonlightProgressData = {
           },
           {
             "code": "P32",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P31",
             "size": "L",
-            "files": [],
-            "title": "Ch12 森林学校画室（At school 完整版）：接入文具与课堂词（pen/pencil/crayon/rubber/eraser/desk/board/classroom/teacher/classmate/computer/keyboard/tablet/paper/poster/story/word/sentence/question/answer），切换英/美口音真实对照 rubber vs eraser。",
+            "files": [
+              "school-*.webp",
+              "art-manifest.json",
+              "tests/ch12-art-studio.test.cjs",
+              "tests/ch12-art-studio.cjs"
+            ],
+            "title": "Ch12 森林学校画室（At school 完整版）：接入文具与课堂词（pen/pencil/crayon/rubber/eraser/desk/board/classroom/teacher/classmate/computer/keyboard/tablet/paper/poster/story/word/sentence/question/answer），切换英/美口音真实对照 rubber vs eraser（已完成 4 趟 near_far_desk 航程 voyage-37..40 共 16 轮 0% 泄题、20 张无文字透明底 school-*.webp 占位贴片与正式 art-manifest.json prompt、24 条 pending: true 语音占位、16 项多语境 learningTargets 与实时 en-GB: rubber ↔ en-US: eraser 切换；Ch12 64/65 词立刻上线推动实证门禁由 217/482 增至 281/482（58.3%），仅 eraser 诚实等待正式美音补录；并补充 tests/ch12-art-studio.test.cjs 与 tests/ch12-art-studio.cjs）。",
             "note": "",
-            "raw": "P32（P31，L）Ch12 森林学校画室（At school 完整版）：接入文具与课堂词（pen/pencil/crayon/rubber/eraser/desk/board/classroom/teacher/classmate/computer/keyboard/tablet/paper/poster/story/word/sentence/question/answer），切换英/美口音真实对照 rubber vs eraser。"
+            "raw": "P32（P31，L）Ch12 森林学校画室（At school 完整版）：接入文具与课堂词（pen/pencil/crayon/rubber/eraser/desk/board/classroom/teacher/classmate/computer/keyboard/tablet/paper/poster/story/word/sentence/question/answer），切换英/美口音真实对照 rubber vs eraser（已完成 4 趟 near_far_desk 航程 voyage-37..40 共 16 轮 0% 泄题、20 张无文字透明底 school-*.webp 占位贴片与正式 art-manifest.json prompt、24 条 pending: true 语音占位、16 项多语境 learningTargets 与实时 en-GB: rubber ↔ en-US: eraser 切换；Ch12 64/65 词立刻上线推动实证门禁由 217/482 增至 281/482（58.3%），仅 eraser 诚实等待正式美音补录；并补充 tests/ch12-art-studio.test.cjs 与 tests/ch12-art-studio.cjs）。"
           },
           {
             "code": "P33",
@@ -586,9 +591,9 @@ window.MoonlightProgressData = {
         "badge": "Phase 3 画室环岛渡",
         "color": "#f5a962",
         "total": 5,
-        "done": 1,
-        "pending": 4,
-        "percent": 20,
+        "done": 2,
+        "pending": 3,
+        "percent": 40,
         "status": "in_progress"
       },
       {
@@ -694,7 +699,7 @@ window.MoonlightProgressData = {
   },
   "plan": {
     "title": "月光邮局 · OPPO Pad Mini 原生壳与 Starters 482 词 100% 覆盖方案",
-    "intro": "状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24，第二季 Ch9–Ch11，实证覆盖 217/482 · 45.0%）与 Phase 3 引擎底座（P31 · `src/near-far-desk.js` 近远整理台与 OPPO Pencil 压感邮戳画板）已完成；下一步推进 P32（Ch12 森林学校画室）。",
+    "intro": "状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24，Ch9–Ch11）与 Phase 3 前两项（P31 · `src/near-far-desk.js` 引擎底座；P32 · Ch12 森林学校画室 4 趟航程，实证覆盖 281/482 · 58.3%）已完成；下一步推进 P33（Ch13 阳光运动会与音乐会）。",
     "priorities": [
       {
         "rank": "目标 1",
@@ -6219,8 +6224,8 @@ window.MoonlightProgressData = {
     "milestonesArchived": 18,
     "archiveDeliveredTasks": 246,
     "allTasksTotal": 282,
-    "allTasksDone": 264,
-    "allTasksPending": 18,
+    "allTasksDone": 265,
+    "allTasksPending": 17,
     "allTasksPercent": 94
   }
 };

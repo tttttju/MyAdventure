@@ -1206,9 +1206,13 @@
     btn.dataset.zone = sp.zone;
     btn.dataset.count = String(sp.count);
     const demo = demonstrativeFor(sp.zone, sp.count);
-    const itemName = displayWordForAccent(questData?.items?.[sp.item]?.name || sp.item, currentAccent());
-    const noun = sp.count > 1 ? (questData?.items?.[sp.item]?.plural || itemName + 's') : itemName;
-    btn.setAttribute('aria-label', demo + ' ' + noun + ' (' + (sp.zone === 'far' ? 'there' : 'here') + ')');
+    const acc = currentAccent();
+    const itemMeta = questData?.items?.[sp.item];
+    const itemName = displayWordForAccent((acc === 'en-US' && itemMeta?.usName) || itemMeta?.name || sp.item, acc);
+    const noun = sp.count > 1
+     ? ((acc === 'en-US' && itemMeta?.usPlural) || (acc === 'en-US' && itemMeta?.usName ? itemMeta.usName + 's' : null) || itemMeta?.plural || itemName + 's')
+     : itemName;
+    btn.setAttribute('aria-label', demo + ' ' + noun.toLowerCase() + ' (' + (sp.zone === 'far' ? 'there' : 'here') + ')');
 
     const stack = document.createElement('div');
     stack.className = 'desk-item-stack count-' + Math.min(3, sp.count);
@@ -1430,7 +1434,7 @@
     if(mark?.type === 'colour' && STROKE_COLORS[mark.color]){
      cell.style.setProperty('--region-tint', STROKE_COLORS[mark.color].hex);
     }
-    cell.setAttribute('aria-label', r.label || r.item || r.id);
+    cell.setAttribute('aria-label', displayWordForAccent(r.label || r.item || r.id, currentAccent()));
     cell.innerHTML =
      (r.art ? '<img src="' + r.art + '" alt="">' : '') +
      (mark?.type === 'tick' ? '<span class="desk-stamp-glyph stamp-tick" aria-hidden="true">✓</span>' : '') +

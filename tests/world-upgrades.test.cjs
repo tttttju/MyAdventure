@@ -17,7 +17,7 @@ const chain = engine.questChain(quests);
 assert.equal(chain.length, quests.quests.length);
 assert.equal(chain[0].id, 'voyage-1-lamps');
 assert.ok(chain.some(q => q.id === 'voyage-24-festival-finale'), 'Chain includes Season 1 finale');
-assert.equal(chain.at(-1).id, 'voyage-36-sea-handbags');
+assert.equal(chain.at(-1).id, 'voyage-40-count-spell-class');
 
 // 2. Fresh state only unlocks voyage-1-lamps; later quests remain locked.
 const fresh = engine.fresh(quests);

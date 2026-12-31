@@ -1175,8 +1175,8 @@
           "order": 1,
           "title": "This Desk & Those Crayons",
           "zhTitle": "近远整理台与文具",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-37-studio-desk",
           "mechanic": "near_far_desk_demonstratives",
           "newVocab": [
             "school",
@@ -1219,15 +1219,29 @@
             "table"
           ],
           "letterExample": "Pick up these crayons here and put that rubber on the desk!",
-          "replyPreview": "Our studio desk is ready for drawing and spelling!"
+          "replyPreview": "Our studio desk is ready for drawing and spelling!",
+          "segments": [
+            {
+              "id": "voyage-37-studio-desk",
+              "questId": "voyage-37-studio-desk",
+              "status": "playable",
+              "title": "This Desk & Those Crayons"
+            },
+            {
+              "id": "voyage-38-classroom-tech",
+              "questId": "voyage-38-classroom-tech",
+              "status": "playable",
+              "title": "Classroom, Board & Tablet"
+            }
+          ]
         },
         {
           "id": "ep12-2-stamp-sketchbook",
           "order": 2,
           "title": "Tick, Draw & Spell the Post",
           "zhTitle": "邮戳画板与课堂口令",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-39-stamp-sketchbook",
           "mechanic": "near_far_desk_sketchbook",
           "newVocab": [
             "alphabet",
@@ -1275,7 +1289,21 @@
             "blue"
           ],
           "letterExample": "How many pencils can you count? Tick the picture and draw a line!",
-          "replyPreview": "Class is out! Time for the Sunny Sports & Music Pier!"
+          "replyPreview": "Class is out! Time for the Sunny Sports & Music Pier!",
+          "segments": [
+            {
+              "id": "voyage-39-stamp-sketchbook",
+              "questId": "voyage-39-stamp-sketchbook",
+              "status": "playable",
+              "title": "Stamp Sketchbook Workshop"
+            },
+            {
+              "id": "voyage-40-count-spell-class",
+              "questId": "voyage-40-count-spell-class",
+              "status": "playable",
+              "title": "Count, Can & Spell Class"
+            }
+          ]
         }
       ]
     },

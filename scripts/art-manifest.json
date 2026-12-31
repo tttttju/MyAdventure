@@ -1356,6 +1356,166 @@
       "remove_bg": true,
       "placeholder": true,
       "prompt": "A charming sunny yellow handbag with brass clasp and rounded handle, wool-felt miniature clothing prop."
+    },
+    {
+      "key": "school-pen",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy teal-and-gold fountain pen, handcrafted wool-felt miniature school prop, no text."
+    },
+    {
+      "key": "school-pencil",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A classic sunny yellow wooden pencil with pink tip, handcrafted wool-felt miniature school prop, no text."
+    },
+    {
+      "key": "school-crayon",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A chunky warm red wax crayon with striped wrapper, handcrafted wool-felt miniature school prop, no text."
+    },
+    {
+      "key": "school-rubber",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cute two-tone pink and blue school rubber eraser with cream sleeve, wool-felt miniature prop, no text."
+    },
+    {
+      "key": "school-desk",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A warm wooden miniature school desk with drawer knob, handcrafted wool-felt studio prop, no text."
+    },
+    {
+      "key": "school-board",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A forest-green wooden classroom chalkboard with tiny chalk mountain and star sketch, wool-felt miniature prop, no text."
+    },
+    {
+      "key": "school-classroom",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A miniature forest school classroom diorama with tiny desks, window and green board, wool-felt storybook prop, no text."
+    },
+    {
+      "key": "school-teacher",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A kind smiling studio teacher wearing round glasses and holding a wooden pointer, handcrafted wool-felt miniature doll, no text."
+    },
+    {
+      "key": "school-classmate",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cheerful young forest school classmate holding a sketchbook, handcrafted wool-felt miniature doll, no text."
+    },
+    {
+      "key": "school-computer",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cute retro studio desktop computer monitor showing a warm golden moon, handcrafted wool-felt miniature prop, no text."
+    },
+    {
+      "key": "school-keyboard",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A miniature cream computer keyboard with soft rounded blank felt keys, handcrafted wool-felt prop, no text."
+    },
+    {
+      "key": "school-tablet",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy digital drawing tablet showing colorful brush strokes, handcrafted wool-felt miniature prop, no text."
+    },
+    {
+      "key": "school-paper",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A soft cream sheet of folded drawing paper with faint horizontal lines, wool-felt miniature prop, no text."
+    },
+    {
+      "key": "school-page",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "An open double-page notebook spread with a golden sun sticker, handcrafted wool-felt miniature prop, no text."
+    },
+    {
+      "key": "school-picture",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A framed miniature mountain and sun landscape painting, handcrafted wool-felt studio prop, no text."
+    },
+    {
+      "key": "school-poster",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A pinned festival wall poster with teal night sky and glowing moon, handcrafted wool-felt miniature prop, no text."
+    },
+    {
+      "key": "school-drawing",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A handmade child's crayon drawing of a cozy red-roofed cottage and flower on cream card, wool-felt prop, no text."
+    },
+    {
+      "key": "school-story",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "An open red-bound storybook with glowing golden crescent moon and stars floating above, wool-felt prop, no text."
+    },
+    {
+      "key": "school-alphabet",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "Three stacked wooden stamp blocks in red, blue and green with geometric motifs, wool-felt miniature prop, no text."
+    },
+    {
+      "key": "school-school",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A charming miniature forest schoolhouse with red pitched roof and golden bell, handcrafted wool-felt building prop, no text."
     }
   ]
 }

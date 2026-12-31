@@ -3661,6 +3661,150 @@
       "role": "tangtang_zh",
       "text": "第十一章「动物园与衣帽间新客」圆满点亮！所有新朋友都换上漂亮新衣啦！",
       "pending": true
+    },
+    {
+      "key": "ch12-v37-r1",
+      "role": "tangtang_en",
+      "text": "Pick up this pencil here!",
+      "pending": true
+    },
+    {
+      "key": "ch12-v37-r2",
+      "role": "tangtang_en",
+      "text": "Pick up that rubber there!",
+      "pending": true
+    },
+    {
+      "key": "ch12-v37-r3",
+      "role": "tangtang_en",
+      "text": "Show these crayons here!",
+      "pending": true
+    },
+    {
+      "key": "ch12-v37-r4",
+      "role": "tangtang_en",
+      "text": "Put those pens here on the desk!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch12-v37-done",
+      "role": "narrator_en",
+      "text": "Well done! The studio desk is neat and ready with pencils, rubbers, crayons and pens!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch12-v37-done",
+      "role": "tangtang_zh",
+      "text": "太棒啦！近远整理台已经摆好铅笔、橡皮、蜡笔和钢笔啦！",
+      "pending": true
+    },
+    {
+      "key": "ch12-v38-r1",
+      "role": "tangtang_en",
+      "text": "Point to that computer there!",
+      "pending": true
+    },
+    {
+      "key": "ch12-v38-r2",
+      "role": "tangtang_en",
+      "text": "Open this tablet here for the lesson!",
+      "pending": true
+    },
+    {
+      "key": "ch12-v38-r3",
+      "role": "tangtang_en",
+      "text": "Choose those keyboards there for our class!",
+      "pending": true
+    },
+    {
+      "key": "ch12-v38-r4",
+      "role": "tangtang_en",
+      "text": "Listen! Tick the teacher in the school classroom!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch12-v38-done",
+      "role": "narrator_en",
+      "text": "Great job! Every computer, tablet and keyboard in the classroom is ready for class!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch12-v38-done",
+      "role": "tangtang_zh",
+      "text": "教室里的电脑、平板和键盘全部就位，准备打开邮戳画板吧！",
+      "pending": true
+    },
+    {
+      "key": "ch12-v39-r1",
+      "role": "tangtang_en",
+      "text": "Start here! Tick the open page!",
+      "pending": true
+    },
+    {
+      "key": "ch12-v39-r2",
+      "role": "tangtang_en",
+      "text": "Try the cross stamp! Cross the rubber!",
+      "pending": true
+    },
+    {
+      "key": "ch12-v39-r3",
+      "role": "tangtang_en",
+      "text": "Draw a line from the poster to the board!",
+      "pending": true
+    },
+    {
+      "key": "ch12-v39-r4",
+      "role": "tangtang_en",
+      "text": "Make it bright! Colour the drawing green!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch12-v39-done",
+      "role": "narrator_en",
+      "text": "Lovely artwork! Your sketchbook pages, lines and green drawing look wonderful!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch12-v39-done",
+      "role": "tangtang_zh",
+      "text": "邮戳画板太精彩啦！打勾、画叉、连线和涂色全都完成了！",
+      "pending": true
+    },
+    {
+      "key": "ch12-v40-r1",
+      "role": "tangtang_en",
+      "text": "Add two pencils here! How many pencils can you count?",
+      "pending": true
+    },
+    {
+      "key": "ch12-v40-r2",
+      "role": "tangtang_en",
+      "text": "Here is a question: Can a bird read a story? Answer yes or no!",
+      "pending": true
+    },
+    {
+      "key": "ch12-v40-r3",
+      "role": "tangtang_en",
+      "text": "Use the alphabet! Spell the English word: pen!",
+      "pending": true
+    },
+    {
+      "key": "ch12-v40-r4",
+      "role": "tangtang_en",
+      "text": "Complete the last part of the sentence! Spell the word: desk!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch12-v40-done",
+      "role": "narrator_en",
+      "text": "Chapter Twelve complete! Forest School Art Studio is glowing with stamped posters and stories!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch12-v40-done",
+      "role": "tangtang_zh",
+      "text": "第十二章「森林学校画室」圆满点亮！画室贴满了我们的明信片与单词邮戳！",
+      "pending": true
     }
   ]
 }

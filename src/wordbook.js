@@ -314,6 +314,10 @@
     addSeenWord(mem.guest);
     continue;
    }
+   if(mem.type === 'desk_task_done'){
+    for(const tw of mem.targetWords || []) addSeenWord(tw);
+    continue;
+   }
    if(mem.type !== 'delivery') continue;
    addSeenWord(mem.person);
    addSeenWord(mem.item);

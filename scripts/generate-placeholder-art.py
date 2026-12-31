@@ -658,6 +658,226 @@ PAINTERS = {
 }
 
 
+def draw_school_pen(d: ImageDraw.ImageDraw):
+    # Classic teal-and-gold fountain pen on a diagonal
+    d.polygon([(78, 224), (212, 90), (242, 120), (108, 254)], fill=(48, 124, 152, 255), outline=(28, 76, 98, 255))
+    d.polygon([(204, 98), (222, 80), (252, 110), (234, 128)], fill=(232, 184, 72, 255), outline=(146, 108, 34, 255))
+    d.polygon([(78, 224), (58, 268), (108, 254)], fill=(226, 198, 134, 255), outline=(126, 94, 42, 255))
+    d.ellipse((54, 262, 68, 276), fill=(36, 56, 78, 255))
+    d.line((182, 122, 210, 150), fill=(246, 210, 108, 255), width=8)
+
+
+def draw_school_pencil(d: ImageDraw.ImageDraw):
+    d.polygon([(82, 218), (214, 86), (242, 114), (110, 246)], fill=(244, 196, 62, 255), outline=(170, 118, 24, 255))
+    d.polygon([(210, 90), (230, 70), (258, 98), (238, 118)], fill=(236, 132, 140, 255), outline=(168, 76, 86, 255))
+    d.line((204, 96, 232, 124), fill=(198, 206, 212, 255), width=12)
+    d.polygon([(82, 218), (58, 266), (110, 246)], fill=(236, 206, 154, 255), outline=(154, 114, 64, 255))
+    d.polygon([(68, 246), (58, 266), (80, 258)], fill=(54, 52, 56, 255))
+
+
+def draw_school_crayon(d: ImageDraw.ImageDraw):
+    d.polygon([(86, 216), (206, 96), (240, 130), (120, 250)], fill=(216, 76, 62, 255), outline=(142, 42, 34, 255))
+    d.polygon([(122, 180), (186, 116), (220, 150), (156, 214)], fill=(244, 126, 108, 255), outline=(142, 42, 34, 255))
+    d.line((138, 164, 172, 198), fill=(52, 40, 38, 255), width=7)
+    d.line((170, 132, 204, 166), fill=(52, 40, 38, 255), width=7)
+    d.polygon([(86, 216), (62, 258), (120, 250)], fill=(216, 76, 62, 255), outline=(142, 42, 34, 255))
+
+
+def draw_school_rubber(d: ImageDraw.ImageDraw):
+    # Classic two-tone pink & blue eraser block
+    d.rounded_rectangle((66, 114, 254, 218), radius=24, fill=(242, 154, 166, 255), outline=(158, 78, 92, 255), width=6)
+    d.rounded_rectangle((176, 114, 254, 218), radius=20, fill=(92, 152, 208, 255), outline=(52, 98, 146, 255), width=6)
+    d.rounded_rectangle((132, 108, 206, 224), radius=10, fill=(252, 245, 224, 255), outline=(176, 144, 92, 255), width=5)
+
+
+def draw_school_desk(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((46, 108, 274, 146), radius=12, fill=(192, 136, 78, 255), outline=(118, 78, 38, 255), width=6)
+    d.rounded_rectangle((66, 146, 254, 196), radius=8, fill=(166, 114, 62, 255), outline=(112, 72, 34, 255), width=5)
+    d.rounded_rectangle((66, 196, 86, 266), radius=6, fill=(142, 94, 48, 255), outline=(96, 60, 28, 255), width=4)
+    d.rounded_rectangle((234, 196, 254, 266), radius=6, fill=(142, 94, 48, 255), outline=(96, 60, 28, 255), width=4)
+    d.ellipse((150, 164, 170, 184), fill=(242, 204, 102, 255), outline=(146, 110, 42, 255), width=3)
+
+
+def draw_school_board(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((44, 68, 276, 232), radius=14, fill=(176, 122, 68, 255), outline=(112, 72, 34, 255), width=6)
+    d.rounded_rectangle((62, 86, 258, 214), radius=8, fill=(44, 94, 74, 255), outline=(28, 64, 50, 255), width=4)
+    # Chalk star & hill doodle (text-free)
+    d.ellipse((98, 112, 134, 148), outline=(252, 244, 204, 235), width=4)
+    d.polygon([(140, 196), (186, 132), (236, 196)], outline=(244, 238, 216, 230), fill=None)
+    d.rounded_rectangle((96, 224, 224, 246), radius=6, fill=(154, 104, 54, 255), outline=(98, 62, 28, 255), width=4)
+    d.rounded_rectangle((114, 216, 152, 228), radius=4, fill=(248, 246, 238, 255))
+
+
+def draw_school_classroom(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((40, 56, 280, 258), radius=20, fill=(244, 230, 198, 255), outline=(156, 118, 68, 255), width=6)
+    d.rectangle((46, 192, 274, 252), fill=(198, 154, 102, 255))
+    d.rounded_rectangle((74, 78, 196, 156), radius=8, fill=(46, 98, 76, 255), outline=(144, 98, 52, 255), width=5)
+    d.rounded_rectangle((214, 78, 260, 148), radius=8, fill=(166, 212, 232, 255), outline=(138, 96, 52, 255), width=4)
+    d.rounded_rectangle((88, 178, 176, 214), radius=6, fill=(186, 130, 74, 255), outline=(112, 72, 34, 255), width=4)
+    d.rounded_rectangle((188, 186, 244, 218), radius=6, fill=(186, 130, 74, 255), outline=(112, 72, 34, 255), width=4)
+
+
+def draw_school_teacher(d: ImageDraw.ImageDraw):
+    # Warm owl-like studio teacher with glasses & pointer stick
+    d.ellipse((106, 56, 214, 160), fill=(244, 206, 168, 255), outline=(158, 110, 74, 255), width=5)
+    d.pieslice((102, 48, 218, 128), 180, 360, fill=(122, 78, 54, 255), outline=(82, 48, 32, 255), width=4)
+    d.ellipse((124, 94, 156, 124), fill=(255, 252, 244, 235), outline=(66, 54, 46, 255), width=4)
+    d.ellipse((164, 94, 196, 124), fill=(255, 252, 244, 235), outline=(66, 54, 46, 255), width=4)
+    d.line((156, 108, 164, 108), fill=(66, 54, 46, 255), width=4)
+    d.ellipse((136, 104, 146, 114), fill=(48, 40, 36, 255))
+    d.ellipse((174, 104, 184, 114), fill=(48, 40, 36, 255))
+    d.arc((142, 124, 178, 146), 15, 165, fill=(142, 72, 62, 255), width=4)
+    d.rounded_rectangle((96, 156, 224, 268), radius=34, fill=(64, 128, 104, 255), outline=(38, 84, 68, 255), width=5)
+    d.line((212, 214, 272, 128), fill=(154, 106, 54, 255), width=7)
+
+
+def draw_school_classmate(d: ImageDraw.ImageDraw):
+    # Friendly young classmate holding a paintbrush & sketchbook
+    d.ellipse((110, 62, 210, 160), fill=(246, 210, 174, 255), outline=(160, 112, 76, 255), width=5)
+    d.pieslice((106, 54, 214, 120), 185, 355, fill=(76, 54, 42, 255))
+    d.ellipse((134, 104, 146, 116), fill=(44, 36, 32, 255))
+    d.ellipse((174, 104, 186, 116), fill=(44, 36, 32, 255))
+    d.arc((142, 124, 178, 146), 15, 165, fill=(166, 78, 68, 255), width=4)
+    d.rounded_rectangle((100, 158, 220, 264), radius=30, fill=(224, 154, 72, 255), outline=(148, 92, 34, 255), width=5)
+    d.rounded_rectangle((70, 184, 126, 246), radius=8, fill=(252, 246, 224, 255), outline=(146, 114, 68, 255), width=4)
+
+
+def draw_school_computer(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((54, 68, 266, 206), radius=16, fill=(74, 92, 106, 255), outline=(42, 56, 68, 255), width=6)
+    d.rounded_rectangle((70, 84, 250, 190), radius=8, fill=(154, 214, 228, 255), outline=(56, 108, 126, 255), width=4)
+    d.ellipse((128, 108, 192, 166), fill=(252, 226, 124, 255), outline=(194, 152, 54, 255), width=4)
+    d.rectangle((144, 206, 176, 242), fill=(96, 114, 126, 255), outline=(52, 66, 78, 255), width=4)
+    d.rounded_rectangle((106, 238, 214, 258), radius=8, fill=(84, 102, 114, 255), outline=(46, 58, 68, 255), width=4)
+
+
+def draw_school_keyboard(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((36, 112, 284, 220), radius=16, fill=(216, 222, 226, 255), outline=(92, 104, 114, 255), width=6)
+    for r in range(3):
+        y = 128 + r * 26
+        for c in range(8):
+            x = 52 + c * 27
+            d.rounded_rectangle((x, y, x + 21, y + 19), radius=4, fill=(252, 252, 250, 255), outline=(136, 146, 154, 255), width=2)
+    d.rounded_rectangle((96, 200, 224, 212), radius=4, fill=(246, 248, 250, 255), outline=(136, 146, 154, 255), width=2)
+
+
+def draw_school_tablet(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((74, 54, 246, 266), radius=22, fill=(64, 80, 92, 255), outline=(36, 48, 56, 255), width=6)
+    d.rounded_rectangle((90, 74, 230, 240), radius=10, fill=(248, 242, 222, 255), outline=(126, 140, 148, 255), width=3)
+    d.ellipse((152, 246, 168, 260), fill=(198, 206, 212, 255))
+    # Colorful paint strokes inside tablet screen (text-free)
+    d.line((112, 126, 198, 126), fill=(218, 92, 74, 255), width=10)
+    d.line((112, 158, 182, 158), fill=(58, 134, 186, 255), width=10)
+    d.line((112, 190, 206, 190), fill=(76, 156, 98, 255), width=10)
+
+
+def draw_school_paper(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((74, 52, 238, 264), radius=10, fill=(252, 248, 234, 255), outline=(168, 144, 102, 255), width=6)
+    d.polygon([(192, 52), (238, 98), (192, 98)], fill=(232, 218, 186, 255), outline=(168, 144, 102, 255))
+    for y in [120, 152, 184, 216]:
+        d.line((98, y, 214, y), fill=(196, 182, 154, 255), width=5)
+
+
+def draw_school_page(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((50, 74, 160, 246), radius=10, fill=(252, 248, 234, 255), outline=(152, 120, 76, 255), width=5)
+    d.rounded_rectangle((160, 74, 270, 246), radius=10, fill=(255, 252, 240, 255), outline=(152, 120, 76, 255), width=5)
+    d.line((160, 74, 160, 246), fill=(124, 92, 52, 255), width=6)
+    d.ellipse((194, 112, 238, 156), fill=(246, 206, 96, 255), outline=(176, 134, 42, 255), width=4)
+    for y in [116, 146, 176, 206]:
+        d.line((72, y, 138, y), fill=(186, 170, 140, 255), width=5)
+    for y in [178, 206]:
+        d.line((182, y, 248, y), fill=(186, 170, 140, 255), width=5)
+
+
+def draw_school_picture(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((54, 68, 266, 248), radius=14, fill=(188, 136, 76, 255), outline=(116, 76, 36, 255), width=6)
+    d.rounded_rectangle((74, 88, 246, 228), radius=8, fill=(176, 220, 238, 255))
+    d.ellipse((192, 104, 228, 140), fill=(252, 214, 88, 255))
+    d.polygon([(74, 228), (132, 146), (190, 228)], fill=(94, 164, 104, 255))
+    d.polygon([(138, 228), (198, 162), (246, 228)], fill=(68, 136, 86, 255))
+
+
+def draw_school_poster(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((74, 52, 246, 266), radius=12, fill=(252, 238, 198, 255), outline=(168, 126, 68, 255), width=6)
+    d.ellipse((150, 44, 170, 64), fill=(214, 78, 62, 255), outline=(134, 42, 32, 255), width=3)
+    d.rounded_rectangle((96, 80, 224, 186), radius=10, fill=(64, 136, 124, 255), outline=(38, 88, 80, 255), width=4)
+    d.ellipse((136, 104, 184, 152), fill=(252, 226, 118, 255))
+    d.line((104, 212, 216, 212), fill=(198, 114, 74, 255), width=10)
+    d.line((122, 238, 198, 238), fill=(92, 146, 128, 255), width=8)
+
+
+def draw_school_drawing(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((62, 66, 258, 250), radius=14, fill=(255, 251, 238, 255), outline=(172, 138, 86, 255), width=6)
+    # Crayon flower & house sketch
+    d.rectangle((102, 156, 172, 218), fill=(246, 206, 122, 255), outline=(164, 114, 48, 255), width=4)
+    d.polygon([(92, 158), (137, 116), (182, 158)], fill=(214, 96, 76, 255), outline=(144, 52, 38, 255))
+    d.ellipse((194, 106, 230, 142), fill=(252, 218, 88, 255))
+    d.line((212, 176, 212, 218), fill=(76, 152, 84, 255), width=6)
+    d.ellipse((198, 156, 226, 184), fill=(234, 118, 142, 255))
+
+
+def draw_school_story(d: ImageDraw.ImageDraw):
+    # Open storybook glowing with crescent moon & stars
+    d.rounded_rectangle((46, 108, 160, 244), radius=12, fill=(198, 84, 72, 255), outline=(124, 46, 38, 255), width=5)
+    d.rounded_rectangle((160, 108, 274, 244), radius=12, fill=(198, 84, 72, 255), outline=(124, 46, 38, 255), width=5)
+    d.rounded_rectangle((58, 118, 156, 232), radius=8, fill=(254, 249, 232, 255))
+    d.rounded_rectangle((164, 118, 262, 232), radius=8, fill=(254, 249, 232, 255))
+    d.ellipse((134, 54, 186, 104), fill=(252, 224, 112, 255), outline=(186, 146, 46, 255), width=4)
+    d.ellipse((98, 72, 114, 88), fill=(252, 234, 152, 255))
+    d.ellipse((208, 72, 224, 88), fill=(252, 234, 152, 255))
+
+
+def draw_school_alphabet(d: ImageDraw.ImageDraw):
+    # Three colorful wooden stamp blocks (shapes only, zero text!)
+    blocks = [
+        ((64, 154, 152, 242), (226, 98, 82, 255), (146, 52, 42, 255), "circle"),
+        ((168, 154, 256, 242), (76, 148, 198, 255), (42, 92, 134, 255), "tri"),
+        ((116, 68, 204, 156), (92, 168, 108, 255), (52, 108, 66, 255), "diamond"),
+    ]
+    for box, fill, out, shape in blocks:
+        d.rounded_rectangle(box, radius=14, fill=fill, outline=out, width=5)
+        cx, cy = (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
+        if shape == "circle":
+            d.ellipse((cx - 18, cy - 18, cx + 18, cy + 18), fill=(255, 246, 224, 255))
+        elif shape == "tri":
+            d.polygon([(cx, cy - 18), (cx - 18, cy + 16), (cx + 18, cy + 16)], fill=(255, 246, 224, 255))
+        else:
+            d.polygon([(cx, cy - 20), (cx + 18, cy), (cx, cy + 20), (cx - 18, cy)], fill=(255, 246, 224, 255))
+
+
+def draw_school_school(d: ImageDraw.ImageDraw):
+    # Cozy forest schoolhouse with bell tower
+    d.rounded_rectangle((58, 128, 262, 254), radius=12, fill=(244, 218, 174, 255), outline=(146, 98, 52, 255), width=6)
+    d.polygon([(44, 134), (160, 68), (276, 134)], fill=(198, 86, 68, 255), outline=(128, 48, 36, 255))
+    d.rounded_rectangle((136, 184, 184, 254), radius=10, fill=(138, 92, 52, 255), outline=(88, 54, 28, 255), width=4)
+    d.rounded_rectangle((78, 158, 120, 198), radius=6, fill=(166, 214, 232, 255), outline=(124, 86, 48, 255), width=4)
+    d.rounded_rectangle((200, 158, 242, 198), radius=6, fill=(166, 214, 232, 255), outline=(124, 86, 48, 255), width=4)
+    d.ellipse((146, 86, 174, 114), fill=(248, 212, 92, 255), outline=(168, 128, 36, 255), width=4)
+
+
+PAINTERS.update({
+    "school-pen": draw_school_pen,
+    "school-pencil": draw_school_pencil,
+    "school-crayon": draw_school_crayon,
+    "school-rubber": draw_school_rubber,
+    "school-desk": draw_school_desk,
+    "school-board": draw_school_board,
+    "school-classroom": draw_school_classroom,
+    "school-teacher": draw_school_teacher,
+    "school-classmate": draw_school_classmate,
+    "school-computer": draw_school_computer,
+    "school-keyboard": draw_school_keyboard,
+    "school-tablet": draw_school_tablet,
+    "school-paper": draw_school_paper,
+    "school-page": draw_school_page,
+    "school-picture": draw_school_picture,
+    "school-poster": draw_school_poster,
+    "school-drawing": draw_school_drawing,
+    "school-story": draw_school_story,
+    "school-alphabet": draw_school_alphabet,
+    "school-school": draw_school_school,
+})
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate text-free placeholder WebP sprites.")
     parser.add_argument("--only", nargs="*", help="Optional subset of keys to generate")
