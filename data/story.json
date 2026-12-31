@@ -1328,8 +1328,8 @@
           "order": 1,
           "title": "Balls, Rackets & Skateboards",
           "zhTitle": "阳光运动场道具派送",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-41-ball-games",
           "mechanic": "scene_search_sports_actions",
           "newVocab": [
             "sport",
@@ -1365,15 +1365,29 @@
             "swim"
           ],
           "letterExample": "Give the tennis racket to the friend who is bouncing the ball!",
-          "replyPreview": "Great shot! Now the seaside music stage is warming up!"
+          "replyPreview": "Great shot! Now the seaside music stage is warming up!",
+          "segments": [
+            {
+              "id": "voyage-41-ball-games",
+              "questId": "voyage-41-ball-games",
+              "status": "playable",
+              "title": "Balls & Rackets Pier"
+            },
+            {
+              "id": "voyage-42-skate-hobbies",
+              "questId": "voyage-42-skate-hobbies",
+              "status": "playable",
+              "title": "Skateboards, Toys & Hobbies"
+            }
+          ]
         },
         {
           "id": "ep13-2-music-and-beach",
           "order": 2,
           "title": "Sing, Clap & Paint by the Sea",
           "zhTitle": "海风音乐会与动作寻人",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-43-seaside-concert",
           "mechanic": "scene_search_music_actions",
           "newVocab": [
             "music",
@@ -1406,7 +1420,21 @@
             "bird"
           ],
           "letterExample": "Look! Who is clapping and singing by the piano?",
-          "replyPreview": "What a fun concert! The island buses and trains are arriving!"
+          "replyPreview": "What a fun concert! The island buses and trains are arriving!",
+          "segments": [
+            {
+              "id": "voyage-43-seaside-concert",
+              "questId": "voyage-43-seaside-concert",
+              "status": "playable",
+              "title": "Seaside Piano Concert"
+            },
+            {
+              "id": "voyage-44-sunny-beach-day",
+              "questId": "voyage-44-sunny-beach-day",
+              "status": "playable",
+              "title": "Sun, Sand & Sea Finale"
+            }
+          ]
         }
       ]
     },

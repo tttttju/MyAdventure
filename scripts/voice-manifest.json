@@ -3805,6 +3805,150 @@
       "role": "tangtang_zh",
       "text": "第十二章「森林学校画室」圆满点亮！画室贴满了我们的明信片与单词邮戳！",
       "pending": true
+    },
+    {
+      "key": "ch13-v41-r1",
+      "role": "tangtang_en",
+      "text": "Give the basketball to the monkey who is bouncing!",
+      "pending": true
+    },
+    {
+      "key": "ch13-v41-r2",
+      "role": "tangtang_en",
+      "text": "Give the tennis racket to the duck who is hitting!",
+      "pending": true
+    },
+    {
+      "key": "ch13-v41-r3",
+      "role": "tangtang_en",
+      "text": "Give the baseball to the bear who is catching!",
+      "pending": true
+    },
+    {
+      "key": "ch13-v41-var1",
+      "role": "tangtang_en",
+      "text": "Give the badminton to the frog who is kicking!",
+      "pending": true
+    },
+    {
+      "key": "ch13-v42-r1",
+      "role": "tangtang_en",
+      "text": "Give the skateboard to the dog who is skateboarding!",
+      "pending": true
+    },
+    {
+      "key": "ch13-v42-r2",
+      "role": "tangtang_en",
+      "text": "Give the board game to the frog who is fishing!",
+      "pending": true
+    },
+    {
+      "key": "ch13-v42-r3",
+      "role": "tangtang_en",
+      "text": "Give the teddy to the bear who is holding!",
+      "pending": true
+    },
+    {
+      "key": "ch13-v42-var1",
+      "role": "tangtang_en",
+      "text": "Give the doll to the duck who is playing!",
+      "pending": true
+    },
+    {
+      "key": "ch13-v43-r1",
+      "role": "tangtang_en",
+      "text": "Give the piano to the bird who is singing!",
+      "pending": true
+    },
+    {
+      "key": "ch13-v43-r2",
+      "role": "tangtang_en",
+      "text": "Give the song to the monkey who is clapping!",
+      "pending": true
+    },
+    {
+      "key": "ch13-v43-r3",
+      "role": "tangtang_en",
+      "text": "Give the music to the duck who is waving!",
+      "pending": true
+    },
+    {
+      "key": "ch13-v43-var1",
+      "role": "tangtang_en",
+      "text": "Give the piano to the frog who is standing!",
+      "pending": true
+    },
+    {
+      "key": "ch13-v44-r1",
+      "role": "tangtang_en",
+      "text": "Give the photo to the bear who is walking!",
+      "pending": true
+    },
+    {
+      "key": "ch13-v44-r2",
+      "role": "tangtang_en",
+      "text": "Give the beach to the frog who is painting!",
+      "pending": true
+    },
+    {
+      "key": "ch13-v44-r3",
+      "role": "tangtang_en",
+      "text": "Give the sun to the dog who is sitting!",
+      "pending": true
+    },
+    {
+      "key": "ch13-v44-var1",
+      "role": "tangtang_en",
+      "text": "Give the sand to the monkey who is painting!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch13-v41-done",
+      "role": "narrator_en",
+      "text": "Great sport! Basketball, tennis, baseball and badminton are so much fun on the playground!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch13-v41-done",
+      "role": "tangtang_zh",
+      "text": "球类与球拍全部送达！阳光运动场热闹起来啦！",
+      "pending": true
+    },
+    {
+      "key": "s2-ch13-v42-done",
+      "role": "narrator_en",
+      "text": "Cool hobbies! Skateboarding, fishing, board games and toys make every afternoon exciting!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch13-v42-done",
+      "role": "tangtang_zh",
+      "text": "滑板、钓鱼和桌游玩具都送对啦，准备听海风音乐会吧！",
+      "pending": true
+    },
+    {
+      "key": "s2-ch13-v43-done",
+      "role": "narrator_en",
+      "text": "What a great concert! Everyone enjoys singing, clapping and waving by the piano!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch13-v43-done",
+      "role": "tangtang_zh",
+      "text": "海风钢琴音乐会好听极啦！大家一起唱歌、拍手、挥手！",
+      "pending": true
+    },
+    {
+      "key": "s2-ch13-v44-done",
+      "role": "narrator_en",
+      "text": "Chapter Thirteen complete! Enjoy the sun, sand and sea after a fun day of sports and music!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch13-v44-done",
+      "role": "tangtang_zh",
+      "text": "第十三章「阳光运动会与音乐会」圆满点亮！准备好前往环岛交通枢纽吧！",
+      "pending": true
     }
   ]
 }

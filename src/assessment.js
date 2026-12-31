@@ -50,6 +50,12 @@
  const NUMBER_TO_WORD = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five'};
  const WORD_FORM_BASE = {
   running: 'run', jumping: 'jump', swimming: 'swim', singing: 'sing', painting: 'paint',
+  kicking: 'kick', throwing: 'throw', catching: 'catch', hitting: 'hit', bouncing: 'bounce',
+  playing: 'play', clapping: 'clap', waving: 'wave', holding: 'hold', sitting: 'sit',
+  standing: 'stand', walking: 'walk',
+  'tennis-racket': 'tennis racket', 'table-tennis': 'table tennis', 'board-game': 'board game',
+  dolls: 'doll', teddies: 'teddy', toys: 'toy', pianos: 'piano', songs: 'song', photos: 'photo',
+  skateboards: 'skateboard',
   sleeping: 'sleep',
   apples: 'apple', bananas: 'banana', oranges: 'orange', pears: 'pear',
   grapes: 'grape', mangoes: 'mango', coconuts: 'coconut', pineapples: 'pineapple',

@@ -878,6 +878,231 @@ PAINTERS.update({
 })
 
 
+def draw_sport_badminton(d: ImageDraw.ImageDraw):
+    # Racket + shuttlecock
+    d.ellipse((118, 48, 224, 174), fill=(238, 246, 244, 190), outline=(48, 128, 118, 255), width=7)
+    for x in range(138, 212, 18):
+        d.line((x, 58, x, 164), fill=(116, 162, 154, 180), width=2)
+    for y in range(72, 158, 18):
+        d.line((126, y, 216, y), fill=(116, 162, 154, 180), width=2)
+    d.line((142, 168, 92, 264), fill=(48, 128, 118, 255), width=10)
+    d.line((108, 234, 88, 270), fill=(224, 108, 72, 255), width=14)
+    # Shuttlecock
+    d.polygon([(208, 186), (260, 174), (248, 236), (204, 218)], fill=(252, 249, 238, 255), outline=(156, 146, 128, 255))
+    d.ellipse((188, 194, 222, 228), fill=(224, 88, 66, 255), outline=(146, 48, 36, 255), width=4)
+
+
+def draw_sport_baseball(d: ImageDraw.ImageDraw):
+    # Wooden bat + stitched white baseball
+    d.polygon([(64, 238), (222, 68), (248, 94), (94, 258)], fill=(208, 152, 84, 255), outline=(128, 84, 38, 255))
+    d.ellipse((166, 168, 258, 260), fill=(252, 250, 244, 255), outline=(154, 144, 132, 255), width=5)
+    d.arc((154, 180, 206, 248), -55, 55, fill=(214, 72, 62, 255), width=5)
+    d.arc((218, 180, 270, 248), 125, 235, fill=(214, 72, 62, 255), width=5)
+
+
+def draw_sport_basketball(d: ImageDraw.ImageDraw):
+    d.ellipse((58, 58, 262, 262), fill=(232, 118, 48, 255), outline=(142, 62, 22, 255), width=7)
+    d.line((160, 62, 160, 258), fill=(86, 42, 20, 255), width=5)
+    d.line((62, 160, 258, 160), fill=(86, 42, 20, 255), width=5)
+    d.arc((78, 80, 150, 240), -70, 70, fill=(86, 42, 20, 255), width=5)
+    d.arc((170, 80, 242, 240), 110, 250, fill=(86, 42, 20, 255), width=5)
+
+
+def draw_sport_tennis(d: ImageDraw.ImageDraw):
+    d.ellipse((68, 68, 252, 252), fill=(198, 224, 68, 255), outline=(112, 138, 32, 255), width=7)
+    d.arc((52, 92, 146, 228), -65, 65, fill=(252, 252, 244, 255), width=8)
+    d.arc((174, 92, 268, 228), 115, 245, fill=(252, 252, 244, 255), width=8)
+
+
+def draw_sport_tennis_racket(d: ImageDraw.ImageDraw):
+    d.ellipse((98, 46, 236, 186), fill=(246, 248, 238, 190), outline=(208, 82, 64, 255), width=10)
+    for x in range(122, 222, 20):
+        d.line((x, 58, x, 174), fill=(154, 142, 128, 190), width=3)
+    for y in range(70, 170, 20):
+        d.line((110, y, 224, y), fill=(154, 142, 128, 190), width=3)
+    d.polygon([(136, 176), (176, 192), (126, 266), (102, 252)], fill=(66, 94, 118, 255), outline=(38, 56, 72, 255))
+
+
+def draw_sport_table_tennis(d: ImageDraw.ImageDraw):
+    d.ellipse((74, 60, 222, 206), fill=(216, 68, 58, 255), outline=(138, 38, 32, 255), width=7)
+    d.rounded_rectangle((132, 192, 168, 268), radius=10, fill=(208, 154, 88, 255), outline=(132, 88, 42, 255), width=5)
+    d.ellipse((212, 182, 264, 234), fill=(252, 248, 232, 255), outline=(176, 162, 134, 255), width=5)
+
+
+def draw_sport_hockey(d: ImageDraw.ImageDraw):
+    d.line((102, 58, 148, 246), fill=(178, 124, 66, 255), width=16)
+    d.arc((134, 194, 246, 266), 0, 165, fill=(178, 124, 66, 255), width=16)
+    d.ellipse((196, 208, 258, 250), fill=(52, 58, 66, 255), outline=(28, 32, 38, 255), width=4)
+
+
+def draw_sport_skateboard(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((40, 128, 280, 184), radius=28, fill=(56, 142, 178, 255), outline=(32, 86, 114, 255), width=6)
+    d.rounded_rectangle((68, 142, 252, 170), radius=12, fill=(246, 198, 72, 255))
+    d.ellipse((84, 182, 122, 220), fill=(224, 84, 68, 255), outline=(134, 42, 34, 255), width=5)
+    d.ellipse((198, 182, 236, 220), fill=(224, 84, 68, 255), outline=(134, 42, 34, 255), width=5)
+
+
+def draw_sport_board_game(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((50, 74, 270, 246), radius=14, fill=(244, 228, 192, 255), outline=(138, 96, 48, 255), width=6)
+    for r in range(4):
+        for c in range(4):
+            x, y = 72 + c * 44, 92 + r * 34
+            col = (84, 146, 116, 255) if (r + c) % 2 == 0 else (246, 212, 134, 255)
+            d.rectangle((x, y, x + 42, y + 32), fill=col, outline=(146, 112, 68, 255), width=2)
+    d.ellipse((104, 120, 132, 148), fill=(218, 76, 62, 255), outline=(132, 38, 30, 255), width=3)
+    d.ellipse((190, 156, 218, 184), fill=(58, 126, 196, 255), outline=(34, 76, 124, 255), width=3)
+
+
+def draw_sport_doll(d: ImageDraw.ImageDraw):
+    d.ellipse((116, 56, 204, 140), fill=(248, 212, 178, 255), outline=(164, 114, 78, 255), width=5)
+    d.ellipse((96, 72, 126, 116), fill=(156, 94, 52, 255))
+    d.ellipse((194, 72, 224, 116), fill=(156, 94, 52, 255))
+    d.pieslice((112, 50, 208, 108), 180, 360, fill=(156, 94, 52, 255))
+    d.ellipse((138, 92, 148, 102), fill=(48, 38, 34, 255))
+    d.ellipse((172, 92, 182, 102), fill=(48, 38, 34, 255))
+    d.polygon([(126, 138), (194, 138), (222, 236), (98, 236)], fill=(232, 114, 142, 255), outline=(154, 62, 86, 255))
+    d.line((138, 236, 138, 268), fill=(164, 114, 78, 255), width=10)
+    d.line((182, 236, 182, 268), fill=(164, 114, 78, 255), width=10)
+
+
+def draw_sport_teddy(d: ImageDraw.ImageDraw):
+    d.ellipse((92, 58, 134, 100), fill=(176, 120, 72, 255), outline=(112, 72, 38, 255), width=5)
+    d.ellipse((186, 58, 228, 100), fill=(176, 120, 72, 255), outline=(112, 72, 38, 255), width=5)
+    d.ellipse((106, 68, 214, 166), fill=(192, 134, 82, 255), outline=(112, 72, 38, 255), width=5)
+    d.ellipse((136, 118, 184, 152), fill=(238, 206, 162, 255))
+    d.ellipse((152, 122, 168, 136), fill=(68, 44, 28, 255))
+    d.ellipse((134, 102, 144, 112), fill=(44, 32, 24, 255))
+    d.ellipse((176, 102, 186, 112), fill=(44, 32, 24, 255))
+    d.ellipse((96, 152, 224, 264), fill=(192, 134, 82, 255), outline=(112, 72, 38, 255), width=5)
+    d.ellipse((128, 178, 192, 240), fill=(236, 204, 158, 255))
+
+
+def draw_sport_toy(d: ImageDraw.ImageDraw):
+    # Colorful wooden toy train/blocks stack
+    d.rounded_rectangle((62, 176, 152, 250), radius=12, fill=(224, 92, 74, 255), outline=(138, 48, 38, 255), width=5)
+    d.rounded_rectangle((164, 176, 254, 250), radius=12, fill=(68, 146, 198, 255), outline=(38, 88, 126, 255), width=5)
+    d.rounded_rectangle((112, 104, 204, 178), radius=12, fill=(246, 198, 72, 255), outline=(164, 122, 32, 255), width=5)
+    d.polygon([(158, 56), (124, 104), (192, 104)], fill=(86, 166, 102, 255), outline=(48, 106, 62, 255))
+
+
+def draw_sport_piano(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((46, 78, 274, 248), radius=16, fill=(56, 48, 44, 255), outline=(28, 24, 22, 255), width=6)
+    for i in range(7):
+        x = 64 + i * 28
+        d.rectangle((x, 142, x + 26, 232), fill=(252, 250, 242, 255), outline=(124, 118, 108, 255), width=2)
+    for i in [0, 1, 3, 4, 5]:
+        x = 80 + i * 28
+        d.rectangle((x, 142, x + 16, 196), fill=(42, 38, 36, 255))
+    d.rounded_rectangle((106, 94, 214, 130), radius=8, fill=(246, 232, 194, 255), outline=(164, 132, 82, 255), width=3)
+
+
+def draw_sport_music(d: ImageDraw.ImageDraw):
+    d.ellipse((62, 62, 258, 258), fill=(252, 240, 200, 235), outline=(196, 148, 68, 255), width=6)
+    d.line((130, 196, 130, 104), fill=(46, 102, 92, 255), width=12)
+    d.line((212, 178, 212, 88), fill=(46, 102, 92, 255), width=12)
+    d.line((126, 106, 216, 88), fill=(46, 102, 92, 255), width=14)
+    d.ellipse((94, 182, 138, 218), fill=(218, 92, 68, 255), outline=(136, 48, 34, 255), width=4)
+    d.ellipse((176, 166, 220, 202), fill=(218, 92, 68, 255), outline=(136, 48, 34, 255), width=4)
+
+
+def draw_sport_song(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((68, 56, 252, 262), radius=14, fill=(254, 249, 232, 255), outline=(168, 132, 76, 255), width=6)
+    for y in [104, 136, 168, 200, 232]:
+        d.line((88, y, 232, y), fill=(186, 166, 132, 255), width=4)
+    d.ellipse((112, 152, 142, 178), fill=(62, 126, 176, 255))
+    d.line((138, 162, 138, 100), fill=(62, 126, 176, 255), width=7)
+    d.ellipse((174, 184, 204, 210), fill=(216, 92, 72, 255))
+    d.line((200, 194, 200, 128), fill=(216, 92, 72, 255), width=7)
+
+
+def draw_sport_photo(d: ImageDraw.ImageDraw):
+    d.rounded_rectangle((64, 54, 256, 266), radius=12, fill=(254, 252, 246, 255), outline=(156, 138, 108, 255), width=6)
+    d.rectangle((84, 74, 236, 206), fill=(154, 214, 234, 255), outline=(112, 144, 158, 255), width=3)
+    d.ellipse((188, 90, 220, 122), fill=(252, 218, 92, 255))
+    d.rectangle((84, 152, 236, 206), fill=(66, 162, 176, 255))
+    d.polygon([(84, 206), (160, 140), (236, 206)], fill=(238, 204, 138, 255))
+
+
+def draw_sport_playground(d: ImageDraw.ImageDraw):
+    d.ellipse((46, 196, 274, 268), fill=(116, 182, 92, 255), outline=(66, 124, 54, 255), width=5)
+    # Slide + swing frame
+    d.line((88, 108, 88, 224), fill=(156, 104, 52, 255), width=10)
+    d.line((88, 114, 176, 224), fill=(224, 96, 72, 255), width=14)
+    d.line((192, 108, 256, 108), fill=(64, 126, 168, 255), width=9)
+    d.line((198, 108, 188, 226), fill=(64, 126, 168, 255), width=8)
+    d.line((250, 108, 260, 226), fill=(64, 126, 168, 255), width=8)
+    d.line((224, 108, 224, 186), fill=(116, 86, 52, 255), width=4)
+    d.rounded_rectangle((208, 184, 240, 196), radius=4, fill=(244, 196, 68, 255))
+
+
+def draw_sport_beach(d: ImageDraw.ImageDraw):
+    d.ellipse((44, 54, 276, 266), fill=(166, 220, 238, 255), outline=(92, 144, 168, 255), width=6)
+    d.chord((44, 126, 276, 266), 0, 180, fill=(66, 162, 182, 255))
+    d.chord((52, 168, 268, 266), 0, 180, fill=(242, 212, 148, 255))
+    d.line((158, 128, 164, 228), fill=(138, 92, 48, 255), width=7)
+    d.pieslice((96, 88, 224, 174), 180, 360, fill=(224, 88, 68, 255), outline=(146, 48, 36, 255), width=4)
+
+
+def draw_sport_sand(d: ImageDraw.ImageDraw):
+    # Sandcastle + bucket
+    d.ellipse((46, 204, 274, 262), fill=(240, 204, 134, 255), outline=(176, 136, 74, 255), width=5)
+    d.rounded_rectangle((96, 136, 224, 224), radius=8, fill=(232, 188, 112, 255), outline=(162, 122, 62, 255), width=5)
+    d.rectangle((106, 98, 142, 142), fill=(232, 188, 112, 255), outline=(162, 122, 62, 255), width=4)
+    d.rectangle((178, 98, 214, 142), fill=(232, 188, 112, 255), outline=(162, 122, 62, 255), width=4)
+    d.chord((138, 174, 182, 224), 180, 360, fill=(138, 96, 48, 255))
+
+
+def draw_sport_sea(d: ImageDraw.ImageDraw):
+    d.ellipse((52, 60, 268, 260), fill=(62, 164, 188, 255), outline=(34, 102, 124, 255), width=6)
+    for y in [124, 168, 212]:
+        d.arc((74, y - 18, 148, y + 18), 0, 180, fill=(246, 252, 254, 255), width=7)
+        d.arc((142, y - 18, 216, y + 18), 0, 180, fill=(246, 252, 254, 255), width=7)
+
+
+def draw_sport_sun(d: ImageDraw.ImageDraw):
+    for i in range(12):
+        a = 2 * math.pi * i / 12
+        x1, y1 = 160 + 78 * math.cos(a), 160 + 78 * math.sin(a)
+        x2, y2 = 160 + 110 * math.cos(a), 160 + 110 * math.sin(a)
+        d.line((x1, y1, x2, y2), fill=(244, 182, 46, 255), width=10)
+    d.ellipse((94, 94, 226, 226), fill=(252, 214, 72, 255), outline=(206, 146, 32, 255), width=6)
+
+
+def draw_sport_fishing(d: ImageDraw.ImageDraw):
+    # Fishing rod + wooden bucket + little blue fish
+    d.line((68, 244, 224, 72), fill=(154, 104, 52, 255), width=10)
+    d.line((224, 72, 232, 206), fill=(122, 146, 162, 255), width=4)
+    d.ellipse((194, 202, 266, 244), fill=(76, 158, 198, 255), outline=(38, 96, 128, 255), width=5)
+    d.polygon([(196, 223), (170, 206), (170, 240)], fill=(76, 158, 198, 255), outline=(38, 96, 128, 255))
+    d.ellipse((238, 214, 248, 224), fill=(252, 252, 250, 255))
+
+
+PAINTERS.update({
+    "sport-badminton": draw_sport_badminton,
+    "sport-baseball": draw_sport_baseball,
+    "sport-basketball": draw_sport_basketball,
+    "sport-tennis": draw_sport_tennis,
+    "sport-tennis-racket": draw_sport_tennis_racket,
+    "sport-table-tennis": draw_sport_table_tennis,
+    "sport-hockey": draw_sport_hockey,
+    "sport-skateboard": draw_sport_skateboard,
+    "sport-board-game": draw_sport_board_game,
+    "sport-doll": draw_sport_doll,
+    "sport-teddy": draw_sport_teddy,
+    "sport-toy": draw_sport_toy,
+    "sport-piano": draw_sport_piano,
+    "sport-music": draw_sport_music,
+    "sport-song": draw_sport_song,
+    "sport-photo": draw_sport_photo,
+    "sport-playground": draw_sport_playground,
+    "sport-beach": draw_sport_beach,
+    "sport-sand": draw_sport_sand,
+    "sport-sea": draw_sport_sea,
+    "sport-sun": draw_sport_sun,
+    "sport-fishing": draw_sport_fishing,
+})
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate text-free placeholder WebP sprites.")
     parser.add_argument("--only", nargs="*", help="Optional subset of keys to generate")

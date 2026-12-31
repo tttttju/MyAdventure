@@ -8,9 +8,9 @@ window.MoonlightProgressData = {
   "current": {
     "title": "月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单",
     "totalTasks": 36,
-    "doneTasks": 19,
-    "pendingTasks": 17,
-    "percent": 53,
+    "doneTasks": 20,
+    "pendingTasks": 16,
+    "percent": 56,
     "completedStations": 2,
     "totalStations": 8,
     "checkpointDone": 1,
@@ -551,15 +551,20 @@ window.MoonlightProgressData = {
           },
           {
             "code": "P33",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P23",
             "size": "L",
-            "files": [],
-            "title": "Ch13 阳光运动会与音乐会（Sports, Hobbies & Verbs 完整版）：扩展运动场/音乐舞台场景贴片，覆盖球类、乐器与 25+ 动作动词",
-            "note": "`badminton/baseball/basketball/tennis/table tennis/hockey/skateboard/fishing/piano/song/music/kick/throw/catch/hit/bounce/clap/wave/sit/stand/walk/sing/paint/play` 等 ~45 词",
-            "raw": "P33（P23，L）Ch13 阳光运动会与音乐会（Sports, Hobbies & Verbs 完整版）：扩展运动场/音乐舞台场景贴片，覆盖球类、乐器与 25+ 动作动词（badminton/baseball/basketball/tennis/table tennis/hockey/skateboard/fishing/piano/song/music/kick/throw/catch/hit/bounce/clap/wave/sit/stand/walk/sing/paint/play 等 ~45 词）。"
+            "files": [
+              "sport-*.webp",
+              "art-manifest.json",
+              "tests/ch13-sports-music.test.cjs",
+              "tests/ch13-sports-music.cjs"
+            ],
+            "title": "Ch13 阳光运动会与音乐会（Sports, Hobbies & Verbs 完整版）：扩展运动场/音乐舞台场景贴片，覆盖球类、乐器与 25+ 动作动词（badminton/baseball/basketball/tennis/table tennis/hockey/skateboard/fishing/piano/song/music/kick/throw/catch/hit/bounce/clap/wave/sit/stand/walk/sing/paint/play 等 ~45 词）（已完成 4 趟动作寻人航程 voyage-41..44 共 12 主线轮 + 4 变式轮 0% 泄题、运动场/音乐舞台 2 套绘本 SVG 底图、SceneSearch 新增 14 项动作动词与动态热身卡、22 张无文字透明底 sport-*.webp 占位贴片与正式 art-manifest.json prompt、24 条 pending: true 语音占位；Ch13 全部 44/44 词上线推动实证门禁由 281/482 增至 325/482（67.4%）；并补充 tests/ch13-sports-music.test.cjs 与 tests/ch13-sports-music.cjs）。",
+            "note": "",
+            "raw": "P33（P23，L）Ch13 阳光运动会与音乐会（Sports, Hobbies & Verbs 完整版）：扩展运动场/音乐舞台场景贴片，覆盖球类、乐器与 25+ 动作动词（badminton/baseball/basketball/tennis/table tennis/hockey/skateboard/fishing/piano/song/music/kick/throw/catch/hit/bounce/clap/wave/sit/stand/walk/sing/paint/play 等 ~45 词）（已完成 4 趟动作寻人航程 voyage-41..44 共 12 主线轮 + 4 变式轮 0% 泄题、运动场/音乐舞台 2 套绘本 SVG 底图、SceneSearch 新增 14 项动作动词与动态热身卡、22 张无文字透明底 sport-*.webp 占位贴片与正式 art-manifest.json prompt、24 条 pending: true 语音占位；Ch13 全部 44/44 词上线推动实证门禁由 281/482 增至 325/482（67.4%）；并补充 tests/ch13-sports-music.test.cjs 与 tests/ch13-sports-music.cjs）。"
           },
           {
             "code": "P34",
@@ -591,9 +596,9 @@ window.MoonlightProgressData = {
         "badge": "Phase 3 画室环岛渡",
         "color": "#f5a962",
         "total": 5,
-        "done": 2,
-        "pending": 3,
-        "percent": 40,
+        "done": 3,
+        "pending": 2,
+        "percent": 60,
         "status": "in_progress"
       },
       {
@@ -699,7 +704,7 @@ window.MoonlightProgressData = {
   },
   "plan": {
     "title": "月光邮局 · OPPO Pad Mini 原生壳与 Starters 482 词 100% 覆盖方案",
-    "intro": "状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24，Ch9–Ch11）与 Phase 3 前两项（P31 · `src/near-far-desk.js` 引擎底座；P32 · Ch12 森林学校画室 4 趟航程，实证覆盖 281/482 · 58.3%）已完成；下一步推进 P33（Ch13 阳光运动会与音乐会）。",
+    "intro": "状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24，Ch9–Ch11）与 Phase 3 前三项（P31 · `NearFarDesk` 引擎；P32 · Ch12 森林学校画室；P33 · Ch13 阳光运动会与音乐会，实证覆盖 325/482 · 67.4%）已完成；下一步推进 P34（Ch14 环岛交通枢纽）。",
     "priorities": [
       {
         "rank": "目标 1",
@@ -6224,8 +6229,8 @@ window.MoonlightProgressData = {
     "milestonesArchived": 18,
     "archiveDeliveredTasks": 246,
     "allTasksTotal": 282,
-    "allTasksDone": 265,
-    "allTasksPending": 17,
+    "allTasksDone": 266,
+    "allTasksPending": 16,
     "allTasksPercent": 94
   }
 };

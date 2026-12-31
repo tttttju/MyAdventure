@@ -1516,6 +1516,182 @@
       "remove_bg": true,
       "placeholder": true,
       "prompt": "A charming miniature forest schoolhouse with red pitched roof and golden bell, handcrafted wool-felt building prop, no text."
+    },
+    {
+      "key": "sport-badminton",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A teal badminton racket beside a white feathered shuttlecock, handcrafted wool-felt miniature sport prop, no text."
+    },
+    {
+      "key": "sport-baseball",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A warm wooden baseball bat with a red-stitched white baseball, handcrafted wool-felt miniature prop, no text."
+    },
+    {
+      "key": "sport-basketball",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A classic warm orange basketball with stitched dark seams, handcrafted wool-felt miniature sport prop, no text."
+    },
+    {
+      "key": "sport-tennis",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A fuzzy lime-yellow tennis ball with white curved seam, handcrafted wool-felt miniature sport prop, no text."
+    },
+    {
+      "key": "sport-tennis-racket",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy red-framed tennis racket with criss-cross strings, handcrafted wool-felt miniature sport prop, no text."
+    },
+    {
+      "key": "sport-table-tennis",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A red wooden table tennis paddle with a tiny cream ping-pong ball, handcrafted wool-felt miniature prop, no text."
+    },
+    {
+      "key": "sport-hockey",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A curved wooden hockey stick beside a round dark puck, handcrafted wool-felt miniature sport prop, no text."
+    },
+    {
+      "key": "sport-skateboard",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cute teal-and-yellow striped skateboard with red wheels, handcrafted wool-felt miniature prop, no text."
+    },
+    {
+      "key": "sport-board-game",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy checkered wooden board game with red and blue playing tokens, handcrafted wool-felt miniature prop, no text."
+    },
+    {
+      "key": "sport-doll",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A sweet handmade rag doll in a rose-pink felt dress, handcrafted wool-felt miniature toy prop, no text."
+    },
+    {
+      "key": "sport-teddy",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A soft honey-brown wool-felt teddy bear with cream belly, handcrafted miniature storybook toy prop, no text."
+    },
+    {
+      "key": "sport-toy",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A stack of colourful red, blue, yellow and green wooden toy building blocks, wool-felt miniature prop, no text."
+    },
+    {
+      "key": "sport-piano",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A charming miniature upright piano with ivory and ebony keys, handcrafted wool-felt music prop, no text."
+    },
+    {
+      "key": "sport-music",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "Warm coral-and-teal musical eighth notes floating on a cream medallion, handcrafted wool-felt prop, no text."
+    },
+    {
+      "key": "sport-song",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A soft cream sheet of musical staff with colourful felt notes, handcrafted miniature prop, no text."
+    },
+    {
+      "key": "sport-photo",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A vintage cream instant photograph showing a sunny seaside bay, handcrafted wool-felt prop, no text."
+    },
+    {
+      "key": "sport-playground",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A sunny grassy miniature playground with red slide and wooden swing set, wool-felt diorama prop, no text."
+    },
+    {
+      "key": "sport-beach",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A miniature sunny beach cove medallion with red beach umbrella, teal sea and golden sand, wool-felt prop, no text."
+    },
+    {
+      "key": "sport-sand",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A charming miniature golden sandcastle with twin turrets on warm sand, handcrafted wool-felt prop, no text."
+    },
+    {
+      "key": "sport-sea",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A circular teal ocean emblem with gentle white foam waves, handcrafted wool-felt miniature prop, no text."
+    },
+    {
+      "key": "sport-sun",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A glowing warm golden sun with stitched radiating rays, handcrafted wool-felt miniature prop, no text."
+    },
+    {
+      "key": "sport-fishing",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy wooden fishing rod dangling a tiny sky-blue felt fish, handcrafted miniature storybook prop, no text."
     }
   ]
 }

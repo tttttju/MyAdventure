@@ -3297,6 +3297,399 @@ window.MoonlightData = {
     "reusableVoices": [
      "ch12-v40-r4"
     ]
+   },
+   {
+    "id": "listen:bounce:action",
+    "word": "bounce",
+    "baseWord": "bounce",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-41-ball-games",
+    "contexts": [
+     "voyage-41-ball-games"
+    ],
+    "variants": [
+     "v41-var1-kick"
+    ],
+    "reusableVoices": [
+     "ch13-v41-r1"
+    ]
+   },
+   {
+    "id": "listen:kick:action",
+    "word": "kick",
+    "baseWord": "kick",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-41-ball-games",
+    "contexts": [
+     "voyage-41-ball-games"
+    ],
+    "variants": [
+     "v41-var1-kick"
+    ],
+    "reusableVoices": [
+     "ch13-v41-var1"
+    ]
+   },
+   {
+    "id": "listen:hit:action",
+    "word": "hit",
+    "baseWord": "hit",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-41-ball-games",
+    "contexts": [
+     "voyage-41-ball-games",
+     "voyage-42-skate-hobbies"
+    ],
+    "reusableVoices": [
+     "ch13-v41-r2"
+    ]
+   },
+   {
+    "id": "listen:throw:action",
+    "word": "throw",
+    "baseWord": "throw",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-41-ball-games",
+    "contexts": [
+     "voyage-41-ball-games",
+     "voyage-42-skate-hobbies"
+    ],
+    "reusableVoices": [
+     "ch13-v41-r2",
+     "ch13-v41-r3"
+    ]
+   },
+   {
+    "id": "listen:catch:action",
+    "word": "catch",
+    "baseWord": "catch",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-41-ball-games",
+    "contexts": [
+     "voyage-41-ball-games",
+     "voyage-42-skate-hobbies"
+    ],
+    "reusableVoices": [
+     "ch13-v41-r3"
+    ]
+   },
+   {
+    "id": "listen:play:action",
+    "word": "play",
+    "baseWord": "play",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-42-skate-hobbies",
+    "contexts": [
+     "voyage-42-skate-hobbies"
+    ],
+    "variants": [
+     "v42-var1-play"
+    ],
+    "reusableVoices": [
+     "ch13-v42-var1"
+    ]
+   },
+   {
+    "id": "listen:skateboarding:action",
+    "word": "skateboarding",
+    "baseWord": "skateboarding",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-42-skate-hobbies",
+    "contexts": [
+     "voyage-42-skate-hobbies"
+    ],
+    "variants": [
+     "v42-var1-play"
+    ],
+    "reusableVoices": [
+     "ch13-v42-r1"
+    ]
+   },
+   {
+    "id": "listen:hold:action",
+    "word": "hold",
+    "baseWord": "hold",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-42-skate-hobbies",
+    "contexts": [
+     "voyage-42-skate-hobbies",
+     "voyage-44-sunny-beach-day"
+    ],
+    "reusableVoices": [
+     "ch13-v42-r3"
+    ]
+   },
+   {
+    "id": "listen:sing:action",
+    "word": "sing",
+    "baseWord": "sing",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-43-seaside-concert",
+    "contexts": [
+     "voyage-43-seaside-concert"
+    ],
+    "variants": [
+     "v43-var1-stand"
+    ],
+    "reusableVoices": [
+     "ch13-v43-r1"
+    ]
+   },
+   {
+    "id": "listen:clap:action",
+    "word": "clap",
+    "baseWord": "clap",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-43-seaside-concert",
+    "contexts": [
+     "voyage-43-seaside-concert",
+     "voyage-44-sunny-beach-day"
+    ],
+    "reusableVoices": [
+     "ch13-v43-r2"
+    ]
+   },
+   {
+    "id": "listen:wave:action",
+    "word": "wave",
+    "baseWord": "wave",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-43-seaside-concert",
+    "contexts": [
+     "voyage-43-seaside-concert",
+     "voyage-44-sunny-beach-day"
+    ],
+    "reusableVoices": [
+     "ch13-v43-r3"
+    ]
+   },
+   {
+    "id": "listen:stand:action",
+    "word": "stand",
+    "baseWord": "stand",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-43-seaside-concert",
+    "contexts": [
+     "voyage-43-seaside-concert"
+    ],
+    "variants": [
+     "v43-var1-stand"
+    ],
+    "reusableVoices": [
+     "ch13-v43-var1"
+    ]
+   },
+   {
+    "id": "listen:walk:action",
+    "word": "walk",
+    "baseWord": "walk",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-44-sunny-beach-day",
+    "contexts": [
+     "voyage-44-sunny-beach-day",
+     "voyage-42-skate-hobbies"
+    ],
+    "reusableVoices": [
+     "ch13-v44-r1"
+    ]
+   },
+   {
+    "id": "listen:paint:action",
+    "word": "paint",
+    "baseWord": "paint",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-44-sunny-beach-day",
+    "contexts": [
+     "voyage-44-sunny-beach-day"
+    ],
+    "variants": [
+     "v44-var1-paint"
+    ],
+    "reusableVoices": [
+     "ch13-v44-r2",
+     "ch13-v44-var1"
+    ]
+   },
+   {
+    "id": "listen:sit:action",
+    "word": "sit",
+    "baseWord": "sit",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-44-sunny-beach-day",
+    "contexts": [
+     "voyage-42-skate-hobbies",
+     "voyage-44-sunny-beach-day"
+    ],
+    "reusableVoices": [
+     "ch13-v44-r3"
+    ]
+   },
+   {
+    "id": "listen:sport:noun",
+    "word": "sport",
+    "baseWord": "sport",
+    "sense": "noun",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-41-ball-games",
+    "contexts": [
+     "voyage-41-ball-games",
+     "voyage-42-skate-hobbies"
+    ],
+    "reusableVoices": [
+     "s2-ch13-v41-done"
+    ]
+   },
+   {
+    "id": "listen:game:noun",
+    "word": "game",
+    "baseWord": "game",
+    "sense": "noun",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-41-ball-games",
+    "contexts": [
+     "voyage-41-ball-games",
+     "voyage-42-skate-hobbies"
+    ],
+    "reusableVoices": [
+     "s2-ch13-v41-done",
+     "s2-ch13-v42-done"
+    ]
+   },
+   {
+    "id": "listen:hobby:noun",
+    "word": "hobby",
+    "baseWord": "hobby",
+    "sense": "noun",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 13,
+    "firstQuest": "voyage-42-skate-hobbies",
+    "contexts": [
+     "voyage-42-skate-hobbies",
+     "voyage-43-seaside-concert"
+    ],
+    "reusableVoices": [
+     "s2-ch13-v42-done"
+    ]
+   },
+   {
+    "id": "listen:cool:dialogue",
+    "word": "cool",
+    "baseWord": "cool",
+    "sense": "dialogue",
+    "skill": "listen",
+    "tier": "L2",
+    "chapter": 13,
+    "firstQuest": "voyage-42-skate-hobbies",
+    "contexts": [
+     "voyage-42-skate-hobbies",
+     "voyage-43-seaside-concert"
+    ],
+    "reusableVoices": [
+     "s2-ch13-v42-done"
+    ]
+   },
+   {
+    "id": "listen:enjoy:dialogue",
+    "word": "enjoy",
+    "baseWord": "enjoy",
+    "sense": "dialogue",
+    "skill": "listen",
+    "tier": "L2",
+    "chapter": 13,
+    "firstQuest": "voyage-43-seaside-concert",
+    "contexts": [
+     "voyage-43-seaside-concert",
+     "voyage-44-sunny-beach-day"
+    ],
+    "reusableVoices": [
+     "s2-ch13-v43-done"
+    ]
+   },
+   {
+    "id": "listen:fun:dialogue",
+    "word": "fun",
+    "baseWord": "fun",
+    "sense": "dialogue",
+    "skill": "listen",
+    "tier": "L2",
+    "chapter": 13,
+    "firstQuest": "voyage-41-ball-games",
+    "contexts": [
+     "voyage-41-ball-games",
+     "voyage-44-sunny-beach-day"
+    ],
+    "reusableVoices": [
+     "s2-ch13-v41-done",
+     "s2-ch13-v44-done"
+    ]
+   },
+   {
+    "id": "listen:great:dialogue",
+    "word": "great",
+    "baseWord": "great",
+    "sense": "dialogue",
+    "skill": "listen",
+    "tier": "L2",
+    "chapter": 13,
+    "firstQuest": "voyage-41-ball-games",
+    "contexts": [
+     "voyage-41-ball-games",
+     "voyage-43-seaside-concert"
+    ],
+    "reusableVoices": [
+     "s2-ch13-v41-done",
+     "s2-ch13-v43-done"
+    ]
    }
   ],
   "residents": {
@@ -5160,6 +5553,226 @@ window.MoonlightData = {
     "art": "assets/art/school-school.webp",
     "vocabWord": "school",
     "inStarters": true
+   },
+   "badminton": {
+    "id": "badminton",
+    "name": "Badminton",
+    "plural": "badminton sets",
+    "zhName": "羽毛球",
+    "measure": "套",
+    "art": "assets/art/sport-badminton.webp",
+    "vocabWord": "badminton",
+    "inStarters": true
+   },
+   "baseball": {
+    "id": "baseball",
+    "name": "Baseball",
+    "plural": "baseballs",
+    "zhName": "棒球",
+    "measure": "个",
+    "art": "assets/art/sport-baseball.webp",
+    "vocabWord": "baseball",
+    "inStarters": true
+   },
+   "basketball": {
+    "id": "basketball",
+    "name": "Basketball",
+    "plural": "basketballs",
+    "zhName": "篮球",
+    "measure": "个",
+    "art": "assets/art/sport-basketball.webp",
+    "vocabWord": "basketball",
+    "inStarters": true
+   },
+   "tennis": {
+    "id": "tennis",
+    "name": "Tennis",
+    "plural": "tennis balls",
+    "zhName": "网球",
+    "measure": "个",
+    "art": "assets/art/sport-tennis.webp",
+    "vocabWord": "tennis",
+    "inStarters": true
+   },
+   "tennis-racket": {
+    "id": "tennis-racket",
+    "name": "Tennis racket",
+    "plural": "tennis rackets",
+    "zhName": "网球拍",
+    "measure": "把",
+    "art": "assets/art/sport-tennis-racket.webp",
+    "vocabWord": "tennis racket",
+    "inStarters": true
+   },
+   "table-tennis": {
+    "id": "table-tennis",
+    "name": "Table tennis",
+    "plural": "table tennis paddles",
+    "zhName": "乒乓球",
+    "measure": "副",
+    "art": "assets/art/sport-table-tennis.webp",
+    "vocabWord": "table tennis",
+    "inStarters": true
+   },
+   "hockey": {
+    "id": "hockey",
+    "name": "Hockey",
+    "plural": "hockey sticks",
+    "zhName": "曲棍球",
+    "measure": "根",
+    "art": "assets/art/sport-hockey.webp",
+    "vocabWord": "hockey",
+    "inStarters": true
+   },
+   "skateboard": {
+    "id": "skateboard",
+    "name": "Skateboard",
+    "plural": "skateboards",
+    "zhName": "滑板",
+    "measure": "块",
+    "art": "assets/art/sport-skateboard.webp",
+    "vocabWord": "skateboard",
+    "inStarters": true
+   },
+   "board-game": {
+    "id": "board-game",
+    "name": "Board game",
+    "plural": "board games",
+    "zhName": "棋盘游戏",
+    "measure": "盒",
+    "art": "assets/art/sport-board-game.webp",
+    "vocabWord": "board game",
+    "inStarters": true
+   },
+   "doll": {
+    "id": "doll",
+    "name": "Doll",
+    "plural": "dolls",
+    "zhName": "布娃娃",
+    "measure": "个",
+    "art": "assets/art/sport-doll.webp",
+    "vocabWord": "doll",
+    "inStarters": true
+   },
+   "teddy": {
+    "id": "teddy",
+    "name": "Teddy",
+    "plural": "teddies",
+    "zhName": "泰迪熊",
+    "measure": "只",
+    "art": "assets/art/sport-teddy.webp",
+    "vocabWord": "teddy",
+    "inStarters": true
+   },
+   "toy": {
+    "id": "toy",
+    "name": "Toy",
+    "plural": "toys",
+    "zhName": "玩具",
+    "measure": "件",
+    "art": "assets/art/sport-toy.webp",
+    "vocabWord": "toy",
+    "inStarters": true
+   },
+   "piano": {
+    "id": "piano",
+    "name": "Piano",
+    "plural": "pianos",
+    "zhName": "钢琴",
+    "measure": "架",
+    "art": "assets/art/sport-piano.webp",
+    "vocabWord": "piano",
+    "inStarters": true
+   },
+   "music": {
+    "id": "music",
+    "name": "Music",
+    "plural": "music cards",
+    "zhName": "音乐",
+    "measure": "张",
+    "art": "assets/art/sport-music.webp",
+    "vocabWord": "music",
+    "inStarters": true
+   },
+   "song": {
+    "id": "song",
+    "name": "Song",
+    "plural": "songs",
+    "zhName": "歌谱",
+    "measure": "首",
+    "art": "assets/art/sport-song.webp",
+    "vocabWord": "song",
+    "inStarters": true
+   },
+   "photo": {
+    "id": "photo",
+    "name": "Photo",
+    "plural": "photos",
+    "zhName": "照片",
+    "measure": "张",
+    "art": "assets/art/sport-photo.webp",
+    "vocabWord": "photo",
+    "inStarters": true
+   },
+   "playground": {
+    "id": "playground",
+    "name": "Playground",
+    "plural": "playgrounds",
+    "zhName": "运动场",
+    "measure": "片",
+    "art": "assets/art/sport-playground.webp",
+    "vocabWord": "playground",
+    "inStarters": true
+   },
+   "beach": {
+    "id": "beach",
+    "name": "Beach",
+    "plural": "beaches",
+    "zhName": "海滩画",
+    "measure": "幅",
+    "art": "assets/art/sport-beach.webp",
+    "vocabWord": "beach",
+    "inStarters": true
+   },
+   "sand": {
+    "id": "sand",
+    "name": "Sand",
+    "plural": "sand buckets",
+    "zhName": "沙堡桶",
+    "measure": "桶",
+    "art": "assets/art/sport-sand.webp",
+    "vocabWord": "sand",
+    "inStarters": true
+   },
+   "sea": {
+    "id": "sea",
+    "name": "Sea",
+    "plural": "sea badges",
+    "zhName": "大海徽章",
+    "measure": "枚",
+    "art": "assets/art/sport-sea.webp",
+    "vocabWord": "sea",
+    "inStarters": true
+   },
+   "sun": {
+    "id": "sun",
+    "name": "Sun",
+    "plural": "sun badges",
+    "zhName": "太阳徽章",
+    "measure": "枚",
+    "art": "assets/art/sport-sun.webp",
+    "vocabWord": "sun",
+    "inStarters": true
+   },
+   "fishing": {
+    "id": "fishing",
+    "name": "Fishing",
+    "plural": "fishing rods",
+    "zhName": "钓鱼竿",
+    "measure": "根",
+    "art": "assets/art/sport-fishing.webp",
+    "vocabWord": "fishing",
+    "inStarters": true
    }
   },
   "ui": {
@@ -5240,7 +5853,11 @@ window.MoonlightData = {
     "Open This Desk & Those Crayons": "前往近远整理台与文具",
     "Open Classroom, Board & Tablet": "前往教室黑板与平板",
     "Open Stamp Sketchbook Workshop": "前往邮戳画板指令工坊",
-    "Open Count, Can & Spell Class": "前往数数问答与拼词课"
+    "Open Count, Can & Spell Class": "前往数数问答与拼词课",
+    "Open Balls & Rackets Pier": "前往球类与球拍运动场",
+    "Open Skateboards, Toys & Hobbies": "前往滑板钓鱼与玩具角",
+    "Open Seaside Piano Concert": "前往海风钢琴音乐会",
+    "Open Sun, Sand & Sea Finale": "前往阳光海滩绘画收官"
    },
    "patterns": {
     "Give it to ": "交给{name}",
@@ -11107,6 +11724,787 @@ window.MoonlightData = {
        "desk"
       ]
      }
+    ],
+    "nextQuest": "voyage-41-ball-games"
+   },
+   {
+    "id": "voyage-41-ball-games",
+    "season": 2,
+    "episodeId": "ep13-1-playground-games",
+    "name": "Balls & Rackets Pier",
+    "entryLabel": "Open Balls & Rackets Pier",
+    "previewLabel": "试玩第十三章·阳光运动场球类派送",
+    "stamp": "Ball Games Pier",
+    "mode": "preposition_search",
+    "clueKind": "action",
+    "sceneTheme": "playground",
+    "item": "basketball",
+    "residents": [
+     "monkey"
+    ],
+    "nextQuest": "voyage-42-skate-hobbies",
+    "completeItemsLabel": "basketball, tennis racket and baseball",
+    "spots": [
+     {
+      "id": "pg-left-top",
+      "x": 24,
+      "y": 36,
+      "depth": "front"
+     },
+     {
+      "id": "pg-right-top",
+      "x": 74,
+      "y": 36,
+      "depth": "front"
+     },
+     {
+      "id": "pg-left-bot",
+      "x": 28,
+      "y": 74,
+      "depth": "front"
+     },
+     {
+      "id": "pg-right-bot",
+      "x": 72,
+      "y": 74,
+      "depth": "front"
+     }
+    ],
+    "voices": {
+     "complete": "s2-ch13-v41-done",
+     "zhComplete": "zh-s2-ch13-v41-done"
+    },
+    "rounds": [
+     {
+      "id": "v41-r1-bounce",
+      "room": "playground",
+      "targetSpotId": "pg-left-top",
+      "voiceKey": "ch13-v41-r1",
+      "placements": [
+       {
+        "spotId": "pg-left-top",
+        "item": "basketball",
+        "resident": "monkey",
+        "action": "bounce",
+        "art": "assets/art/monkey.webp"
+       },
+       {
+        "spotId": "pg-right-top",
+        "item": "basketball",
+        "resident": "monkey",
+        "action": "kick",
+        "art": "assets/art/monkey.webp"
+       },
+       {
+        "spotId": "pg-left-bot",
+        "item": "basketball",
+        "resident": "dog",
+        "action": "bounce",
+        "art": "assets/art/dog.webp"
+       },
+       {
+        "spotId": "pg-right-bot",
+        "item": "basketball",
+        "resident": "dog",
+        "action": "kick",
+        "art": "assets/art/dog.webp"
+       }
+      ]
+     },
+     {
+      "id": "v41-r2-hit",
+      "room": "playground",
+      "targetSpotId": "pg-left-top",
+      "voiceKey": "ch13-v41-r2",
+      "placements": [
+       {
+        "spotId": "pg-left-top",
+        "item": "tennis-racket",
+        "resident": "duck",
+        "action": "hit",
+        "art": "assets/art/duck.webp"
+       },
+       {
+        "spotId": "pg-right-top",
+        "item": "tennis-racket",
+        "resident": "duck",
+        "action": "throw",
+        "art": "assets/art/duck.webp"
+       },
+       {
+        "spotId": "pg-left-bot",
+        "item": "tennis-racket",
+        "resident": "frog",
+        "action": "hit",
+        "art": "assets/art/frog.webp"
+       },
+       {
+        "spotId": "pg-right-bot",
+        "item": "tennis-racket",
+        "resident": "frog",
+        "action": "throw",
+        "art": "assets/art/frog.webp"
+       }
+      ]
+     },
+     {
+      "id": "v41-r3-catch",
+      "room": "playground",
+      "targetSpotId": "pg-left-top",
+      "voiceKey": "ch13-v41-r3",
+      "placements": [
+       {
+        "spotId": "pg-left-top",
+        "item": "baseball",
+        "resident": "bear",
+        "action": "catch",
+        "art": "assets/art/bear.webp"
+       },
+       {
+        "spotId": "pg-right-top",
+        "item": "baseball",
+        "resident": "bear",
+        "action": "throw",
+        "art": "assets/art/bear.webp"
+       },
+       {
+        "spotId": "pg-left-bot",
+        "item": "baseball",
+        "resident": "bird",
+        "action": "catch",
+        "art": "assets/art/bird.webp"
+       },
+       {
+        "spotId": "pg-right-bot",
+        "item": "baseball",
+        "resident": "bird",
+        "action": "throw",
+        "art": "assets/art/bird.webp"
+       }
+      ]
+     }
+    ],
+    "variants": [
+     {
+      "id": "v41-var1-kick",
+      "room": "playground",
+      "targetSpotId": "pg-left-top",
+      "voiceKey": "ch13-v41-var1",
+      "placements": [
+       {
+        "spotId": "pg-left-top",
+        "item": "badminton",
+        "resident": "frog",
+        "action": "kick",
+        "art": "assets/art/frog.webp"
+       },
+       {
+        "spotId": "pg-right-top",
+        "item": "badminton",
+        "resident": "frog",
+        "action": "bounce",
+        "art": "assets/art/frog.webp"
+       },
+       {
+        "spotId": "pg-left-bot",
+        "item": "badminton",
+        "resident": "monkey",
+        "action": "kick",
+        "art": "assets/art/monkey.webp"
+       },
+       {
+        "spotId": "pg-right-bot",
+        "item": "badminton",
+        "resident": "monkey",
+        "action": "bounce",
+        "art": "assets/art/monkey.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "voyage-42-skate-hobbies",
+    "season": 2,
+    "episodeId": "ep13-1-playground-games",
+    "name": "Skateboards, Toys & Hobbies",
+    "entryLabel": "Open Skateboards, Toys & Hobbies",
+    "stamp": "Hobby Playground",
+    "mode": "preposition_search",
+    "clueKind": "action",
+    "sceneTheme": "playground",
+    "item": "skateboard",
+    "residents": [
+     "dog"
+    ],
+    "nextQuest": "voyage-43-seaside-concert",
+    "completeItemsLabel": "skateboard, board game and teddy",
+    "spots": [
+     {
+      "id": "pg-left-top",
+      "x": 24,
+      "y": 36,
+      "depth": "front"
+     },
+     {
+      "id": "pg-right-top",
+      "x": 74,
+      "y": 36,
+      "depth": "front"
+     },
+     {
+      "id": "pg-left-bot",
+      "x": 28,
+      "y": 74,
+      "depth": "front"
+     },
+     {
+      "id": "pg-right-bot",
+      "x": 72,
+      "y": 74,
+      "depth": "front"
+     }
+    ],
+    "voices": {
+     "complete": "s2-ch13-v42-done",
+     "zhComplete": "zh-s2-ch13-v42-done"
+    },
+    "rounds": [
+     {
+      "id": "v42-r1-skate",
+      "room": "playground",
+      "targetSpotId": "pg-left-top",
+      "voiceKey": "ch13-v42-r1",
+      "placements": [
+       {
+        "spotId": "pg-left-top",
+        "item": "skateboard",
+        "resident": "dog",
+        "action": "skateboarding",
+        "art": "assets/art/dog.webp"
+       },
+       {
+        "spotId": "pg-right-top",
+        "item": "skateboard",
+        "resident": "dog",
+        "action": "play",
+        "art": "assets/art/dog.webp"
+       },
+       {
+        "spotId": "pg-left-bot",
+        "item": "skateboard",
+        "resident": "monkey",
+        "action": "skateboarding",
+        "art": "assets/art/monkey.webp"
+       },
+       {
+        "spotId": "pg-right-bot",
+        "item": "skateboard",
+        "resident": "monkey",
+        "action": "play",
+        "art": "assets/art/monkey.webp"
+       }
+      ]
+     },
+     {
+      "id": "v42-r2-fishing",
+      "room": "playground",
+      "targetSpotId": "pg-left-top",
+      "voiceKey": "ch13-v42-r2",
+      "placements": [
+       {
+        "spotId": "pg-left-top",
+        "item": "board-game",
+        "resident": "frog",
+        "action": "fishing",
+        "art": "assets/art/frog.webp"
+       },
+       {
+        "spotId": "pg-right-top",
+        "item": "board-game",
+        "resident": "frog",
+        "action": "play",
+        "art": "assets/art/frog.webp"
+       },
+       {
+        "spotId": "pg-left-bot",
+        "item": "board-game",
+        "resident": "duck",
+        "action": "fishing",
+        "art": "assets/art/duck.webp"
+       },
+       {
+        "spotId": "pg-right-bot",
+        "item": "board-game",
+        "resident": "duck",
+        "action": "play",
+        "art": "assets/art/duck.webp"
+       }
+      ]
+     },
+     {
+      "id": "v42-r3-hold",
+      "room": "playground",
+      "targetSpotId": "pg-left-top",
+      "voiceKey": "ch13-v42-r3",
+      "placements": [
+       {
+        "spotId": "pg-left-top",
+        "item": "teddy",
+        "resident": "bear",
+        "action": "hold",
+        "art": "assets/art/bear.webp"
+       },
+       {
+        "spotId": "pg-right-top",
+        "item": "teddy",
+        "resident": "bear",
+        "action": "sit",
+        "art": "assets/art/bear.webp"
+       },
+       {
+        "spotId": "pg-left-bot",
+        "item": "teddy",
+        "resident": "bird",
+        "action": "hold",
+        "art": "assets/art/bird.webp"
+       },
+       {
+        "spotId": "pg-right-bot",
+        "item": "teddy",
+        "resident": "bird",
+        "action": "sit",
+        "art": "assets/art/bird.webp"
+       }
+      ]
+     }
+    ],
+    "variants": [
+     {
+      "id": "v42-var1-play",
+      "room": "playground",
+      "targetSpotId": "pg-left-top",
+      "voiceKey": "ch13-v42-var1",
+      "placements": [
+       {
+        "spotId": "pg-left-top",
+        "item": "doll",
+        "resident": "duck",
+        "action": "play",
+        "art": "assets/art/duck.webp"
+       },
+       {
+        "spotId": "pg-right-top",
+        "item": "doll",
+        "resident": "duck",
+        "action": "skateboarding",
+        "art": "assets/art/duck.webp"
+       },
+       {
+        "spotId": "pg-left-bot",
+        "item": "doll",
+        "resident": "dog",
+        "action": "play",
+        "art": "assets/art/dog.webp"
+       },
+       {
+        "spotId": "pg-right-bot",
+        "item": "doll",
+        "resident": "dog",
+        "action": "skateboarding",
+        "art": "assets/art/dog.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "voyage-43-seaside-concert",
+    "season": 2,
+    "episodeId": "ep13-2-music-and-beach",
+    "name": "Seaside Piano Concert",
+    "entryLabel": "Open Seaside Piano Concert",
+    "stamp": "Seaside Concert",
+    "mode": "preposition_search",
+    "clueKind": "action",
+    "sceneTheme": "music_stage",
+    "item": "piano",
+    "residents": [
+     "bird"
+    ],
+    "nextQuest": "voyage-44-sunny-beach-day",
+    "completeItemsLabel": "piano, song and music",
+    "spots": [
+     {
+      "id": "st-left-top",
+      "x": 25,
+      "y": 38,
+      "depth": "front"
+     },
+     {
+      "id": "st-right-top",
+      "x": 75,
+      "y": 38,
+      "depth": "front"
+     },
+     {
+      "id": "st-left-bot",
+      "x": 28,
+      "y": 74,
+      "depth": "front"
+     },
+     {
+      "id": "st-right-bot",
+      "x": 72,
+      "y": 74,
+      "depth": "front"
+     }
+    ],
+    "voices": {
+     "complete": "s2-ch13-v43-done",
+     "zhComplete": "zh-s2-ch13-v43-done"
+    },
+    "rounds": [
+     {
+      "id": "v43-r1-sing",
+      "room": "music_stage",
+      "targetSpotId": "st-left-top",
+      "voiceKey": "ch13-v43-r1",
+      "placements": [
+       {
+        "spotId": "st-left-top",
+        "item": "piano",
+        "resident": "bird",
+        "action": "sing",
+        "art": "assets/art/bird.webp"
+       },
+       {
+        "spotId": "st-right-top",
+        "item": "piano",
+        "resident": "bird",
+        "action": "clap",
+        "art": "assets/art/bird.webp"
+       },
+       {
+        "spotId": "st-left-bot",
+        "item": "piano",
+        "resident": "frog",
+        "action": "sing",
+        "art": "assets/art/frog.webp"
+       },
+       {
+        "spotId": "st-right-bot",
+        "item": "piano",
+        "resident": "frog",
+        "action": "clap",
+        "art": "assets/art/frog.webp"
+       }
+      ]
+     },
+     {
+      "id": "v43-r2-clap",
+      "room": "music_stage",
+      "targetSpotId": "st-left-top",
+      "voiceKey": "ch13-v43-r2",
+      "placements": [
+       {
+        "spotId": "st-left-top",
+        "item": "song",
+        "resident": "monkey",
+        "action": "clap",
+        "art": "assets/art/monkey.webp"
+       },
+       {
+        "spotId": "st-right-top",
+        "item": "song",
+        "resident": "monkey",
+        "action": "wave",
+        "art": "assets/art/monkey.webp"
+       },
+       {
+        "spotId": "st-left-bot",
+        "item": "song",
+        "resident": "bear",
+        "action": "clap",
+        "art": "assets/art/bear.webp"
+       },
+       {
+        "spotId": "st-right-bot",
+        "item": "song",
+        "resident": "bear",
+        "action": "wave",
+        "art": "assets/art/bear.webp"
+       }
+      ]
+     },
+     {
+      "id": "v43-r3-wave",
+      "room": "music_stage",
+      "targetSpotId": "st-left-top",
+      "voiceKey": "ch13-v43-r3",
+      "placements": [
+       {
+        "spotId": "st-left-top",
+        "item": "music",
+        "resident": "duck",
+        "action": "wave",
+        "art": "assets/art/duck.webp"
+       },
+       {
+        "spotId": "st-right-top",
+        "item": "music",
+        "resident": "duck",
+        "action": "stand",
+        "art": "assets/art/duck.webp"
+       },
+       {
+        "spotId": "st-left-bot",
+        "item": "music",
+        "resident": "dog",
+        "action": "wave",
+        "art": "assets/art/dog.webp"
+       },
+       {
+        "spotId": "st-right-bot",
+        "item": "music",
+        "resident": "dog",
+        "action": "stand",
+        "art": "assets/art/dog.webp"
+       }
+      ]
+     }
+    ],
+    "variants": [
+     {
+      "id": "v43-var1-stand",
+      "room": "music_stage",
+      "targetSpotId": "st-left-top",
+      "voiceKey": "ch13-v43-var1",
+      "placements": [
+       {
+        "spotId": "st-left-top",
+        "item": "piano",
+        "resident": "frog",
+        "action": "stand",
+        "art": "assets/art/frog.webp"
+       },
+       {
+        "spotId": "st-right-top",
+        "item": "piano",
+        "resident": "frog",
+        "action": "sing",
+        "art": "assets/art/frog.webp"
+       },
+       {
+        "spotId": "st-left-bot",
+        "item": "piano",
+        "resident": "bird",
+        "action": "stand",
+        "art": "assets/art/bird.webp"
+       },
+       {
+        "spotId": "st-right-bot",
+        "item": "piano",
+        "resident": "bird",
+        "action": "sing",
+        "art": "assets/art/bird.webp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "voyage-44-sunny-beach-day",
+    "season": 2,
+    "episodeId": "ep13-2-music-and-beach",
+    "name": "Sun, Sand & Sea Finale",
+    "entryLabel": "Open Sun, Sand & Sea Finale",
+    "stamp": "Sunny Sports & Music",
+    "mode": "preposition_search",
+    "clueKind": "action",
+    "sceneTheme": "music_stage",
+    "item": "photo",
+    "residents": [
+     "bear"
+    ],
+    "completeItemsLabel": "photo, beach art and sun badge",
+    "spots": [
+     {
+      "id": "st-left-top",
+      "x": 25,
+      "y": 38,
+      "depth": "front"
+     },
+     {
+      "id": "st-right-top",
+      "x": 75,
+      "y": 38,
+      "depth": "front"
+     },
+     {
+      "id": "st-left-bot",
+      "x": 28,
+      "y": 74,
+      "depth": "front"
+     },
+     {
+      "id": "st-right-bot",
+      "x": 72,
+      "y": 74,
+      "depth": "front"
+     }
+    ],
+    "voices": {
+     "complete": "s2-ch13-v44-done",
+     "zhComplete": "zh-s2-ch13-v44-done"
+    },
+    "rounds": [
+     {
+      "id": "v44-r1-walk",
+      "room": "music_stage",
+      "targetSpotId": "st-left-top",
+      "voiceKey": "ch13-v44-r1",
+      "placements": [
+       {
+        "spotId": "st-left-top",
+        "item": "photo",
+        "resident": "bear",
+        "action": "walk",
+        "art": "assets/art/bear.webp"
+       },
+       {
+        "spotId": "st-right-top",
+        "item": "photo",
+        "resident": "bear",
+        "action": "sit",
+        "art": "assets/art/bear.webp"
+       },
+       {
+        "spotId": "st-left-bot",
+        "item": "photo",
+        "resident": "duck",
+        "action": "walk",
+        "art": "assets/art/duck.webp"
+       },
+       {
+        "spotId": "st-right-bot",
+        "item": "photo",
+        "resident": "duck",
+        "action": "sit",
+        "art": "assets/art/duck.webp"
+       }
+      ]
+     },
+     {
+      "id": "v44-r2-paint",
+      "room": "music_stage",
+      "targetSpotId": "st-left-top",
+      "voiceKey": "ch13-v44-r2",
+      "placements": [
+       {
+        "spotId": "st-left-top",
+        "item": "beach",
+        "resident": "frog",
+        "action": "paint",
+        "art": "assets/art/frog.webp"
+       },
+       {
+        "spotId": "st-right-top",
+        "item": "beach",
+        "resident": "frog",
+        "action": "walk",
+        "art": "assets/art/frog.webp"
+       },
+       {
+        "spotId": "st-left-bot",
+        "item": "beach",
+        "resident": "monkey",
+        "action": "paint",
+        "art": "assets/art/monkey.webp"
+       },
+       {
+        "spotId": "st-right-bot",
+        "item": "beach",
+        "resident": "monkey",
+        "action": "walk",
+        "art": "assets/art/monkey.webp"
+       }
+      ]
+     },
+     {
+      "id": "v44-r3-sit",
+      "room": "music_stage",
+      "targetSpotId": "st-left-top",
+      "voiceKey": "ch13-v44-r3",
+      "placements": [
+       {
+        "spotId": "st-left-top",
+        "item": "sun",
+        "resident": "dog",
+        "action": "sit",
+        "art": "assets/art/dog.webp"
+       },
+       {
+        "spotId": "st-right-top",
+        "item": "sun",
+        "resident": "dog",
+        "action": "stand",
+        "art": "assets/art/dog.webp"
+       },
+       {
+        "spotId": "st-left-bot",
+        "item": "sun",
+        "resident": "bird",
+        "action": "sit",
+        "art": "assets/art/bird.webp"
+       },
+       {
+        "spotId": "st-right-bot",
+        "item": "sun",
+        "resident": "bird",
+        "action": "stand",
+        "art": "assets/art/bird.webp"
+       }
+      ]
+     }
+    ],
+    "variants": [
+     {
+      "id": "v44-var1-paint",
+      "room": "music_stage",
+      "targetSpotId": "st-left-top",
+      "voiceKey": "ch13-v44-var1",
+      "placements": [
+       {
+        "spotId": "st-left-top",
+        "item": "sand",
+        "resident": "monkey",
+        "action": "paint",
+        "art": "assets/art/monkey.webp"
+       },
+       {
+        "spotId": "st-right-top",
+        "item": "sand",
+        "resident": "monkey",
+        "action": "wave",
+        "art": "assets/art/monkey.webp"
+       },
+       {
+        "spotId": "st-left-bot",
+        "item": "sand",
+        "resident": "frog",
+        "action": "paint",
+        "art": "assets/art/frog.webp"
+       },
+       {
+        "spotId": "st-right-bot",
+        "item": "sand",
+        "resident": "frog",
+        "action": "wave",
+        "art": "assets/art/frog.webp"
+       }
+      ]
+     }
     ]
    }
   ]
@@ -12441,8 +13839,8 @@ window.MoonlightData = {
       "order": 1,
       "title": "Balls, Rackets & Skateboards",
       "zhTitle": "阳光运动场道具派送",
-      "status": "planned",
-      "questId": null,
+      "status": "playable",
+      "questId": "voyage-41-ball-games",
       "mechanic": "scene_search_sports_actions",
       "newVocab": [
        "sport",
@@ -12478,15 +13876,29 @@ window.MoonlightData = {
        "swim"
       ],
       "letterExample": "Give the tennis racket to the friend who is bouncing the ball!",
-      "replyPreview": "Great shot! Now the seaside music stage is warming up!"
+      "replyPreview": "Great shot! Now the seaside music stage is warming up!",
+      "segments": [
+       {
+        "id": "voyage-41-ball-games",
+        "questId": "voyage-41-ball-games",
+        "status": "playable",
+        "title": "Balls & Rackets Pier"
+       },
+       {
+        "id": "voyage-42-skate-hobbies",
+        "questId": "voyage-42-skate-hobbies",
+        "status": "playable",
+        "title": "Skateboards, Toys & Hobbies"
+       }
+      ]
      },
      {
       "id": "ep13-2-music-and-beach",
       "order": 2,
       "title": "Sing, Clap & Paint by the Sea",
       "zhTitle": "海风音乐会与动作寻人",
-      "status": "planned",
-      "questId": null,
+      "status": "playable",
+      "questId": "voyage-43-seaside-concert",
       "mechanic": "scene_search_music_actions",
       "newVocab": [
        "music",
@@ -12519,7 +13931,21 @@ window.MoonlightData = {
        "bird"
       ],
       "letterExample": "Look! Who is clapping and singing by the piano?",
-      "replyPreview": "What a fun concert! The island buses and trains are arriving!"
+      "replyPreview": "What a fun concert! The island buses and trains are arriving!",
+      "segments": [
+       {
+        "id": "voyage-43-seaside-concert",
+        "questId": "voyage-43-seaside-concert",
+        "status": "playable",
+        "title": "Seaside Piano Concert"
+       },
+       {
+        "id": "voyage-44-sunny-beach-day",
+        "questId": "voyage-44-sunny-beach-day",
+        "status": "playable",
+        "title": "Sun, Sand & Sea Finale"
+       }
+      ]
      }
     ]
    },
@@ -14152,13 +15578,17 @@ window.MoonlightData = {
    "answer",
    "apple",
    "armchair",
+   "badminton",
    "bag",
    "ball",
    "balloon",
    "banana",
+   "baseball",
    "baseball cap",
+   "basketball",
    "bath",
    "bathroom",
+   "beach",
    "bean",
    "bear",
    "bed",
@@ -14171,9 +15601,11 @@ window.MoonlightData = {
    "black",
    "blue",
    "board",
+   "board game",
    "book",
    "bookcase",
    "boots",
+   "bounce",
    "box",
    "bread",
    "breakfast",
@@ -14185,11 +15617,13 @@ window.MoonlightData = {
    "can",
    "carrot",
    "cat",
+   "catch",
    "chair",
    "chicken",
    "chips",
    "chocolate",
    "choose",
+   "clap",
    "class",
    "classmate",
    "classroom",
@@ -14202,6 +15636,7 @@ window.MoonlightData = {
    "colour",
    "complete",
    "computer",
+   "cool",
    "correct",
    "count",
    "cow",
@@ -14215,6 +15650,7 @@ window.MoonlightData = {
    "dirty",
    "do",
    "dog",
+   "doll",
    "donkey",
    "door",
    "double",
@@ -14228,11 +15664,13 @@ window.MoonlightData = {
    "egg",
    "elephant",
    "english",
+   "enjoy",
    "evening",
    "example",
    "eye",
    "find",
    "fish",
+   "fishing",
    "five",
    "floor",
    "flower",
@@ -14242,6 +15680,8 @@ window.MoonlightData = {
    "frog",
    "from",
    "fruit",
+   "fun",
+   "game",
    "garden",
    "giraffe",
    "glasses",
@@ -14249,6 +15689,7 @@ window.MoonlightData = {
    "go to sleep",
    "goat",
    "grape",
+   "great",
    "green",
    "grey",
    "guitar",
@@ -14260,6 +15701,10 @@ window.MoonlightData = {
    "have got",
    "here",
    "hippo",
+   "hit",
+   "hobby",
+   "hockey",
+   "hold",
    "home",
    "horse",
    "house",
@@ -14273,6 +15718,7 @@ window.MoonlightData = {
    "juice",
    "jump",
    "keyboard",
+   "kick",
    "kitchen",
    "kite",
    "kiwi",
@@ -14306,6 +15752,7 @@ window.MoonlightData = {
    "morning",
    "mouse",
    "mouse/mice",
+   "music",
    "new",
    "next to",
    "night",
@@ -14323,6 +15770,7 @@ window.MoonlightData = {
    "or",
    "orange",
    "page",
+   "paint",
    "painting",
    "paper",
    "park",
@@ -14333,11 +15781,15 @@ window.MoonlightData = {
    "pencil",
    "pet",
    "phone",
+   "photo",
+   "piano",
    "pick up",
    "picture",
    "pie",
    "pineapple",
    "pink",
+   "play",
+   "playground",
    "point",
    "polar bear",
    "poster",
@@ -14356,8 +15808,10 @@ window.MoonlightData = {
    "rug",
    "ruler",
    "run",
+   "sand",
    "sausage",
    "school",
+   "sea",
    "see",
    "sentence",
    "sheep",
@@ -14368,6 +15822,10 @@ window.MoonlightData = {
    "short",
    "shorts",
    "show",
+   "sing",
+   "sit",
+   "skateboard",
+   "skateboarding",
    "skirt",
    "sleep",
    "small",
@@ -14375,17 +15833,25 @@ window.MoonlightData = {
    "sock",
    "sofa",
    "some",
+   "song",
    "spell",
    "spider",
+   "sport",
+   "stand",
    "start",
    "story",
+   "sun",
    "swim",
    "t-shirt",
    "table",
+   "table tennis",
    "tablet",
    "tail",
    "teacher",
+   "teddy",
    "television/tv",
+   "tennis",
+   "tennis racket",
    "that",
    "the",
    "there",
@@ -14394,21 +15860,25 @@ window.MoonlightData = {
    "this",
    "those",
    "three",
+   "throw",
    "tick",
    "tiger",
    "to",
    "tomato",
+   "toy",
    "train",
    "trousers",
    "try",
    "tv/television",
    "two",
    "under",
+   "walk",
    "wall",
    "want",
    "watch",
    "water",
    "watermelon",
+   "wave",
    "wear",
    "white",
    "window",
@@ -18022,7 +19492,31 @@ window.MoonlightData = {
    "ch12-v40-r3",
    "ch12-v40-r4",
    "s2-ch12-v40-done",
-   "zh-s2-ch12-v40-done"
+   "zh-s2-ch12-v40-done",
+   "ch13-v41-r1",
+   "ch13-v41-r2",
+   "ch13-v41-r3",
+   "ch13-v41-var1",
+   "ch13-v42-r1",
+   "ch13-v42-r2",
+   "ch13-v42-r3",
+   "ch13-v42-var1",
+   "ch13-v43-r1",
+   "ch13-v43-r2",
+   "ch13-v43-r3",
+   "ch13-v43-var1",
+   "ch13-v44-r1",
+   "ch13-v44-r2",
+   "ch13-v44-r3",
+   "ch13-v44-var1",
+   "s2-ch13-v41-done",
+   "zh-s2-ch13-v41-done",
+   "s2-ch13-v42-done",
+   "zh-s2-ch13-v42-done",
+   "s2-ch13-v43-done",
+   "zh-s2-ch13-v43-done",
+   "s2-ch13-v44-done",
+   "zh-s2-ch13-v44-done"
   ],
   "pendingTexts": {
    "s2-ch9-fruit-mail": "Welcome to Starlight Farm Kitchen! Let us pack fresh tropical fruit baskets.",
@@ -18222,7 +19716,31 @@ window.MoonlightData = {
    "ch12-v40-r3": "Use the alphabet! Spell the English word: pen!",
    "ch12-v40-r4": "Complete the last part of the sentence! Spell the word: desk!",
    "s2-ch12-v40-done": "Chapter Twelve complete! Forest School Art Studio is glowing with stamped posters and stories!",
-   "zh-s2-ch12-v40-done": "第十二章「森林学校画室」圆满点亮！画室贴满了我们的明信片与单词邮戳！"
+   "zh-s2-ch12-v40-done": "第十二章「森林学校画室」圆满点亮！画室贴满了我们的明信片与单词邮戳！",
+   "ch13-v41-r1": "Give the basketball to the monkey who is bouncing!",
+   "ch13-v41-r2": "Give the tennis racket to the duck who is hitting!",
+   "ch13-v41-r3": "Give the baseball to the bear who is catching!",
+   "ch13-v41-var1": "Give the badminton to the frog who is kicking!",
+   "ch13-v42-r1": "Give the skateboard to the dog who is skateboarding!",
+   "ch13-v42-r2": "Give the board game to the frog who is fishing!",
+   "ch13-v42-r3": "Give the teddy to the bear who is holding!",
+   "ch13-v42-var1": "Give the doll to the duck who is playing!",
+   "ch13-v43-r1": "Give the piano to the bird who is singing!",
+   "ch13-v43-r2": "Give the song to the monkey who is clapping!",
+   "ch13-v43-r3": "Give the music to the duck who is waving!",
+   "ch13-v43-var1": "Give the piano to the frog who is standing!",
+   "ch13-v44-r1": "Give the photo to the bear who is walking!",
+   "ch13-v44-r2": "Give the beach to the frog who is painting!",
+   "ch13-v44-r3": "Give the sun to the dog who is sitting!",
+   "ch13-v44-var1": "Give the sand to the monkey who is painting!",
+   "s2-ch13-v41-done": "Great sport! Basketball, tennis, baseball and badminton are so much fun on the playground!",
+   "zh-s2-ch13-v41-done": "球类与球拍全部送达！阳光运动场热闹起来啦！",
+   "s2-ch13-v42-done": "Cool hobbies! Skateboarding, fishing, board games and toys make every afternoon exciting!",
+   "zh-s2-ch13-v42-done": "滑板、钓鱼和桌游玩具都送对啦，准备听海风音乐会吧！",
+   "s2-ch13-v43-done": "What a great concert! Everyone enjoys singing, clapping and waving by the piano!",
+   "zh-s2-ch13-v43-done": "海风钢琴音乐会好听极啦！大家一起唱歌、拍手、挥手！",
+   "s2-ch13-v44-done": "Chapter Thirteen complete! Enjoy the sun, sand and sea after a fun day of sports and music!",
+   "zh-s2-ch13-v44-done": "第十三章「阳光运动会与音乐会」圆满点亮！准备好前往环岛交通枢纽吧！"
   },
   "keys": [
    "duck-blue-lamp",

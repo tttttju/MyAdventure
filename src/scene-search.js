@@ -31,7 +31,9 @@
   dining_room: {id: 'dining_room', en: 'dining room', zh: '餐厅'},
   garden: {id: 'garden', en: 'garden', zh: '花园'},
   hall: {id: 'hall', en: 'hall', zh: '门厅'},
-  cottage_night: {id: 'cottage_night', en: 'bedroom', zh: '夜色卧室'}
+  cottage_night: {id: 'cottage_night', en: 'bedroom', zh: '夜色卧室'},
+  playground: {id: 'playground', en: 'playground', zh: '阳光运动场'},
+  music_stage: {id: 'music_stage', en: 'music stage', zh: '海风音乐舞台'}
  };
 
  const ACTIONS = {
@@ -39,7 +41,21 @@
   swim: {id: 'swim', base: 'swim', ing: 'swimming', zh: '正在游泳'},
   jump: {id: 'jump', base: 'jump', ing: 'jumping', zh: '正在跳高'},
   sing: {id: 'sing', base: 'sing', ing: 'singing', zh: '正在唱歌'},
-  paint: {id: 'paint', base: 'paint', ing: 'painting', zh: '正在画画'}
+  paint: {id: 'paint', base: 'paint', ing: 'painting', zh: '正在画画'},
+  kick: {id: 'kick', base: 'kick', ing: 'kicking', zh: '正在踢球'},
+  throw: {id: 'throw', base: 'throw', ing: 'throwing', zh: '正在抛球'},
+  catch: {id: 'catch', base: 'catch', ing: 'catching', zh: '正在接球'},
+  hit: {id: 'hit', base: 'hit', ing: 'hitting', zh: '正在击球'},
+  bounce: {id: 'bounce', base: 'bounce', ing: 'bouncing', zh: '正在拍球'},
+  play: {id: 'play', base: 'play', ing: 'playing', zh: '正在玩耍'},
+  skateboarding: {id: 'skateboarding', base: 'skateboarding', ing: 'skateboarding', zh: '正在玩滑板'},
+  fishing: {id: 'fishing', base: 'fishing', ing: 'fishing', zh: '正在钓鱼'},
+  clap: {id: 'clap', base: 'clap', ing: 'clapping', zh: '正在拍手'},
+  wave: {id: 'wave', base: 'wave', ing: 'waving', zh: '正在挥手'},
+  hold: {id: 'hold', base: 'hold', ing: 'holding', zh: '正在捧着礼物'},
+  sit: {id: 'sit', base: 'sit', ing: 'sitting', zh: '正在坐着'},
+  stand: {id: 'stand', base: 'stand', ing: 'standing', zh: '正在站着'},
+  walk: {id: 'walk', base: 'walk', ing: 'walking', zh: '正在散步'}
  };
 
  const TIMES = {
@@ -829,11 +845,29 @@
    dining_room: {wall1: '#f6e7d4', wall2: '#e5cdb0', floor1: '#bd8f60', floor2: '#92673d', accent: '#b86c4a', furniture: 'dining'},
    garden: {wall1: '#c4e4ee', wall2: '#e5f2d9', floor1: '#7ab06c', floor2: '#55874c', accent: '#d99a54', furniture: 'garden'},
    hall: {wall1: '#f3e5c6', wall2: '#dfd0ad', floor1: '#ba9468', floor2: '#906c44', accent: '#8c6239', furniture: 'hall'},
-   cottage_night: {wall1: '#1d3252', wall2: '#2c486b', floor1: '#594a3d', floor2: '#3f3329', accent: '#f0cc76', furniture: 'night'}
+   cottage_night: {wall1: '#1d3252', wall2: '#2c486b', floor1: '#594a3d', floor2: '#3f3329', accent: '#f0cc76', furniture: 'night'},
+   playground: {wall1: '#a2d9ee', wall2: '#e4f4df', floor1: '#75b868', floor2: '#4d8f4b', accent: '#e59a4a', furniture: 'playground'},
+   music_stage: {wall1: '#f5be8a', wall2: '#f9dfae', floor1: '#3b98b2', floor2: '#d9b478', accent: '#d86c58', furniture: 'music_stage'}
   };
   const p = palettes[roomId];
   if(!p) return null;
-  const decor = p.furniture === 'garden'
+  const decor = p.furniture === 'playground'
+   ? '<rect width="800" height="210" fill="url(#rWl)"/>' +
+     '<circle cx="690" cy="64" r="32" fill="#ffe174"/>' +
+     '<rect y="196" width="800" height="224" fill="url(#rFl)"/>' +
+     '<ellipse cx="400" cy="316" rx="340" ry="74" fill="none" stroke="#fff7df" stroke-width="5" stroke-dasharray="16 12" opacity="0.72"/>' +
+     '<line x1="398" y1="184" x2="398" y2="270" stroke="#7d5830" stroke-width="6"/><line x1="560" y1="184" x2="560" y2="270" stroke="#7d5830" stroke-width="6"/>' +
+     '<rect x="402" y="194" width="154" height="44" fill="rgba(255,250,238,0.42)" stroke="#fff8e8" stroke-width="2.5"/>' +
+     '<path d="M58 274 Q142 204 226 274 Z" fill="#d99a54" stroke="#8c5a2b" stroke-width="3.5"/>'
+   : p.furniture === 'music_stage'
+   ? '<rect width="800" height="190" fill="url(#rWl)"/>' +
+     '<circle cx="136" cy="76" r="34" fill="#ffe68c"/>' +
+     '<rect y="182" width="800" height="96" fill="#3c9cb5"/>' +
+     '<path d="M0 264 Q160 248 320 264 T640 262 T800 266 L800 420 L0 420 Z" fill="#ebd09b"/>' +
+     '<rect x="130" y="218" width="540" height="72" rx="12" fill="#b8844c" stroke="#6f4722" stroke-width="4"/>' +
+     '<path d="M120 112 Q400 176 680 112" fill="none" stroke="#9e6d36" stroke-width="2.5"/>' +
+     '<polygon points="190,130 218,136 202,162" fill="#e06d58"/><polygon points="340,148 368,149 354,175" fill="#f0c45c"/><polygon points="460,149 488,148 474,175" fill="#5fb49c"/><polygon points="582,136 610,130 598,162" fill="#d97ca3"/>'
+   : p.furniture === 'garden'
    ? '<rect y="220" width="800" height="200" fill="url(#rFl)"/>' +
      '<rect x="40" y="165" width="720" height="16" rx="6" fill="#a87c4f"/>' +
      '<g fill="#b58756">' + [80, 160, 240, 320, 480, 560, 640, 720].map(x => '<rect x="' + x + '" y="138" width="18" height="92" rx="5"/>').join('') + '</g>' +
@@ -1301,7 +1335,7 @@
      badgeText = prep.en;
      btn.setAttribute('aria-label', p.item + ' ' + prep.en + ' ' + (lm?.name || p.landmark));
     }
-    const direct = !p.color || p.art.includes('red-') || p.art.includes('yellow-') || p.art.includes('green-') || p.art.includes('blue-') || p.art.includes('one-') || p.art.includes('food-') || p.art.includes('home-') || /(clock|radio|flower|ball|camera|shell|dog|duck|frog|monkey|monster|alien)\.webp$/.test(p.art);
+    const direct = !p.color || p.art.includes('red-') || p.art.includes('yellow-') || p.art.includes('green-') || p.art.includes('blue-') || p.art.includes('one-') || p.art.includes('food-') || p.art.includes('home-') || p.art.includes('sport-') || /(clock|radio|flower|ball|camera|shell|dog|duck|frog|monkey|monster|alien)\.webp$/.test(p.art);
     const visSvg = spotVisualIcon(p);
     const showTagText = !visualOnly || session.heldSpotId === p.spotId || (session.hintLevel || 0) >= 2;
     btn.classList.toggle('is-visual-only', visualOnly && !showTagText);

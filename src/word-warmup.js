@@ -14,6 +14,20 @@
   jump: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="8" r="3"/><path d="M11 16l7-3 7 3M18 13v7l-5 5M18 20l5 5"/><path d="M9 30h18" stroke-dasharray="3 3"/></svg>',
   sing: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 25V10l13-3v15"/><circle cx="11" cy="25" r="3.2" fill="currentColor" opacity="0.22"/><circle cx="24" cy="22" r="3.2" fill="currentColor" opacity="0.22"/></svg>',
   paint: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M24 7l5 5-12 12-6 1 1-6L24 7Z"/><path d="M9 28c2 0 3-1 3-3"/></svg>',
+  kick: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="14" cy="9" r="3"/><path d="M14 12v8l-5 8M14 20l8 3"/><circle cx="27" cy="24" r="3.8" fill="#e59a4a" stroke="currentColor"/></svg>',
+  throw: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="11" r="3"/><path d="M12 14v10l-4 6M12 24l4 6M12 17l7-4"/><path d="M21 11q5-4 9 0" stroke-dasharray="2 2"/><circle cx="29" cy="12" r="3" fill="#c95b42"/></svg>',
+  catch: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="22" cy="11" r="3"/><path d="M22 14v10l-4 6M22 24l4 6M22 17l-9-1"/><circle cx="10" cy="14" r="3.2" fill="#e59a4a"/></svg>',
+  hit: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="22" cy="12" rx="6" ry="8" transform="rotate(28 22 12)" fill="currentColor" opacity="0.12"/><path d="M18 19l-8 10"/><circle cx="29" cy="9" r="3" fill="#d9c64a"/></svg>',
+  bounce: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="13" r="5" fill="#e07b3c"/><path d="M12 28h12M18 20v6m-3-3 3 3 3-3"/></svg>',
+  play: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="11" r="3"/><circle cx="24" cy="11" r="3"/><path d="M12 14v10M24 14v10M12 18h12"/><circle cx="18" cy="25" r="3.2" fill="#e59a4a"/></svg>',
+  skateboarding: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 23h22"/><circle cx="12" cy="27" r="2.2"/><circle cx="24" cy="27" r="2.2"/><circle cx="18" cy="9" r="2.8"/><path d="M18 12v7l-4 4M18 19l4 4"/></svg>',
+  fishing: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 26L22 9q4 4 4 12"/><path d="M5 29c4-2 8-2 12 0s8 2 14 0"/><ellipse cx="26" cy="24" rx="4" ry="2.2" fill="#5aa8c4"/></svg>',
+  clap: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 25l5-10 4 4-4 9M25 25l-5-10-4 4 4 9"/><path d="M18 6v4M11 9l2 3M25 9l-2 3"/></svg>',
+  wave: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="17" cy="10" r="3"/><path d="M17 13v11l-4 6M17 24l4 6M17 16l8-6"/><path d="M27 8q3 2 2 5"/></svg>',
+  hold: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="10" r="3"/><rect x="13" y="16" width="10" height="9" rx="2.5" fill="#e8b85c" opacity="0.5"/><path d="M10 18l3 2M26 18l-3 2M15 25v5M21 25v5"/></svg>',
+  sit: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="15" cy="10" r="3"/><path d="M15 13v8h9v8M11 21h10M11 21v8"/></svg>',
+  stand: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="9" r="3"/><path d="M18 12v11M12 16h12M18 23l-3 7M18 23l3 7"/></svg>',
+  walk: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="9" r="3"/><path d="M18 12v10l-4 8M18 22l5 8M13 17l5-2 5 3"/></svg>',
   morning: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 25h26"/><path d="M10 25a8 8 0 0 1 16 0" fill="#f3c15b" stroke="#b57a1c"/><path d="M18 9v4M9 14l3 2M27 14l-3 2"/></svg>',
   afternoon: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="18" r="6" fill="#f3c15b" stroke="#b57a1c"/><path d="M18 6v4M18 26v4M6 18h4M26 18h4M9.5 9.5l2.8 2.8M23.7 23.7l2.8 2.8M26.5 9.5l-2.8 2.8M12.3 23.7l-2.8 2.8"/></svg>',
   evening: '<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M24 22a9 9 0 1 1-10-12 7 7 0 0 0 10 12Z" fill="#e8c86c" stroke="#8a6220"/><circle cx="26" cy="11" r="1.5" fill="currentColor"/><circle cx="29" cy="16" r="1.2" fill="currentColor"/></svg>',
@@ -40,10 +54,22 @@
 
   if(quest.mode === 'preposition_search'){
    if(quest.clueKind === 'action'){
-    add({id: 'run', word: 'running', zh: '正在跑步', svg: conceptIcon('run'), speak: 'running'});
-    add({id: 'swim', word: 'swimming', zh: '正在游泳', svg: conceptIcon('swim'), speak: 'swimming'});
-    add({id: 'jump', word: 'jumping', zh: '正在跳高', svg: conceptIcon('jump'), speak: 'jumping'});
-    add({id: 'sing', word: 'singing', zh: '正在唱歌', svg: conceptIcon('sing'), speak: 'singing'});
+    const seenAct = new Set();
+    for(const r of quest.rounds || []){
+     for(const p of r.placements || []){
+      if(p.action && !seenAct.has(p.action)){
+       seenAct.add(p.action);
+       const meta = global.SceneSearch?.actionMeta?.(p.action) || {ing: p.action, zh: p.action};
+       add({id: p.action, word: meta.ing, zh: meta.zh, svg: conceptIcon(p.action), speak: meta.ing});
+      }
+     }
+    }
+    if(!cards.length){
+     add({id: 'run', word: 'running', zh: '正在跑步', svg: conceptIcon('run'), speak: 'running'});
+     add({id: 'swim', word: 'swimming', zh: '正在游泳', svg: conceptIcon('swim'), speak: 'swimming'});
+     add({id: 'jump', word: 'jumping', zh: '正在跳高', svg: conceptIcon('jump'), speak: 'jumping'});
+     add({id: 'sing', word: 'singing', zh: '正在唱歌', svg: conceptIcon('sing'), speak: 'singing'});
+    }
     return cards;
    }
    if(quest.clueKind === 'place_time'){
