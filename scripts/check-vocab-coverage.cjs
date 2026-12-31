@@ -69,9 +69,17 @@ function extractLiveQuestLexicon(quests){
  return {l1Active, l2Active, searchLandmarks};
 }
 
-function buildVoiceWordMatcher(voices){
- const lines = (voices.lines || []).filter(l => !l.pending && !String(l.key || '').startsWith('zh-') && l.text);
- const corpus = lines.map(l => normalizeApostrophe(l.text));
+function buildVoiceWordMatcher(voices, {includePending = false} = {}){
+ const lines = (voices.lines || []).filter(l => (includePending || !l.pending) && !String(l.key || '').startsWith('zh-') && l.text);
+ const corpus = [];
+ for(const l of lines){
+  corpus.push(normalizeApostrophe(l.text));
+  if(l.textByAccent && typeof l.textByAccent === 'object'){
+   for(const altText of Object.values(l.textByAccent)){
+    if(altText) corpus.push(normalizeApostrophe(altText));
+   }
+  }
+ }
  return function countHits(term){
   const clean = normalizeApostrophe(term).replace(/\s+poss$/, '').trim();
   if(!clean) return 0;
@@ -119,15 +127,18 @@ function evaluateCoverage({vocab, quests, voices, plan}){
   }
  }
 
- // 3. Compute honest live coverage
+ // 3. Compute honest live coverage + scripted (playable with pending TTS) coverage & dual-accent audit
  const {l1Active, l2Active, searchLandmarks} = extractLiveQuestLexicon(quests);
- const countVoiceHits = buildVoiceWordMatcher(voices);
+ const countVoiceHits = buildVoiceWordMatcher(voices, {includePending: false});
+ const countScriptedVoiceHits = buildVoiceWordMatcher(voices, {includePending: true});
 
  const liveSet = new Set();
+ const scriptedSet = new Set();
+ const dualAccentAudit = [];
  const byTier = {
-  L1: {planned: 0, live: 0},
-  L2: {planned: 0, live: 0},
-  L3: {planned: 0, live: 0}
+  L1: {planned: 0, live: 0, scripted: 0},
+  L2: {planned: 0, live: 0, scripted: 0},
+  L3: {planned: 0, live: 0, scripted: 0}
  };
  const byChapter = {};
  const byEngine = {};
@@ -150,43 +161,68 @@ function evaluateCoverage({vocab, quests, voices, plan}){
   } else if(entry.tier === 'L2'){
    isLive = forms.some(f => l2Active.has(f) || l1Active.has(f));
   }
-  if(isLive) liveSet.add(word);
+  if(isLive){
+   liveSet.add(word);
+   scriptedSet.add(word);
+  }
  }
 
- // Second pass: L3 (alias links + verified English spoken immersion)
+ // Second pass: L3 (alias links + verified English spoken immersion & scripted/dual-accent audit)
  for(const [word, entry] of Object.entries(planWords)){
   if(!vocabSet.has(word) || entry.tier !== 'L3') continue;
+  const forms = candidateForms(word, entry);
   let isLive = false;
+  let isScripted = false;
   if(entry.aliasOf){
    const canonicalLive = liveSet.has(entry.aliasOf);
    if(entry.dualAccent){
     // US/UK dual-accent pair only counts live once the secondary form itself is voiced in non-pending audio.
-    isLive = canonicalLive && candidateForms(word, entry).some(f => countVoiceHits(f) > 0);
+    const recordedHits = forms.reduce((sum, f) => sum + countVoiceHits(f), 0);
+    const scriptedHits = forms.reduce((sum, f) => sum + countScriptedVoiceHits(f), 0);
+    isLive = canonicalLive && recordedHits > 0;
+    isScripted = canonicalLive && scriptedHits > 0;
+    dualAccentAudit.push({
+     word,
+     aliasOf: entry.aliasOf,
+     chapter: entry.chapter,
+     canonicalLive,
+     scriptedHits,
+     recordedHits,
+     live: isLive,
+     scripted: isScripted
+    });
    } else {
     isLive = canonicalLive;
+    isScripted = canonicalLive;
    }
   } else {
-   isLive = candidateForms(word, entry).some(f => countVoiceHits(f) > 0);
+   isLive = forms.some(f => countVoiceHits(f) > 0);
+   isScripted = forms.some(f => countScriptedVoiceHits(f) > 0);
   }
   if(isLive) liveSet.add(word);
+  if(isScripted) scriptedSet.add(word);
  }
 
  // Aggregate stats
  for(const [word, entry] of Object.entries(planWords)){
   if(!vocabSet.has(word)) continue;
   const live = liveSet.has(word);
+  const scripted = scriptedSet.has(word);
   if(byTier[entry.tier]){
    byTier[entry.tier].planned += 1;
    if(live) byTier[entry.tier].live += 1;
+   if(scripted) byTier[entry.tier].scripted += 1;
   }
   const chKey = 'Ch' + entry.chapter;
-  if(!byChapter[chKey]) byChapter[chKey] = {chapter: entry.chapter, season: entry.season, planned: 0, live: 0};
+  if(!byChapter[chKey]) byChapter[chKey] = {chapter: entry.chapter, season: entry.season, planned: 0, live: 0, scripted: 0};
   byChapter[chKey].planned += 1;
   if(live) byChapter[chKey].live += 1;
+  if(scripted) byChapter[chKey].scripted += 1;
 
-  if(!byEngine[entry.engine]) byEngine[entry.engine] = {planned: 0, live: 0};
+  if(!byEngine[entry.engine]) byEngine[entry.engine] = {planned: 0, live: 0, scripted: 0};
   byEngine[entry.engine].planned += 1;
   if(live) byEngine[entry.engine].live += 1;
+  if(scripted) byEngine[entry.engine].scripted += 1;
  }
 
  // Enforce Season 1 minimum baseline integrity: every Season 1 L1 entry must actually be live!
@@ -196,6 +232,10 @@ function evaluateCoverage({vocab, quests, voices, plan}){
   }
  }
 
+ const pendingAudioL3 = Object.keys(planWords)
+  .filter(w => vocabSet.has(w) && !liveSet.has(w) && scriptedSet.has(w))
+  .sort();
+
  return {
   ok: errors.length === 0,
   errors,
@@ -203,11 +243,16 @@ function evaluateCoverage({vocab, quests, voices, plan}){
   plannedTotal: planKeys.filter(k => vocabSet.has(k)).length,
   liveTotal: liveSet.size,
   livePercent: vocabKeys.length ? Number(((liveSet.size / vocabKeys.length) * 100).toFixed(1)) : 0,
+  scriptedTotal: scriptedSet.size,
+  scriptedPercent: vocabKeys.length ? Number(((scriptedSet.size / vocabKeys.length) * 100).toFixed(1)) : 0,
+  pendingAudioL3,
+  dualAccentAudit,
   byTier,
   byChapter,
   byEngine,
   searchLandmarks: [...searchLandmarks].sort(),
-  liveWords: [...liveSet].sort()
+  liveWords: [...liveSet].sort(),
+  scriptedWords: [...scriptedSet].sort()
  };
 }
 
@@ -232,6 +277,7 @@ if(require.main === module){
   } else {
    console.log(
     `Vocab coverage OK: planned ${plannedTotal}/${totalStarters} (100%) | ` +
+    `scripted ${report.scriptedTotal}/${totalStarters} (${report.scriptedPercent}%) | ` +
     `live ${liveTotal}/${totalStarters} (${livePercent}%) ` +
     `[L1 ${byTier.L1.live}/${byTier.L1.planned}, L2 ${byTier.L2.live}/${byTier.L2.planned}, L3 ${byTier.L3.live}/${byTier.L3.planned}]`
    );

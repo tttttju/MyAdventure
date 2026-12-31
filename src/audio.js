@@ -33,6 +33,12 @@
 
   const pending = new Set(index.pending || []);
   const pendingTexts = index.pendingTexts || {};
+  const pendingTextsByAccent = index.pendingTextsByAccent || {};
+  const resolvePendingText = (key, acc = accent()) => {
+   const byAcc = pendingTextsByAccent[key];
+   if(byAcc && byAcc[acc]) return byAcc[acc];
+   return pendingTexts[key] || '';
+  };
   const available = Array.isArray(index.availableAccents) && index.availableAccents.length ? index.availableAccents : ['en-GB'];
   let selected = index.defaultAccent || available[0];
   try { selected = storage?.getItem?.(ACCENT_KEY) || selected; } catch {}
@@ -244,7 +250,7 @@
    lastKey = key;
 
    if(pending.has(key)){
-    const text = pendingTexts[key];
+    const text = resolvePendingText(key);
     if(text && !opts.silentPending){
      return speakPhrase(text, {
       key,
@@ -335,7 +341,7 @@
    play, speakPhrase, stop, preload, accent, setAccent,
    accentNames: ACCENT_NAMES,
    isPending: key => pending.has(key),
-   pendingText: key => pendingTexts[key] || '',
+   pendingText: (key, acc) => resolvePendingText(key, acc || accent()),
    availableAccents: () => available
   };
  }

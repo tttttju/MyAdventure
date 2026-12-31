@@ -1754,8 +1754,8 @@
           "order": 1,
           "title": "Greetings & Polite Replies",
           "zhTitle": "码头回信对话站",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-53-harbour-greetings",
           "mechanic": "dialogue_reply_polite",
           "newVocab": [
             "hello",
@@ -1801,15 +1801,29 @@
             "whose"
           ],
           "letterExample": "Hello! How old are you? — Thank you! See you at the carnival!",
-          "replyPreview": "Hooray! Everyone understood each other across the bay!"
+          "replyPreview": "Hooray! Everyone understood each other across the bay!",
+          "segments": [
+            {
+              "id": "voyage-53-harbour-greetings",
+              "questId": "voyage-53-harbour-greetings",
+              "status": "playable",
+              "title": "Harbour Greetings & Polite Wishes"
+            },
+            {
+              "id": "voyage-54-kind-answers",
+              "questId": "voyage-54-kind-answers",
+              "status": "playable",
+              "title": "Sorry, Pardon & Kind Replies"
+            }
+          ]
         },
         {
           "id": "ep16-2-starlight-finale",
           "order": 2,
           "title": "The 482-Stamp Lantern Parade",
           "zhTitle": "482 词星光灯河总巡游",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-55-carnival-questions",
           "mechanic": "dialogue_reply_immersion_finale",
           "newVocab": [
             "a",
@@ -1847,7 +1861,21 @@
             "balloon"
           ],
           "letterExample": "Now all our friends from the forest and the islands are here again!",
-          "replyPreview": "Well done, Starlight Postman! All 482 Starters stamps shine bright!"
+          "replyPreview": "Well done, Starlight Postman! All 482 Starters stamps shine bright!",
+          "segments": [
+            {
+              "id": "voyage-55-carnival-questions",
+              "questId": "voyage-55-carnival-questions",
+              "status": "playable",
+              "title": "Carnival Questions & Choices"
+            },
+            {
+              "id": "voyage-56-starlight-carnival",
+              "questId": "voyage-56-starlight-carnival",
+              "status": "playable",
+              "title": "The 482-Stamp Lantern Parade"
+            }
+          ]
         }
       ]
     }

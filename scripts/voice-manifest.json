@@ -3120,7 +3120,10 @@
       "key": "ch11-v33-zebra-grey-t-shirt",
       "role": "narrator_en",
       "text": "A grey t-shirt for Zebra, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A gray t-shirt for Zebra, please!"
+      }
     },
     {
       "key": "ch11-v33-zebra-blue-t-shirt",
@@ -3132,7 +3135,10 @@
       "key": "ch11-v33-zebra-grey-trousers",
       "role": "narrator_en",
       "text": "Grey trousers for Zebra, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Gray trousers for Zebra, please!"
+      }
     },
     {
       "key": "ch11-v33-zebra-blue-trousers",
@@ -3144,7 +3150,10 @@
       "key": "ch11-v33-polar-bear-grey-t-shirt",
       "role": "narrator_en",
       "text": "A grey t-shirt for Polar Bear, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A gray t-shirt for Polar Bear, please!"
+      }
     },
     {
       "key": "ch11-v33-polar-bear-blue-t-shirt",
@@ -3156,7 +3165,10 @@
       "key": "ch11-v33-polar-bear-grey-trousers",
       "role": "narrator_en",
       "text": "Grey trousers for Polar Bear, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Gray trousers for Polar Bear, please!"
+      }
     },
     {
       "key": "ch11-v33-polar-bear-blue-trousers",
@@ -3168,7 +3180,10 @@
       "key": "ch11-v33-donkey-grey-t-shirt",
       "role": "narrator_en",
       "text": "A grey t-shirt for Donkey, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A gray t-shirt for Donkey, please!"
+      }
     },
     {
       "key": "ch11-v33-donkey-blue-t-shirt",
@@ -3180,7 +3195,10 @@
       "key": "ch11-v33-donkey-grey-trousers",
       "role": "narrator_en",
       "text": "Grey trousers for Donkey, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Gray trousers for Donkey, please!"
+      }
     },
     {
       "key": "ch11-v33-donkey-blue-trousers",
@@ -3192,7 +3210,10 @@
       "key": "ch11-v33-lizard-grey-t-shirt",
       "role": "narrator_en",
       "text": "A grey t-shirt for Lizard, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A gray t-shirt for Lizard, please!"
+      }
     },
     {
       "key": "ch11-v33-lizard-blue-t-shirt",
@@ -3204,7 +3225,10 @@
       "key": "ch11-v33-lizard-grey-trousers",
       "role": "narrator_en",
       "text": "Grey trousers for Lizard, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Gray trousers for Lizard, please!"
+      }
     },
     {
       "key": "ch11-v33-lizard-blue-trousers",
@@ -3264,7 +3288,10 @@
       "key": "ch11-v34-spider-grey-jeans",
       "role": "narrator_en",
       "text": "Grey jeans for Spider, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Gray jeans for Spider, please!"
+      }
     },
     {
       "key": "ch11-v34-spider-green-jeans",
@@ -3276,7 +3303,10 @@
       "key": "ch11-v34-spider-grey-shorts",
       "role": "narrator_en",
       "text": "Grey shorts for Spider, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Gray shorts for Spider, please!"
+      }
     },
     {
       "key": "ch11-v34-spider-green-shorts",
@@ -3288,7 +3318,10 @@
       "key": "ch11-v34-bee-grey-jeans",
       "role": "narrator_en",
       "text": "Grey jeans for Bee, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Gray jeans for Bee, please!"
+      }
     },
     {
       "key": "ch11-v34-bee-green-jeans",
@@ -3300,7 +3333,10 @@
       "key": "ch11-v34-bee-grey-shorts",
       "role": "narrator_en",
       "text": "Grey shorts for Bee, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Gray shorts for Bee, please!"
+      }
     },
     {
       "key": "ch11-v34-bee-green-shorts",
@@ -3312,7 +3348,10 @@
       "key": "ch11-v34-jellyfish-grey-jeans",
       "role": "narrator_en",
       "text": "Grey jeans for Jellyfish, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Gray jeans for Jellyfish, please!"
+      }
     },
     {
       "key": "ch11-v34-jellyfish-green-jeans",
@@ -3324,7 +3363,10 @@
       "key": "ch11-v34-jellyfish-grey-shorts",
       "role": "narrator_en",
       "text": "Grey shorts for Jellyfish, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Gray shorts for Jellyfish, please!"
+      }
     },
     {
       "key": "ch11-v34-jellyfish-green-shorts",
@@ -3336,7 +3378,10 @@
       "key": "ch11-v34-frog-grey-jeans",
       "role": "narrator_en",
       "text": "Grey jeans for Frog, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Gray jeans for Frog, please!"
+      }
     },
     {
       "key": "ch11-v34-frog-green-jeans",
@@ -3348,7 +3393,10 @@
       "key": "ch11-v34-frog-grey-shorts",
       "role": "narrator_en",
       "text": "Grey shorts for Frog, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Gray shorts for Frog, please!"
+      }
     },
     {
       "key": "ch11-v34-frog-green-shorts",
@@ -3360,7 +3408,10 @@
       "key": "s2-ch11-v34-mail",
       "role": "narrator_en",
       "text": "See Spider, Bee and Jellyfish at the zoo! They want grey or green jeans and shorts to wear.",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "See Spider, Bee and Jellyfish at the zoo! They want gray or green jeans and shorts to wear."
+      }
     },
     {
       "key": "zh-s2-ch11-v34-mail",
@@ -3372,7 +3423,10 @@
       "key": "s2-ch11-v34-done",
       "role": "narrator_en",
       "text": "Great colour choices! Everyone can wear jeans and shorts by the sea!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Great color choices! Everyone can wear jeans and shorts by the sea!"
+      }
     },
     {
       "key": "zh-s2-ch11-v34-done",
@@ -3408,7 +3462,10 @@
       "key": "ch11-v35-zebra-grey-boots",
       "role": "narrator_en",
       "text": "Grey boots for Zebra, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Gray boots for Zebra, please!"
+      }
     },
     {
       "key": "ch11-v35-zebra-red-boots",
@@ -3420,7 +3477,10 @@
       "key": "ch11-v35-zebra-grey-baseball-cap",
       "role": "narrator_en",
       "text": "A grey baseball cap for Zebra, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A gray baseball cap for Zebra, please!"
+      }
     },
     {
       "key": "ch11-v35-zebra-red-baseball-cap",
@@ -3432,7 +3492,10 @@
       "key": "ch11-v35-polar-bear-grey-boots",
       "role": "narrator_en",
       "text": "Grey boots for Polar Bear, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Gray boots for Polar Bear, please!"
+      }
     },
     {
       "key": "ch11-v35-polar-bear-red-boots",
@@ -3444,7 +3507,10 @@
       "key": "ch11-v35-polar-bear-grey-baseball-cap",
       "role": "narrator_en",
       "text": "A grey baseball cap for Polar Bear, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A gray baseball cap for Polar Bear, please!"
+      }
     },
     {
       "key": "ch11-v35-polar-bear-red-baseball-cap",
@@ -3456,7 +3522,10 @@
       "key": "ch11-v35-donkey-grey-boots",
       "role": "narrator_en",
       "text": "Grey boots for Donkey, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Gray boots for Donkey, please!"
+      }
     },
     {
       "key": "ch11-v35-donkey-red-boots",
@@ -3468,7 +3537,10 @@
       "key": "ch11-v35-donkey-grey-baseball-cap",
       "role": "narrator_en",
       "text": "A grey baseball cap for Donkey, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A gray baseball cap for Donkey, please!"
+      }
     },
     {
       "key": "ch11-v35-donkey-red-baseball-cap",
@@ -3480,7 +3552,10 @@
       "key": "ch11-v35-lizard-grey-boots",
       "role": "narrator_en",
       "text": "Grey boots for Lizard, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Gray boots for Lizard, please!"
+      }
     },
     {
       "key": "ch11-v35-lizard-red-boots",
@@ -3492,7 +3567,10 @@
       "key": "ch11-v35-lizard-grey-baseball-cap",
       "role": "narrator_en",
       "text": "A grey baseball cap for Lizard, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A gray baseball cap for Lizard, please!"
+      }
     },
     {
       "key": "ch11-v35-lizard-red-baseball-cap",
@@ -3504,7 +3582,10 @@
       "key": "s2-ch11-v35-mail",
       "role": "narrator_en",
       "text": "Look at the colour of these clothes! We have boots and baseball caps—double check the colour!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Look at the color of these clothes! We have boots and baseball caps—double check the color!"
+      }
     },
     {
       "key": "zh-s2-ch11-v35-mail",
@@ -3546,7 +3627,10 @@
       "key": "ch11-v36-spider-grey-handbag",
       "role": "narrator_en",
       "text": "A grey handbag for Spider, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A gray handbag for Spider, please!"
+      }
     },
     {
       "key": "ch11-v36-spider-yellow-handbag",
@@ -3558,7 +3642,10 @@
       "key": "ch11-v36-spider-grey-t-shirt",
       "role": "narrator_en",
       "text": "A grey t-shirt for Spider, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A gray t-shirt for Spider, please!"
+      }
     },
     {
       "key": "ch11-v36-spider-yellow-t-shirt",
@@ -3570,7 +3657,10 @@
       "key": "ch11-v36-bee-grey-handbag",
       "role": "narrator_en",
       "text": "A grey handbag for Bee, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A gray handbag for Bee, please!"
+      }
     },
     {
       "key": "ch11-v36-bee-yellow-handbag",
@@ -3582,7 +3672,10 @@
       "key": "ch11-v36-bee-grey-t-shirt",
       "role": "narrator_en",
       "text": "A grey t-shirt for Bee, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A gray t-shirt for Bee, please!"
+      }
     },
     {
       "key": "ch11-v36-bee-yellow-t-shirt",
@@ -3594,7 +3687,10 @@
       "key": "ch11-v36-jellyfish-grey-handbag",
       "role": "narrator_en",
       "text": "A grey handbag for Jellyfish, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A gray handbag for Jellyfish, please!"
+      }
     },
     {
       "key": "ch11-v36-jellyfish-yellow-handbag",
@@ -3606,7 +3702,10 @@
       "key": "ch11-v36-jellyfish-grey-t-shirt",
       "role": "narrator_en",
       "text": "A grey t-shirt for Jellyfish, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A gray t-shirt for Jellyfish, please!"
+      }
     },
     {
       "key": "ch11-v36-jellyfish-yellow-t-shirt",
@@ -3618,7 +3717,10 @@
       "key": "ch11-v36-bird-grey-handbag",
       "role": "narrator_en",
       "text": "A grey handbag for Bird, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A gray handbag for Bird, please!"
+      }
     },
     {
       "key": "ch11-v36-bird-yellow-handbag",
@@ -3630,7 +3732,10 @@
       "key": "ch11-v36-bird-grey-t-shirt",
       "role": "narrator_en",
       "text": "A grey t-shirt for Bird, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A gray t-shirt for Bird, please!"
+      }
     },
     {
       "key": "ch11-v36-bird-yellow-t-shirt",
@@ -3642,7 +3747,10 @@
       "key": "s2-ch11-v36-mail",
       "role": "narrator_en",
       "text": "Look at these bright clothes! Find grey or yellow handbags and T-shirts for our zoo friends!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Look at these bright clothes! Find gray or yellow handbags and T-shirts for our zoo friends!"
+      }
     },
     {
       "key": "zh-s2-ch11-v36-mail",
@@ -3672,7 +3780,10 @@
       "key": "ch12-v37-r2",
       "role": "tangtang_en",
       "text": "Pick up that rubber there!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Pick up that eraser there!"
+      }
     },
     {
       "key": "ch12-v37-r3",
@@ -3744,7 +3855,10 @@
       "key": "ch12-v39-r2",
       "role": "tangtang_en",
       "text": "Try the cross stamp! Cross the rubber!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Try the cross stamp! Cross the eraser!"
+      }
     },
     {
       "key": "ch12-v39-r3",
@@ -3756,7 +3870,10 @@
       "key": "ch12-v39-r4",
       "role": "tangtang_en",
       "text": "Make it bright! Colour the drawing green!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Make it bright! Color the drawing green!"
+      }
     },
     {
       "key": "s2-ch12-v39-done",
@@ -4266,13 +4383,19 @@
       "key": "ch14-v47-donkey-blue-lorry",
       "role": "narrator_en",
       "text": "A blue lorry for Donkey, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A blue truck for Donkey, please!"
+      }
     },
     {
       "key": "ch14-v47-donkey-yellow-lorry",
       "role": "narrator_en",
       "text": "A yellow lorry for Donkey, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A yellow truck for Donkey, please!"
+      }
     },
     {
       "key": "ch14-v47-donkey-blue-helicopter",
@@ -4290,13 +4413,19 @@
       "key": "ch14-v47-bear-blue-lorry",
       "role": "narrator_en",
       "text": "A blue lorry for Bear, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A blue truck for Bear, please!"
+      }
     },
     {
       "key": "ch14-v47-bear-yellow-lorry",
       "role": "narrator_en",
       "text": "A yellow lorry for Bear, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A yellow truck for Bear, please!"
+      }
     },
     {
       "key": "ch14-v47-bear-blue-helicopter",
@@ -4314,13 +4443,19 @@
       "key": "ch14-v47-elephant-blue-lorry",
       "role": "narrator_en",
       "text": "A blue lorry for Elephant, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A blue truck for Elephant, please!"
+      }
     },
     {
       "key": "ch14-v47-elephant-yellow-lorry",
       "role": "narrator_en",
       "text": "A yellow lorry for Elephant, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A yellow truck for Elephant, please!"
+      }
     },
     {
       "key": "ch14-v47-elephant-blue-helicopter",
@@ -4338,13 +4473,19 @@
       "key": "ch14-v47-giraffe-blue-lorry",
       "role": "narrator_en",
       "text": "A blue lorry for Giraffe, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A blue truck for Giraffe, please!"
+      }
     },
     {
       "key": "ch14-v47-giraffe-yellow-lorry",
       "role": "narrator_en",
       "text": "A yellow lorry for Giraffe, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A yellow truck for Giraffe, please!"
+      }
     },
     {
       "key": "ch14-v47-giraffe-blue-helicopter",
@@ -4362,7 +4503,10 @@
       "key": "s2-ch14-v47-mail",
       "role": "narrator_en",
       "text": "Get ready! Drive the blue or yellow lorry—or fly the helicopter before the end of the day!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Get ready! Drive the blue or yellow truck—or fly the helicopter before the end of the day!"
+      }
     },
     {
       "key": "zh-s2-ch14-v47-mail",
@@ -4374,7 +4518,10 @@
       "key": "s2-ch14-v47-done",
       "role": "narrator_en",
       "text": "Stop at the helipad! Every lorry, motorbike and helicopter got its parcel today!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Stop at the helipad! Every truck, motorbike and helicopter got its parcel today!"
+      }
     },
     {
       "key": "zh-s2-ch14-v47-done",
@@ -4422,13 +4569,19 @@
       "key": "ch14-v48-duck-red-shop",
       "role": "narrator_en",
       "text": "A red shop for Duck, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A red store for Duck, please!"
+      }
     },
     {
       "key": "ch14-v48-duck-green-shop",
       "role": "narrator_en",
       "text": "A green shop for Duck, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A green store for Duck, please!"
+      }
     },
     {
       "key": "ch14-v48-monkey-red-bookshop",
@@ -4446,13 +4599,19 @@
       "key": "ch14-v48-monkey-red-shop",
       "role": "narrator_en",
       "text": "A red shop for Monkey, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A red store for Monkey, please!"
+      }
     },
     {
       "key": "ch14-v48-monkey-green-shop",
       "role": "narrator_en",
       "text": "A green shop for Monkey, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A green store for Monkey, please!"
+      }
     },
     {
       "key": "ch14-v48-cow-red-bookshop",
@@ -4470,13 +4629,19 @@
       "key": "ch14-v48-cow-red-shop",
       "role": "narrator_en",
       "text": "A red shop for Cow, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A red store for Cow, please!"
+      }
     },
     {
       "key": "ch14-v48-cow-green-shop",
       "role": "narrator_en",
       "text": "A green shop for Cow, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A green store for Cow, please!"
+      }
     },
     {
       "key": "ch14-v48-goat-red-bookshop",
@@ -4494,19 +4659,28 @@
       "key": "ch14-v48-goat-red-shop",
       "role": "narrator_en",
       "text": "A red shop for Goat, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A red store for Goat, please!"
+      }
     },
     {
       "key": "ch14-v48-goat-green-shop",
       "role": "narrator_en",
       "text": "A green shop for Goat, please!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "A green store for Goat, please!"
+      }
     },
     {
       "key": "s2-ch14-v48-mail",
       "role": "narrator_en",
       "text": "Come down the street by the tall tree! Give parcels to the red or green bookshop and shop!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Come down the street by the tall tree! Give parcels to the red or green bookshop and store!"
+      }
     },
     {
       "key": "zh-s2-ch14-v48-mail",
@@ -4518,7 +4692,10 @@
       "key": "s2-ch14-v48-done",
       "role": "narrator_en",
       "text": "Chapter Fourteen complete! All year long, every street, bookshop and shop on the island is connected!",
-      "pending": true
+      "pending": true,
+      "textByAccent": {
+        "en-US": "Chapter Fourteen complete! All year long, every street, bookshop and store on the island is connected!"
+      }
     },
     {
       "key": "zh-s2-ch14-v48-done",
@@ -4668,6 +4845,150 @@
       "key": "zh-s2-ch15-v52-done",
       "role": "tangtang_zh",
       "text": "第十五章「小镇家庭与 19 位邮友」圆满点亮！准备好驶向星光邮局嘉年华吧！",
+      "pending": true
+    },
+    {
+      "key": "ch16-v53-r1",
+      "role": "tangtang_en",
+      "text": "Hello! Hi there! Tell me about the Starlight Carnival — are you ready to be our guest?",
+      "pending": true
+    },
+    {
+      "key": "ch16-v53-r2",
+      "role": "tangtang_en",
+      "text": "Here is an orange lantern for your boat! Would you like this one, too?",
+      "pending": true
+    },
+    {
+      "key": "ch16-v53-r3",
+      "role": "tangtang_en",
+      "text": "Well done, Tangtang! Well, is everything OK on the mail boat?",
+      "pending": true
+    },
+    {
+      "key": "ch16-v53-r4",
+      "role": "tangtang_en",
+      "text": "Time to sail to the next dock! Goodbye for now — see you at the carnival!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch16-v53-done",
+      "role": "narrator_en",
+      "text": "Well done! Every harbour reply is sent across the Starlight Bay!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch16-v53-done",
+      "role": "tangtang_zh",
+      "text": "太棒啦！这一站的码头回信已经全部礼貌寄出，我们继续启航吧！",
+      "pending": true
+    },
+    {
+      "key": "ch16-v54-r1",
+      "role": "tangtang_en",
+      "text": "Oh dear! I dropped a lantern, but it is not broken. Really sorry!",
+      "pending": true
+    },
+    {
+      "key": "ch16-v54-r2",
+      "role": "tangtang_en",
+      "text": "The music is so loud! I did not hear what you say — can you talk louder?",
+      "pending": true
+    },
+    {
+      "key": "ch16-v54-r3",
+      "role": "tangtang_en",
+      "text": "Wow! Look at the starlight river! I love music and boats — tell me, do you like them?",
+      "pending": true
+    },
+    {
+      "key": "ch16-v54-r4",
+      "role": "tangtang_en",
+      "text": "Let’s sing a happy song together! Let’s talk and say hello to all our friends!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch16-v54-done",
+      "role": "narrator_en",
+      "text": "Well done! Every harbour reply is sent across the Starlight Bay!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch16-v54-done",
+      "role": "tangtang_zh",
+      "text": "太棒啦！这一站的码头回信已经全部礼貌寄出，我们继续启航吧！",
+      "pending": true
+    },
+    {
+      "key": "ch16-v55-r1",
+      "role": "tangtang_en",
+      "text": "Can I ask you a birthday question? How old are you today, and how are you?",
+      "pending": true
+    },
+    {
+      "key": "ch16-v55-r2",
+      "role": "tangtang_en",
+      "text": "Where is the starlight cake shop? Do you know where we can find it?",
+      "pending": true
+    },
+    {
+      "key": "ch16-v55-r3",
+      "role": "tangtang_en",
+      "text": "What gift would you like? Which balloon do you love — the blue one or the pink one?",
+      "pending": true
+    },
+    {
+      "key": "ch16-v55-r4",
+      "role": "tangtang_en",
+      "text": "First hang a star lamp, then ring the bell. Do you understand the carnival game?",
+      "pending": true
+    },
+    {
+      "key": "s2-ch16-v55-done",
+      "role": "narrator_en",
+      "text": "Well done! Every harbour reply is sent across the Starlight Bay!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch16-v55-done",
+      "role": "tangtang_zh",
+      "text": "太棒啦！这一站的码头回信已经全部礼貌寄出，我们继续启航吧！",
+      "pending": true
+    },
+    {
+      "key": "ch16-v56-r1",
+      "role": "tangtang_en",
+      "text": "Hello everyone! Tell me about your voyage — you are really very fast, so let’s cheer!",
+      "pending": true
+    },
+    {
+      "key": "ch16-v56-r2",
+      "role": "tangtang_en",
+      "text": "We have an apple cake and starlight tea, but which treat would you like first?",
+      "pending": true
+    },
+    {
+      "key": "ch16-v56-r3",
+      "role": "tangtang_en",
+      "text": "Well, I love every island friend too! Ask the river: do you love this carnival?",
+      "pending": true
+    },
+    {
+      "key": "ch16-v56-r4",
+      "role": "tangtang_en",
+      "text": "Well done, Starlight Postman! First wave your lantern, then say goodbye — see you again soon!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch16-v56-done",
+      "role": "narrator_en",
+      "text": "Hooray! Well done, Starlight Postman! All four hundred and eighty-two Starters stamps shine across the Starlight Archipelago! See you again soon!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch16-v56-done",
+      "role": "tangtang_zh",
+      "text": "太棒啦！星光小邮差，全部 482 枚 Starters 邮票已经点亮整片星光群岛！我们随时欢迎你再回来重游！",
       "pending": true
     }
   ]

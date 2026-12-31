@@ -4647,6 +4647,561 @@ window.MoonlightData = {
     "reusableVoices": [
      "ch15-v51-r4"
     ]
+   },
+   {
+    "id": "listen:hello:dialogue",
+    "skill": "listen",
+    "word": "hello",
+    "baseWord": "hello",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-53-harbour-greetings",
+    "contexts": [
+     "voyage-53-harbour-greetings",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v53-r1-hello-hi",
+     "v56-r1-parade-welcome"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:bye:dialogue",
+    "skill": "listen",
+    "word": "bye",
+    "baseWord": "bye",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-53-harbour-greetings",
+    "contexts": [
+     "voyage-53-harbour-greetings",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v53-r4-goodbye-see-you",
+     "v56-r4-parade-finale"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:see_you:dialogue",
+    "skill": "listen",
+    "word": "see you",
+    "baseWord": "see you",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-53-harbour-greetings",
+    "contexts": [
+     "voyage-53-harbour-greetings",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v53-r4-goodbye-see-you",
+     "v56-r4-parade-finale"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:please:dialogue",
+    "skill": "listen",
+    "word": "please",
+    "baseWord": "please",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-53-harbour-greetings",
+    "contexts": [
+     "voyage-53-harbour-greetings",
+     "voyage-55-carnival-questions",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v53-r2-please-thanks",
+     "v56-r2-parade-wish"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:thank_you:dialogue",
+    "skill": "listen",
+    "word": "thank you",
+    "baseWord": "thank you",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-53-harbour-greetings",
+    "contexts": [
+     "voyage-53-harbour-greetings",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v53-r2-please-thanks",
+     "v56-r4-parade-finale"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:ok:dialogue",
+    "skill": "listen",
+    "word": "ok",
+    "baseWord": "ok",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-53-harbour-greetings",
+    "contexts": [
+     "voyage-53-harbour-greetings",
+     "voyage-54-kind-answers"
+    ],
+    "knownPairings": [
+     "v53-r3-well-done-ok",
+     "v54-r1-sorry-dont-worry"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:be:dialogue",
+    "skill": "listen",
+    "word": "be",
+    "baseWord": "be",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-53-harbour-greetings",
+    "contexts": [
+     "voyage-53-harbour-greetings",
+     "voyage-55-carnival-questions"
+    ],
+    "knownPairings": [
+     "v53-r1-hello-hi",
+     "v55-r1-how-old-ask"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:well_done:dialogue",
+    "skill": "listen",
+    "word": "well done",
+    "baseWord": "well done",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-53-harbour-greetings",
+    "contexts": [
+     "voyage-53-harbour-greetings",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v53-r3-well-done-ok",
+     "v56-r4-parade-finale"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:hooray:dialogue",
+    "skill": "listen",
+    "word": "hooray",
+    "baseWord": "hooray",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-53-harbour-greetings",
+    "contexts": [
+     "voyage-53-harbour-greetings",
+     "voyage-54-kind-answers",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v53-r3-well-done-ok",
+     "v56-r1-parade-welcome"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:sorry:dialogue",
+    "skill": "listen",
+    "word": "sorry",
+    "baseWord": "sorry",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-54-kind-answers",
+    "contexts": [
+     "voyage-54-kind-answers",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v54-r1-sorry-dont-worry",
+     "v56-r1-parade-welcome"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:pardon:dialogue",
+    "skill": "listen",
+    "word": "pardon",
+    "baseWord": "pardon",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-54-kind-answers",
+    "contexts": [
+     "voyage-54-kind-answers",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v54-r2-pardon-say",
+     "v56-r3-parade-love"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:dont_worry:dialogue",
+    "skill": "listen",
+    "word": "don’t worry",
+    "baseWord": "don’t worry",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-54-kind-answers",
+    "contexts": [
+     "voyage-54-kind-answers",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v54-r1-sorry-dont-worry",
+     "v56-r2-parade-wish"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:oh_dear:dialogue",
+    "skill": "listen",
+    "word": "oh dear",
+    "baseWord": "oh dear",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-54-kind-answers",
+    "contexts": [
+     "voyage-54-kind-answers",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v54-r1-sorry-dont-worry",
+     "v56-r4-parade-finale"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:me_too:dialogue",
+    "skill": "listen",
+    "word": "me too",
+    "baseWord": "me too",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-54-kind-answers",
+    "contexts": [
+     "voyage-54-kind-answers",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v54-r3-me-too-wow",
+     "v56-r3-parade-love"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:wow:dialogue",
+    "skill": "listen",
+    "word": "wow",
+    "baseWord": "wow",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-54-kind-answers",
+    "contexts": [
+     "voyage-54-kind-answers",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v54-r3-me-too-wow",
+     "v56-r1-parade-welcome"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:lets:dialogue",
+    "skill": "listen",
+    "word": "let’s",
+    "baseWord": "let’s",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-54-kind-answers",
+    "contexts": [
+     "voyage-54-kind-answers",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v54-r4-lets-say",
+     "v56-r1-parade-welcome"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:say:dialogue",
+    "skill": "listen",
+    "word": "say",
+    "baseWord": "say",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-54-kind-answers",
+    "contexts": [
+     "voyage-54-kind-answers",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v54-r2-pardon-say",
+     "v56-r4-parade-finale"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:talk:dialogue",
+    "skill": "listen",
+    "word": "talk",
+    "baseWord": "talk",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-54-kind-answers",
+    "contexts": [
+     "voyage-54-kind-answers",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v54-r2-pardon-say",
+     "v54-r4-lets-say"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:tell:dialogue",
+    "skill": "listen",
+    "word": "tell",
+    "baseWord": "tell",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-54-kind-answers",
+    "contexts": [
+     "voyage-54-kind-answers",
+     "voyage-55-carnival-questions"
+    ],
+    "knownPairings": [
+     "v54-r3-me-too-wow",
+     "v55-r4-understand-tell"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:how:dialogue",
+    "skill": "listen",
+    "word": "how",
+    "baseWord": "how",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-55-carnival-questions",
+    "contexts": [
+     "voyage-55-carnival-questions",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v55-r1-how-old-ask",
+     "v56-r3-parade-love"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:how_old:dialogue",
+    "skill": "listen",
+    "word": "how old",
+    "baseWord": "how old",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-55-carnival-questions",
+    "contexts": [
+     "voyage-55-carnival-questions",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v55-r1-how-old-ask",
+     "v56-r3-parade-love"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:what:dialogue",
+    "skill": "listen",
+    "word": "what",
+    "baseWord": "what",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-55-carnival-questions",
+    "contexts": [
+     "voyage-55-carnival-questions",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v55-r3-what-which",
+     "v56-r4-parade-finale"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:where:dialogue",
+    "skill": "listen",
+    "word": "where",
+    "baseWord": "where",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-55-carnival-questions",
+    "contexts": [
+     "voyage-55-carnival-questions",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v55-r2-where-know",
+     "v56-r1-parade-welcome"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:which:dialogue",
+    "skill": "listen",
+    "word": "which",
+    "baseWord": "which",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-55-carnival-questions",
+    "contexts": [
+     "voyage-55-carnival-questions",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v55-r3-what-which",
+     "v56-r2-parade-wish"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:ask:dialogue",
+    "skill": "listen",
+    "word": "ask",
+    "baseWord": "ask",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-55-carnival-questions",
+    "contexts": [
+     "voyage-55-carnival-questions",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v55-r1-how-old-ask",
+     "v56-r3-parade-love"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:know:dialogue",
+    "skill": "listen",
+    "word": "know",
+    "baseWord": "know",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-55-carnival-questions",
+    "contexts": [
+     "voyage-55-carnival-questions",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v55-r2-where-know",
+     "v56-r3-parade-love"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:understand:dialogue",
+    "skill": "listen",
+    "word": "understand",
+    "baseWord": "understand",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-55-carnival-questions",
+    "contexts": [
+     "voyage-55-carnival-questions",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v55-r4-understand-tell",
+     "v56-r4-parade-finale"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:like:dialogue",
+    "skill": "listen",
+    "word": "like",
+    "baseWord": "like",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-54-kind-answers",
+    "contexts": [
+     "voyage-54-kind-answers",
+     "voyage-55-carnival-questions",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v54-r3-me-too-wow",
+     "v55-r3-what-which"
+    ],
+    "reusableVoices": []
+   },
+   {
+    "id": "listen:love:dialogue",
+    "skill": "listen",
+    "word": "love",
+    "baseWord": "love",
+    "sense": "dialogue",
+    "tier": "L2",
+    "chapter": 16,
+    "firstQuest": "voyage-54-kind-answers",
+    "contexts": [
+     "voyage-54-kind-answers",
+     "voyage-55-carnival-questions",
+     "voyage-56-starlight-carnival"
+    ],
+    "knownPairings": [
+     "v54-r3-me-too-wow",
+     "v56-r3-parade-love"
+    ],
+    "reusableVoices": []
    }
   ],
   "residents": {
@@ -7126,7 +7681,19 @@ window.MoonlightData = {
     "Open Meet the Town Families": "前往小镇家庭树邮筒",
     "Open Nineteen Pen Pals": "前往 19 位邮友名册",
     "Open Whose Keepsake Is This?": "前往失物招领物主站",
-    "Open Faces, Body & Big Smiles": "前往五官表情邮局广场"
+    "Open Faces, Body & Big Smiles": "前往五官表情邮局广场",
+    "Open Harbour Greetings": {
+     "zh": "开启码头寒暄回信"
+    },
+    "Open Kind Replies": {
+     "zh": "开启暖心安慰回信"
+    },
+    "Open Carnival Questions": {
+     "zh": "开启嘉年华趣味问答"
+    },
+    "Open Lantern Parade": {
+     "zh": "开启 482 词星光灯河总巡游"
+    }
    },
    "patterns": {
     "Give it to ": "交给{name}",
@@ -15247,6 +15814,978 @@ window.MoonlightData = {
        }
       ]
      }
+    ],
+    "nextQuest": "voyage-53-harbour-greetings"
+   },
+   {
+    "id": "voyage-53-harbour-greetings",
+    "season": 2,
+    "episodeId": "ep16-1-reply-dock",
+    "name": "Harbour Greetings & Polite Wishes",
+    "entryLabel": "Open Harbour Greetings",
+    "stamp": "Harbour Greetings",
+    "tallyUnit": "replies",
+    "mode": "dialogue_reply",
+    "item": "lamp",
+    "residents": [
+     "duck",
+     "bird",
+     "bear",
+     "frog"
+    ],
+    "nextQuest": "voyage-54-kind-answers",
+    "completeItemsLabel": "warm harbour greetings, polite wishes and farewells",
+    "targetWords": [
+     "hello",
+     "hi",
+     "bye",
+     "goodbye",
+     "see you",
+     "please",
+     "thank you",
+     "thanks",
+     "ok",
+     "be",
+     "well done",
+     "hooray"
+    ],
+    "voices": {
+     "complete": "s2-ch16-v53-done",
+     "zhComplete": "zh-s2-ch16-v53-done"
+    },
+    "rounds": [
+     {
+      "id": "v53-r1-hello-hi",
+      "speaker": "duck",
+      "speakerArt": "assets/art/duck.webp",
+      "voiceKey": "ch16-v53-r1",
+      "promptEn": "Hello! Hi there! Tell me about the Starlight Carnival — are you ready to be our guest?",
+      "promptZh": "小鸭子在热情地向你打招呼（hello / hi），欢迎你来做嘉年华嘉宾！选一句礼貌的问候吧！",
+      "keywordTip": "hello / hi = 你好 · about = 关于 · be = 成为/是",
+      "correctOptionId": "v53-r1-opt-hi",
+      "targetWords": [
+       "hello",
+       "hi",
+       "be"
+      ],
+      "options": [
+       {
+        "id": "v53-r1-opt-hi",
+        "icon": "wave",
+        "text": "Hi! Hello, Duck! Yes, I am ready!",
+        "zh": "嗨！你好，小鸭子！我准备好啦！",
+        "keywords": [
+         "hello",
+         "hi",
+         "ready"
+        ]
+       },
+       {
+        "id": "v53-r1-opt-bye",
+        "icon": "bye",
+        "text": "Goodbye! See you tomorrow!",
+        "zh": "再见！明天见！",
+        "keywords": [
+         "goodbye",
+         "bye",
+         "see you"
+        ]
+       },
+       {
+        "id": "v53-r1-opt-sorry",
+        "icon": "hug",
+        "text": "Oh dear, sorry!",
+        "zh": "哎呀，对不起！",
+        "keywords": [
+         "sorry",
+         "oh dear"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "v53-r2-please-thanks",
+      "speaker": "bird",
+      "speakerArt": "assets/art/bird.webp",
+      "voiceKey": "ch16-v53-r2",
+      "promptEn": "Here is an orange lantern for your boat! Would you like this one, too?",
+      "promptZh": "小鸟递给你一盏橙色灯笼，还问你是不是也想要（too）！礼貌接过并说谢谢（please / thank you）吧！",
+      "keywordTip": "please = 请 · thank you / thanks = 谢谢 · an = 一盏 · too = 也",
+      "correctOptionId": "v53-r2-opt-thanks",
+      "targetWords": [
+       "please",
+       "thank you",
+       "thanks"
+      ],
+      "options": [
+       {
+        "id": "v53-r2-opt-thanks",
+        "icon": "star",
+        "text": "Yes, please! Thank you, Bird!",
+        "zh": "好的，请给我吧！谢谢你，小鸟！",
+        "keywords": [
+         "please",
+         "thank you",
+         "thanks"
+        ]
+       },
+       {
+        "id": "v53-r2-opt-pardon",
+        "icon": "ask",
+        "text": "Pardon? Where is my bed?",
+        "zh": "请再说一遍？我的床在哪里？",
+        "keywords": [
+         "pardon",
+         "where"
+        ]
+       },
+       {
+        "id": "v53-r2-opt-bye2",
+        "icon": "bye",
+        "text": "Bye! See you!",
+        "zh": "拜拜！回头见！",
+        "keywords": [
+         "bye",
+         "see you"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "v53-r3-well-done-ok",
+      "speaker": "bear",
+      "speakerArt": "assets/art/bear.webp",
+      "voiceKey": "ch16-v53-r3",
+      "promptEn": "Well done, Tangtang! Well, is everything OK on the mail boat?",
+      "promptZh": "大熊夸你做得真棒（well done），并关心邮船上一切都好吗（OK）！开心地回应大熊吧！",
+      "keywordTip": "well done = 做得真棒 · ok = 好的/没问题 · hooray = 太棒了",
+      "correctOptionId": "v53-r3-opt-ok",
+      "targetWords": [
+       "well done",
+       "ok",
+       "hooray"
+      ],
+      "options": [
+       {
+        "id": "v53-r3-opt-ok",
+        "icon": "star",
+        "text": "Hooray! Thank you! Everything is OK!",
+        "zh": "太棒了！谢谢！一切都好！",
+        "keywords": [
+         "hooray",
+         "ok",
+         "okay",
+         "thank you"
+        ]
+       },
+       {
+        "id": "v53-r3-opt-sorry3",
+        "icon": "hug",
+        "text": "Sorry, Bear! Oh dear!",
+        "zh": "对不起，大熊！哎呀！",
+        "keywords": [
+         "sorry",
+         "oh dear"
+        ]
+       },
+       {
+        "id": "v53-r3-opt-howold3",
+        "icon": "cake",
+        "text": "How old is the boat?",
+        "zh": "小船几岁啦？",
+        "keywords": [
+         "how old"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "v53-r4-goodbye-see-you",
+      "speaker": "frog",
+      "speakerArt": "assets/art/frog.webp",
+      "voiceKey": "ch16-v53-r4",
+      "promptEn": "Time to sail to the next dock! Goodbye for now — see you at the carnival!",
+      "promptZh": "小青蛙准备去下一个码头，正在和你挥手道别（goodbye / see you）！回应它的道别吧！",
+      "keywordTip": "bye / goodbye = 再见 · see you = 回头见",
+      "correctOptionId": "v53-r4-opt-bye",
+      "targetWords": [
+       "bye",
+       "goodbye",
+       "see you"
+      ],
+      "options": [
+       {
+        "id": "v53-r4-opt-bye",
+        "icon": "bye",
+        "text": "Bye, Frog! Goodbye! See you soon!",
+        "zh": "拜拜，小青蛙！再见！一会儿见！",
+        "keywords": [
+         "bye",
+         "goodbye",
+         "see you"
+        ]
+       },
+       {
+        "id": "v53-r4-opt-hello4",
+        "icon": "wave",
+        "text": "Hello! What is your name?",
+        "zh": "你好！你叫什么名字？",
+        "keywords": [
+         "hello",
+         "what"
+        ]
+       },
+       {
+        "id": "v53-r4-opt-metoo4",
+        "icon": "heart",
+        "text": "Me too, please!",
+        "zh": "我也是，谢谢！",
+        "keywords": [
+         "me too",
+         "please"
+        ]
+       }
+      ]
+     }
+    ],
+    "previewLabel": "Ch16 星光邮局嘉年华（482 词终章）"
+   },
+   {
+    "id": "voyage-54-kind-answers",
+    "season": 2,
+    "episodeId": "ep16-1-reply-dock",
+    "name": "Sorry, Pardon & Kind Replies",
+    "entryLabel": "Open Kind Replies",
+    "stamp": "Kind Replies",
+    "tallyUnit": "replies",
+    "mode": "dialogue_reply",
+    "item": "book",
+    "residents": [
+     "monkey",
+     "elephant",
+     "horse",
+     "sheep"
+    ],
+    "nextQuest": "voyage-55-carnival-questions",
+    "completeItemsLabel": "gentle apologies, pardon repeats, encouragement and kind talks",
+    "targetWords": [
+     "sorry",
+     "pardon",
+     "don’t worry",
+     "oh dear",
+     "me too",
+     "wow",
+     "let’s",
+     "say",
+     "talk",
+     "tell"
+    ],
+    "voices": {
+     "complete": "s2-ch16-v54-done",
+     "zhComplete": "zh-s2-ch16-v54-done"
+    },
+    "rounds": [
+     {
+      "id": "v54-r1-sorry-dont-worry",
+      "speaker": "monkey",
+      "speakerArt": "assets/art/monkey.webp",
+      "voiceKey": "ch16-v54-r1",
+      "promptEn": "Oh dear! I dropped a lantern, but it is not broken. Really sorry!",
+      "promptZh": "小猴子不小心碰掉了一盏灯笼，正在连声道歉（oh dear / sorry）！温柔地安慰它吧！",
+      "keywordTip": "oh dear = 哎呀 · sorry = 对不起 · don’t worry = 别担心 · but = 但是 · really = 真的",
+      "correctOptionId": "v54-r1-opt-worry",
+      "targetWords": [
+       "oh dear",
+       "sorry",
+       "don’t worry",
+       "ok"
+      ],
+      "options": [
+       {
+        "id": "v54-r1-opt-worry",
+        "icon": "hug",
+        "text": "Don’t worry! It is OK, Monkey!",
+        "zh": "别担心！没关系的，小猴子！",
+        "keywords": [
+         "dont worry",
+         "don t worry",
+         "worry",
+         "ok",
+         "okay"
+        ]
+       },
+       {
+        "id": "v54-r1-opt-bye1",
+        "icon": "bye",
+        "text": "Goodbye! See you!",
+        "zh": "再见！下次见！",
+        "keywords": [
+         "goodbye",
+         "see you"
+        ]
+       },
+       {
+        "id": "v54-r1-opt-which1",
+        "icon": "ask",
+        "text": "Which bus is red?",
+        "zh": "哪辆公交车是红色的？",
+        "keywords": [
+         "which",
+         "bus"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "v54-r2-pardon-say",
+      "speaker": "elephant",
+      "speakerArt": "assets/art/elephant.webp",
+      "voiceKey": "ch16-v54-r2",
+      "promptEn": "The music is so loud! I did not hear what you say — can you talk louder?",
+      "promptZh": "码头音乐太热闹了（so），大象没听清你说的话（say / talk）！请对方再说一遍或温柔复述吧！",
+      "keywordTip": "pardon = 请再说一遍 · say = 说 · talk = 交谈 · so = 如此/这么",
+      "correctOptionId": "v54-r2-opt-pardon",
+      "targetWords": [
+       "pardon",
+       "say",
+       "talk"
+      ],
+      "options": [
+       {
+        "id": "v54-r2-opt-pardon",
+        "icon": "ask",
+        "text": "Pardon? Let’s talk by the lantern!",
+        "zh": "请再说一遍？我们去灯笼旁说话吧！",
+        "keywords": [
+         "pardon",
+         "talk",
+         "lantern",
+         "lets"
+        ]
+       },
+       {
+        "id": "v54-r2-opt-cake2",
+        "icon": "cake",
+        "text": "Happy birthday, six cakes!",
+        "zh": "生日快乐，六个蛋糕！",
+        "keywords": [
+         "birthday",
+         "cakes"
+        ]
+       },
+       {
+        "id": "v54-r2-opt-bye2",
+        "icon": "bye",
+        "text": "Bye! Goodnight!",
+        "zh": "拜拜！晚安！",
+        "keywords": [
+         "bye",
+         "goodnight"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "v54-r3-me-too-wow",
+      "speaker": "horse",
+      "speakerArt": "assets/art/horse.webp",
+      "voiceKey": "ch16-v54-r3",
+      "promptEn": "Wow! Look at the starlight river! I love music and boats — tell me, do you like them?",
+      "promptZh": "小马发出一声惊叹（wow），还问你是不是也喜欢（tell / like / love）！给出热情的共鸣吧！",
+      "keywordTip": "wow = 哇 · me too = 我也是 · tell = 告诉 · love / like = 喜欢",
+      "correctOptionId": "v54-r3-opt-metoo",
+      "targetWords": [
+       "wow",
+       "me too",
+       "tell",
+       "like",
+       "love"
+      ],
+      "options": [
+       {
+        "id": "v54-r3-opt-metoo",
+        "icon": "heart",
+        "text": "Wow! Me too! I love starlight music!",
+        "zh": "哇！我也是！我也爱星光音乐！",
+        "keywords": [
+         "wow",
+         "me too",
+         "love",
+         "music"
+        ]
+       },
+       {
+        "id": "v54-r3-opt-sorry3",
+        "icon": "hug",
+        "text": "Oh dear, sorry!",
+        "zh": "哎呀，对不起！",
+        "keywords": [
+         "sorry",
+         "oh dear"
+        ]
+       },
+       {
+        "id": "v54-r3-opt-where3",
+        "icon": "ask",
+        "text": "Where is the rubber?",
+        "zh": "橡皮在哪里？",
+        "keywords": [
+         "where",
+         "rubber"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "v54-r4-lets-say",
+      "speaker": "sheep",
+      "speakerArt": "assets/art/sheep.webp",
+      "voiceKey": "ch16-v54-r4",
+      "promptEn": "Let’s sing a happy song together! Let’s talk and say hello to all our friends!",
+      "promptZh": "小羊邀请你一起唱歌、和朋友们打招呼（let’s / talk / say）！开心答应它吧！",
+      "keywordTip": "let’s = 让我们 · say = 说 · talk = 聊天 · hooray = 太棒了",
+      "correctOptionId": "v54-r4-opt-lets",
+      "targetWords": [
+       "let’s",
+       "say",
+       "talk",
+       "hooray"
+      ],
+      "options": [
+       {
+        "id": "v54-r4-opt-lets",
+        "icon": "star",
+        "text": "Yes, let’s sing! Hooray!",
+        "zh": "好呀，我们一起唱！耶！",
+        "keywords": [
+         "lets",
+         "let s",
+         "sing",
+         "hooray",
+         "yes"
+        ]
+       },
+       {
+        "id": "v54-r4-opt-pardon4",
+        "icon": "ask",
+        "text": "Pardon? Don’t worry!",
+        "zh": "请再说一遍？别担心！",
+        "keywords": [
+         "pardon",
+         "worry"
+        ]
+       },
+       {
+        "id": "v54-r4-opt-bye4",
+        "icon": "bye",
+        "text": "Goodbye, Sheep!",
+        "zh": "再见，小羊！",
+        "keywords": [
+         "goodbye",
+         "bye"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "voyage-55-carnival-questions",
+    "season": 2,
+    "episodeId": "ep16-2-starlight-finale",
+    "name": "Carnival Questions & Choices",
+    "entryLabel": "Open Carnival Questions",
+    "stamp": "Carnival Questions",
+    "tallyUnit": "replies",
+    "mode": "dialogue_reply",
+    "item": "kite",
+    "residents": [
+     "giraffe",
+     "dog",
+     "monster",
+     "alien"
+    ],
+    "nextQuest": "voyage-56-starlight-carnival",
+    "completeItemsLabel": "friendly carnival questions, choices and clear answers",
+    "targetWords": [
+     "how",
+     "how old",
+     "what",
+     "where",
+     "which",
+     "ask",
+     "know",
+     "understand",
+     "like",
+     "love"
+    ],
+    "voices": {
+     "complete": "s2-ch16-v55-done",
+     "zhComplete": "zh-s2-ch16-v55-done"
+    },
+    "rounds": [
+     {
+      "id": "v55-r1-how-old-ask",
+      "speaker": "giraffe",
+      "speakerArt": "assets/art/giraffe.webp",
+      "voiceKey": "ch16-v55-r1",
+      "promptEn": "Can I ask you a birthday question? How old are you today, and how are you?",
+      "promptZh": "长颈鹿礼貌地问你一个问题（ask / how old / how）：你几岁啦、今天好吗？开心回答吧！",
+      "keywordTip": "ask = 问 · how old = 几岁 · how = 怎么样",
+      "correctOptionId": "v55-r1-opt-age",
+      "targetWords": [
+       "ask",
+       "how old",
+       "how",
+       "be"
+      ],
+      "options": [
+       {
+        "id": "v55-r1-opt-age",
+        "icon": "cake",
+        "text": "I am seven, and I am very happy! Thank you!",
+        "zh": "我七岁啦，我非常开心！谢谢！",
+        "keywords": [
+         "seven",
+         "six",
+         "happy",
+         "thank you",
+         "very"
+        ]
+       },
+       {
+        "id": "v55-r1-opt-worry1",
+        "icon": "hug",
+        "text": "Don’t worry! It is OK!",
+        "zh": "别担心！没关系的！",
+        "keywords": [
+         "dont worry",
+         "worry",
+         "ok"
+        ]
+       },
+       {
+        "id": "v55-r1-opt-bye1",
+        "icon": "bye",
+        "text": "Goodbye, Giraffe!",
+        "zh": "再见，长颈鹿！",
+        "keywords": [
+         "goodbye",
+         "bye"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "v55-r2-where-know",
+      "speaker": "dog",
+      "speakerArt": "assets/art/dog.webp",
+      "voiceKey": "ch16-v55-r2",
+      "promptEn": "Where is the starlight cake shop? Do you know where we can find it?",
+      "promptZh": "小狗在问星光蛋糕店在哪里（where / know）！告诉它路怎么走吧！",
+      "keywordTip": "where = 在哪里 · know = 知道 · then = 然后",
+      "correctOptionId": "v55-r2-opt-where",
+      "targetWords": [
+       "where",
+       "know"
+      ],
+      "options": [
+       {
+        "id": "v55-r2-opt-where",
+        "icon": "mail",
+        "text": "Yes, I know! Cross the bridge, then turn left!",
+        "zh": "是的，我知道！过桥然后左转！",
+        "keywords": [
+         "know",
+         "bridge",
+         "then",
+         "yes"
+        ]
+       },
+       {
+        "id": "v55-r2-opt-sorry2",
+        "icon": "hug",
+        "text": "Oh dear, sorry!",
+        "zh": "哎呀，对不起！",
+        "keywords": [
+         "sorry",
+         "oh dear"
+        ]
+       },
+       {
+        "id": "v55-r2-opt-metoo2",
+        "icon": "heart",
+        "text": "Me too! I am seven!",
+        "zh": "我也是！我七岁！",
+        "keywords": [
+         "me too",
+         "seven"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "v55-r3-what-which",
+      "speaker": "monster",
+      "speakerArt": "assets/art/monster.webp",
+      "voiceKey": "ch16-v55-r3",
+      "promptEn": "What gift would you like? Which balloon do you love — the blue one or the pink one?",
+      "promptZh": "友善小怪兽问你想要什么礼物、最爱哪一只气球（what / which / like / love）！礼貌挑一只吧！",
+      "keywordTip": "what = 什么 · which = 哪一个 · like / love = 喜欢/爱",
+      "correctOptionId": "v55-r3-opt-which",
+      "targetWords": [
+       "what",
+       "which",
+       "like",
+       "love",
+       "please"
+      ],
+      "options": [
+       {
+        "id": "v55-r3-opt-which",
+        "icon": "star",
+        "text": "I would like the blue balloon, please! I love blue!",
+        "zh": "请给我蓝色的气球！我最爱蓝色！",
+        "keywords": [
+         "blue",
+         "balloon",
+         "please",
+         "love",
+         "like"
+        ]
+       },
+       {
+        "id": "v55-r3-opt-pardon3",
+        "icon": "ask",
+        "text": "Pardon? Bye!",
+        "zh": "请再说一遍？拜拜！",
+        "keywords": [
+         "pardon",
+         "bye"
+        ]
+       },
+       {
+        "id": "v55-r3-opt-worry3",
+        "icon": "hug",
+        "text": "Don’t worry, Monster!",
+        "zh": "别担心，小怪兽！",
+        "keywords": [
+         "dont worry",
+         "worry"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "v55-r4-understand-tell",
+      "speaker": "alien",
+      "speakerArt": "assets/art/alien.webp",
+      "voiceKey": "ch16-v55-r4",
+      "promptEn": "First hang a star lamp, then ring the bell. Do you understand the carnival game?",
+      "promptZh": "外星小客人在介绍嘉年华点灯游戏（then），问你听明白了吗（understand）！回应它吧！",
+      "keywordTip": "understand = 明白 · tell = 告诉 · then = 然后 · very = 非常",
+      "correctOptionId": "v55-r4-opt-understand",
+      "targetWords": [
+       "understand",
+       "tell",
+       "know"
+      ],
+      "options": [
+       {
+        "id": "v55-r4-opt-understand",
+        "icon": "star",
+        "text": "Yes, I understand! Thank you for telling me!",
+        "zh": "是的，我明白了！谢谢你告诉我！",
+        "keywords": [
+         "understand",
+         "yes",
+         "thank you",
+         "tell"
+        ]
+       },
+       {
+        "id": "v55-r4-opt-sorry4",
+        "icon": "hug",
+        "text": "Sorry! Where is my hat?",
+        "zh": "对不起！我的帽子在哪里？",
+        "keywords": [
+         "sorry",
+         "hat"
+        ]
+       },
+       {
+        "id": "v55-r4-opt-howold4",
+        "icon": "cake",
+        "text": "How old are you?",
+        "zh": "你几岁啦？",
+        "keywords": [
+         "how old"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "voyage-56-starlight-carnival",
+    "season": 2,
+    "episodeId": "ep16-2-starlight-finale",
+    "name": "The 482-Stamp Lantern Parade",
+    "entryLabel": "Open Lantern Parade",
+    "stamp": "Starlight Carnival",
+    "tallyUnit": "lanterns",
+    "mode": "dialogue_reply",
+    "item": "balloon",
+    "residents": [
+     "duck",
+     "bear",
+     "bird",
+     "frog"
+    ],
+    "completeItemsLabel": "all 482 Starters stamps shining across the Starlight Archipelago",
+    "targetWords": [
+     "hello",
+     "hi",
+     "bye",
+     "goodbye",
+     "see you",
+     "please",
+     "thank you",
+     "thanks",
+     "sorry",
+     "pardon",
+     "don’t worry",
+     "oh dear",
+     "ok",
+     "me too",
+     "well done",
+     "hooray",
+     "wow",
+     "let’s",
+     "ask",
+     "say",
+     "talk",
+     "tell",
+     "be",
+     "like",
+     "love",
+     "know",
+     "understand",
+     "how",
+     "how old",
+     "what",
+     "where",
+     "which"
+    ],
+    "voices": {
+     "complete": "s2-ch16-v56-done",
+     "zhComplete": "zh-s2-ch16-v56-done"
+    },
+    "rounds": [
+     {
+      "id": "v56-r1-parade-welcome",
+      "speaker": "duck",
+      "speakerArt": "assets/art/duck.webp",
+      "voiceKey": "ch16-v56-r1",
+      "promptEn": "Hello everyone! Tell me about your voyage — you are really very fast, so let’s cheer!",
+      "promptZh": "小鸭子在星光灯河总巡游开场向你欢呼（about / really / very / so / let’s）！一起欢呼吧！",
+      "keywordTip": "hello = 你好 · let’s = 让我们 · hooray = 太棒了 · wow = 哇",
+      "correctOptionId": "v56-r1-opt-cheer",
+      "targetWords": [
+       "hello",
+       "let’s",
+       "hooray",
+       "wow"
+      ],
+      "options": [
+       {
+        "id": "v56-r1-opt-cheer",
+        "icon": "star",
+        "text": "Hooray! Wow, hello everyone!",
+        "zh": "耶！哇，大家好！",
+        "keywords": [
+         "hooray",
+         "wow",
+         "hello"
+        ]
+       },
+       {
+        "id": "v56-r1-opt-sorry1",
+        "icon": "hug",
+        "text": "Oh dear, sorry!",
+        "zh": "哎呀，对不起！",
+        "keywords": [
+         "sorry",
+         "oh dear"
+        ]
+       },
+       {
+        "id": "v56-r1-opt-pardon1",
+        "icon": "ask",
+        "text": "Pardon? Where is my shoe?",
+        "zh": "请再说一遍？我的鞋在哪里？",
+        "keywords": [
+         "pardon",
+         "shoe"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "v56-r2-parade-wish",
+      "speaker": "bird",
+      "speakerArt": "assets/art/bird.webp",
+      "voiceKey": "ch16-v56-r2",
+      "promptEn": "We have an apple cake and starlight tea, but which treat would you like first?",
+      "promptZh": "小鸟端来了苹果蛋糕和星光茶（an / but / which / like），礼貌点选你喜欢的茶点吧！",
+      "keywordTip": "which = 哪一个 · please = 请 · thank you = 谢谢 · an = 一个 · but = 但是",
+      "correctOptionId": "v56-r2-opt-cake",
+      "targetWords": [
+       "which",
+       "like",
+       "please",
+       "thank you"
+      ],
+      "options": [
+       {
+        "id": "v56-r2-opt-cake",
+        "icon": "cake",
+        "text": "An apple cake, please! Thank you!",
+        "zh": "请给我一块苹果蛋糕！谢谢你！",
+        "keywords": [
+         "apple",
+         "cake",
+         "please",
+         "thank you",
+         "thanks"
+        ]
+       },
+       {
+        "id": "v56-r2-opt-bye2",
+        "icon": "bye",
+        "text": "Goodbye! See you!",
+        "zh": "再见！下次见！",
+        "keywords": [
+         "goodbye",
+         "see you"
+        ]
+       },
+       {
+        "id": "v56-r2-opt-worry2",
+        "icon": "hug",
+        "text": "Don’t worry, it is OK!",
+        "zh": "别担心，没关系！",
+        "keywords": [
+         "dont worry",
+         "worry"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "v56-r3-parade-love",
+      "speaker": "bear",
+      "speakerArt": "assets/art/bear.webp",
+      "voiceKey": "ch16-v56-r3",
+      "promptEn": "Well, I love every island friend too! Ask the river: do you love this carnival?",
+      "promptZh": "大熊说它也爱每一位群岛朋友（well / love / too），问你喜不喜欢星光嘉年华！回应大熊吧！",
+      "keywordTip": "love = 爱 · me too = 我也是 · well = 嗯/好呀 · too = 也",
+      "correctOptionId": "v56-r3-opt-metoo",
+      "targetWords": [
+       "love",
+       "me too",
+       "ask",
+       "know"
+      ],
+      "options": [
+       {
+        "id": "v56-r3-opt-metoo",
+        "icon": "heart",
+        "text": "Me too! I love all our island friends!",
+        "zh": "我也是！我爱我们所有的群岛朋友！",
+        "keywords": [
+         "me too",
+         "love",
+         "friends"
+        ]
+       },
+       {
+        "id": "v56-r3-opt-pardon3",
+        "icon": "ask",
+        "text": "Pardon? How old is it?",
+        "zh": "请再说一遍？它几岁了？",
+        "keywords": [
+         "pardon",
+         "how old"
+        ]
+       },
+       {
+        "id": "v56-r3-opt-sorry3",
+        "icon": "hug",
+        "text": "Sorry, goodbye!",
+        "zh": "对不起，再见！",
+        "keywords": [
+         "sorry",
+         "goodbye"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "v56-r4-parade-finale",
+      "speaker": "frog",
+      "speakerArt": "assets/art/frog.webp",
+      "voiceKey": "ch16-v56-r4",
+      "promptEn": "Well done, Starlight Postman! First wave your lantern, then say goodbye — see you again soon!",
+      "promptZh": "小青蛙祝贺你集齐 482 枚星光邮票（well done），邀你挥舞灯笼并微笑道别（then / goodbye / see you）！",
+      "keywordTip": "well done = 做得真棒 · thank you = 谢谢 · goodbye / bye / see you = 再见",
+      "correctOptionId": "v56-r4-opt-finale",
+      "targetWords": [
+       "well done",
+       "say",
+       "bye",
+       "goodbye",
+       "see you",
+       "thank you",
+       "hooray"
+      ],
+      "options": [
+       {
+        "id": "v56-r4-opt-finale",
+        "icon": "bye",
+        "text": "Thank you! Hooray! Goodbye and see you soon!",
+        "zh": "谢谢大家！耶！再见，我们很快再见！",
+        "keywords": [
+         "thank you",
+         "thanks",
+         "hooray",
+         "goodbye",
+         "bye",
+         "see you"
+        ]
+       },
+       {
+        "id": "v56-r4-opt-sorry4",
+        "icon": "hug",
+        "text": "Oh dear, sorry!",
+        "zh": "哎呀，对不起！",
+        "keywords": [
+         "sorry",
+         "oh dear"
+        ]
+       },
+       {
+        "id": "v56-r4-opt-what4",
+        "icon": "ask",
+        "text": "What is in the box?",
+        "zh": "盒子里有什么？",
+        "keywords": [
+         "what",
+         "box"
+        ]
+       }
+      ]
+     }
     ]
    }
   ]
@@ -17007,8 +18546,8 @@ window.MoonlightData = {
       "order": 1,
       "title": "Greetings & Polite Replies",
       "zhTitle": "码头回信对话站",
-      "status": "planned",
-      "questId": null,
+      "status": "playable",
+      "questId": "voyage-53-harbour-greetings",
       "mechanic": "dialogue_reply_polite",
       "newVocab": [
        "hello",
@@ -17054,15 +18593,29 @@ window.MoonlightData = {
        "whose"
       ],
       "letterExample": "Hello! How old are you? — Thank you! See you at the carnival!",
-      "replyPreview": "Hooray! Everyone understood each other across the bay!"
+      "replyPreview": "Hooray! Everyone understood each other across the bay!",
+      "segments": [
+       {
+        "id": "voyage-53-harbour-greetings",
+        "questId": "voyage-53-harbour-greetings",
+        "status": "playable",
+        "title": "Harbour Greetings & Polite Wishes"
+       },
+       {
+        "id": "voyage-54-kind-answers",
+        "questId": "voyage-54-kind-answers",
+        "status": "playable",
+        "title": "Sorry, Pardon & Kind Replies"
+       }
+      ]
      },
      {
       "id": "ep16-2-starlight-finale",
       "order": 2,
       "title": "The 482-Stamp Lantern Parade",
       "zhTitle": "482 词星光灯河总巡游",
-      "status": "planned",
-      "questId": null,
+      "status": "playable",
+      "questId": "voyage-55-carnival-questions",
       "mechanic": "dialogue_reply_immersion_finale",
       "newVocab": [
        "a",
@@ -17100,7 +18653,21 @@ window.MoonlightData = {
        "balloon"
       ],
       "letterExample": "Now all our friends from the forest and the islands are here again!",
-      "replyPreview": "Well done, Starlight Postman! All 482 Starters stamps shine bright!"
+      "replyPreview": "Well done, Starlight Postman! All 482 Starters stamps shine bright!",
+      "segments": [
+       {
+        "id": "voyage-55-carnival-questions",
+        "questId": "voyage-55-carnival-questions",
+        "status": "playable",
+        "title": "Carnival Questions & Choices"
+       },
+       {
+        "id": "voyage-56-starlight-carnival",
+        "questId": "voyage-56-starlight-carnival",
+        "status": "playable",
+        "title": "The 482-Stamp Lantern Parade"
+       }
+      ]
      }
     ]
    }
@@ -18381,6 +19948,7 @@ window.MoonlightData = {
    "apple",
    "arm",
    "armchair",
+   "ask",
    "baby",
    "badminton",
    "bag",
@@ -18392,6 +19960,7 @@ window.MoonlightData = {
    "basketball",
    "bath",
    "bathroom",
+   "be",
    "beach",
    "bean",
    "bear",
@@ -18426,6 +19995,7 @@ window.MoonlightData = {
    "brown",
    "burger",
    "bus",
+   "bye",
    "cake",
    "camera",
    "can",
@@ -18473,6 +20043,7 @@ window.MoonlightData = {
    "dog",
    "doll",
    "donkey",
+   "don’t worry",
    "door",
    "double",
    "draw",
@@ -18525,6 +20096,7 @@ window.MoonlightData = {
    "go to sleep",
    "goat",
    "good",
+   "goodbye",
    "grace",
    "grandfather",
    "grandma",
@@ -18546,9 +20118,11 @@ window.MoonlightData = {
    "he",
    "head",
    "helicopter",
+   "hello",
    "her poss",
    "here",
    "hers",
+   "hi",
    "him",
    "hippo",
    "his poss",
@@ -18557,9 +20131,12 @@ window.MoonlightData = {
    "hockey",
    "hold",
    "home",
+   "hooray",
    "horse",
    "house",
+   "how",
    "how many",
+   "how old",
    "hugo",
    "i",
    "ice cream",
@@ -18580,12 +20157,15 @@ window.MoonlightData = {
    "kitchen",
    "kite",
    "kiwi",
+   "know",
    "lamp",
    "learn",
    "leg",
    "lemon",
    "lemonade",
    "lesson",
+   "let’s",
+   "like",
    "lime",
    "line",
    "listen",
@@ -18598,6 +20178,7 @@ window.MoonlightData = {
    "lorry",
    "lots",
    "lots of",
+   "love",
    "lucy",
    "lunch",
    "make",
@@ -18608,6 +20189,7 @@ window.MoonlightData = {
    "mat",
    "matt",
    "me",
+   "me too",
    "meat",
    "meatballs",
    "milk",
@@ -18637,6 +20219,8 @@ window.MoonlightData = {
    "number",
    "of",
    "oh",
+   "oh dear",
+   "ok",
    "old",
    "on",
    "one",
@@ -18650,6 +20234,7 @@ window.MoonlightData = {
    "paint",
    "painting",
    "paper",
+   "pardon",
    "park",
    "part",
    "pat",
@@ -18670,6 +20255,7 @@ window.MoonlightData = {
    "plane",
    "play",
    "playground",
+   "please",
    "point",
    "polar bear",
    "poster",
@@ -18693,10 +20279,12 @@ window.MoonlightData = {
    "sam",
    "sand",
    "sausage",
+   "say",
    "scary",
    "school",
    "sea",
    "see",
+   "see you",
    "sentence",
    "she",
    "sheep",
@@ -18723,6 +20311,7 @@ window.MoonlightData = {
    "sofa",
    "some",
    "song",
+   "sorry",
    "spell",
    "spider",
    "sport",
@@ -18739,11 +20328,15 @@ window.MoonlightData = {
    "table tennis",
    "tablet",
    "tail",
+   "talk",
    "teacher",
    "teddy",
    "television/tv",
+   "tell",
    "tennis",
    "tennis racket",
+   "thank you",
+   "thanks",
    "that",
    "the",
    "their poss",
@@ -18772,6 +20365,7 @@ window.MoonlightData = {
    "two",
    "ugly",
    "under",
+   "understand",
    "us",
    "walk",
    "wall",
@@ -18782,6 +20376,10 @@ window.MoonlightData = {
    "wave",
    "we",
    "wear",
+   "well done",
+   "what",
+   "where",
+   "which",
    "white",
    "who",
    "whose",
@@ -18790,6 +20388,7 @@ window.MoonlightData = {
    "woman/women",
    "word",
    "would like",
+   "wow",
    "write",
    "year",
    "yellow",
@@ -18800,6 +20399,547 @@ window.MoonlightData = {
    "yours",
    "zebra",
    "zoo"
+  ],
+  "scriptedWords": [
+   "a",
+   "a lot",
+   "a lot of",
+   "about",
+   "add",
+   "afternoon",
+   "again",
+   "alex",
+   "alice",
+   "alien",
+   "alphabet",
+   "an",
+   "and",
+   "angry",
+   "animal",
+   "ann/anna",
+   "answer",
+   "apple",
+   "arm",
+   "armchair",
+   "ask",
+   "baby",
+   "badminton",
+   "bag",
+   "ball",
+   "balloon",
+   "banana",
+   "baseball",
+   "baseball cap",
+   "basketball",
+   "bath",
+   "bathroom",
+   "be",
+   "beach",
+   "bean",
+   "bear",
+   "beautiful",
+   "bed",
+   "bedroom",
+   "bee",
+   "behind",
+   "ben",
+   "between",
+   "big",
+   "bike",
+   "bill",
+   "bird",
+   "birthday",
+   "black",
+   "blue",
+   "board",
+   "board game",
+   "boat",
+   "body",
+   "book",
+   "bookcase",
+   "bookshop",
+   "boots",
+   "bounce",
+   "box",
+   "boy",
+   "bread",
+   "breakfast",
+   "brother",
+   "brown",
+   "burger",
+   "bus",
+   "but",
+   "bye",
+   "cake",
+   "camera",
+   "can",
+   "car",
+   "carrot",
+   "cat",
+   "catch",
+   "chair",
+   "chicken",
+   "child/children",
+   "chips",
+   "chocolate",
+   "choose",
+   "clap",
+   "class",
+   "classmate",
+   "classroom",
+   "clean",
+   "clock",
+   "close",
+   "closed",
+   "clothes",
+   "coconut",
+   "colour",
+   "come",
+   "complete",
+   "computer",
+   "cool",
+   "correct",
+   "count",
+   "cousin",
+   "cow",
+   "crayon",
+   "crocodile",
+   "cross",
+   "cupboard",
+   "dad",
+   "dan",
+   "day",
+   "desk",
+   "dining room",
+   "dinner",
+   "dirty",
+   "do",
+   "dog",
+   "doll",
+   "donkey",
+   "don’t worry",
+   "door",
+   "double",
+   "draw",
+   "drawing",
+   "dress",
+   "drink",
+   "drive",
+   "duck",
+   "ear",
+   "eat",
+   "egg",
+   "elephant",
+   "end",
+   "english",
+   "enjoy",
+   "eraser",
+   "eva",
+   "evening",
+   "example",
+   "eye",
+   "face",
+   "family",
+   "father",
+   "find",
+   "fish",
+   "fishing",
+   "five",
+   "floor",
+   "flower",
+   "fly",
+   "food",
+   "foot",
+   "foot/feet",
+   "for",
+   "four",
+   "friend",
+   "frog",
+   "from",
+   "fruit",
+   "fun",
+   "funny",
+   "game",
+   "garden",
+   "get",
+   "giraffe",
+   "girl",
+   "give",
+   "glasses",
+   "go",
+   "go to bed",
+   "go to sleep",
+   "goat",
+   "good",
+   "goodbye",
+   "grace",
+   "grandfather",
+   "grandma",
+   "grandmother",
+   "grandpa",
+   "grape",
+   "gray",
+   "great",
+   "green",
+   "grey",
+   "guitar",
+   "hair",
+   "hall",
+   "hand",
+   "handbag",
+   "happy",
+   "hat",
+   "have",
+   "have got",
+   "he",
+   "head",
+   "helicopter",
+   "hello",
+   "her poss",
+   "here",
+   "hers",
+   "hi",
+   "him",
+   "hippo",
+   "his poss",
+   "hit",
+   "hobby",
+   "hockey",
+   "hold",
+   "home",
+   "hooray",
+   "horse",
+   "house",
+   "how",
+   "how many",
+   "how old",
+   "hugo",
+   "i",
+   "ice cream",
+   "in",
+   "in front of",
+   "it",
+   "its poss",
+   "jacket",
+   "jeans",
+   "jellyfish",
+   "jill",
+   "juice",
+   "jump",
+   "keyboard",
+   "kick",
+   "kid",
+   "kim",
+   "kitchen",
+   "kite",
+   "kiwi",
+   "know",
+   "lamp",
+   "learn",
+   "leg",
+   "lemon",
+   "lemonade",
+   "lesson",
+   "let’s",
+   "like",
+   "lime",
+   "line",
+   "listen",
+   "live",
+   "living room",
+   "lizard",
+   "long",
+   "look",
+   "look at",
+   "lorry",
+   "lots",
+   "lots of",
+   "love",
+   "lucy",
+   "lunch",
+   "make",
+   "man/men",
+   "mango",
+   "many",
+   "mark",
+   "mat",
+   "matt",
+   "me",
+   "me too",
+   "meat",
+   "meatballs",
+   "milk",
+   "mine",
+   "mirror",
+   "monkey",
+   "monster",
+   "morning",
+   "mother",
+   "motorbike",
+   "mouse",
+   "mouse/mice",
+   "mouth",
+   "mum",
+   "music",
+   "my poss",
+   "name",
+   "new",
+   "next to",
+   "nice",
+   "nick",
+   "night",
+   "no",
+   "nose",
+   "not",
+   "now",
+   "number",
+   "of",
+   "oh",
+   "oh dear",
+   "ok",
+   "old",
+   "on",
+   "one",
+   "onion",
+   "open",
+   "or",
+   "orange",
+   "our poss",
+   "ours",
+   "page",
+   "paint",
+   "painting",
+   "paper",
+   "pardon",
+   "park",
+   "part",
+   "pat",
+   "pea",
+   "pear",
+   "pen",
+   "pencil",
+   "person/people",
+   "pet",
+   "phone",
+   "photo",
+   "piano",
+   "pick up",
+   "picture",
+   "pie",
+   "pineapple",
+   "pink",
+   "plane",
+   "play",
+   "playground",
+   "please",
+   "point",
+   "polar bear",
+   "poster",
+   "potato",
+   "purple",
+   "put",
+   "question",
+   "radio",
+   "read",
+   "really",
+   "red",
+   "rice",
+   "ride",
+   "right",
+   "robot",
+   "room",
+   "rubber",
+   "rug",
+   "ruler",
+   "run",
+   "sad",
+   "sam",
+   "sand",
+   "sausage",
+   "say",
+   "scary",
+   "school",
+   "sea",
+   "see",
+   "see you",
+   "sentence",
+   "she",
+   "sheep",
+   "shell",
+   "ship",
+   "shirt",
+   "shoe",
+   "shop",
+   "short",
+   "shorts",
+   "show",
+   "silly",
+   "sing",
+   "sister",
+   "sit",
+   "skateboard",
+   "skateboarding",
+   "skirt",
+   "sleep",
+   "small",
+   "smile",
+   "snake",
+   "so",
+   "sock",
+   "sofa",
+   "some",
+   "song",
+   "sorry",
+   "spell",
+   "spider",
+   "sport",
+   "stand",
+   "start",
+   "stop",
+   "store",
+   "story",
+   "street",
+   "sue",
+   "sun",
+   "swim",
+   "t-shirt",
+   "table",
+   "table tennis",
+   "tablet",
+   "tail",
+   "talk",
+   "teacher",
+   "teddy",
+   "television/tv",
+   "tell",
+   "tennis",
+   "tennis racket",
+   "thank you",
+   "thanks",
+   "that",
+   "the",
+   "their poss",
+   "theirs",
+   "them",
+   "then",
+   "there",
+   "these",
+   "they",
+   "thing",
+   "this",
+   "those",
+   "three",
+   "throw",
+   "tick",
+   "tiger",
+   "to",
+   "today",
+   "tom",
+   "tomato",
+   "too",
+   "toy",
+   "train",
+   "tree",
+   "trousers",
+   "truck",
+   "try",
+   "tv/television",
+   "two",
+   "ugly",
+   "under",
+   "understand",
+   "us",
+   "very",
+   "walk",
+   "wall",
+   "want",
+   "watch",
+   "water",
+   "watermelon",
+   "wave",
+   "we",
+   "wear",
+   "well",
+   "well done",
+   "what",
+   "where",
+   "which",
+   "white",
+   "who",
+   "whose",
+   "window",
+   "with",
+   "woman/women",
+   "word",
+   "would like",
+   "wow",
+   "write",
+   "year",
+   "yellow",
+   "yes",
+   "you",
+   "young",
+   "your poss",
+   "yours",
+   "zebra",
+   "zoo"
+  ],
+  "pendingAudioL3": [
+   "about",
+   "an",
+   "but",
+   "eraser",
+   "gray",
+   "really",
+   "so",
+   "store",
+   "then",
+   "too",
+   "truck",
+   "very",
+   "well"
+  ],
+  "dualAccentAudit": [
+   {
+    "word": "eraser",
+    "aliasOf": "rubber",
+    "chapter": 12,
+    "canonicalLive": true,
+    "scriptedHits": 2,
+    "recordedHits": 0,
+    "live": false,
+    "scripted": true
+   },
+   {
+    "word": "gray",
+    "aliasOf": "grey",
+    "chapter": 11,
+    "canonicalLive": true,
+    "scriptedHits": 34,
+    "recordedHits": 0,
+    "live": false,
+    "scripted": true
+   },
+   {
+    "word": "store",
+    "aliasOf": "shop",
+    "chapter": 14,
+    "canonicalLive": true,
+    "scriptedHits": 10,
+    "recordedHits": 0,
+    "live": false,
+    "scripted": true
+   },
+   {
+    "word": "truck",
+    "aliasOf": "lorry",
+    "chapter": 14,
+    "canonicalLive": true,
+    "scriptedHits": 10,
+    "recordedHits": 0,
+    "live": false,
+    "scripted": true
+   }
   ],
   "words": {
    "a": {
@@ -22546,7 +24686,31 @@ window.MoonlightData = {
    "s2-ch15-v51-done",
    "zh-s2-ch15-v51-done",
    "s2-ch15-v52-done",
-   "zh-s2-ch15-v52-done"
+   "zh-s2-ch15-v52-done",
+   "ch16-v53-r1",
+   "ch16-v53-r2",
+   "ch16-v53-r3",
+   "ch16-v53-r4",
+   "s2-ch16-v53-done",
+   "zh-s2-ch16-v53-done",
+   "ch16-v54-r1",
+   "ch16-v54-r2",
+   "ch16-v54-r3",
+   "ch16-v54-r4",
+   "s2-ch16-v54-done",
+   "zh-s2-ch16-v54-done",
+   "ch16-v55-r1",
+   "ch16-v55-r2",
+   "ch16-v55-r3",
+   "ch16-v55-r4",
+   "s2-ch16-v55-done",
+   "zh-s2-ch16-v55-done",
+   "ch16-v56-r1",
+   "ch16-v56-r2",
+   "ch16-v56-r3",
+   "ch16-v56-r4",
+   "s2-ch16-v56-done",
+   "zh-s2-ch16-v56-done"
   ],
   "pendingTexts": {
    "s2-ch9-fruit-mail": "Welcome to Starlight Farm Kitchen! Let us pack fresh tropical fruit baskets.",
@@ -22890,7 +25054,210 @@ window.MoonlightData = {
    "s2-ch15-v51-done": "Mine, yours, his, hers, its, ours and theirs! Every keepsake found its owner!",
    "zh-s2-ch15-v51-done": "所有失物都找到真正的主人啦！最后一站点亮表情与身体邮筒！",
    "s2-ch15-v52-done": "Chapter Fifteen complete! Happy smiles, funny faces and nineteen pen pals are ready for the Carnival!",
-   "zh-s2-ch15-v52-done": "第十五章「小镇家庭与 19 位邮友」圆满点亮！准备好驶向星光邮局嘉年华吧！"
+   "zh-s2-ch15-v52-done": "第十五章「小镇家庭与 19 位邮友」圆满点亮！准备好驶向星光邮局嘉年华吧！",
+   "ch16-v53-r1": "Hello! Hi there! Tell me about the Starlight Carnival — are you ready to be our guest?",
+   "ch16-v53-r2": "Here is an orange lantern for your boat! Would you like this one, too?",
+   "ch16-v53-r3": "Well done, Tangtang! Well, is everything OK on the mail boat?",
+   "ch16-v53-r4": "Time to sail to the next dock! Goodbye for now — see you at the carnival!",
+   "s2-ch16-v53-done": "Well done! Every harbour reply is sent across the Starlight Bay!",
+   "zh-s2-ch16-v53-done": "太棒啦！这一站的码头回信已经全部礼貌寄出，我们继续启航吧！",
+   "ch16-v54-r1": "Oh dear! I dropped a lantern, but it is not broken. Really sorry!",
+   "ch16-v54-r2": "The music is so loud! I did not hear what you say — can you talk louder?",
+   "ch16-v54-r3": "Wow! Look at the starlight river! I love music and boats — tell me, do you like them?",
+   "ch16-v54-r4": "Let’s sing a happy song together! Let’s talk and say hello to all our friends!",
+   "s2-ch16-v54-done": "Well done! Every harbour reply is sent across the Starlight Bay!",
+   "zh-s2-ch16-v54-done": "太棒啦！这一站的码头回信已经全部礼貌寄出，我们继续启航吧！",
+   "ch16-v55-r1": "Can I ask you a birthday question? How old are you today, and how are you?",
+   "ch16-v55-r2": "Where is the starlight cake shop? Do you know where we can find it?",
+   "ch16-v55-r3": "What gift would you like? Which balloon do you love — the blue one or the pink one?",
+   "ch16-v55-r4": "First hang a star lamp, then ring the bell. Do you understand the carnival game?",
+   "s2-ch16-v55-done": "Well done! Every harbour reply is sent across the Starlight Bay!",
+   "zh-s2-ch16-v55-done": "太棒啦！这一站的码头回信已经全部礼貌寄出，我们继续启航吧！",
+   "ch16-v56-r1": "Hello everyone! Tell me about your voyage — you are really very fast, so let’s cheer!",
+   "ch16-v56-r2": "We have an apple cake and starlight tea, but which treat would you like first?",
+   "ch16-v56-r3": "Well, I love every island friend too! Ask the river: do you love this carnival?",
+   "ch16-v56-r4": "Well done, Starlight Postman! First wave your lantern, then say goodbye — see you again soon!",
+   "s2-ch16-v56-done": "Hooray! Well done, Starlight Postman! All four hundred and eighty-two Starters stamps shine across the Starlight Archipelago! See you again soon!",
+   "zh-s2-ch16-v56-done": "太棒啦！星光小邮差，全部 482 枚 Starters 邮票已经点亮整片星光群岛！我们随时欢迎你再回来重游！"
+  },
+  "pendingTextsByAccent": {
+   "ch11-v33-zebra-grey-t-shirt": {
+    "en-US": "A gray t-shirt for Zebra, please!"
+   },
+   "ch11-v33-zebra-grey-trousers": {
+    "en-US": "Gray trousers for Zebra, please!"
+   },
+   "ch11-v33-polar-bear-grey-t-shirt": {
+    "en-US": "A gray t-shirt for Polar Bear, please!"
+   },
+   "ch11-v33-polar-bear-grey-trousers": {
+    "en-US": "Gray trousers for Polar Bear, please!"
+   },
+   "ch11-v33-donkey-grey-t-shirt": {
+    "en-US": "A gray t-shirt for Donkey, please!"
+   },
+   "ch11-v33-donkey-grey-trousers": {
+    "en-US": "Gray trousers for Donkey, please!"
+   },
+   "ch11-v33-lizard-grey-t-shirt": {
+    "en-US": "A gray t-shirt for Lizard, please!"
+   },
+   "ch11-v33-lizard-grey-trousers": {
+    "en-US": "Gray trousers for Lizard, please!"
+   },
+   "ch11-v34-spider-grey-jeans": {
+    "en-US": "Gray jeans for Spider, please!"
+   },
+   "ch11-v34-spider-grey-shorts": {
+    "en-US": "Gray shorts for Spider, please!"
+   },
+   "ch11-v34-bee-grey-jeans": {
+    "en-US": "Gray jeans for Bee, please!"
+   },
+   "ch11-v34-bee-grey-shorts": {
+    "en-US": "Gray shorts for Bee, please!"
+   },
+   "ch11-v34-jellyfish-grey-jeans": {
+    "en-US": "Gray jeans for Jellyfish, please!"
+   },
+   "ch11-v34-jellyfish-grey-shorts": {
+    "en-US": "Gray shorts for Jellyfish, please!"
+   },
+   "ch11-v34-frog-grey-jeans": {
+    "en-US": "Gray jeans for Frog, please!"
+   },
+   "ch11-v34-frog-grey-shorts": {
+    "en-US": "Gray shorts for Frog, please!"
+   },
+   "s2-ch11-v34-mail": {
+    "en-US": "See Spider, Bee and Jellyfish at the zoo! They want gray or green jeans and shorts to wear."
+   },
+   "s2-ch11-v34-done": {
+    "en-US": "Great color choices! Everyone can wear jeans and shorts by the sea!"
+   },
+   "ch11-v35-zebra-grey-boots": {
+    "en-US": "Gray boots for Zebra, please!"
+   },
+   "ch11-v35-zebra-grey-baseball-cap": {
+    "en-US": "A gray baseball cap for Zebra, please!"
+   },
+   "ch11-v35-polar-bear-grey-boots": {
+    "en-US": "Gray boots for Polar Bear, please!"
+   },
+   "ch11-v35-polar-bear-grey-baseball-cap": {
+    "en-US": "A gray baseball cap for Polar Bear, please!"
+   },
+   "ch11-v35-donkey-grey-boots": {
+    "en-US": "Gray boots for Donkey, please!"
+   },
+   "ch11-v35-donkey-grey-baseball-cap": {
+    "en-US": "A gray baseball cap for Donkey, please!"
+   },
+   "ch11-v35-lizard-grey-boots": {
+    "en-US": "Gray boots for Lizard, please!"
+   },
+   "ch11-v35-lizard-grey-baseball-cap": {
+    "en-US": "A gray baseball cap for Lizard, please!"
+   },
+   "s2-ch11-v35-mail": {
+    "en-US": "Look at the color of these clothes! We have boots and baseball caps—double check the color!"
+   },
+   "ch11-v36-spider-grey-handbag": {
+    "en-US": "A gray handbag for Spider, please!"
+   },
+   "ch11-v36-spider-grey-t-shirt": {
+    "en-US": "A gray t-shirt for Spider, please!"
+   },
+   "ch11-v36-bee-grey-handbag": {
+    "en-US": "A gray handbag for Bee, please!"
+   },
+   "ch11-v36-bee-grey-t-shirt": {
+    "en-US": "A gray t-shirt for Bee, please!"
+   },
+   "ch11-v36-jellyfish-grey-handbag": {
+    "en-US": "A gray handbag for Jellyfish, please!"
+   },
+   "ch11-v36-jellyfish-grey-t-shirt": {
+    "en-US": "A gray t-shirt for Jellyfish, please!"
+   },
+   "ch11-v36-bird-grey-handbag": {
+    "en-US": "A gray handbag for Bird, please!"
+   },
+   "ch11-v36-bird-grey-t-shirt": {
+    "en-US": "A gray t-shirt for Bird, please!"
+   },
+   "s2-ch11-v36-mail": {
+    "en-US": "Look at these bright clothes! Find gray or yellow handbags and T-shirts for our zoo friends!"
+   },
+   "ch12-v37-r2": {
+    "en-US": "Pick up that eraser there!"
+   },
+   "ch12-v39-r2": {
+    "en-US": "Try the cross stamp! Cross the eraser!"
+   },
+   "ch12-v39-r4": {
+    "en-US": "Make it bright! Color the drawing green!"
+   },
+   "ch14-v47-donkey-blue-lorry": {
+    "en-US": "A blue truck for Donkey, please!"
+   },
+   "ch14-v47-donkey-yellow-lorry": {
+    "en-US": "A yellow truck for Donkey, please!"
+   },
+   "ch14-v47-bear-blue-lorry": {
+    "en-US": "A blue truck for Bear, please!"
+   },
+   "ch14-v47-bear-yellow-lorry": {
+    "en-US": "A yellow truck for Bear, please!"
+   },
+   "ch14-v47-elephant-blue-lorry": {
+    "en-US": "A blue truck for Elephant, please!"
+   },
+   "ch14-v47-elephant-yellow-lorry": {
+    "en-US": "A yellow truck for Elephant, please!"
+   },
+   "ch14-v47-giraffe-blue-lorry": {
+    "en-US": "A blue truck for Giraffe, please!"
+   },
+   "ch14-v47-giraffe-yellow-lorry": {
+    "en-US": "A yellow truck for Giraffe, please!"
+   },
+   "s2-ch14-v47-mail": {
+    "en-US": "Get ready! Drive the blue or yellow truck—or fly the helicopter before the end of the day!"
+   },
+   "s2-ch14-v47-done": {
+    "en-US": "Stop at the helipad! Every truck, motorbike and helicopter got its parcel today!"
+   },
+   "ch14-v48-duck-red-shop": {
+    "en-US": "A red store for Duck, please!"
+   },
+   "ch14-v48-duck-green-shop": {
+    "en-US": "A green store for Duck, please!"
+   },
+   "ch14-v48-monkey-red-shop": {
+    "en-US": "A red store for Monkey, please!"
+   },
+   "ch14-v48-monkey-green-shop": {
+    "en-US": "A green store for Monkey, please!"
+   },
+   "ch14-v48-cow-red-shop": {
+    "en-US": "A red store for Cow, please!"
+   },
+   "ch14-v48-cow-green-shop": {
+    "en-US": "A green store for Cow, please!"
+   },
+   "ch14-v48-goat-red-shop": {
+    "en-US": "A red store for Goat, please!"
+   },
+   "ch14-v48-goat-green-shop": {
+    "en-US": "A green store for Goat, please!"
+   },
+   "s2-ch14-v48-mail": {
+    "en-US": "Come down the street by the tall tree! Give parcels to the red or green bookshop and store!"
+   },
+   "s2-ch14-v48-done": {
+    "en-US": "Chapter Fourteen complete! All year long, every street, bookshop and store on the island is connected!"
+   }
   },
   "keys": [
    "duck-blue-lamp",

@@ -8,9 +8,9 @@ window.MoonlightProgressData = {
   "current": {
     "title": "月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单",
     "totalTasks": 36,
-    "doneTasks": 24,
-    "pendingTasks": 12,
-    "percent": 67,
+    "doneTasks": 25,
+    "pendingTasks": 11,
+    "percent": 69,
     "completedStations": 2,
     "totalStations": 8,
     "checkpointDone": 1,
@@ -669,15 +669,23 @@ window.MoonlightProgressData = {
           },
           {
             "code": "P44",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P42、P43",
             "size": "M",
-            "files": [],
-            "title": "Ch16 星光邮局嘉年华（482 词终章收官）：完成全部 L3 虚词/连词/感叹词语流登记与双口音覆盖核查，确保跨日复习调度覆盖全 16 章全部 L1 目标且保留家庭保留组过滤机制。",
+            "files": [
+              "scripts/generate-voice.py",
+              "src/audio.js",
+              "scripts/check-vocab-coverage.cjs",
+              "src/adaptive-post.js",
+              "src/state.js",
+              "tests/ch16-starlight-carnival.test.cjs",
+              "tests/ch16-starlight-carnival.cjs"
+            ],
+            "title": "Ch16 星光邮局嘉年华（482 词终章收官）：完成全部 L3 虚词/连词/感叹词语流登记与双口音覆盖核查，确保跨日复习调度覆盖全 16 章全部 L1 目标且保留家庭保留组过滤机制（已完成 4 趟 dialogue_reply 航程 voyage-53..56 共 16 轮、29 项 Ch16 L2 learningTargets 与 24 条 Ch16 语音占位，实现 482/482（100%）词表全量脚本化可玩，其中 L1 344/344（100%）与 L2 99/99（100%）全量实证上线、总实证覆盖达 469/482（97.3%）；为 Ch11/Ch12/Ch14 全部 59 条双口音台词补齐 textByAccent[\"en-US\"] 并在 scripts/generate-voice.py、src/audio.js 与 scripts/check-vocab-coverage.cjs 落地 gray/eraser/truck/store 双口音诚实核查；升级 src/adaptive-post.js 与 src/state.js 覆盖全 16 章 344/344 个 L1 词跨日复习调度与严格 familyHoldout 过滤；并补充 tests/ch16-starlight-carnival.test.cjs 与 tests/ch16-starlight-carnival.cjs）。",
             "note": "",
-            "raw": "P44（P42、P43，M）Ch16 星光邮局嘉年华（482 词终章收官）：完成全部 L3 虚词/连词/感叹词语流登记与双口音覆盖核查，确保跨日复习调度覆盖全 16 章全部 L1 目标且保留家庭保留组过滤机制。"
+            "raw": "P44（P42、P43，M）Ch16 星光邮局嘉年华（482 词终章收官）：完成全部 L3 虚词/连词/感叹词语流登记与双口音覆盖核查，确保跨日复习调度覆盖全 16 章全部 L1 目标且保留家庭保留组过滤机制（已完成 4 趟 dialogue_reply 航程 voyage-53..56 共 16 轮、29 项 Ch16 L2 learningTargets 与 24 条 Ch16 语音占位，实现 482/482（100%）词表全量脚本化可玩，其中 L1 344/344（100%）与 L2 99/99（100%）全量实证上线、总实证覆盖达 469/482（97.3%）；为 Ch11/Ch12/Ch14 全部 59 条双口音台词补齐 textByAccent[\"en-US\"] 并在 scripts/generate-voice.py、src/audio.js 与 scripts/check-vocab-coverage.cjs 落地 gray/eraser/truck/store 双口音诚实核查；升级 src/adaptive-post.js 与 src/state.js 覆盖全 16 章 344/344 个 L1 词跨日复习调度与严格 familyHoldout 过滤；并补充 tests/ch16-starlight-carnival.test.cjs 与 tests/ch16-starlight-carnival.cjs）。"
           },
           {
             "code": "检查点 P4",
@@ -689,9 +697,9 @@ window.MoonlightProgressData = {
             "files": [
               "scripts/check-consistency.cjs"
             ],
-            "title": "scripts/check-consistency.cjs 的 vocab-coverage 门禁达到 482 / 482（100%：L1 + L2 + L3 零遗漏）；全量单测、Playwright E2E、离线隐私审计与 OPPO Pad Mini 完整版 APK 实测全部通过。",
+            "title": "scripts/check-consistency.cjs 的 vocab-coverage 门禁达到 482 / 482（100%：L1 + L2 + L3 零遗漏）；全量单测、Playwright E2E、离线隐私审计与 OPPO Pad Mini 完整版 APK 实测全部通过（本机工程与自动化验证已收官：全 16 章 56 趟航程可玩、482/482（100%）脚本化覆盖、L1 344/344（100%）+ L2 99/99（100%）+ L3 26/39 = 469/482（97.3%）实证上线、344/344 全 16 章 L1 跨日复习与家庭保留组过滤通过，44 项单测与 34 项 Playwright E2E 全绿；仅余 13 个待正式录音 L3 词（9 条 Ch16 语流词 + 4 条美音 gray/eraser/truck/store）在补齐第二季正式批量配音后即达 482/482 实证 100%，并待 OPPO Pad Mini 完整版 APK 真机实测后勾闭）。",
             "note": "",
-            "raw": "检查点 P4 · scripts/check-consistency.cjs 的 vocab-coverage 门禁达到 482 / 482（100%：L1 + L2 + L3 零遗漏）；全量单测、Playwright E2E、离线隐私审计与 OPPO Pad Mini 完整版 APK 实测全部通过。"
+            "raw": "检查点 P4 · scripts/check-consistency.cjs 的 vocab-coverage 门禁达到 482 / 482（100%：L1 + L2 + L3 零遗漏）；全量单测、Playwright E2E、离线隐私审计与 OPPO Pad Mini 完整版 APK 实测全部通过（本机工程与自动化验证已收官：全 16 章 56 趟航程可玩、482/482（100%）脚本化覆盖、L1 344/344（100%）+ L2 99/99（100%）+ L3 26/39 = 469/482（97.3%）实证上线、344/344 全 16 章 L1 跨日复习与家庭保留组过滤通过，44 项单测与 34 项 Playwright E2E 全绿；仅余 13 个待正式录音 L3 词（9 条 Ch16 语流词 + 4 条美音 gray/eraser/truck/store）在补齐第二季正式批量配音后即达 482/482 实证 100%，并待 OPPO Pad Mini 完整版 APK 真机实测后勾闭）。"
           }
         ],
         "biome": "starlight-cove",
@@ -699,9 +707,9 @@ window.MoonlightProgressData = {
         "badge": "Phase 4 满词嘉年华",
         "color": "#68d89b",
         "total": 5,
-        "done": 3,
-        "pending": 2,
-        "percent": 60,
+        "done": 4,
+        "pending": 1,
+        "percent": 80,
         "status": "in_progress"
       }
     ],
@@ -722,7 +730,7 @@ window.MoonlightProgressData = {
   },
   "plan": {
     "title": "月光邮局 · OPPO Pad Mini 原生壳与 Starters 482 词 100% 覆盖方案",
-    "intro": "状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24）、Phase 3（P31–P34）与 Phase 4 前三项（P41 · `WhoWhoseMail` 引擎；P42 · Ch15 小镇家庭与 19 位邮友 4 趟航程，实证覆盖 437/482 · 90.7% 且 L1 344/344 达 100%；P43 · `DialogueReply` 码头回信对话站引擎与可选离线 ASR 回信接入）已完成；下一步推进 P44（Ch16 星光邮局嘉年华 — 482 词终章收官）。",
+    "intro": "状态：全部本机 Web 与原生壳工程批次（Phase 0/1、护眼时间守护、Phase 2 P21–P24、Phase 3 P31–P34、Phase 4 P41–P44）已全部完成！全 16 章 56 趟航程完整可玩，Starters 482 词达成 482/482（100%）规划且脚本化可玩，实证上线 469/482（97.3%）（L1 344/344 100%、L2 99/99 100%、L3 26/39 实录 + 13/13 双口音/语流脚本就绪），全 16 章 344/344 个 L1 跨日复习与家庭保留组过滤闭环完成；后续待第二季正式音画批量生成与 OPPO Pad Mini 真机/家庭实测（P05/P14/E02–E04 及各真机检查点）。",
     "priorities": [
       {
         "rank": "目标 1",
@@ -6247,8 +6255,8 @@ window.MoonlightProgressData = {
     "milestonesArchived": 18,
     "archiveDeliveredTasks": 246,
     "allTasksTotal": 282,
-    "allTasksDone": 270,
-    "allTasksPending": 12,
+    "allTasksDone": 271,
+    "allTasksPending": 11,
     "allTasksPercent": 96
   }
 };

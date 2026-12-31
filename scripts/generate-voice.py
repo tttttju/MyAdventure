@@ -313,13 +313,15 @@ def build_jobs(
             if lock_key in seen_lock_keys:
                 continue
             seen_lock_keys.add(lock_key)
+            accent_texts = line.get("textByAccent") if isinstance(line.get("textByAccent"), dict) else {}
+            line_text = accent_texts.get(accent) or line["text"]
             jobs.append(
                 SynthesisJob(
                     key=key,
                     role=role_name,
                     lang=lang,
                     accent=accent,
-                    text=line["text"],
+                    text=line_text,
                     rate=rate,
                     style=style,
                     provider_cfg=provider_cfg,
@@ -431,6 +433,10 @@ def run_check(manifest: dict[str, Any], out_dir: Path) -> int:
             errors.append(f"Line '{key}' references unknown role '{role}'")
         if not line.get("text"):
             errors.append(f"Line '{key}' has empty text")
+        if "textByAccent" in line:
+            tba = line.get("textByAccent")
+            if not isinstance(tba, dict) or any(not str(v).strip() for v in tba.values()):
+                errors.append(f"Line '{key}' has invalid textByAccent map")
 
     pending_lines = 0
     default_accent = manifest.get("default_accent", "en-GB")

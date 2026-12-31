@@ -247,4 +247,4 @@ const vocabCoverage = require('./check-vocab-coverage.cjs');
 const vocabReport = vocabCoverage.evaluateCoverage(vocabCoverage.loadDefaultInputs(root));
 if(!vocabReport.ok) errors.push(...vocabReport.errors);
 if(errors.length) { console.error([...new Set(errors)].join('\n')); process.exitCode = 1; }
-else console.log(`PASS: story, quests, vocabulary (${vocabReport.liveTotal}/${vocabReport.totalStarters} live, ${vocabReport.plannedTotal}/${vocabReport.totalStarters} planned), referenced voice/art files and local-data bundle`);
+else console.log(`PASS: story, quests, vocabulary (${vocabReport.liveTotal}/${vocabReport.totalStarters} live, ${vocabReport.scriptedTotal}/${vocabReport.totalStarters} scripted, ${vocabReport.plannedTotal}/${vocabReport.totalStarters} planned), referenced voice/art files and local-data bundle`);

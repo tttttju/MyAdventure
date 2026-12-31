@@ -553,6 +553,9 @@
  function semanticContextKey(obs){
   const mode = obs.mode || (obs.target?.color ? 'combo' : 'single');
   const normMode = mode === 'search_review' ? 'preposition_search' : mode;
+  if(['near_far_desk', 'who_whose_mail', 'dialogue_reply'].includes(normMode) && obs.challengeId){
+   return normMode + ':' + String(obs.challengeId).toLowerCase();
+  }
   if(obs.target?.id) return normMode + ':' + String(obs.target.id).toLowerCase();
   if(obs.target?.guest && obs.target?.trait) return normMode + ':' + obs.target.guest + ':' + obs.target.trait;
   if(obs.target?.place && obs.target?.timeSlot) return normMode + ':' + obs.target.place + ':' + obs.target.timeSlot;

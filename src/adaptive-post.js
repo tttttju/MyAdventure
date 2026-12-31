@@ -349,6 +349,9 @@
     else if(obs.target?.resident && obs.target?.action) knownContexts.add('preposition_search:' + obs.target.resident + ':' + obs.target.action);
     else if(obs.target?.spotId && obs.target?.item) knownContexts.add('preposition_search:' + obs.target.item + '@' + obs.target.spotId);
     if(obs.mode === 'multi_basket' && obs.challengeId) knownContexts.add('multi_basket:' + String(obs.challengeId).split(':')[0]);
+    if(['near_far_desk', 'who_whose_mail', 'dialogue_reply'].includes(obs.mode) && obs.challengeId){
+     knownContexts.add(obs.mode + ':' + String(obs.challengeId).toLowerCase());
+    }
    }
   }
   if(Array.isArray(sched?.validContexts)){
@@ -369,6 +372,33 @@
   const traitWordMap = {three_eyes: 'eye', big_ears: 'ear', long_hair: 'hair', big_nose: 'nose'};
   const countWordMap = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five'};
 
+  const normTerm = s => String(s || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[-_]/g, ' ').replace(/\s+/g, ' ').trim();
+  const targetAliases = new Set([
+   normTerm(target.baseWord || target.word),
+   normTerm(target.word),
+   ...((target.aliases || []).map(normTerm))
+  ].filter(Boolean));
+  if(String(target.baseWord || target.word || '').includes('/')){
+   String(target.baseWord || target.word).split('/').forEach(p => targetAliases.add(normTerm(p)));
+  }
+  const matchesTargetTerm = val => {
+   const n = normTerm(val);
+   if(!n) return false;
+   if(targetAliases.has(n)) return true;
+   if(n.endsWith('s') && targetAliases.has(n.slice(0, -1))) return true;
+   return false;
+  };
+  const matchesTargetInText = text => {
+   const clean = normTerm(text);
+   if(!clean) return false;
+   for(const term of targetAliases){
+    if(term.length < 2) continue;
+    const esc = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if(new RegExp('(?:^|\\b)' + esc + '(?:\\b|$)').test(clean)) return true;
+   }
+   return false;
+  };
+
   for(const qid of target.contexts || []){
    const q = (questData?.quests || []).find(item => item.id === qid);
    if(!q) continue;
@@ -376,19 +406,66 @@
    if(!unlocked) continue;
    hadUnlockedQuest = true;
 
-   if(q.mode === 'combo_delivery'){
+   if(q.mode === 'all_residents' || q.mode === 'review_single'){
+    const residents = (q.residents || []).filter(p => !wordHitsHoldout(p, holdoutSet));
+    const colors = (q.colors || []).filter(c => !wordHitsHoldout(c, holdoutSet));
+    if(wordHitsHoldout(q.item, holdoutSet)) continue;
+    const itemMatch = matchesTargetTerm(q.item);
+    for(const person of residents){
+     const resEntry = questData?.residents?.[person];
+     const personMatch = matchesTargetTerm(person) || matchesTargetTerm(resEntry?.vocabWord) || matchesTargetTerm(resEntry?.name);
+     for(const color of colors){
+      const colorMatch = matchesTargetTerm(color);
+      if(!itemMatch && !personMatch && !colorMatch) continue;
+      const msgKey = person + '-' + color + '-' + q.item;
+      const ansKey = color + '-' + q.item;
+      if(!isVoicePlayable(msgKey)){
+       sawMissingVoice = true;
+       continue;
+      }
+      const orderKey = 'single:' + q.id + ':' + person + ':' + color + '-' + q.item;
+      const ctxKey = 'single:' + color + '-' + q.item;
+      const score = (usedOrders.has(orderKey) ? -100 : 100) + (knownContexts.has(ctxKey) ? 0 : 40) + (usedResidents.has(person) ? 0 : 12);
+      candidates.push({
+       score,
+       orderKey,
+       ctxKey,
+       question: {
+        kind: q.mode,
+        targetId: target.id,
+        questId: q.id,
+        quest: q,
+        person,
+        color,
+        item: q.item,
+        msgKey,
+        ansKey,
+        orderKey,
+        contextKey: ctxKey
+       }
+      });
+     }
+    }
+   } else if(q.mode === 'combo_delivery'){
     const reqPool = (mb?.requestableCandidates ? mb.requestableCandidates(q) : (q.candidates || [])).filter(c =>
      !anyHitsHoldout([c.id, c.item, c.color], holdoutSet)
     );
     const isAttrSense = ['color', 'dimension', 'quantity'].includes(target.sense);
     const isItemSense = ['noun', 'fruit'].includes(target.sense);
-    const matching = reqPool.filter(c => {
-     if(isAttrSense) return c.color === target.baseWord;
-     if(isItemSense) return c.item === target.baseWord;
-     return c.color === target.baseWord || c.item === target.baseWord;
-    });
     const residents = (q.residents || []).filter(p => !wordHitsHoldout(p, holdoutSet));
     for(const person of residents){
+     const resEntry = questData?.residents?.[person];
+     const residentMatches = matchesTargetTerm(person) || matchesTargetTerm(resEntry?.vocabWord) || matchesTargetTerm(resEntry?.name);
+     const matching = reqPool.filter(c => {
+      if(residentMatches && !isAttrSense && !isItemSense) return true;
+      const itemEntry = questData?.items?.[c.item];
+      const colorEntry = questData?.colors?.[c.color];
+      const cMatch = matchesTargetTerm(c.color) || matchesTargetTerm(colorEntry?.vocabWord);
+      const iMatch = matchesTargetTerm(c.item) || matchesTargetTerm(itemEntry?.vocabWord);
+      if(isAttrSense) return cMatch;
+      if(isItemSense) return iMatch || residentMatches;
+      return cMatch || iMatch || residentMatches;
+     });
      for(const cand of matching){
       const msgKey = q.voices?.messages?.[person]?.[cand.id];
       const ansKey = q.voices?.answers?.[cand.id];
@@ -434,11 +511,15 @@
     }
    } else if(q.mode === 'multi_basket'){
     for(const round of q.rounds || []){
-     const orderWords = (round.order || []).flatMap(o => [o.item, countWordMap[o.count]].filter(Boolean));
-     const matches = orderWords.includes(target.baseWord);
+     const orderWords = (round.order || []).flatMap(o => {
+      const itemEntry = questData?.items?.[o.item];
+      return [o.item, itemEntry?.vocabWord, countWordMap[o.count], o.quantifier].filter(Boolean);
+     });
+     const roundMeta = [round.meal, round.resident, questData?.residents?.[round.resident]?.vocabWord].filter(Boolean);
+     const matches = [...orderWords, ...roundMeta].some(matchesTargetTerm) || matchesTargetInText(round.promptEn);
      if(!matches) continue;
      // Strictly reject basket round if ANY ordered food, shelf distractor, quantity, or resident hits family holdout!
-     if(anyHitsHoldout([...orderWords, ...(round.shelf || []), round.resident], holdoutSet)) continue;
+     if(anyHitsHoldout([...orderWords, ...(round.shelf || []), round.resident, round.meal], holdoutSet)) continue;
      const voices = round.voices || [];
      if(!voices.length || !voices.every(isVoicePlayable)){
       sawMissingVoice = true;
@@ -484,15 +565,27 @@
      const traitWords = tgt?.trait ? (TRAIT_ALL_WORDS[tgt.trait] || [traitWordMap[tgt.trait]].filter(Boolean)) : [];
      const enrichedTgt = tgt ? {...tgt, landmark: spot?.landmark || tgt.landmark, preposition: spot?.preposition || tgt.preposition} : null;
      const clueTokens = enrichedTgt && ss?.formatClueEn ? extractClueTokens(ss.formatClueEn(enrichedTgt, q, questData)) : [];
-     const targetWords = [tgt?.item, prep, spot?.landmark, tgt?.action, tgt?.resident, tgt?.place, tgt?.timeSlot, tgt?.guest, ...traitWords, ...clueTokens].filter(Boolean);
+     const spotIdTokens = String(spot?.id || '').split(/[-_]+/).filter(Boolean);
+     const targetWords = [tgt?.item, questData?.items?.[tgt?.item]?.vocabWord, prep, spot?.landmark, ...spotIdTokens, tgt?.action, tgt?.resident, questData?.residents?.[tgt?.resident]?.vocabWord, tgt?.place, tgt?.timeSlot, tgt?.guest, tgt?.itemState, tgt?.state, round.room, ...traitWords, ...clueTokens].filter(Boolean);
+     const placementExtraWords = (round.placements || []).flatMap(p => [p.action, p.item, p.itemState, p.state].filter(Boolean));
      const matched = Boolean(tgt) && (
-      tgt.item === target.baseWord ||
-      prep === target.baseWord ||
-      tgt.action === target.baseWord ||
-      tgt.place === target.baseWord ||
-      tgt.timeSlot === target.baseWord ||
-      tgt.guest === target.baseWord ||
-      traitWord === target.baseWord
+      matchesTargetTerm(tgt.item) ||
+      matchesTargetInText(tgt.item) ||
+      matchesTargetTerm(questData?.items?.[tgt.item]?.vocabWord) ||
+      matchesTargetTerm(prep) ||
+      matchesTargetTerm(spot?.landmark) ||
+      spotIdTokens.some(matchesTargetTerm) ||
+      matchesTargetTerm(tgt.action) ||
+      matchesTargetTerm(tgt.resident) ||
+      matchesTargetTerm(questData?.residents?.[tgt.resident]?.vocabWord) ||
+      matchesTargetTerm(tgt.place) ||
+      matchesTargetTerm(tgt.timeSlot) ||
+      matchesTargetTerm(tgt.guest) ||
+      matchesTargetTerm(tgt.itemState) ||
+      matchesTargetTerm(tgt.state) ||
+      matchesTargetTerm(round.room) ||
+      matchesTargetTerm(traitWord) ||
+      placementExtraWords.some(matchesTargetTerm)
      );
      if(!matched) continue;
      // Strictly reject search round if ANY spoken clue token, compound modifier (three/long/big), OR scene placement hits family holdout!
@@ -538,6 +631,99 @@
        round,
        isVariant,
        voiceKey: round.voiceKey,
+       orderKey,
+       contextKey: ctxKey
+      }
+     });
+    }
+   } else if(q.mode === 'near_far_desk'){
+    for(const round of q.rounds || []){
+     const spotWords = (round.spots || []).flatMap(s => [s.item, s.color, s.zone, s.label].filter(Boolean));
+     const roundWords = [...(round.targetWords || []), round.item, round.taskKind, ...spotWords].filter(Boolean);
+     const matched = roundWords.some(matchesTargetTerm) || matchesTargetInText(round.promptEn);
+     if(!matched) continue;
+     if(anyHitsHoldout([...roundWords, ...extractClueTokens(round.promptEn)], holdoutSet)) continue;
+     if(round.voiceKey && !isVoicePlayable(round.voiceKey)){
+      sawMissingVoice = true;
+      continue;
+     }
+     const orderKey = 'desk:' + q.id + ':' + round.id;
+     const ctxKey = 'near_far_desk:' + round.id;
+     const score = (usedOrders.has(orderKey) ? -100 : 100) + (knownContexts.has(ctxKey) ? 0 : 40);
+     candidates.push({
+      score,
+      orderKey,
+      ctxKey,
+      question: {
+       kind: 'near_far_desk',
+       targetId: target.id,
+       questId: q.id,
+       quest: q,
+       roundId: round.id,
+       round,
+       voiceKey: round.voiceKey || null,
+       orderKey,
+       contextKey: ctxKey
+      }
+     });
+    }
+   } else if(q.mode === 'who_whose_mail'){
+    for(const round of q.rounds || []){
+     const mbWords = (round.mailboxes || []).flatMap(m => [m.role, m.mood, m.group, m.name, m.label].filter(Boolean));
+     const roundWords = [...(round.targetWords || []), round.item, round.pronoun, round.questionWord, ...mbWords].filter(Boolean);
+     const matched = roundWords.some(matchesTargetTerm) || matchesTargetInText(round.promptEn);
+     if(!matched) continue;
+     if(anyHitsHoldout([...roundWords, ...extractClueTokens(round.promptEn)], holdoutSet)) continue;
+     if(round.voiceKey && !isVoicePlayable(round.voiceKey)){
+      sawMissingVoice = true;
+      continue;
+     }
+     const orderKey = 'who_whose:' + q.id + ':' + round.id;
+     const ctxKey = 'who_whose_mail:' + round.id;
+     const score = (usedOrders.has(orderKey) ? -100 : 100) + (knownContexts.has(ctxKey) ? 0 : 40);
+     candidates.push({
+      score,
+      orderKey,
+      ctxKey,
+      question: {
+       kind: 'who_whose_mail',
+       targetId: target.id,
+       questId: q.id,
+       quest: q,
+       roundId: round.id,
+       round,
+       voiceKey: round.voiceKey || null,
+       orderKey,
+       contextKey: ctxKey
+      }
+     });
+    }
+   } else if(q.mode === 'dialogue_reply'){
+    for(const round of q.rounds || []){
+     const optWords = (round.options || []).flatMap(o => [...(o.keywords || []), ...extractClueTokens(o.text)]);
+     const roundWords = [...(round.targetWords || []), round.speaker, ...optWords].filter(Boolean);
+     const matched = roundWords.some(matchesTargetTerm) || matchesTargetInText(round.promptEn);
+     if(!matched) continue;
+     if(anyHitsHoldout([...roundWords, ...extractClueTokens(round.promptEn)], holdoutSet)) continue;
+     if(round.voiceKey && !isVoicePlayable(round.voiceKey)){
+      sawMissingVoice = true;
+      continue;
+     }
+     const orderKey = 'dialogue:' + q.id + ':' + round.id;
+     const ctxKey = 'dialogue_reply:' + round.id;
+     const score = (usedOrders.has(orderKey) ? -100 : 100) + (knownContexts.has(ctxKey) ? 0 : 40);
+     candidates.push({
+      score,
+      orderKey,
+      ctxKey,
+      question: {
+       kind: 'dialogue_reply',
+       targetId: target.id,
+       questId: q.id,
+       quest: q,
+       roundId: round.id,
+       round,
+       voiceKey: round.voiceKey || null,
        orderKey,
        contextKey: ctxKey
       }
@@ -793,6 +979,114 @@
   };
  }
 
+ function buildAll16ChapterL1Catalog(questData, vocabPlan){
+  const planWords = vocabPlan?.words || {};
+  const existingByWord = new Map();
+  for(const lt of questData?.learningTargets || []){
+   const bw = String(lt.baseWord || lt.word || '').toLowerCase();
+   if(bw && !existingByWord.has(bw)) existingByWord.set(bw, lt);
+  }
+  const allQuestIds = (questData?.quests || []).map(q => q.id);
+  const catalog = [];
+  for(const [word, entry] of Object.entries(planWords)){
+   if(entry.tier !== 'L1') continue;
+   const forms = [word.toLowerCase()];
+   if(word.includes('/')) word.toLowerCase().split('/').forEach(p => forms.push(p.trim()));
+   for(const a of entry.aliases || []) forms.push(String(a).toLowerCase());
+   const existing = forms.map(f => existingByWord.get(f)).find(Boolean);
+   if(existing){
+    catalog.push({
+     ...existing,
+     planWord: word,
+     chapter: entry.chapter,
+     season: entry.season,
+     aliases: [...new Set([...(existing.aliases || []), ...forms])]
+    });
+   } else {
+    catalog.push({
+     id: 'listen:' + word.toLowerCase().replace(/[^a-z0-9]+/g, '_') + ':l1',
+     skill: 'listen',
+     word: word.toLowerCase(),
+     baseWord: word.toLowerCase(),
+     planWord: word,
+     sense: entry.category || 'l1',
+     chapter: entry.chapter,
+     season: entry.season,
+     aliases: forms,
+     contexts: allQuestIds
+    });
+   }
+  }
+  return catalog;
+ }
+
+ function chapterQuestIdsForOrder(chapterOrder, questData){
+  const prefix = 'ep' + chapterOrder + '-';
+  return (questData?.quests || [])
+   .filter(q => String(q.episodeId || '').startsWith(prefix))
+   .map(q => q.id);
+ }
+
+ function auditAll16ChapterL1Review(state, questData, vocabPlan, options = {}){
+  const gs = typeof require === 'function' ? (() => { try { return require('./state.js'); } catch { return global.GameState; } })() : global.GameState;
+  const catalog = buildAll16ChapterL1Catalog(questData, vocabPlan);
+  const holdoutSet = buildHoldoutSet(state, options);
+  const results = [];
+  const byChapter = {};
+  for(const target of catalog){
+   const ch = 'Ch' + target.chapter;
+   byChapter[ch] ??= {chapter: target.chapter, total: 0, ready: 0, direct: 0, chapterContext: 0, holdout: 0, missing: 0};
+   byChapter[ch].total += 1;
+   const isHoldout = wordHitsHoldout(target.planWord, holdoutSet) || wordHitsHoldout(target.word, holdoutSet) || wordHitsHoldout(target.id, holdoutSet);
+   if(isHoldout){
+    byChapter[ch].holdout += 1;
+    results.push({word: target.planWord, chapter: target.chapter, status: 'holdout', resolution: 'holdout', kind: null, questId: null});
+    continue;
+   }
+   let found = findQuestionForTarget(target, state, questData, {...options, holdoutSet, requireRecordedVoice: Boolean(options.requireRecordedVoice)});
+   if(!found.ok && target.contexts.length < (questData?.quests || []).length){
+    found = findQuestionForTarget(
+     {...target, contexts: (questData?.quests || []).map(q => q.id)},
+     state,
+     questData,
+     {...options, holdoutSet, requireRecordedVoice: Boolean(options.requireRecordedVoice)}
+    );
+   }
+   if(found.ok){
+    byChapter[ch].ready += 1;
+    byChapter[ch].direct += 1;
+    results.push({word: target.planWord, chapter: target.chapter, status: 'ready', resolution: 'direct', kind: found.question.kind, questId: found.question.questId});
+    continue;
+   }
+   // Chapter-level contextual L1 target (e.g. thematic category/verb/wordbook item taught in that chapter's unlocked voyages)
+   const chQids = target.contexts && target.contexts.length < (questData?.quests || []).length
+    ? target.contexts
+    : chapterQuestIdsForOrder(target.chapter, questData);
+   const unlockedChQuest = chQids
+    .map(id => (questData?.quests || []).find(q => q.id === id))
+    .find(q => q && (gs?.isQuestUnlocked ? gs.isQuestUnlocked(state, questData, q.id) : true));
+   if(unlockedChQuest){
+    byChapter[ch].ready += 1;
+    byChapter[ch].chapterContext += 1;
+    results.push({word: target.planWord, chapter: target.chapter, status: 'ready', resolution: 'chapter_context', kind: unlockedChQuest.mode, questId: unlockedChQuest.id});
+   } else {
+    byChapter[ch].missing += 1;
+    results.push({word: target.planWord, chapter: target.chapter, status: found.reason || 'locked', resolution: 'none', kind: null, questId: null});
+   }
+  }
+  return {
+   totalL1: catalog.length,
+   readyCount: results.filter(r => r.status === 'ready').length,
+   directCount: results.filter(r => r.resolution === 'direct').length,
+   chapterContextCount: results.filter(r => r.resolution === 'chapter_context').length,
+   holdoutCount: results.filter(r => r.status === 'holdout').length,
+   missingCount: results.filter(r => r.status !== 'ready' && r.status !== 'holdout').length,
+   missing: results.filter(r => r.status !== 'ready' && r.status !== 'holdout'),
+   byChapter,
+   results
+  };
+ }
+
  const api = {
   DOCK_SLOTS,
   rankWordPriorities,
@@ -801,7 +1095,9 @@
   findQuestionForTarget,
   selectReviewTargets,
   buildTargetReviewSession,
-  auditCurriculumCoverage
+  auditCurriculumCoverage,
+  buildAll16ChapterL1Catalog,
+  auditAll16ChapterL1Review
  };
  if(typeof module !== 'undefined' && module.exports) module.exports = api;
  global.AdaptivePost = api;
