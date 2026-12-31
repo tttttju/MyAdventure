@@ -50,7 +50,7 @@
 
 ## Phase 3 · 第二季 Ch12–Ch14：学校画室、运动音乐与环岛交通（~230 → ~350 词）
 
-- [ ] P31（P21，L）新建 `src/near-far-desk.js` 并注册至 `src/challenge-modes.js`：实现近/远与单/复数邮局整理台 + 邮戳画板（Pointer Events 同时支持 OPPO Pencil 压感与手指操作），以真实指令玩法承载 `this/that/these/those/here/there`、`open/close/pick up/put/tick/cross/line/colour/draw/write/count/add/alphabet/spell` 与 `can/can't`、`how many`。
+- [x] P31（P21，L）新建 `src/near-far-desk.js` 并注册至 `src/challenge-modes.js`：实现近/远与单/复数邮局整理台 + 邮戳画板（Pointer Events 同时支持 OPPO Pencil 压感与手指操作），以真实指令玩法承载 `this/that/these/those/here/there`、`open/close/pick up/put/tick/cross/line/colour/draw/write/count/add/alphabet/spell` 与 `can/can't`、`how many`（已完成 `NearFarDesk` 四大子任务引擎与压感画板、`ChallengeModes` `near_far_desk` 模式注册、`GameState` / `Assessment` / `game.js` / `ParentPanel` 接入与 `?preview=desk-proto` 原型、`style.css` 双端/3:2 适配，并补充 `tests/near-far-desk.test.cjs` 与 `tests/near-far-desk.cjs`）。
 - [ ] P32（P31，L）**Ch12 森林学校画室（At school 完整版）**：接入文具与课堂词（`pen/pencil/crayon/rubber/eraser/desk/board/classroom/teacher/classmate/computer/keyboard/tablet/paper/poster/story/word/sentence/question/answer`），切换英/美口音真实对照 `rubber` vs `eraser`。
 - [ ] P33（P23，L）**Ch13 阳光运动会与音乐会（Sports, Hobbies & Verbs 完整版）**：扩展运动场/音乐舞台场景贴片，覆盖球类、乐器与 25+ 动作动词（`badminton/baseball/basketball/tennis/table tennis/hockey/skateboard/fishing/piano/song/music/kick/throw/catch/hit/bounce/clap/wave/sit/stand/walk/sing/paint/play` 等 ~45 词）。
 - [ ] P34（P21，M）**Ch14 环岛交通枢纽（My street 完整版）**：补齐全部交通工具、街道与出行动词（`car/bike/motorbike/plane/helicopter/ship/lorry/truck/bookshop/store/street/drive/ride/fly/stop/go`），切换英/美口音真实对照 `lorry` vs `truck`、`shop` vs `store`。

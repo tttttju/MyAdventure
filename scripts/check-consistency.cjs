@@ -168,6 +168,18 @@ for (const quest of data.quests) {
    }
   }
  }
+ if (quest.mode === 'near_far_desk') {
+  const NearFarDesk = require('../src/near-far-desk.js');
+  const audit = NearFarDesk.auditDeskQuest(quest, data);
+  if (!audit.ok) errors.push(...audit.errors.map(e => 'Invalid near_far_desk round: ' + quest.id + '/' + e));
+  for (const round of quest.rounds || []) {
+   if (round.voiceKey) checkVoice(round.voiceKey);
+   if (round.art) checkArt(round.art);
+   if (round.subjectArt) checkArt(round.subjectArt);
+   for (const sp of round.spots || []) if (sp.art) checkArt(sp.art);
+   for (const r of round.regions || []) if (r.art) checkArt(r.art);
+  }
+ }
  if (['all_residents','review_single'].includes(quest.mode)) {
   for (const person of quest.residents) for (const color of quest.colors) {
    for (const key of [person, person + '-thanks', person + '-' + color, person + '-' + color + '-' + quest.item, 'zh-' + color + '-' + quest.item]) checkVoice(key);

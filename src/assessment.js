@@ -212,6 +212,20 @@
    return {words: raw, errorAttribution};
   }
 
+  // 0.5 NearFarDesk observations (P31: demonstratives, sketchbook commands, count/add, spell)
+  if(obs.mode === 'near_far_desk' && obs.wordEvidence){
+   for(const c of obs.wordEvidence.contrasted || []){
+    pushWord(c.word, c.part || 'desk', c.correct, true);
+   }
+   for(const e of obs.wordEvidence.exposure || []){
+    pushWord(e.word, e.part || 'desk', e.correct, false);
+   }
+   if(obs.level === 'incorrect'){
+    errorAttribution = obs.errorType && obs.errorType !== 'both' ? (obs.errorType + '_only') : 'unattributable';
+   }
+   return {words: raw, errorAttribution};
+  }
+
   // 1. SceneSearch observations with placement contrasts (e.g. everyone holds a ball -> ball is exposureOnly!)
   if(Array.isArray(obs.placements) && obs.placements.length && obs.target){
    const t = obs.target;
@@ -593,6 +607,50 @@
    target: trial.target ? {...trial.target} : null,
    selected: trial.selected ? {...trial.selected} : null,
    ...(Array.isArray(trial.placements) ? {placements: trial.placements.map(p => ({...p}))} : {}),
+   heard: true,
+   repeat: trial.repeat === true,
+   slowPlay: trial.slowPlay === true,
+   clueRevealed: trial.clueRevealed === true,
+   textRevealed: trial.textRevealed === true,
+   answerShown: trial.answerShown === true,
+   ...(trial.audioStatus ? {audioStatus: trial.audioStatus} : {}),
+   ...(trial.audioSource ? {audioSource: trial.audioSource} : {}),
+   ...(trial.audioPlayId ? {audioPlayId: trial.audioPlayId} : {}),
+   time: trial.time || new Date().toISOString()
+  };
+  obs.errorAttribution = analyzeWordEvidence(obs).errorAttribution;
+  return obs;
+ }
+
+ function evaluateDeskTrial(trial, priorCommitment){
+  if(!trial?.questId || !trial?.challengeId || priorCommitment) return null;
+  const cls = classifyListeningTrial({
+   ...trial,
+   hasValidContrast: trial.hasContrasts !== false,
+   exact: Boolean(trial.exact)
+  });
+  if(cls.level === 'excluded') return null;
+  const obs = {
+   recordVersion: EVIDENCE_VERSION,
+   skill: 'listen',
+   mode: 'near_far_desk',
+   taskKind: trial.taskKind || 'demonstrative_sort',
+   instruction: trial.instruction || '',
+   level: cls.level,
+   exact: Boolean(trial.exact),
+   errorType: trial.errorType || 'none',
+   word: trial.word || '',
+   questId: trial.questId,
+   challengeId: trial.challengeId,
+   ...(trial.trialId ? {trialId: trial.trialId} : {}),
+   person: trial.person || 'tangtang',
+   item: trial.item || '',
+   targetWords: Array.isArray(trial.targetWords) ? [...trial.targetWords] : [],
+   wordEvidence: trial.wordEvidence ? {
+    contrasted: Array.isArray(trial.wordEvidence.contrasted) ? trial.wordEvidence.contrasted.map(c => ({...c})) : [],
+    exposure: Array.isArray(trial.wordEvidence.exposure) ? trial.wordEvidence.exposure.map(e => ({...e})) : []
+   } : {contrasted: [], exposure: []},
+   ...(trial.inputType ? {inputType: trial.inputType} : {}),
    heard: true,
    repeat: trial.repeat === true,
    slowPlay: trial.slowPlay === true,
@@ -1162,6 +1220,7 @@
   evaluateComboTrial, evaluateCoveTrial:evaluateComboTrial,
   evaluateBasketTrial,
   evaluateSearchTrial,
+  evaluateDeskTrial,
   summarizeListeningEvidence,
   summarizeSpeakingEvidence,
   summarizeByFamiliarity,

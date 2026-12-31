@@ -8,9 +8,9 @@ window.MoonlightProgressData = {
   "current": {
     "title": "月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单",
     "totalTasks": 36,
-    "doneTasks": 17,
-    "pendingTasks": 19,
-    "percent": 47,
+    "doneTasks": 18,
+    "pendingTasks": 18,
+    "percent": 50,
     "completedStations": 2,
     "totalStations": 8,
     "checkpointDone": 1,
@@ -515,18 +515,22 @@ window.MoonlightProgressData = {
         "tasks": [
           {
             "code": "P31",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P21",
             "size": "L",
             "files": [
               "src/near-far-desk.js",
-              "src/challenge-modes.js"
+              "src/challenge-modes.js",
+              "game.js",
+              "style.css",
+              "tests/near-far-desk.test.cjs",
+              "tests/near-far-desk.cjs"
             ],
-            "title": "新建 src/near-far-desk.js 并注册至 src/challenge-modes.js：实现近/远与单/复数邮局整理台 + 邮戳画板（Pointer Events 同时支持 OPPO Pencil 压感与手指操作），以真实指令玩法承载 this/that/these/those/here/there、open/close/pick up/put/tick/cross/line/colour/draw/write/count/add/alphabet/spell 与 can/can't、how many。",
-            "note": "",
-            "raw": "P31（P21，L）新建 src/near-far-desk.js 并注册至 src/challenge-modes.js：实现近/远与单/复数邮局整理台 + 邮戳画板（Pointer Events 同时支持 OPPO Pencil 压感与手指操作），以真实指令玩法承载 this/that/these/those/here/there、open/close/pick up/put/tick/cross/line/colour/draw/write/count/add/alphabet/spell 与 can/can't、how many。"
+            "title": "新建 src/near-far-desk.js 并注册至 src/challenge-modes.js：实现近/远与单/复数邮局整理台 + 邮戳画板（Pointer Events 同时支持 OPPO Pencil 压感与手指操作），以真实指令玩法承载 this/that/these/those/here/there、open/close/pick up/put/tick/cross/line/colour/draw/write/count/add/alphabet/spell 与 can/can't、how many",
+            "note": "已完成 `NearFarDesk` 四大子任务引擎与压感画板、`ChallengeModes` `near_far_desk` 模式注册、`GameState` / `Assessment` / `game.js` / `ParentPanel` 接入与 `?preview=desk-proto` 原型、`style.css` 双端/3:2 适配，并补充 `tests/near-far-desk.test.cjs` 与 `tests/near-far-desk.cjs`",
+            "raw": "P31（P21，L）新建 src/near-far-desk.js 并注册至 src/challenge-modes.js：实现近/远与单/复数邮局整理台 + 邮戳画板（Pointer Events 同时支持 OPPO Pencil 压感与手指操作），以真实指令玩法承载 this/that/these/those/here/there、open/close/pick up/put/tick/cross/line/colour/draw/write/count/add/alphabet/spell 与 can/can't、how many（已完成 NearFarDesk 四大子任务引擎与压感画板、ChallengeModes near_far_desk 模式注册、GameState / Assessment / game.js / ParentPanel 接入与 ?preview=desk-proto 原型、style.css 双端/3:2 适配，并补充 tests/near-far-desk.test.cjs 与 tests/near-far-desk.cjs）。"
           },
           {
             "code": "P32",
@@ -582,10 +586,10 @@ window.MoonlightProgressData = {
         "badge": "Phase 3 画室环岛渡",
         "color": "#f5a962",
         "total": 5,
-        "done": 0,
-        "pending": 5,
-        "percent": 0,
-        "status": "pending"
+        "done": 1,
+        "pending": 4,
+        "percent": 20,
+        "status": "in_progress"
       },
       {
         "id": "station-8",
@@ -690,7 +694,7 @@ window.MoonlightProgressData = {
   },
   "plan": {
     "title": "月光邮局 · OPPO Pad Mini 原生壳与 Starters 482 词 100% 覆盖方案",
-    "intro": "状态：Phase 0/1、护眼时间守护与 Phase 2 全部工程任务（P21–P24：第二季 Ch9–Ch11，共 12 趟新航程，实证覆盖 217/482 · 45.0%）已合入 `master`；下一步推进 Phase 3（P31 · `src/near-far-desk.js` 与 Ch12 森林学校画室）。",
+    "intro": "状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24，第二季 Ch9–Ch11，实证覆盖 217/482 · 45.0%）与 Phase 3 引擎底座（P31 · `src/near-far-desk.js` 近远整理台与 OPPO Pencil 压感邮戳画板）已完成；下一步推进 P32（Ch12 森林学校画室）。",
     "priorities": [
       {
         "rank": "目标 1",
@@ -6215,8 +6219,8 @@ window.MoonlightProgressData = {
     "milestonesArchived": 18,
     "archiveDeliveredTasks": 246,
     "allTasksTotal": 282,
-    "allTasksDone": 263,
-    "allTasksPending": 19,
-    "allTasksPercent": 93
+    "allTasksDone": 264,
+    "allTasksPending": 18,
+    "allTasksPercent": 94
   }
 };

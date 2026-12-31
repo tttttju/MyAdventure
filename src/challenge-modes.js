@@ -195,6 +195,18 @@
    return done + ' / ' + total + ' review';
   }
  });
+ register('near_far_desk', {
+  ...baseColorHandler,
+  isComboLike: false,
+  isNearFarDesk: true,
+  supportsEcho: false,
+  usesPrototypeEngine: 'NearFarDesk',
+  tally(quest, state){
+   const total = quest.rounds?.length || 1;
+   const done = state.phase === 'complete' ? total : Math.min(state.deskRound || 0, total);
+   return done + ' / ' + total + ' ' + (quest.tallyUnit || 'tasks');
+  }
+ });
 
  const api = {register, get, resolve, list};
  if(typeof module !== 'undefined' && module.exports) module.exports = api;

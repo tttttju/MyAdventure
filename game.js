@@ -28,13 +28,14 @@ const drawColor = () => GameState.drawFrom(colorList());
 const fresh = () => GameState.fresh(questData);
 
 const previewId = new URLSearchParams(location.search).get('preview');
-const protoMode = ['basket-proto', 'preposition-proto'].includes(previewId) ? previewId : null;
+const protoMode = ['basket-proto', 'preposition-proto', 'desk-proto'].includes(previewId) ? previewId : null;
 const preview = protoMode ? false : (previewId === 'reed-cove' || questData.quests.some(q => q.previewLabel && q.id === previewId) ? previewId : false);
 const saveScope = protoMode || preview;
 const modeOf = (q = activeQuest()) => window.ChallengeModes ? ChallengeModes.resolve(q) : null;
 const combo = () => Boolean(modeOf()?.isComboLike);
 const multiBasket = () => activeQuest().mode === 'multi_basket';
 const prepSearch = () => ['preposition_search', 'search_review'].includes(activeQuest().mode);
+const nearFarDesk = () => activeQuest().mode === 'near_far_desk';
 const basketRound = (person = state.sender || state.dest) => multiBasket() ? (activeQuest().rounds || []).find(r => r.resident === person) || null : null;
 const candidate = id => activeQuest().candidates?.find(c => c.id === id);
 function nextQuest(){
@@ -203,7 +204,7 @@ function phaseVoice(language = guideLang()){
  const q = activeQuest();
  if(state.phase === 'mail' && q.voices?.mail && q.residents.every(available)) return language === 'zh' ? q.voices.zhMail : q.voices.mail;
  if((combo() || multiBasket()) && state.phase === 'load') return language === 'zh' ? q.voices.zhLoad : q.voices.load;
- if((combo() || multiBasket() || prepSearch()) && state.phase === 'complete') return language === 'zh' ? q.voices.zhComplete : q.voices.complete;
+ if((combo() || multiBasket() || prepSearch() || nearFarDesk()) && state.phase === 'complete') return language === 'zh' ? q.voices.zhComplete : q.voices.complete;
  if(q.mode === 'fixed_parcel' && state.phase === 'thanks' && language === 'guide') return q.voices.thanks;
  return language + '-' + guideKey();
 }
@@ -899,7 +900,7 @@ function startDailyReview(){
    // P0-2: Never spoil target review words on the child screen before listening!
    note = 'Daily Post is ready! Open a letter and listen closely.';
    update();
-   if(state.phase !== 'search') sayDefaultGuidance();
+   if(!['search', 'desk'].includes(state.phase)) sayDefaultGuidance();
    return true;
   }
  }
@@ -1251,6 +1252,8 @@ function phaseCopy(){
    return ['Tangtang', activeQuest().name || 'Who Is Jumping?', 'Find the friend doing the right action on Sunny Beach!', '听线索，在阳光海滩上找到正在做对应动作的小伙伴，把礼物交给他！'];
   }
   return ['Tangtang', activeQuest().name || 'Where Is the Clock?', 'Check in, on, under, and next to each spot!', '听线索，点点桌子下面、木箱里面、椅子上面或旁边，找出藏好的物件！'];
+ case 'desk':
+  return ['Tangtang', activeQuest().name || 'Forest School Art Studio', 'Sort this/that on the desk, or use the stamp sketchbook!', '听听画室英文指令，在近远整理台或邮戳画板上完成任务交给糖糖！'];
  case 'invitation': return ['Frog', 'A birthday invitation!', 'A bird and a cake! Our next letter is for Bird.', '邀请函上画着小鸟和蛋糕。下一趟要给小鸟送信。'];
  case 'mail':
   if(activeQuest().mailCopy && peopleList().every(available)) return ['Tangtang', ...activeQuest().mailCopy];
@@ -1419,12 +1422,16 @@ function syncProtoStage(){
  const container = $('protoStage');
  if(!container) return;
  const mainSearch = !protoMode && prepSearch() && state.phase === 'search';
- const activeKey = protoMode || (mainSearch ? 'main-search:' + state.questId + ':' + (state.bagRun?.runId || 'main') : null);
+ const mainDesk = !protoMode && nearFarDesk() && state.phase === 'desk';
+ const activeKey = protoMode
+  || (mainSearch ? 'main-search:' + state.questId + ':' + (state.bagRun?.runId || 'main') : null)
+  || (mainDesk ? 'main-desk:' + state.questId + ':' + (state.bagRun?.runId || 'main') : null);
  $('world').classList.toggle('in-proto', Boolean(activeKey));
  if(!activeKey){
   if(mountedProto){
    window.BasketBuilder?.close?.();
    window.SceneSearch?.close?.();
+   window.NearFarDesk?.close?.();
    mountedProto = null;
   }
   container.hidden = true;
@@ -1438,6 +1445,84 @@ function syncProtoStage(){
   url.searchParams.delete('preview');
   location.href = url.href;
  };
+ if(mainDesk && window.NearFarDesk){
+  const q = activeQuest();
+  const tierCfg = GameState.tierConfig(state.learningTier);
+  const runId = activeRunId(q.id);
+  const scopeKey = q.id + ':' + (runId || 'main');
+  NearFarDesk.mount(container, {
+   deskConfig: q,
+   questData,
+   scaffoldOn: scaffoldOn(),
+   hideLabels: Boolean(tierCfg.hideSpotLabels || state.listenOnly),
+   hideWarmup: Boolean(state.dailyReview),
+   warmupCollapsed: !tierCfg.showWarmup,
+   onWarmupHeard: card => { event('warmup_heard', {word: card.word, cardId: card.id, questId: state.questId}); store(); },
+   startRoundIndex: state.deskRound || 0,
+   isMainline: true,
+   savedRounds: state.deskProgress?.[scopeKey] || null,
+   onSessionChange: (roundId, snap) => {
+    state.deskProgress ??= {};
+    state.deskProgress[scopeKey] ??= {};
+    state.deskProgress[scopeKey][roundId] = snap;
+    store();
+   },
+   say,
+   sfx,
+   onRoundDone: ({roundId, evaluation}) => {
+    state.deskRound = (state.deskRound || 0) + 1;
+    event('desk_task_done', {
+     questId: state.questId,
+     roundId,
+     taskKind: evaluation?.taskKind || '',
+     instruction: evaluation?.instruction || '',
+     inputType: evaluation?.inputType || null
+    });
+    if(evaluation && !state.bagRun){
+     const reviewRun = state.dailyReview?.questId === state.questId ? state.dailyReview.runId : null;
+     const commitKey = (reviewRun ? 'review:' + reviewRun + ':' : '') + state.questId + ':' + roundId;
+     const trialId = GameState.trialKey(state, questData, roundId);
+     if(!state.commitments[commitKey]){
+      const deskTrial = {
+       recordVersion: 2,
+       ...evaluation,
+       questId: state.questId,
+       challengeId: reviewRun ? roundId + ':review:' + reviewRun : roundId,
+       trialId,
+       person: q.residents?.[0] || 'tangtang',
+       item: q.item || '',
+       excluded: !evaluation.eligible,
+       exclusionReason: evaluation.exclusionReason || null
+      };
+      state.commitments[commitKey] = deskTrial;
+      const alreadyObs = state.observations.some(o => o.trialId && o.trialId === trialId);
+      const obs = alreadyObs ? null : Assessment.evaluateDeskTrial(deskTrial, null);
+      if(obs) state.observations.push(obs);
+     }
+    }
+    const total = q.rounds?.length || 1;
+    $('count').textContent = Math.min(state.deskRound, total) + ' / ' + total + ' ' + (q.tallyUnit || 'tasks');
+    store();
+   },
+   onAllDone: () => {
+    const runIdDone = activeRunId(state.questId);
+    event('delivery', {
+     person: q.residents?.[0] || 'duck',
+     questId: state.questId,
+     item: q.item,
+     orderText: q.completeItemsLabel || 'studio desk tasks',
+     ...(runIdDone ? {reviewRun: runIdDone} : {})
+    });
+    finishQuest();
+    state.phase = 'complete';
+    state.deskRound = 0;
+    note = '';
+    update();
+    sayDefaultGuidance();
+   }
+  });
+  return;
+ }
  if(mainSearch && window.SceneSearch){
   const q = activeQuest();
   const tierCfg = GameState.tierConfig(state.learningTier);
@@ -1524,7 +1609,7 @@ function syncProtoStage(){
       ? '下一项跨日复习准备好啦，仔细听一听再选吧！'
       : '单题寻物复习完成，已回到主线航程！';
      update();
-     if(state.phase !== 'search') sayDefaultGuidance();
+     if(!['search', 'desk'].includes(state.phase)) sayDefaultGuidance();
      return;
     }
     const runId = activeRunId(state.questId);
@@ -1568,6 +1653,19 @@ function syncProtoStage(){
    sfx,
    onRoundDone: ({roundId, evaluation}) => { event('proto_search_round', {roundId, level: evaluation?.level}); store(); },
    onAllDone: () => { note = '方位找物小屋原型已完成！'; $('status').textContent = note; },
+   onExit: exitToMain
+  });
+ } else if(protoMode === 'desk-proto' && window.NearFarDesk){
+  const tierCfg = GameState.tierConfig(state.learningTier);
+  NearFarDesk.mount(container, {
+   questData,
+   scaffoldOn: scaffoldOn(),
+   hideLabels: Boolean(tierCfg.hideSpotLabels || state.listenOnly),
+   warmupCollapsed: !tierCfg.showWarmup,
+   say,
+   sfx,
+   onRoundDone: ({roundId, evaluation}) => { event('proto_desk_round', {roundId, level: evaluation?.level, inputType: evaluation?.inputType || null}); store(); },
+   onAllDone: () => { note = '近远整理台与邮戳画板原型已完成！'; $('status').textContent = note; },
    onExit: exitToMain
   });
  }
@@ -2003,6 +2101,9 @@ function render(){
   }
   choose('River Map', openRiverMap);
   choose('Journal', journal);
+ } else if(state.phase === 'desk'){
+  choose('River Map', openRiverMap);
+  choose('Journal', journal);
  } else if(state.phase === 'invitation'){
   if(nextQuest()) choose('Sail to Bird', advanceDelivery, 'primary');
   choose('Journal', journal); choose('Play again', restartDialog);
@@ -2347,6 +2448,7 @@ function playCurrentPhase(){
  }
  else if(state.phase === 'strap') say(coveQuest().voices.peek);
  else if(state.phase === 'invitation') say(coveQuest().voices.reveal);
+ else if(state.phase === 'desk') return;
  else sayDefaultGuidance();
 }
 
@@ -2382,11 +2484,20 @@ function startFromInvite(){
 }
 function openInviteDialog(){
  if(protoMode){
-  const title = protoMode === 'basket-proto' ? '野餐篮拼装工坊（Ch4.2 原型）' : '小屋方位找物（Ch5 原型）';
+  const title = protoMode === 'basket-proto'
+   ? '野餐篮拼装工坊（Ch4.2 原型）'
+   : protoMode === 'desk-proto'
+    ? '近远整理台与邮戳画板（P31 原型）'
+    : '小屋方位找物（Ch5 原型）';
   const body = protoMode === 'basket-proto'
    ? '听听动物们点了几份水果，点按下方水果装进野餐篮，装满后送出校验吧！'
-   : '听听线索，点按桌子下面、木箱里面、椅子上面或旁边，找出藏好的物件交给糖糖！';
-  show(title, [body, {text: '阶段二互动原型 · 进度不影响主线存档。', className: 'invite-preview'}], [
+   : protoMode === 'desk-proto'
+    ? '听听画室指令，体验 this/that/these/those 近远单复整理、OPPO Pencil/手指邮戳画板、数数加法与拼词！'
+    : '听听线索，点按桌子下面、木箱里面、椅子上面或旁边，找出藏好的物件交给糖糖！';
+  const noteText = protoMode === 'desk-proto'
+   ? 'Phase 3 互动引擎原型 · 进度不影响主线存档。'
+   : '阶段二互动原型 · 进度不影响主线存档。';
+  show(title, [body, {text: noteText, className: 'invite-preview'}], [
    action('Play', () => { $('dialog').close(); render(); }, 'primary start-trip', '<span class="start-zh">开始体验</span><span aria-hidden="true">▶</span><span class="start-en">Play</span>')
   ]);
   $('dialogBody').querySelector('.start-trip')?.focus();

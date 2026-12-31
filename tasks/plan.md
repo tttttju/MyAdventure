@@ -2,7 +2,7 @@
 
 [3D 进度沙盘](progress-3d.html) · [执行清单](todo.md) · [上一轮归档](archive/listening-mastery-v1/plan.md) · [游戏设计](../DESIGN.md) · [剧情圣经](../STORY.md) · [Starters 词表](../data/starters-vocab.json) · [家庭试玩指南](playtest-guide.md)
 
-> 状态：Phase 0/1、护眼时间守护与 Phase 2 全部工程任务（P21–P24：第二季 Ch9–Ch11，共 12 趟新航程，实证覆盖 **217/482 · 45.0%**）已合入 `master`；下一步推进 Phase 3（P31 · `src/near-far-desk.js` 与 Ch12 森林学校画室）。
+> 状态：Phase 0/1、护眼时间守护、Phase 2（P21–P24，第二季 Ch9–Ch11，实证覆盖 **217/482 · 45.0%**）与 Phase 3 引擎底座（P31 · `src/near-far-desk.js` 近远整理台与 OPPO Pencil 压感邮戳画板）已完成；下一步推进 P32（Ch12 森林学校画室）。
 
 ---
 
