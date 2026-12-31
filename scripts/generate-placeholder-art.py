@@ -437,6 +437,154 @@ def draw_home_pet(d: ImageDraw.ImageDraw):
     d.ellipse((152, 184, 168, 196), fill=(224, 132, 136, 255))
 
 
+def draw_zoo_zebra(d: ImageDraw.ImageDraw):
+    d.ellipse((94, 58, 128, 118), fill=(246, 244, 238, 255), outline=(54, 54, 58, 255), width=5)
+    d.ellipse((192, 58, 226, 118), fill=(246, 244, 238, 255), outline=(54, 54, 58, 255), width=5)
+    d.ellipse((86, 86, 234, 248), fill=(248, 246, 240, 255), outline=(54, 54, 58, 255), width=6)
+    for y in (110, 134, 158):
+        d.line((96, y, 132, y + 6), fill=(48, 48, 52, 255), width=9)
+        d.line((224, y, 188, y + 6), fill=(48, 48, 52, 255), width=9)
+    d.ellipse((114, 178, 206, 244), fill=(92, 96, 104, 255), outline=(52, 54, 58, 255), width=4)
+    d.ellipse((128, 140, 144, 156), fill=(40, 38, 38, 255))
+    d.ellipse((176, 140, 192, 156), fill=(40, 38, 38, 255))
+
+
+def draw_zoo_polar_bear(d: ImageDraw.ImageDraw):
+    d.ellipse((76, 72, 130, 126), fill=(248, 249, 252, 255), outline=(144, 162, 178, 255), width=6)
+    d.ellipse((190, 72, 244, 126), fill=(248, 249, 252, 255), outline=(144, 162, 178, 255), width=6)
+    d.ellipse((74, 88, 246, 252), fill=(250, 252, 255, 255), outline=(144, 162, 178, 255), width=6)
+    d.ellipse((122, 164, 198, 224), fill=(232, 240, 246, 255))
+    d.ellipse((146, 172, 174, 194), fill=(58, 66, 74, 255))
+    d.ellipse((120, 142, 136, 158), fill=(46, 52, 58, 255))
+    d.ellipse((184, 142, 200, 158), fill=(46, 52, 58, 255))
+
+
+def draw_zoo_donkey(d: ImageDraw.ImageDraw):
+    d.ellipse((92, 34, 130, 124), fill=(154, 158, 166, 255), outline=(92, 96, 104, 255), width=5)
+    d.ellipse((190, 34, 228, 124), fill=(154, 158, 166, 255), outline=(92, 96, 104, 255), width=5)
+    d.ellipse((86, 94, 234, 248), fill=(166, 170, 178, 255), outline=(92, 96, 104, 255), width=6)
+    d.ellipse((114, 180, 206, 244), fill=(232, 224, 214, 255), outline=(136, 128, 118, 255), width=4)
+    d.ellipse((126, 144, 142, 160), fill=(46, 44, 44, 255))
+    d.ellipse((178, 144, 194, 160), fill=(46, 44, 44, 255))
+
+
+def draw_zoo_lizard(d: ImageDraw.ImageDraw):
+    d.arc((54, 146, 266, 266), 0, 180, fill=(96, 172, 86, 255), width=24)
+    d.ellipse((84, 96, 226, 218), fill=(116, 192, 96, 255), outline=(62, 122, 52, 255), width=6)
+    d.ellipse((114, 84, 150, 120), fill=(246, 238, 164, 255), outline=(62, 122, 52, 255), width=4)
+    d.ellipse((170, 84, 206, 120), fill=(246, 238, 164, 255), outline=(62, 122, 52, 255), width=4)
+    d.ellipse((126, 96, 140, 110), fill=(42, 42, 38, 255))
+    d.ellipse((180, 96, 194, 110), fill=(42, 42, 38, 255))
+
+
+def draw_zoo_spider(d: ImageDraw.ImageDraw):
+    for y in (128, 154, 180, 206):
+        d.line((54, y - 16, 122, y), fill=(68, 60, 74, 255), width=8)
+        d.line((266, y - 16, 198, y), fill=(68, 60, 74, 255), width=8)
+    d.ellipse((104, 100, 216, 220), fill=(92, 78, 102, 255), outline=(52, 42, 60, 255), width=6)
+    for x in (136, 160, 184):
+        d.ellipse((x - 8, 142, x + 8, 158), fill=(252, 246, 224, 255))
+        d.ellipse((x - 4, 146, x + 4, 154), fill=(38, 34, 42, 255))
+
+
+def draw_zoo_bee(d: ImageDraw.ImageDraw):
+    d.ellipse((98, 64, 166, 142), fill=(214, 240, 250, 225), outline=(126, 174, 196, 255), width=5)
+    d.ellipse((154, 64, 222, 142), fill=(214, 240, 250, 225), outline=(126, 174, 196, 255), width=5)
+    d.ellipse((74, 116, 246, 236), fill=(248, 208, 64, 255), outline=(126, 86, 24, 255), width=6)
+    for x in (128, 164, 200):
+        d.rectangle((x - 9, 122, x + 9, 230), fill=(58, 46, 36, 255))
+    d.ellipse((94, 154, 110, 170), fill=(42, 34, 28, 255))
+
+
+def draw_zoo_jellyfish(d: ImageDraw.ImageDraw):
+    for x in (104, 132, 160, 188, 216):
+        d.line((x, 178, x + (10 if x % 2 == 0 else -10), 264), fill=(176, 128, 206, 235), width=9)
+    d.chord((74, 66, 246, 228), 180, 360, fill=(212, 154, 228, 240), outline=(136, 82, 164, 255), width=6)
+    d.rounded_rectangle((74, 150, 246, 182), radius=14, fill=(228, 180, 240, 240), outline=(136, 82, 164, 255), width=5)
+    d.ellipse((128, 116, 142, 130), fill=(56, 40, 68, 255))
+    d.ellipse((178, 116, 192, 130), fill=(56, 40, 68, 255))
+
+
+CLOTHES_PALETTE = {
+    "grey": ((150, 158, 168, 255), (92, 98, 108, 255)),
+    "blue": ((86, 148, 206, 255), (46, 92, 142, 255)),
+    "green": ((92, 166, 112, 255), (52, 108, 68, 255)),
+    "red": ((214, 82, 74, 255), (144, 44, 38, 255)),
+    "yellow": ((242, 202, 78, 255), (176, 134, 32, 255)),
+}
+
+
+def make_tshirt_painter(color_name: str):
+    fill, stroke = CLOTHES_PALETTE[color_name]
+    def _draw(d: ImageDraw.ImageDraw):
+        pts = [(104, 72), (216, 72), (268, 126), (236, 162), (212, 142), (212, 254), (108, 254), (108, 142), (84, 162), (52, 126)]
+        d.polygon(pts, fill=fill, outline=stroke)
+        d.line(pts + [pts[0]], fill=stroke, width=6)
+        d.chord((128, 56, 192, 104), 0, 180, fill=(255, 250, 238, 220), outline=stroke, width=4)
+    return _draw
+
+
+def make_trousers_painter(color_name: str):
+    fill, stroke = CLOTHES_PALETTE[color_name]
+    def _draw(d: ImageDraw.ImageDraw):
+        pts = [(94, 62), (226, 62), (234, 260), (178, 260), (160, 142), (142, 260), (86, 260)]
+        d.polygon(pts, fill=fill, outline=stroke)
+        d.line(pts + [pts[0]], fill=stroke, width=6)
+        d.line((94, 84, 226, 84), fill=stroke, width=5)
+    return _draw
+
+
+def make_jeans_painter(color_name: str):
+    fill, stroke = CLOTHES_PALETTE[color_name]
+    def _draw(d: ImageDraw.ImageDraw):
+        pts = [(92, 62), (228, 62), (236, 262), (176, 262), (160, 148), (144, 262), (84, 262)]
+        d.polygon(pts, fill=fill, outline=stroke)
+        d.line(pts + [pts[0]], fill=stroke, width=6)
+        d.arc((96, 76, 138, 124), 0, 110, fill=(242, 206, 112, 230), width=4)
+        d.arc((182, 76, 224, 124), 70, 180, fill=(242, 206, 112, 230), width=4)
+        d.line((160, 66, 160, 134), fill=(242, 206, 112, 230), width=4)
+    return _draw
+
+
+def make_shorts_painter(color_name: str):
+    fill, stroke = CLOTHES_PALETTE[color_name]
+    def _draw(d: ImageDraw.ImageDraw):
+        pts = [(86, 86), (234, 86), (246, 214), (176, 214), (160, 162), (144, 214), (74, 214)]
+        d.polygon(pts, fill=fill, outline=stroke)
+        d.line(pts + [pts[0]], fill=stroke, width=6)
+        d.line((86, 108, 234, 108), fill=stroke, width=5)
+    return _draw
+
+
+def make_boots_painter(color_name: str):
+    fill, stroke = CLOTHES_PALETTE[color_name]
+    def _draw(d: ImageDraw.ImageDraw):
+        for dx in (-44, 34):
+            d.rounded_rectangle((124 + dx, 84, 174 + dx, 226), radius=12, fill=fill, outline=stroke, width=5)
+            d.rounded_rectangle((120 + dx, 198, 204 + dx, 242), radius=16, fill=fill, outline=stroke, width=5)
+            d.rectangle((120 + dx, 230, 204 + dx, 246), fill=(72, 56, 44, 255))
+    return _draw
+
+
+def make_cap_painter(color_name: str):
+    fill, stroke = CLOTHES_PALETTE[color_name]
+    def _draw(d: ImageDraw.ImageDraw):
+        d.chord((68, 86, 232, 248), 180, 360, fill=fill, outline=stroke, width=6)
+        d.rounded_rectangle((68, 164, 274, 196), radius=16, fill=fill, outline=stroke, width=6)
+        d.ellipse((142, 76, 158, 92), fill=stroke)
+    return _draw
+
+
+def make_handbag_painter(color_name: str):
+    fill, stroke = CLOTHES_PALETTE[color_name]
+    def _draw(d: ImageDraw.ImageDraw):
+        d.arc((112, 64, 208, 164), 180, 360, fill=stroke, width=12)
+        d.rounded_rectangle((68, 118, 252, 250), radius=24, fill=fill, outline=stroke, width=6)
+        d.line((72, 166, 248, 166), fill=stroke, width=5)
+        d.rounded_rectangle((146, 154, 174, 182), radius=6, fill=(242, 204, 96, 255), outline=stroke, width=4)
+    return _draw
+
+
 PAINTERS = {
     "food-grape": draw_food_grape,
     "food-mango": draw_food_mango,
@@ -485,6 +633,28 @@ PAINTERS = {
     "home-tv": draw_home_tv,
     "home-cat": draw_home_cat,
     "home-pet": draw_home_pet,
+    "zoo-zebra": draw_zoo_zebra,
+    "zoo-polar-bear": draw_zoo_polar_bear,
+    "zoo-donkey": draw_zoo_donkey,
+    "zoo-lizard": draw_zoo_lizard,
+    "zoo-spider": draw_zoo_spider,
+    "zoo-bee": draw_zoo_bee,
+    "zoo-jellyfish": draw_zoo_jellyfish,
+    "grey-t-shirt": make_tshirt_painter("grey"),
+    "blue-t-shirt": make_tshirt_painter("blue"),
+    "yellow-t-shirt": make_tshirt_painter("yellow"),
+    "grey-trousers": make_trousers_painter("grey"),
+    "blue-trousers": make_trousers_painter("blue"),
+    "grey-jeans": make_jeans_painter("grey"),
+    "green-jeans": make_jeans_painter("green"),
+    "grey-shorts": make_shorts_painter("grey"),
+    "green-shorts": make_shorts_painter("green"),
+    "grey-boots": make_boots_painter("grey"),
+    "red-boots": make_boots_painter("red"),
+    "grey-baseball-cap": make_cap_painter("grey"),
+    "red-baseball-cap": make_cap_painter("red"),
+    "grey-handbag": make_handbag_painter("grey"),
+    "yellow-handbag": make_handbag_painter("yellow"),
 }
 
 

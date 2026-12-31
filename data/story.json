@@ -1057,8 +1057,8 @@
           "order": 1,
           "title": "New Friends at Zoo Pier",
           "zhTitle": "海岛动物园新客",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-33-zoo-tshirts",
           "mechanic": "combo_delivery_zoo",
           "newVocab": [
             "zoo",
@@ -1084,15 +1084,29 @@
             "snake"
           ],
           "letterExample": "Look at the polar bear! A grey scarf and boots, please.",
-          "replyPreview": "Welcome to Archipelago Zoo Pier!"
+          "replyPreview": "Welcome to Archipelago Zoo Pier!",
+          "segments": [
+            {
+              "id": "voyage-33-zoo-tshirts",
+              "questId": "voyage-33-zoo-tshirts",
+              "status": "playable",
+              "title": "Zoo Pier T-shirts"
+            },
+            {
+              "id": "voyage-34-reef-jeans",
+              "questId": "voyage-34-reef-jeans",
+              "status": "playable",
+              "title": "Reef & Meadow Jeans"
+            }
+          ]
         },
         {
           "id": "ep11-2-sea-wardrobe",
           "order": 2,
           "title": "Caps, Boots & Grey Jeans",
           "zhTitle": "换季衣帽间快递",
-          "status": "planned",
-          "questId": null,
+          "status": "playable",
+          "questId": "voyage-35-boots-caps",
           "mechanic": "combo_delivery_clothes_dual_accent",
           "newVocab": [
             "clothes",
@@ -1122,7 +1136,21 @@
             "glasses"
           ],
           "letterExample": "A grey baseball cap and blue jeans, please!",
-          "replyPreview": "We love our new outfits! Let's visit the school art studio!"
+          "replyPreview": "We love our new outfits! Let's visit the school art studio!",
+          "segments": [
+            {
+              "id": "voyage-35-boots-caps",
+              "questId": "voyage-35-boots-caps",
+              "status": "playable",
+              "title": "Boots & Caps Wardrobe"
+            },
+            {
+              "id": "voyage-36-sea-handbags",
+              "questId": "voyage-36-sea-handbags",
+              "status": "playable",
+              "title": "Sea Breeze Handbags"
+            }
+          ]
         }
       ]
     },

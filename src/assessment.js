@@ -59,6 +59,9 @@
   sausages: 'sausage', pies: 'pie', 'ice-cream': 'ice cream',
   tv: 'television/tv', in_front_of: 'in front of',
   living_room: 'living room', dining_room: 'dining room',
+  'polar-bear': 'polar bear', 'baseball-cap': 'baseball cap',
+  gray: 'grey', 't-shirts': 't-shirt', handbags: 'handbag',
+  zebras: 'zebra', donkeys: 'donkey', lizards: 'lizard', spiders: 'spider', bees: 'bee',
   bags: 'bag', hats: 'hat', jackets: 'jacket', dresses: 'dress', shirts: 'shirt',
   shoes: 'shoe', socks: 'sock', skirts: 'skirt', books: 'book', rulers: 'ruler',
   kites: 'kite', guitars: 'guitar', buses: 'bus', trains: 'train', balloons: 'balloon', robots: 'robot',
@@ -179,7 +182,8 @@
   if(!obs) return {words: [], errorAttribution};
 
   const pushWord = (w, part, correct, tested = true) => {
-   const word = String(w || '').toLowerCase().trim().replace(/_/g, ' ');
+   const rawWord = String(w || '').toLowerCase().trim().replace(/_/g, ' ');
+   const word = WORD_FORM_BASE[rawWord] || rawWord;
    if(!word) return;
    if(startersVocab && !isInStarters(word, startersVocab)) return;
    raw.push({word, part, correct: Boolean(correct), tested: Boolean(tested), exposureOnly: !tested});

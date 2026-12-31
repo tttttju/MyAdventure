@@ -2791,6 +2791,230 @@ window.MoonlightData = {
     "reusableVoices": [
      "s2-ch10-v30-done"
     ]
+   },
+   {
+    "id": "listen:animal:noun",
+    "word": "animal",
+    "baseWord": "animal",
+    "sense": "noun",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 11,
+    "firstQuest": "voyage-33-zoo-tshirts",
+    "contexts": [
+     "voyage-33-zoo-tshirts",
+     "voyage-36-sea-handbags"
+    ],
+    "reusableVoices": [
+     "s2-ch11-v33-mail",
+     "s2-ch11-v33-done"
+    ]
+   },
+   {
+    "id": "listen:zoo:noun",
+    "word": "zoo",
+    "baseWord": "zoo",
+    "sense": "noun",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 11,
+    "firstQuest": "voyage-33-zoo-tshirts",
+    "contexts": [
+     "voyage-33-zoo-tshirts",
+     "voyage-34-reef-jeans",
+     "voyage-36-sea-handbags"
+    ],
+    "reusableVoices": [
+     "s2-ch11-v33-mail",
+     "s2-ch11-v34-mail"
+    ]
+   },
+   {
+    "id": "listen:clothes:noun",
+    "word": "clothes",
+    "baseWord": "clothes",
+    "sense": "noun",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 11,
+    "firstQuest": "voyage-33-zoo-tshirts",
+    "contexts": [
+     "voyage-33-zoo-tshirts",
+     "voyage-35-boots-caps",
+     "voyage-36-sea-handbags"
+    ],
+    "reusableVoices": [
+     "s2-ch11-v33-mail",
+     "s2-ch11-v35-mail"
+    ]
+   },
+   {
+    "id": "listen:wear:action",
+    "word": "wear",
+    "baseWord": "wear",
+    "sense": "action",
+    "skill": "listen",
+    "tier": "L1",
+    "chapter": 11,
+    "firstQuest": "voyage-33-zoo-tshirts",
+    "contexts": [
+     "voyage-33-zoo-tshirts",
+     "voyage-34-reef-jeans",
+     "voyage-36-sea-handbags"
+    ],
+    "reusableVoices": [
+     "s2-ch11-v33-done",
+     "s2-ch11-v34-mail"
+    ]
+   },
+   {
+    "id": "listen:colour:dialogue",
+    "word": "colour",
+    "baseWord": "colour",
+    "sense": "dialogue",
+    "skill": "listen",
+    "tier": "L2",
+    "chapter": 11,
+    "firstQuest": "voyage-34-reef-jeans",
+    "contexts": [
+     "voyage-34-reef-jeans",
+     "voyage-35-boots-caps"
+    ],
+    "reusableVoices": [
+     "s2-ch11-v34-done",
+     "s2-ch11-v35-mail"
+    ]
+   },
+   {
+    "id": "listen:double:dialogue",
+    "word": "double",
+    "baseWord": "double",
+    "sense": "dialogue",
+    "skill": "listen",
+    "tier": "L2",
+    "chapter": 11,
+    "firstQuest": "voyage-35-boots-caps",
+    "contexts": [
+     "voyage-35-boots-caps"
+    ],
+    "knownPairings": [
+     "double check colour",
+     "double check clothes"
+    ],
+    "reusableVoices": [
+     "s2-ch11-v35-mail"
+    ]
+   },
+   {
+    "id": "listen:find:dialogue",
+    "word": "find",
+    "baseWord": "find",
+    "sense": "dialogue",
+    "skill": "listen",
+    "tier": "L2",
+    "chapter": 11,
+    "firstQuest": "voyage-33-zoo-tshirts",
+    "contexts": [
+     "voyage-33-zoo-tshirts",
+     "voyage-36-sea-handbags"
+    ],
+    "reusableVoices": [
+     "s2-ch11-v33-mail",
+     "s2-ch11-v36-mail"
+    ]
+   },
+   {
+    "id": "listen:have:dialogue",
+    "word": "have",
+    "baseWord": "have",
+    "sense": "dialogue",
+    "skill": "listen",
+    "tier": "L2",
+    "chapter": 11,
+    "firstQuest": "voyage-35-boots-caps",
+    "contexts": [
+     "voyage-35-boots-caps",
+     "voyage-36-sea-handbags"
+    ],
+    "reusableVoices": [
+     "s2-ch11-v35-mail"
+    ]
+   },
+   {
+    "id": "listen:have_got:dialogue",
+    "word": "have got",
+    "baseWord": "have got",
+    "sense": "dialogue",
+    "skill": "listen",
+    "tier": "L2",
+    "chapter": 11,
+    "firstQuest": "voyage-33-zoo-tshirts",
+    "contexts": [
+     "voyage-33-zoo-tshirts",
+     "voyage-35-boots-caps",
+     "voyage-36-sea-handbags"
+    ],
+    "reusableVoices": [
+     "s2-ch11-v33-done",
+     "s2-ch11-v35-done"
+    ]
+   },
+   {
+    "id": "listen:look:dialogue",
+    "word": "look",
+    "baseWord": "look",
+    "sense": "dialogue",
+    "skill": "listen",
+    "tier": "L2",
+    "chapter": 11,
+    "firstQuest": "voyage-33-zoo-tshirts",
+    "contexts": [
+     "voyage-33-zoo-tshirts",
+     "voyage-35-boots-caps",
+     "voyage-36-sea-handbags"
+    ],
+    "reusableVoices": [
+     "s2-ch11-v33-done",
+     "s2-ch11-v35-mail"
+    ]
+   },
+   {
+    "id": "listen:look_at:dialogue",
+    "word": "look at",
+    "baseWord": "look at",
+    "sense": "dialogue",
+    "skill": "listen",
+    "tier": "L2",
+    "chapter": 11,
+    "firstQuest": "voyage-33-zoo-tshirts",
+    "contexts": [
+     "voyage-33-zoo-tshirts",
+     "voyage-35-boots-caps",
+     "voyage-36-sea-handbags"
+    ],
+    "reusableVoices": [
+     "s2-ch11-v33-mail",
+     "s2-ch11-v35-mail",
+     "s2-ch11-v36-mail"
+    ]
+   },
+   {
+    "id": "listen:see:dialogue",
+    "word": "see",
+    "baseWord": "see",
+    "sense": "dialogue",
+    "skill": "listen",
+    "tier": "L2",
+    "chapter": 11,
+    "firstQuest": "voyage-33-zoo-tshirts",
+    "contexts": [
+     "voyage-33-zoo-tshirts",
+     "voyage-34-reef-jeans"
+    ],
+    "reusableVoices": [
+     "s2-ch11-v33-mail",
+     "s2-ch11-v34-mail"
+    ]
    }
   ],
   "residents": {
@@ -3241,6 +3465,174 @@ window.MoonlightData = {
     "vocabWord": "chicken",
     "inStarters": true,
     "region": "upriver"
+   },
+   "zebra": {
+    "id": "zebra",
+    "name": "Zebra",
+    "zhName": "斑马",
+    "place": "Zebra",
+    "art": "assets/art/zoo-zebra.webp",
+    "mapPos": [
+     17,
+     56
+    ],
+    "pin": {
+     "landscape": [
+      17,
+      38
+     ],
+     "portrait": [
+      17,
+      38
+     ]
+    },
+    "vocabWord": "zebra",
+    "inStarters": true,
+    "region": "upriver"
+   },
+   "polar-bear": {
+    "id": "polar-bear",
+    "name": "Polar Bear",
+    "zhName": "北极熊",
+    "place": "Polar Bear",
+    "art": "assets/art/zoo-polar-bear.webp",
+    "mapPos": [
+     40,
+     48
+    ],
+    "pin": {
+     "landscape": [
+      40,
+      31
+     ],
+     "portrait": [
+      40,
+      31
+     ]
+    },
+    "vocabWord": "polar bear",
+    "inStarters": true,
+    "region": "upriver"
+   },
+   "donkey": {
+    "id": "donkey",
+    "name": "Donkey",
+    "zhName": "小驴",
+    "place": "Donkey",
+    "art": "assets/art/zoo-donkey.webp",
+    "mapPos": [
+     63,
+     52
+    ],
+    "pin": {
+     "landscape": [
+      63,
+      35
+     ],
+     "portrait": [
+      63,
+      35
+     ]
+    },
+    "vocabWord": "donkey",
+    "inStarters": true,
+    "region": "upriver"
+   },
+   "lizard": {
+    "id": "lizard",
+    "name": "Lizard",
+    "zhName": "蜥蜴",
+    "place": "Lizard",
+    "art": "assets/art/zoo-lizard.webp",
+    "mapPos": [
+     84,
+     46
+    ],
+    "pin": {
+     "landscape": [
+      84,
+      29
+     ],
+     "portrait": [
+      84,
+      29
+     ]
+    },
+    "vocabWord": "lizard",
+    "inStarters": true,
+    "region": "upriver"
+   },
+   "spider": {
+    "id": "spider",
+    "name": "Spider",
+    "zhName": "蜘蛛",
+    "place": "Spider",
+    "art": "assets/art/zoo-spider.webp",
+    "mapPos": [
+     17,
+     56
+    ],
+    "pin": {
+     "landscape": [
+      17,
+      38
+     ],
+     "portrait": [
+      17,
+      38
+     ]
+    },
+    "vocabWord": "spider",
+    "inStarters": true,
+    "region": "upriver"
+   },
+   "bee": {
+    "id": "bee",
+    "name": "Bee",
+    "zhName": "蜜蜂",
+    "place": "Bee",
+    "art": "assets/art/zoo-bee.webp",
+    "mapPos": [
+     40,
+     48
+    ],
+    "pin": {
+     "landscape": [
+      40,
+      31
+     ],
+     "portrait": [
+      40,
+      31
+     ]
+    },
+    "vocabWord": "bee",
+    "inStarters": true,
+    "region": "upriver"
+   },
+   "jellyfish": {
+    "id": "jellyfish",
+    "name": "Jellyfish",
+    "zhName": "水母",
+    "place": "Jellyfish",
+    "art": "assets/art/zoo-jellyfish.webp",
+    "mapPos": [
+     63,
+     52
+    ],
+    "pin": {
+     "landscape": [
+      63,
+      35
+     ],
+     "portrait": [
+      63,
+      35
+     ]
+    },
+    "vocabWord": "jellyfish",
+    "inStarters": true,
+    "region": "upriver"
    }
   },
   "colors": {
@@ -3409,6 +3801,15 @@ window.MoonlightData = {
     "vocabWord": "five",
     "inStarters": true,
     "quantity": true
+   },
+   "grey": {
+    "id": "grey",
+    "name": "Grey",
+    "usName": "Gray",
+    "zhName": "灰色的",
+    "pigment": "#8e969e",
+    "vocabWord": "grey",
+    "inStarters": true
    }
   },
   "items": {
@@ -4205,6 +4606,76 @@ window.MoonlightData = {
     "art": "assets/art/home-pet.webp",
     "vocabWord": "pet",
     "inStarters": true
+   },
+   "t-shirt": {
+    "id": "t-shirt",
+    "name": "T-shirt",
+    "plural": "T-shirts",
+    "zhName": "T恤",
+    "measure": "件",
+    "art": "assets/art/grey-t-shirt.webp",
+    "vocabWord": "t-shirt",
+    "inStarters": true
+   },
+   "trousers": {
+    "id": "trousers",
+    "name": "trousers",
+    "plural": "trousers",
+    "zhName": "长裤",
+    "measure": "条",
+    "art": "assets/art/grey-trousers.webp",
+    "vocabWord": "trousers",
+    "inStarters": true
+   },
+   "jeans": {
+    "id": "jeans",
+    "name": "jeans",
+    "plural": "jeans",
+    "zhName": "牛仔裤",
+    "measure": "条",
+    "art": "assets/art/grey-jeans.webp",
+    "vocabWord": "jeans",
+    "inStarters": true
+   },
+   "shorts": {
+    "id": "shorts",
+    "name": "shorts",
+    "plural": "shorts",
+    "zhName": "短裤",
+    "measure": "条",
+    "art": "assets/art/grey-shorts.webp",
+    "vocabWord": "shorts",
+    "inStarters": true
+   },
+   "boots": {
+    "id": "boots",
+    "name": "boots",
+    "plural": "boots",
+    "zhName": "靴子",
+    "measure": "双",
+    "art": "assets/art/grey-boots.webp",
+    "vocabWord": "boots",
+    "inStarters": true
+   },
+   "baseball-cap": {
+    "id": "baseball-cap",
+    "name": "baseball cap",
+    "plural": "baseball caps",
+    "zhName": "棒球帽",
+    "measure": "顶",
+    "art": "assets/art/grey-baseball-cap.webp",
+    "vocabWord": "baseball cap",
+    "inStarters": true
+   },
+   "handbag": {
+    "id": "handbag",
+    "name": "handbag",
+    "plural": "handbags",
+    "zhName": "手提包",
+    "measure": "个",
+    "art": "assets/art/grey-handbag.webp",
+    "vocabWord": "handbag",
+    "inStarters": true
    }
   },
   "ui": {
@@ -4277,7 +4748,11 @@ window.MoonlightData = {
     "Open Living Room & Kitchen": "前往客厅与厨房寻物",
     "Open Bedroom, Bath & Garden": "前往卧室浴室与花园",
     "Open Clean, Open & New Tidy-Up": "前往洁净开关大扫除",
-    "Open Cozy Night at Home": "前往温馨小屋夜色"
+    "Open Cozy Night at Home": "前往温馨小屋夜色",
+    "Open Zoo Pier T-shirts": "前往动物园 T 恤快递",
+    "Open Reef & Meadow Jeans": "前往海岛牛仔与短裤",
+    "Open Boots & Caps Wardrobe": "前往靴子与棒球帽衣帽间",
+    "Open Sea Breeze Handbags": "前往海风手提包收官"
    },
    "patterns": {
     "Give it to ": "交给{name}",
@@ -8798,7 +9273,457 @@ window.MoonlightData = {
      "All eight rooms of Riverside Cottage are warm, clean and tucked in for the night!",
      "第十章「河岸小屋大扫除」圆满点亮！八个房间整洁温馨，小猫安心入睡啦！"
     ],
-    "stamp": "Tidy Cottage"
+    "stamp": "Tidy Cottage",
+    "nextQuest": "voyage-33-zoo-tshirts"
+   },
+   {
+    "id": "voyage-33-zoo-tshirts",
+    "episodeId": "ep11-1-island-zoo",
+    "season": 2,
+    "name": "Zoo Pier T-shirts",
+    "entryLabel": "Open Zoo Pier T-shirts",
+    "mode": "combo_delivery",
+    "region": "upriver",
+    "uniqueOrders": true,
+    "tallyUnit": "parcels",
+    "item": "t-shirt",
+    "residents": [
+     "zebra",
+     "polar-bear",
+     "donkey",
+     "lizard"
+    ],
+    "colors": [
+     "grey",
+     "blue"
+    ],
+    "candidates": [
+     {
+      "id": "grey-t-shirt",
+      "color": "grey",
+      "item": "t-shirt",
+      "art": "assets/art/grey-t-shirt.webp"
+     },
+     {
+      "id": "blue-t-shirt",
+      "color": "blue",
+      "item": "t-shirt",
+      "art": "assets/art/blue-t-shirt.webp"
+     },
+     {
+      "id": "grey-trousers",
+      "color": "grey",
+      "item": "trousers",
+      "art": "assets/art/grey-trousers.webp"
+     },
+     {
+      "id": "blue-trousers",
+      "color": "blue",
+      "item": "trousers",
+      "art": "assets/art/blue-trousers.webp"
+     }
+    ],
+    "voices": {
+     "messages": {
+      "zebra": {
+       "grey-t-shirt": "ch11-v33-zebra-grey-t-shirt",
+       "blue-t-shirt": "ch11-v33-zebra-blue-t-shirt",
+       "grey-trousers": "ch11-v33-zebra-grey-trousers",
+       "blue-trousers": "ch11-v33-zebra-blue-trousers"
+      },
+      "polar-bear": {
+       "grey-t-shirt": "ch11-v33-polar-bear-grey-t-shirt",
+       "blue-t-shirt": "ch11-v33-polar-bear-blue-t-shirt",
+       "grey-trousers": "ch11-v33-polar-bear-grey-trousers",
+       "blue-trousers": "ch11-v33-polar-bear-blue-trousers"
+      },
+      "donkey": {
+       "grey-t-shirt": "ch11-v33-donkey-grey-t-shirt",
+       "blue-t-shirt": "ch11-v33-donkey-blue-t-shirt",
+       "grey-trousers": "ch11-v33-donkey-grey-trousers",
+       "blue-trousers": "ch11-v33-donkey-blue-trousers"
+      },
+      "lizard": {
+       "grey-t-shirt": "ch11-v33-lizard-grey-t-shirt",
+       "blue-t-shirt": "ch11-v33-lizard-blue-t-shirt",
+       "grey-trousers": "ch11-v33-lizard-grey-trousers",
+       "blue-trousers": "ch11-v33-lizard-blue-trousers"
+      }
+     },
+     "answers": {
+      "grey-t-shirt": "zh-ch11-grey-t-shirt",
+      "blue-t-shirt": "zh-ch11-blue-t-shirt",
+      "grey-trousers": "zh-ch11-grey-trousers",
+      "blue-trousers": "zh-ch11-blue-trousers"
+     },
+     "destinations": {
+      "zebra": "ch11-dock-zebra",
+      "polar-bear": "ch11-dock-polar-bear",
+      "donkey": "ch11-dock-donkey",
+      "lizard": "ch11-dock-lizard"
+     },
+     "thanks": {
+      "zebra": "dock-thanks",
+      "polar-bear": "dock-thanks",
+      "donkey": "dock-thanks",
+      "lizard": "dock-thanks"
+     },
+     "mail": "s2-ch11-v33-mail",
+     "zhMail": "zh-s2-ch11-v33-mail",
+     "load": "combo-load",
+     "zhLoad": "zh-combo-load",
+     "complete": "s2-ch11-v33-done",
+     "zhComplete": "zh-s2-ch11-v33-done"
+    },
+    "mailCopy": [
+     "Zoo Pier T-shirts",
+     "Zebra, Polar Bear, Donkey and Lizard opened Archipelago Zoo Pier! Pack grey or blue T-shirts and trousers.",
+     "群岛动物园新客登场！听听斑马、北极熊、小驴和蜥蜴要灰色还是蓝色的 T 恤与长裤。"
+    ],
+    "completeCopy": [
+     "Zoo Pier T-shirts Delivered!",
+     "Now Spider, Bee, Jellyfish and Frog are waving for jeans and shorts!",
+     "第一批动物园包裹送达啦！接下来给蜘蛛、蜜蜂和水母送牛仔裤与短裤。"
+    ],
+    "previewLabel": "第二季 Ch11.1 · 海岛动物园新客（grey/gray 与服饰）",
+    "stamp": "Zoo Pier",
+    "nextQuest": "voyage-34-reef-jeans"
+   },
+   {
+    "id": "voyage-34-reef-jeans",
+    "episodeId": "ep11-1-island-zoo",
+    "season": 2,
+    "name": "Reef & Meadow Jeans",
+    "entryLabel": "Open Reef & Meadow Jeans",
+    "mode": "combo_delivery",
+    "region": "upriver",
+    "uniqueOrders": true,
+    "tallyUnit": "parcels",
+    "item": "jeans",
+    "residents": [
+     "spider",
+     "bee",
+     "jellyfish",
+     "frog"
+    ],
+    "colors": [
+     "grey",
+     "green"
+    ],
+    "candidates": [
+     {
+      "id": "grey-jeans",
+      "color": "grey",
+      "item": "jeans",
+      "art": "assets/art/grey-jeans.webp"
+     },
+     {
+      "id": "green-jeans",
+      "color": "green",
+      "item": "jeans",
+      "art": "assets/art/green-jeans.webp"
+     },
+     {
+      "id": "grey-shorts",
+      "color": "grey",
+      "item": "shorts",
+      "art": "assets/art/grey-shorts.webp"
+     },
+     {
+      "id": "green-shorts",
+      "color": "green",
+      "item": "shorts",
+      "art": "assets/art/green-shorts.webp"
+     }
+    ],
+    "voices": {
+     "messages": {
+      "spider": {
+       "grey-jeans": "ch11-v34-spider-grey-jeans",
+       "green-jeans": "ch11-v34-spider-green-jeans",
+       "grey-shorts": "ch11-v34-spider-grey-shorts",
+       "green-shorts": "ch11-v34-spider-green-shorts"
+      },
+      "bee": {
+       "grey-jeans": "ch11-v34-bee-grey-jeans",
+       "green-jeans": "ch11-v34-bee-green-jeans",
+       "grey-shorts": "ch11-v34-bee-grey-shorts",
+       "green-shorts": "ch11-v34-bee-green-shorts"
+      },
+      "jellyfish": {
+       "grey-jeans": "ch11-v34-jellyfish-grey-jeans",
+       "green-jeans": "ch11-v34-jellyfish-green-jeans",
+       "grey-shorts": "ch11-v34-jellyfish-grey-shorts",
+       "green-shorts": "ch11-v34-jellyfish-green-shorts"
+      },
+      "frog": {
+       "grey-jeans": "ch11-v34-frog-grey-jeans",
+       "green-jeans": "ch11-v34-frog-green-jeans",
+       "grey-shorts": "ch11-v34-frog-grey-shorts",
+       "green-shorts": "ch11-v34-frog-green-shorts"
+      }
+     },
+     "answers": {
+      "grey-jeans": "zh-ch11-grey-jeans",
+      "green-jeans": "zh-ch11-green-jeans",
+      "grey-shorts": "zh-ch11-grey-shorts",
+      "green-shorts": "zh-ch11-green-shorts"
+     },
+     "destinations": {
+      "spider": "ch11-dock-spider",
+      "bee": "ch11-dock-bee",
+      "jellyfish": "ch11-dock-jellyfish",
+      "frog": "frog"
+     },
+     "thanks": {
+      "spider": "dock-thanks",
+      "bee": "dock-thanks",
+      "jellyfish": "dock-thanks",
+      "frog": "frog-thanks"
+     },
+     "mail": "s2-ch11-v34-mail",
+     "zhMail": "zh-s2-ch11-v34-mail",
+     "load": "combo-load",
+     "zhLoad": "zh-combo-load",
+     "complete": "s2-ch11-v34-done",
+     "zhComplete": "zh-s2-ch11-v34-done"
+    },
+    "mailCopy": [
+     "Reef & Meadow Jeans",
+     "Spider, Bee, Jellyfish and Frog ordered grey or green jeans and shorts!",
+     "蜘蛛、蜜蜂、水母和青蛙点了牛仔裤和短裤，听清颜色和衣物装船吧。"
+    ],
+    "completeCopy": [
+     "Jeans & Shorts Delivered!",
+     "Next, the Island Wardrobe needs boots and baseball caps!",
+     "牛仔裤和短裤全部送达！下一站去衣帽间送靴子和棒球帽。"
+    ],
+    "stamp": "Reef Friends",
+    "nextQuest": "voyage-35-boots-caps"
+   },
+   {
+    "id": "voyage-35-boots-caps",
+    "episodeId": "ep11-2-sea-wardrobe",
+    "season": 2,
+    "name": "Boots & Caps Wardrobe",
+    "entryLabel": "Open Boots & Caps Wardrobe",
+    "mode": "combo_delivery",
+    "region": "upriver",
+    "uniqueOrders": true,
+    "tallyUnit": "parcels",
+    "item": "boots",
+    "residents": [
+     "zebra",
+     "polar-bear",
+     "donkey",
+     "lizard"
+    ],
+    "colors": [
+     "grey",
+     "red"
+    ],
+    "candidates": [
+     {
+      "id": "grey-boots",
+      "color": "grey",
+      "item": "boots",
+      "art": "assets/art/grey-boots.webp"
+     },
+     {
+      "id": "red-boots",
+      "color": "red",
+      "item": "boots",
+      "art": "assets/art/red-boots.webp"
+     },
+     {
+      "id": "grey-baseball-cap",
+      "color": "grey",
+      "item": "baseball-cap",
+      "art": "assets/art/grey-baseball-cap.webp"
+     },
+     {
+      "id": "red-baseball-cap",
+      "color": "red",
+      "item": "baseball-cap",
+      "art": "assets/art/red-baseball-cap.webp"
+     }
+    ],
+    "voices": {
+     "messages": {
+      "zebra": {
+       "grey-boots": "ch11-v35-zebra-grey-boots",
+       "red-boots": "ch11-v35-zebra-red-boots",
+       "grey-baseball-cap": "ch11-v35-zebra-grey-baseball-cap",
+       "red-baseball-cap": "ch11-v35-zebra-red-baseball-cap"
+      },
+      "polar-bear": {
+       "grey-boots": "ch11-v35-polar-bear-grey-boots",
+       "red-boots": "ch11-v35-polar-bear-red-boots",
+       "grey-baseball-cap": "ch11-v35-polar-bear-grey-baseball-cap",
+       "red-baseball-cap": "ch11-v35-polar-bear-red-baseball-cap"
+      },
+      "donkey": {
+       "grey-boots": "ch11-v35-donkey-grey-boots",
+       "red-boots": "ch11-v35-donkey-red-boots",
+       "grey-baseball-cap": "ch11-v35-donkey-grey-baseball-cap",
+       "red-baseball-cap": "ch11-v35-donkey-red-baseball-cap"
+      },
+      "lizard": {
+       "grey-boots": "ch11-v35-lizard-grey-boots",
+       "red-boots": "ch11-v35-lizard-red-boots",
+       "grey-baseball-cap": "ch11-v35-lizard-grey-baseball-cap",
+       "red-baseball-cap": "ch11-v35-lizard-red-baseball-cap"
+      }
+     },
+     "answers": {
+      "grey-boots": "zh-ch11-grey-boots",
+      "red-boots": "zh-ch11-red-boots",
+      "grey-baseball-cap": "zh-ch11-grey-baseball-cap",
+      "red-baseball-cap": "zh-ch11-red-baseball-cap"
+     },
+     "destinations": {
+      "zebra": "ch11-dock-zebra",
+      "polar-bear": "ch11-dock-polar-bear",
+      "donkey": "ch11-dock-donkey",
+      "lizard": "ch11-dock-lizard"
+     },
+     "thanks": {
+      "zebra": "dock-thanks",
+      "polar-bear": "dock-thanks",
+      "donkey": "dock-thanks",
+      "lizard": "dock-thanks"
+     },
+     "mail": "s2-ch11-v35-mail",
+     "zhMail": "zh-s2-ch11-v35-mail",
+     "load": "combo-load",
+     "zhLoad": "zh-combo-load",
+     "complete": "s2-ch11-v35-done",
+     "zhComplete": "zh-s2-ch11-v35-done"
+    },
+    "mailCopy": [
+     "Boots & Caps Wardrobe",
+     "Switch en-GB / en-US in Parent Panel to hear grey vs gray! Deliver boots and baseball caps.",
+     "衣帽间换季快递！可在家长面板切换英/美口音对照 grey 与 gray。"
+    ],
+    "completeCopy": [
+     "Boots & Caps Delivered!",
+     "One final trip for Sea Breeze Handbags and T-shirts!",
+     "靴子和棒球帽都穿戴整齐啦！准备最后一趟手提包航程。"
+    ],
+    "previewLabel": "第二季 Ch11.2 · 换季衣帽间（靴子、棒球帽与手提包）",
+    "stamp": "Island Boots",
+    "nextQuest": "voyage-36-sea-handbags"
+   },
+   {
+    "id": "voyage-36-sea-handbags",
+    "episodeId": "ep11-2-sea-wardrobe",
+    "season": 2,
+    "name": "Sea Breeze Handbags",
+    "entryLabel": "Open Sea Breeze Handbags",
+    "mode": "combo_delivery",
+    "region": "upriver",
+    "uniqueOrders": true,
+    "tallyUnit": "parcels",
+    "item": "handbag",
+    "residents": [
+     "spider",
+     "bee",
+     "jellyfish",
+     "bird"
+    ],
+    "colors": [
+     "grey",
+     "yellow"
+    ],
+    "candidates": [
+     {
+      "id": "grey-handbag",
+      "color": "grey",
+      "item": "handbag",
+      "art": "assets/art/grey-handbag.webp"
+     },
+     {
+      "id": "yellow-handbag",
+      "color": "yellow",
+      "item": "handbag",
+      "art": "assets/art/yellow-handbag.webp"
+     },
+     {
+      "id": "grey-t-shirt",
+      "color": "grey",
+      "item": "t-shirt",
+      "art": "assets/art/grey-t-shirt.webp"
+     },
+     {
+      "id": "yellow-t-shirt",
+      "color": "yellow",
+      "item": "t-shirt",
+      "art": "assets/art/yellow-t-shirt.webp"
+     }
+    ],
+    "voices": {
+     "messages": {
+      "spider": {
+       "grey-handbag": "ch11-v36-spider-grey-handbag",
+       "yellow-handbag": "ch11-v36-spider-yellow-handbag",
+       "grey-t-shirt": "ch11-v36-spider-grey-t-shirt",
+       "yellow-t-shirt": "ch11-v36-spider-yellow-t-shirt"
+      },
+      "bee": {
+       "grey-handbag": "ch11-v36-bee-grey-handbag",
+       "yellow-handbag": "ch11-v36-bee-yellow-handbag",
+       "grey-t-shirt": "ch11-v36-bee-grey-t-shirt",
+       "yellow-t-shirt": "ch11-v36-bee-yellow-t-shirt"
+      },
+      "jellyfish": {
+       "grey-handbag": "ch11-v36-jellyfish-grey-handbag",
+       "yellow-handbag": "ch11-v36-jellyfish-yellow-handbag",
+       "grey-t-shirt": "ch11-v36-jellyfish-grey-t-shirt",
+       "yellow-t-shirt": "ch11-v36-jellyfish-yellow-t-shirt"
+      },
+      "bird": {
+       "grey-handbag": "ch11-v36-bird-grey-handbag",
+       "yellow-handbag": "ch11-v36-bird-yellow-handbag",
+       "grey-t-shirt": "ch11-v36-bird-grey-t-shirt",
+       "yellow-t-shirt": "ch11-v36-bird-yellow-t-shirt"
+      }
+     },
+     "answers": {
+      "grey-handbag": "zh-ch11-grey-handbag",
+      "yellow-handbag": "zh-ch11-yellow-handbag",
+      "grey-t-shirt": "zh-ch11-grey-t-shirt",
+      "yellow-t-shirt": "zh-ch11-yellow-t-shirt"
+     },
+     "destinations": {
+      "spider": "ch11-dock-spider",
+      "bee": "ch11-dock-bee",
+      "jellyfish": "ch11-dock-jellyfish",
+      "bird": "bird"
+     },
+     "thanks": {
+      "spider": "dock-thanks",
+      "bee": "dock-thanks",
+      "jellyfish": "dock-thanks",
+      "bird": "bird-thanks"
+     },
+     "mail": "s2-ch11-v36-mail",
+     "zhMail": "zh-s2-ch11-v36-mail",
+     "load": "combo-load",
+     "zhLoad": "zh-combo-load",
+     "complete": "s2-ch11-v36-done",
+     "zhComplete": "zh-s2-ch11-v36-done"
+    },
+    "mailCopy": [
+     "Sea Breeze Handbags",
+     "Spider, Bee, Jellyfish and Bird ordered grey or yellow handbags and T-shirts!",
+     "蜘蛛、蜜蜂、水母和小鸟点了灰色或黄色的手提包和 T 恤，快帮它们配齐吧。"
+    ],
+    "completeCopy": [
+     "Chapter 11 Complete!",
+     "Archipelago Zoo & Wardrobe is glowing bright! Phase 2 islands are all lit!",
+     "第十一章圆满点亮！第二季前三座岛屿（美食、木屋、动物衣帽间）全部亮灯！"
+    ],
+    "stamp": "Sea Wardrobe"
    }
   ]
  },
@@ -9861,8 +10786,8 @@ window.MoonlightData = {
       "order": 1,
       "title": "New Friends at Zoo Pier",
       "zhTitle": "海岛动物园新客",
-      "status": "planned",
-      "questId": null,
+      "status": "playable",
+      "questId": "voyage-33-zoo-tshirts",
       "mechanic": "combo_delivery_zoo",
       "newVocab": [
        "zoo",
@@ -9888,15 +10813,29 @@ window.MoonlightData = {
        "snake"
       ],
       "letterExample": "Look at the polar bear! A grey scarf and boots, please.",
-      "replyPreview": "Welcome to Archipelago Zoo Pier!"
+      "replyPreview": "Welcome to Archipelago Zoo Pier!",
+      "segments": [
+       {
+        "id": "voyage-33-zoo-tshirts",
+        "questId": "voyage-33-zoo-tshirts",
+        "status": "playable",
+        "title": "Zoo Pier T-shirts"
+       },
+       {
+        "id": "voyage-34-reef-jeans",
+        "questId": "voyage-34-reef-jeans",
+        "status": "playable",
+        "title": "Reef & Meadow Jeans"
+       }
+      ]
      },
      {
       "id": "ep11-2-sea-wardrobe",
       "order": 2,
       "title": "Caps, Boots & Grey Jeans",
       "zhTitle": "换季衣帽间快递",
-      "status": "planned",
-      "questId": null,
+      "status": "playable",
+      "questId": "voyage-35-boots-caps",
       "mechanic": "combo_delivery_clothes_dual_accent",
       "newVocab": [
        "clothes",
@@ -9926,7 +10865,21 @@ window.MoonlightData = {
        "glasses"
       ],
       "letterExample": "A grey baseball cap and blue jeans, please!",
-      "replyPreview": "We love our new outfits! Let's visit the school art studio!"
+      "replyPreview": "We love our new outfits! Let's visit the school art studio!",
+      "segments": [
+       {
+        "id": "voyage-35-boots-caps",
+        "questId": "voyage-35-boots-caps",
+        "status": "playable",
+        "title": "Boots & Caps Wardrobe"
+       },
+       {
+        "id": "voyage-36-sea-handbags",
+        "questId": "voyage-36-sea-handbags",
+        "status": "playable",
+        "title": "Sea Breeze Handbags"
+       }
+      ]
      }
     ]
    },
@@ -11781,18 +12734,21 @@ window.MoonlightData = {
    "again",
    "alien",
    "and",
+   "animal",
    "apple",
    "armchair",
    "bag",
    "ball",
    "balloon",
    "banana",
+   "baseball cap",
    "bath",
    "bathroom",
    "bean",
    "bear",
    "bed",
    "bedroom",
+   "bee",
    "behind",
    "between",
    "big",
@@ -11801,6 +12757,7 @@ window.MoonlightData = {
    "blue",
    "book",
    "bookcase",
+   "boots",
    "box",
    "bread",
    "breakfast",
@@ -11819,7 +12776,9 @@ window.MoonlightData = {
    "clock",
    "close",
    "closed",
+   "clothes",
    "coconut",
+   "colour",
    "cow",
    "crocodile",
    "cupboard",
@@ -11827,7 +12786,9 @@ window.MoonlightData = {
    "dinner",
    "dirty",
    "dog",
+   "donkey",
    "door",
+   "double",
    "dress",
    "drink",
    "duck",
@@ -11837,6 +12798,7 @@ window.MoonlightData = {
    "elephant",
    "evening",
    "eye",
+   "find",
    "fish",
    "five",
    "floor",
@@ -11855,10 +12817,14 @@ window.MoonlightData = {
    "goat",
    "grape",
    "green",
+   "grey",
    "guitar",
    "hair",
    "hall",
+   "handbag",
    "hat",
+   "have",
+   "have got",
    "hippo",
    "home",
    "horse",
@@ -11867,6 +12833,8 @@ window.MoonlightData = {
    "in",
    "in front of",
    "jacket",
+   "jeans",
+   "jellyfish",
    "juice",
    "jump",
    "kitchen",
@@ -11878,7 +12846,10 @@ window.MoonlightData = {
    "lime",
    "live",
    "living room",
+   "lizard",
    "long",
+   "look",
+   "look at",
    "lots",
    "lots of",
    "lunch",
@@ -11916,6 +12887,7 @@ window.MoonlightData = {
    "pie",
    "pineapple",
    "pink",
+   "polar bear",
    "potato",
    "purple",
    "radio",
@@ -11928,12 +12900,14 @@ window.MoonlightData = {
    "ruler",
    "run",
    "sausage",
+   "see",
    "sheep",
    "shell",
    "shirt",
    "shoe",
    "shop",
    "short",
+   "shorts",
    "skirt",
    "sleep",
    "small",
@@ -11941,7 +12915,9 @@ window.MoonlightData = {
    "sock",
    "sofa",
    "some",
+   "spider",
    "swim",
+   "t-shirt",
    "table",
    "tail",
    "television/tv",
@@ -11951,6 +12927,7 @@ window.MoonlightData = {
    "to",
    "tomato",
    "train",
+   "trousers",
    "tv/television",
    "two",
    "under",
@@ -11959,11 +12936,14 @@ window.MoonlightData = {
    "watch",
    "water",
    "watermelon",
+   "wear",
    "white",
    "window",
    "with",
    "would like",
-   "yellow"
+   "yellow",
+   "zebra",
+   "zoo"
   ],
   "words": {
    "a": {
@@ -15440,7 +16420,109 @@ window.MoonlightData = {
    "ch10-v32-sleeping-cat",
    "ch10-v32-var-open-cupboard",
    "s2-ch10-v32-done",
-   "zh-s2-ch10-v32-done"
+   "zh-s2-ch10-v32-done",
+   "ch11-dock-zebra",
+   "ch11-dock-polar-bear",
+   "ch11-dock-donkey",
+   "ch11-dock-lizard",
+   "ch11-dock-spider",
+   "ch11-dock-bee",
+   "ch11-dock-jellyfish",
+   "zh-ch11-grey-t-shirt",
+   "zh-ch11-blue-t-shirt",
+   "zh-ch11-grey-trousers",
+   "zh-ch11-blue-trousers",
+   "ch11-v33-zebra-grey-t-shirt",
+   "ch11-v33-zebra-blue-t-shirt",
+   "ch11-v33-zebra-grey-trousers",
+   "ch11-v33-zebra-blue-trousers",
+   "ch11-v33-polar-bear-grey-t-shirt",
+   "ch11-v33-polar-bear-blue-t-shirt",
+   "ch11-v33-polar-bear-grey-trousers",
+   "ch11-v33-polar-bear-blue-trousers",
+   "ch11-v33-donkey-grey-t-shirt",
+   "ch11-v33-donkey-blue-t-shirt",
+   "ch11-v33-donkey-grey-trousers",
+   "ch11-v33-donkey-blue-trousers",
+   "ch11-v33-lizard-grey-t-shirt",
+   "ch11-v33-lizard-blue-t-shirt",
+   "ch11-v33-lizard-grey-trousers",
+   "ch11-v33-lizard-blue-trousers",
+   "s2-ch11-v33-mail",
+   "zh-s2-ch11-v33-mail",
+   "s2-ch11-v33-done",
+   "zh-s2-ch11-v33-done",
+   "zh-ch11-grey-jeans",
+   "zh-ch11-green-jeans",
+   "zh-ch11-grey-shorts",
+   "zh-ch11-green-shorts",
+   "ch11-v34-spider-grey-jeans",
+   "ch11-v34-spider-green-jeans",
+   "ch11-v34-spider-grey-shorts",
+   "ch11-v34-spider-green-shorts",
+   "ch11-v34-bee-grey-jeans",
+   "ch11-v34-bee-green-jeans",
+   "ch11-v34-bee-grey-shorts",
+   "ch11-v34-bee-green-shorts",
+   "ch11-v34-jellyfish-grey-jeans",
+   "ch11-v34-jellyfish-green-jeans",
+   "ch11-v34-jellyfish-grey-shorts",
+   "ch11-v34-jellyfish-green-shorts",
+   "ch11-v34-frog-grey-jeans",
+   "ch11-v34-frog-green-jeans",
+   "ch11-v34-frog-grey-shorts",
+   "ch11-v34-frog-green-shorts",
+   "s2-ch11-v34-mail",
+   "zh-s2-ch11-v34-mail",
+   "s2-ch11-v34-done",
+   "zh-s2-ch11-v34-done",
+   "zh-ch11-grey-boots",
+   "zh-ch11-red-boots",
+   "zh-ch11-grey-baseball-cap",
+   "zh-ch11-red-baseball-cap",
+   "ch11-v35-zebra-grey-boots",
+   "ch11-v35-zebra-red-boots",
+   "ch11-v35-zebra-grey-baseball-cap",
+   "ch11-v35-zebra-red-baseball-cap",
+   "ch11-v35-polar-bear-grey-boots",
+   "ch11-v35-polar-bear-red-boots",
+   "ch11-v35-polar-bear-grey-baseball-cap",
+   "ch11-v35-polar-bear-red-baseball-cap",
+   "ch11-v35-donkey-grey-boots",
+   "ch11-v35-donkey-red-boots",
+   "ch11-v35-donkey-grey-baseball-cap",
+   "ch11-v35-donkey-red-baseball-cap",
+   "ch11-v35-lizard-grey-boots",
+   "ch11-v35-lizard-red-boots",
+   "ch11-v35-lizard-grey-baseball-cap",
+   "ch11-v35-lizard-red-baseball-cap",
+   "s2-ch11-v35-mail",
+   "zh-s2-ch11-v35-mail",
+   "s2-ch11-v35-done",
+   "zh-s2-ch11-v35-done",
+   "zh-ch11-grey-handbag",
+   "zh-ch11-yellow-handbag",
+   "zh-ch11-yellow-t-shirt",
+   "ch11-v36-spider-grey-handbag",
+   "ch11-v36-spider-yellow-handbag",
+   "ch11-v36-spider-grey-t-shirt",
+   "ch11-v36-spider-yellow-t-shirt",
+   "ch11-v36-bee-grey-handbag",
+   "ch11-v36-bee-yellow-handbag",
+   "ch11-v36-bee-grey-t-shirt",
+   "ch11-v36-bee-yellow-t-shirt",
+   "ch11-v36-jellyfish-grey-handbag",
+   "ch11-v36-jellyfish-yellow-handbag",
+   "ch11-v36-jellyfish-grey-t-shirt",
+   "ch11-v36-jellyfish-yellow-t-shirt",
+   "ch11-v36-bird-grey-handbag",
+   "ch11-v36-bird-yellow-handbag",
+   "ch11-v36-bird-grey-t-shirt",
+   "ch11-v36-bird-yellow-t-shirt",
+   "s2-ch11-v36-mail",
+   "zh-s2-ch11-v36-mail",
+   "s2-ch11-v36-done",
+   "zh-s2-ch11-v36-done"
   ],
   "pendingTexts": {
    "s2-ch9-fruit-mail": "Welcome to Starlight Farm Kitchen! Let us pack fresh tropical fruit baskets.",
@@ -15514,7 +16596,109 @@ window.MoonlightData = {
    "ch10-v32-sleeping-cat": "Find the sleeping cat in the bedroom!",
    "ch10-v32-var-open-cupboard": "Find the open cupboard in the kitchen!",
    "s2-ch10-v32-done": "At night we close the door, go to bed and go to sleep. Chapter Ten complete!",
-   "zh-s2-ch10-v32-done": "夜深啦，关好门、上床睡觉！第十章「河岸小屋大扫除」圆满点亮！"
+   "zh-s2-ch10-v32-done": "夜深啦，关好门、上床睡觉！第十章「河岸小屋大扫除」圆满点亮！",
+   "ch11-dock-zebra": "Zebra!",
+   "ch11-dock-polar-bear": "Polar Bear!",
+   "ch11-dock-donkey": "Donkey!",
+   "ch11-dock-lizard": "Lizard!",
+   "ch11-dock-spider": "Spider!",
+   "ch11-dock-bee": "Bee!",
+   "ch11-dock-jellyfish": "Jellyfish!",
+   "zh-ch11-grey-t-shirt": "要找灰色的T恤。",
+   "zh-ch11-blue-t-shirt": "要找蓝色的T恤。",
+   "zh-ch11-grey-trousers": "要找灰色的长裤。",
+   "zh-ch11-blue-trousers": "要找蓝色的长裤。",
+   "ch11-v33-zebra-grey-t-shirt": "A grey t-shirt for Zebra, please!",
+   "ch11-v33-zebra-blue-t-shirt": "A blue t-shirt for Zebra, please!",
+   "ch11-v33-zebra-grey-trousers": "Grey trousers for Zebra, please!",
+   "ch11-v33-zebra-blue-trousers": "Blue trousers for Zebra, please!",
+   "ch11-v33-polar-bear-grey-t-shirt": "A grey t-shirt for Polar Bear, please!",
+   "ch11-v33-polar-bear-blue-t-shirt": "A blue t-shirt for Polar Bear, please!",
+   "ch11-v33-polar-bear-grey-trousers": "Grey trousers for Polar Bear, please!",
+   "ch11-v33-polar-bear-blue-trousers": "Blue trousers for Polar Bear, please!",
+   "ch11-v33-donkey-grey-t-shirt": "A grey t-shirt for Donkey, please!",
+   "ch11-v33-donkey-blue-t-shirt": "A blue t-shirt for Donkey, please!",
+   "ch11-v33-donkey-grey-trousers": "Grey trousers for Donkey, please!",
+   "ch11-v33-donkey-blue-trousers": "Blue trousers for Donkey, please!",
+   "ch11-v33-lizard-grey-t-shirt": "A grey t-shirt for Lizard, please!",
+   "ch11-v33-lizard-blue-t-shirt": "A blue t-shirt for Lizard, please!",
+   "ch11-v33-lizard-grey-trousers": "Grey trousers for Lizard, please!",
+   "ch11-v33-lizard-blue-trousers": "Blue trousers for Lizard, please!",
+   "s2-ch11-v33-mail": "Look at the new zoo animals! Can you see Zebra, Polar Bear, Donkey and Lizard? Find their clothes!",
+   "zh-s2-ch11-v33-mail": "快看动物园码头的新动物们！给斑马、北极熊、小驴和蜥蜴送上 T 恤和长裤吧。",
+   "s2-ch11-v33-done": "Look! Every animal has got new clothes to wear! Next stop: Reef and Meadow Zoo.",
+   "zh-s2-ch11-v33-done": "新动物们都收到 T 恤和长裤啦！下一站去见蜘蛛、蜜蜂和水母。",
+   "zh-ch11-grey-jeans": "要找灰色的牛仔裤。",
+   "zh-ch11-green-jeans": "要找绿色的牛仔裤。",
+   "zh-ch11-grey-shorts": "要找灰色的短裤。",
+   "zh-ch11-green-shorts": "要找绿色的短裤。",
+   "ch11-v34-spider-grey-jeans": "Grey jeans for Spider, please!",
+   "ch11-v34-spider-green-jeans": "Green jeans for Spider, please!",
+   "ch11-v34-spider-grey-shorts": "Grey shorts for Spider, please!",
+   "ch11-v34-spider-green-shorts": "Green shorts for Spider, please!",
+   "ch11-v34-bee-grey-jeans": "Grey jeans for Bee, please!",
+   "ch11-v34-bee-green-jeans": "Green jeans for Bee, please!",
+   "ch11-v34-bee-grey-shorts": "Grey shorts for Bee, please!",
+   "ch11-v34-bee-green-shorts": "Green shorts for Bee, please!",
+   "ch11-v34-jellyfish-grey-jeans": "Grey jeans for Jellyfish, please!",
+   "ch11-v34-jellyfish-green-jeans": "Green jeans for Jellyfish, please!",
+   "ch11-v34-jellyfish-grey-shorts": "Grey shorts for Jellyfish, please!",
+   "ch11-v34-jellyfish-green-shorts": "Green shorts for Jellyfish, please!",
+   "ch11-v34-frog-grey-jeans": "Grey jeans for Frog, please!",
+   "ch11-v34-frog-green-jeans": "Green jeans for Frog, please!",
+   "ch11-v34-frog-grey-shorts": "Grey shorts for Frog, please!",
+   "ch11-v34-frog-green-shorts": "Green shorts for Frog, please!",
+   "s2-ch11-v34-mail": "See Spider, Bee and Jellyfish at the zoo! They want grey or green jeans and shorts to wear.",
+   "zh-s2-ch11-v34-mail": "蜘蛛、蜜蜂、水母和小青蛙来信啦！听清要灰色还是绿色的牛仔裤和短裤。",
+   "s2-ch11-v34-done": "Great colour choices! Everyone can wear jeans and shorts by the sea!",
+   "zh-s2-ch11-v34-done": "牛仔裤和短裤都送齐啦！接着前往海岛衣帽间挑靴子和棒球帽。",
+   "zh-ch11-grey-boots": "要找灰色的靴子。",
+   "zh-ch11-red-boots": "要找红色的靴子。",
+   "zh-ch11-grey-baseball-cap": "要找灰色的棒球帽。",
+   "zh-ch11-red-baseball-cap": "要找红色的棒球帽。",
+   "ch11-v35-zebra-grey-boots": "Grey boots for Zebra, please!",
+   "ch11-v35-zebra-red-boots": "Red boots for Zebra, please!",
+   "ch11-v35-zebra-grey-baseball-cap": "A grey baseball cap for Zebra, please!",
+   "ch11-v35-zebra-red-baseball-cap": "A red baseball cap for Zebra, please!",
+   "ch11-v35-polar-bear-grey-boots": "Grey boots for Polar Bear, please!",
+   "ch11-v35-polar-bear-red-boots": "Red boots for Polar Bear, please!",
+   "ch11-v35-polar-bear-grey-baseball-cap": "A grey baseball cap for Polar Bear, please!",
+   "ch11-v35-polar-bear-red-baseball-cap": "A red baseball cap for Polar Bear, please!",
+   "ch11-v35-donkey-grey-boots": "Grey boots for Donkey, please!",
+   "ch11-v35-donkey-red-boots": "Red boots for Donkey, please!",
+   "ch11-v35-donkey-grey-baseball-cap": "A grey baseball cap for Donkey, please!",
+   "ch11-v35-donkey-red-baseball-cap": "A red baseball cap for Donkey, please!",
+   "ch11-v35-lizard-grey-boots": "Grey boots for Lizard, please!",
+   "ch11-v35-lizard-red-boots": "Red boots for Lizard, please!",
+   "ch11-v35-lizard-grey-baseball-cap": "A grey baseball cap for Lizard, please!",
+   "ch11-v35-lizard-red-baseball-cap": "A red baseball cap for Lizard, please!",
+   "s2-ch11-v35-mail": "Look at the colour of these clothes! We have boots and baseball caps—double check the colour!",
+   "zh-s2-ch11-v35-mail": "海岛衣帽间开箱啦！仔细听清大家要灰色还是红色的靴子与棒球帽。",
+   "s2-ch11-v35-done": "Everyone has got cozy boots and baseball caps! One last wardrobe parcel run left!",
+   "zh-s2-ch11-v35-done": "靴子和棒球帽都送到啦！还剩最后一趟海风手提包快递！",
+   "zh-ch11-grey-handbag": "要找灰色的手提包。",
+   "zh-ch11-yellow-handbag": "要找黄色的手提包。",
+   "zh-ch11-yellow-t-shirt": "要找黄色的T恤。",
+   "ch11-v36-spider-grey-handbag": "A grey handbag for Spider, please!",
+   "ch11-v36-spider-yellow-handbag": "A yellow handbag for Spider, please!",
+   "ch11-v36-spider-grey-t-shirt": "A grey t-shirt for Spider, please!",
+   "ch11-v36-spider-yellow-t-shirt": "A yellow t-shirt for Spider, please!",
+   "ch11-v36-bee-grey-handbag": "A grey handbag for Bee, please!",
+   "ch11-v36-bee-yellow-handbag": "A yellow handbag for Bee, please!",
+   "ch11-v36-bee-grey-t-shirt": "A grey t-shirt for Bee, please!",
+   "ch11-v36-bee-yellow-t-shirt": "A yellow t-shirt for Bee, please!",
+   "ch11-v36-jellyfish-grey-handbag": "A grey handbag for Jellyfish, please!",
+   "ch11-v36-jellyfish-yellow-handbag": "A yellow handbag for Jellyfish, please!",
+   "ch11-v36-jellyfish-grey-t-shirt": "A grey t-shirt for Jellyfish, please!",
+   "ch11-v36-jellyfish-yellow-t-shirt": "A yellow t-shirt for Jellyfish, please!",
+   "ch11-v36-bird-grey-handbag": "A grey handbag for Bird, please!",
+   "ch11-v36-bird-yellow-handbag": "A yellow handbag for Bird, please!",
+   "ch11-v36-bird-grey-t-shirt": "A grey t-shirt for Bird, please!",
+   "ch11-v36-bird-yellow-t-shirt": "A yellow t-shirt for Bird, please!",
+   "s2-ch11-v36-mail": "Look at these bright clothes! Find grey or yellow handbags and T-shirts for our zoo friends!",
+   "zh-s2-ch11-v36-mail": "最后一袋海风衣帽间来信！为动物园新朋友们送上灰色或黄色的手提包和 T 恤。",
+   "s2-ch11-v36-done": "Chapter Eleven complete! Every animal in Archipelago Zoo has got stylish clothes to wear!",
+   "zh-s2-ch11-v36-done": "第十一章「动物园与衣帽间新客」圆满点亮！所有新朋友都换上漂亮新衣啦！"
   },
   "keys": [
    "duck-blue-lamp",

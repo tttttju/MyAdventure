@@ -3049,6 +3049,618 @@
       "role": "tangtang_zh",
       "text": "夜深啦，关好门、上床睡觉！第十章「河岸小屋大扫除」圆满点亮！",
       "pending": true
+    },
+    {
+      "key": "ch11-dock-zebra",
+      "role": "narrator_en",
+      "text": "Zebra!",
+      "pending": true
+    },
+    {
+      "key": "ch11-dock-polar-bear",
+      "role": "narrator_en",
+      "text": "Polar Bear!",
+      "pending": true
+    },
+    {
+      "key": "ch11-dock-donkey",
+      "role": "narrator_en",
+      "text": "Donkey!",
+      "pending": true
+    },
+    {
+      "key": "ch11-dock-lizard",
+      "role": "narrator_en",
+      "text": "Lizard!",
+      "pending": true
+    },
+    {
+      "key": "ch11-dock-spider",
+      "role": "narrator_en",
+      "text": "Spider!",
+      "pending": true
+    },
+    {
+      "key": "ch11-dock-bee",
+      "role": "narrator_en",
+      "text": "Bee!",
+      "pending": true
+    },
+    {
+      "key": "ch11-dock-jellyfish",
+      "role": "narrator_en",
+      "text": "Jellyfish!",
+      "pending": true
+    },
+    {
+      "key": "zh-ch11-grey-t-shirt",
+      "role": "tangtang_zh",
+      "text": "要找灰色的T恤。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch11-blue-t-shirt",
+      "role": "tangtang_zh",
+      "text": "要找蓝色的T恤。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch11-grey-trousers",
+      "role": "tangtang_zh",
+      "text": "要找灰色的长裤。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch11-blue-trousers",
+      "role": "tangtang_zh",
+      "text": "要找蓝色的长裤。",
+      "pending": true
+    },
+    {
+      "key": "ch11-v33-zebra-grey-t-shirt",
+      "role": "narrator_en",
+      "text": "A grey t-shirt for Zebra, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v33-zebra-blue-t-shirt",
+      "role": "narrator_en",
+      "text": "A blue t-shirt for Zebra, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v33-zebra-grey-trousers",
+      "role": "narrator_en",
+      "text": "Grey trousers for Zebra, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v33-zebra-blue-trousers",
+      "role": "narrator_en",
+      "text": "Blue trousers for Zebra, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v33-polar-bear-grey-t-shirt",
+      "role": "narrator_en",
+      "text": "A grey t-shirt for Polar Bear, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v33-polar-bear-blue-t-shirt",
+      "role": "narrator_en",
+      "text": "A blue t-shirt for Polar Bear, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v33-polar-bear-grey-trousers",
+      "role": "narrator_en",
+      "text": "Grey trousers for Polar Bear, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v33-polar-bear-blue-trousers",
+      "role": "narrator_en",
+      "text": "Blue trousers for Polar Bear, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v33-donkey-grey-t-shirt",
+      "role": "narrator_en",
+      "text": "A grey t-shirt for Donkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v33-donkey-blue-t-shirt",
+      "role": "narrator_en",
+      "text": "A blue t-shirt for Donkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v33-donkey-grey-trousers",
+      "role": "narrator_en",
+      "text": "Grey trousers for Donkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v33-donkey-blue-trousers",
+      "role": "narrator_en",
+      "text": "Blue trousers for Donkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v33-lizard-grey-t-shirt",
+      "role": "narrator_en",
+      "text": "A grey t-shirt for Lizard, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v33-lizard-blue-t-shirt",
+      "role": "narrator_en",
+      "text": "A blue t-shirt for Lizard, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v33-lizard-grey-trousers",
+      "role": "narrator_en",
+      "text": "Grey trousers for Lizard, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v33-lizard-blue-trousers",
+      "role": "narrator_en",
+      "text": "Blue trousers for Lizard, please!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch11-v33-mail",
+      "role": "narrator_en",
+      "text": "Look at the new zoo animals! Can you see Zebra, Polar Bear, Donkey and Lizard? Find their clothes!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch11-v33-mail",
+      "role": "tangtang_zh",
+      "text": "快看动物园码头的新动物们！给斑马、北极熊、小驴和蜥蜴送上 T 恤和长裤吧。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch11-v33-done",
+      "role": "narrator_en",
+      "text": "Look! Every animal has got new clothes to wear! Next stop: Reef and Meadow Zoo.",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch11-v33-done",
+      "role": "tangtang_zh",
+      "text": "新动物们都收到 T 恤和长裤啦！下一站去见蜘蛛、蜜蜂和水母。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch11-grey-jeans",
+      "role": "tangtang_zh",
+      "text": "要找灰色的牛仔裤。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch11-green-jeans",
+      "role": "tangtang_zh",
+      "text": "要找绿色的牛仔裤。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch11-grey-shorts",
+      "role": "tangtang_zh",
+      "text": "要找灰色的短裤。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch11-green-shorts",
+      "role": "tangtang_zh",
+      "text": "要找绿色的短裤。",
+      "pending": true
+    },
+    {
+      "key": "ch11-v34-spider-grey-jeans",
+      "role": "narrator_en",
+      "text": "Grey jeans for Spider, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v34-spider-green-jeans",
+      "role": "narrator_en",
+      "text": "Green jeans for Spider, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v34-spider-grey-shorts",
+      "role": "narrator_en",
+      "text": "Grey shorts for Spider, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v34-spider-green-shorts",
+      "role": "narrator_en",
+      "text": "Green shorts for Spider, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v34-bee-grey-jeans",
+      "role": "narrator_en",
+      "text": "Grey jeans for Bee, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v34-bee-green-jeans",
+      "role": "narrator_en",
+      "text": "Green jeans for Bee, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v34-bee-grey-shorts",
+      "role": "narrator_en",
+      "text": "Grey shorts for Bee, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v34-bee-green-shorts",
+      "role": "narrator_en",
+      "text": "Green shorts for Bee, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v34-jellyfish-grey-jeans",
+      "role": "narrator_en",
+      "text": "Grey jeans for Jellyfish, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v34-jellyfish-green-jeans",
+      "role": "narrator_en",
+      "text": "Green jeans for Jellyfish, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v34-jellyfish-grey-shorts",
+      "role": "narrator_en",
+      "text": "Grey shorts for Jellyfish, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v34-jellyfish-green-shorts",
+      "role": "narrator_en",
+      "text": "Green shorts for Jellyfish, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v34-frog-grey-jeans",
+      "role": "narrator_en",
+      "text": "Grey jeans for Frog, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v34-frog-green-jeans",
+      "role": "narrator_en",
+      "text": "Green jeans for Frog, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v34-frog-grey-shorts",
+      "role": "narrator_en",
+      "text": "Grey shorts for Frog, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v34-frog-green-shorts",
+      "role": "narrator_en",
+      "text": "Green shorts for Frog, please!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch11-v34-mail",
+      "role": "narrator_en",
+      "text": "See Spider, Bee and Jellyfish at the zoo! They want grey or green jeans and shorts to wear.",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch11-v34-mail",
+      "role": "tangtang_zh",
+      "text": "蜘蛛、蜜蜂、水母和小青蛙来信啦！听清要灰色还是绿色的牛仔裤和短裤。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch11-v34-done",
+      "role": "narrator_en",
+      "text": "Great colour choices! Everyone can wear jeans and shorts by the sea!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch11-v34-done",
+      "role": "tangtang_zh",
+      "text": "牛仔裤和短裤都送齐啦！接着前往海岛衣帽间挑靴子和棒球帽。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch11-grey-boots",
+      "role": "tangtang_zh",
+      "text": "要找灰色的靴子。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch11-red-boots",
+      "role": "tangtang_zh",
+      "text": "要找红色的靴子。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch11-grey-baseball-cap",
+      "role": "tangtang_zh",
+      "text": "要找灰色的棒球帽。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch11-red-baseball-cap",
+      "role": "tangtang_zh",
+      "text": "要找红色的棒球帽。",
+      "pending": true
+    },
+    {
+      "key": "ch11-v35-zebra-grey-boots",
+      "role": "narrator_en",
+      "text": "Grey boots for Zebra, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v35-zebra-red-boots",
+      "role": "narrator_en",
+      "text": "Red boots for Zebra, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v35-zebra-grey-baseball-cap",
+      "role": "narrator_en",
+      "text": "A grey baseball cap for Zebra, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v35-zebra-red-baseball-cap",
+      "role": "narrator_en",
+      "text": "A red baseball cap for Zebra, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v35-polar-bear-grey-boots",
+      "role": "narrator_en",
+      "text": "Grey boots for Polar Bear, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v35-polar-bear-red-boots",
+      "role": "narrator_en",
+      "text": "Red boots for Polar Bear, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v35-polar-bear-grey-baseball-cap",
+      "role": "narrator_en",
+      "text": "A grey baseball cap for Polar Bear, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v35-polar-bear-red-baseball-cap",
+      "role": "narrator_en",
+      "text": "A red baseball cap for Polar Bear, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v35-donkey-grey-boots",
+      "role": "narrator_en",
+      "text": "Grey boots for Donkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v35-donkey-red-boots",
+      "role": "narrator_en",
+      "text": "Red boots for Donkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v35-donkey-grey-baseball-cap",
+      "role": "narrator_en",
+      "text": "A grey baseball cap for Donkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v35-donkey-red-baseball-cap",
+      "role": "narrator_en",
+      "text": "A red baseball cap for Donkey, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v35-lizard-grey-boots",
+      "role": "narrator_en",
+      "text": "Grey boots for Lizard, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v35-lizard-red-boots",
+      "role": "narrator_en",
+      "text": "Red boots for Lizard, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v35-lizard-grey-baseball-cap",
+      "role": "narrator_en",
+      "text": "A grey baseball cap for Lizard, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v35-lizard-red-baseball-cap",
+      "role": "narrator_en",
+      "text": "A red baseball cap for Lizard, please!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch11-v35-mail",
+      "role": "narrator_en",
+      "text": "Look at the colour of these clothes! We have boots and baseball caps—double check the colour!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch11-v35-mail",
+      "role": "tangtang_zh",
+      "text": "海岛衣帽间开箱啦！仔细听清大家要灰色还是红色的靴子与棒球帽。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch11-v35-done",
+      "role": "narrator_en",
+      "text": "Everyone has got cozy boots and baseball caps! One last wardrobe parcel run left!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch11-v35-done",
+      "role": "tangtang_zh",
+      "text": "靴子和棒球帽都送到啦！还剩最后一趟海风手提包快递！",
+      "pending": true
+    },
+    {
+      "key": "zh-ch11-grey-handbag",
+      "role": "tangtang_zh",
+      "text": "要找灰色的手提包。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch11-yellow-handbag",
+      "role": "tangtang_zh",
+      "text": "要找黄色的手提包。",
+      "pending": true
+    },
+    {
+      "key": "zh-ch11-yellow-t-shirt",
+      "role": "tangtang_zh",
+      "text": "要找黄色的T恤。",
+      "pending": true
+    },
+    {
+      "key": "ch11-v36-spider-grey-handbag",
+      "role": "narrator_en",
+      "text": "A grey handbag for Spider, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v36-spider-yellow-handbag",
+      "role": "narrator_en",
+      "text": "A yellow handbag for Spider, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v36-spider-grey-t-shirt",
+      "role": "narrator_en",
+      "text": "A grey t-shirt for Spider, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v36-spider-yellow-t-shirt",
+      "role": "narrator_en",
+      "text": "A yellow t-shirt for Spider, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v36-bee-grey-handbag",
+      "role": "narrator_en",
+      "text": "A grey handbag for Bee, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v36-bee-yellow-handbag",
+      "role": "narrator_en",
+      "text": "A yellow handbag for Bee, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v36-bee-grey-t-shirt",
+      "role": "narrator_en",
+      "text": "A grey t-shirt for Bee, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v36-bee-yellow-t-shirt",
+      "role": "narrator_en",
+      "text": "A yellow t-shirt for Bee, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v36-jellyfish-grey-handbag",
+      "role": "narrator_en",
+      "text": "A grey handbag for Jellyfish, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v36-jellyfish-yellow-handbag",
+      "role": "narrator_en",
+      "text": "A yellow handbag for Jellyfish, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v36-jellyfish-grey-t-shirt",
+      "role": "narrator_en",
+      "text": "A grey t-shirt for Jellyfish, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v36-jellyfish-yellow-t-shirt",
+      "role": "narrator_en",
+      "text": "A yellow t-shirt for Jellyfish, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v36-bird-grey-handbag",
+      "role": "narrator_en",
+      "text": "A grey handbag for Bird, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v36-bird-yellow-handbag",
+      "role": "narrator_en",
+      "text": "A yellow handbag for Bird, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v36-bird-grey-t-shirt",
+      "role": "narrator_en",
+      "text": "A grey t-shirt for Bird, please!",
+      "pending": true
+    },
+    {
+      "key": "ch11-v36-bird-yellow-t-shirt",
+      "role": "narrator_en",
+      "text": "A yellow t-shirt for Bird, please!",
+      "pending": true
+    },
+    {
+      "key": "s2-ch11-v36-mail",
+      "role": "narrator_en",
+      "text": "Look at these bright clothes! Find grey or yellow handbags and T-shirts for our zoo friends!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch11-v36-mail",
+      "role": "tangtang_zh",
+      "text": "最后一袋海风衣帽间来信！为动物园新朋友们送上灰色或黄色的手提包和 T 恤。",
+      "pending": true
+    },
+    {
+      "key": "s2-ch11-v36-done",
+      "role": "narrator_en",
+      "text": "Chapter Eleven complete! Every animal in Archipelago Zoo has got stylish clothes to wear!",
+      "pending": true
+    },
+    {
+      "key": "zh-s2-ch11-v36-done",
+      "role": "tangtang_zh",
+      "text": "第十一章「动物园与衣帽间新客」圆满点亮！所有新朋友都换上漂亮新衣啦！",
+      "pending": true
     }
   ]
 }

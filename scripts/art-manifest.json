@@ -1180,6 +1180,182 @@
       "remove_bg": true,
       "placeholder": true,
       "prompt": "A gentle fluffy cream house bunny pet sitting peacefully, wool-felt storybook prop."
+    },
+    {
+      "key": "zoo-zebra",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "Friendly cute zebra bust portrait with crisp black and white stripes, wearing a neutral cream scarf, wool-felt storybook character."
+    },
+    {
+      "key": "zoo-polar-bear",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "Gentle fluffy white polar bear bust portrait wearing a cozy neutral beige scarf, warm smiling eyes, wool-felt storybook character."
+    },
+    {
+      "key": "zoo-donkey",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "Kind cute grey donkey bust portrait with long friendly ears and warm cream muzzle, neutral scarf, wool-felt storybook character."
+    },
+    {
+      "key": "zoo-lizard",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "Cheerful little green lizard bust portrait with bright friendly eyes, cozy storybook wool-felt character."
+    },
+    {
+      "key": "zoo-spider",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "Cute friendly little storybook purple-brown spider with tiny smiling eyes (not scary), handcrafted wool-felt character."
+    },
+    {
+      "key": "zoo-bee",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "Adorable plump golden-and-black bumblebee with tiny translucent felt wings and warm smile, wool-felt storybook character."
+    },
+    {
+      "key": "zoo-jellyfish",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "Gentle smiling pastel lavender jellyfish floating gracefully, handcrafted wool-felt storybook character."
+    },
+    {
+      "key": "grey-t-shirt",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A neat soft grey short-sleeve cotton T-shirt, handcrafted wool-felt miniature clothing prop."
+    },
+    {
+      "key": "blue-t-shirt",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A neat bright blue short-sleeve cotton T-shirt, handcrafted wool-felt miniature clothing prop."
+    },
+    {
+      "key": "yellow-t-shirt",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A neat sunny yellow short-sleeve cotton T-shirt, handcrafted wool-felt miniature clothing prop."
+    },
+    {
+      "key": "grey-trousers",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A neat pair of soft grey woven long trousers, handcrafted wool-felt miniature clothing prop."
+    },
+    {
+      "key": "blue-trousers",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A neat pair of soft blue woven long trousers, handcrafted wool-felt miniature clothing prop."
+    },
+    {
+      "key": "grey-jeans",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A neat pair of charcoal grey denim jeans with tiny golden stitching, wool-felt miniature clothing prop."
+    },
+    {
+      "key": "green-jeans",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A neat pair of forest green denim jeans with tiny golden stitching, wool-felt miniature clothing prop."
+    },
+    {
+      "key": "grey-shorts",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A neat pair of cozy grey summer shorts, handcrafted wool-felt miniature clothing prop."
+    },
+    {
+      "key": "green-shorts",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A neat pair of fresh green summer shorts, handcrafted wool-felt miniature clothing prop."
+    },
+    {
+      "key": "grey-boots",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy pair of soft grey rain boots with dark soles, handcrafted wool-felt miniature clothing prop."
+    },
+    {
+      "key": "red-boots",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cozy pair of warm red rain boots with dark soles, handcrafted wool-felt miniature clothing prop."
+    },
+    {
+      "key": "grey-baseball-cap",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cute soft grey baseball cap with curved visor, handcrafted wool-felt miniature clothing prop."
+    },
+    {
+      "key": "red-baseball-cap",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A cute warm red baseball cap with curved visor, handcrafted wool-felt miniature clothing prop."
+    },
+    {
+      "key": "grey-handbag",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A charming soft grey handbag with brass clasp and rounded handle, wool-felt miniature clothing prop."
+    },
+    {
+      "key": "yellow-handbag",
+      "kind": "sprite",
+      "max_size": 384,
+      "remove_bg": true,
+      "placeholder": true,
+      "prompt": "A charming sunny yellow handbag with brass clasp and rounded handle, wool-felt miniature clothing prop."
     }
   ]
 }

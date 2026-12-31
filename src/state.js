@@ -1174,11 +1174,17 @@
    return types;
   }
   // Name of a parcel as the game shows it. A count above one takes the plural.
-  function cargoName(questData, colorId, itemId){
+  // Supports dual-accent UK/US lexical pairs (e.g. grey/gray, rubber/eraser, lorry/truck).
+  function cargoName(questData, colorId, itemId, accent){
    const color = questData?.colors?.[colorId], item = questData?.items?.[itemId];
    if(!item) return (colorId || '') + ' ' + (itemId || '');
-   const noun = (Number(color?.count) > 1 ? (item.plural || item.name + 's') : item.name).toLowerCase();
-   return (color?.name || colorId || '').toLowerCase() + ' ' + noun;
+   const curAccent = accent || (typeof global.GameAudio?.accent === 'function' ? global.GameAudio.accent() : 'en-GB');
+   const isUS = curAccent === 'en-US';
+   const baseItem = (isUS && item.usName) ? item.usName : item.name;
+   const pluralItem = (isUS && item.usPlural) ? item.usPlural : (item.plural || baseItem + 's');
+   const noun = (Number(color?.count) > 1 ? pluralItem : baseItem).toLowerCase();
+   const colLabel = ((isUS && color?.usName) ? color.usName : (color?.name || colorId || '')).toLowerCase();
+   return colLabel + ' ' + noun;
   }
   // Chinese clue for the same parcel. An item may name its own measure word, e.g. 一根香蕉.
   function cargoZh(questData, colorId, itemId){

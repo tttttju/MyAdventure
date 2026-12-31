@@ -8,9 +8,9 @@ window.MoonlightProgressData = {
   "current": {
     "title": "月光邮局 · OPPO Pad Mini 与 Starters 482 词 100% 覆盖执行清单",
     "totalTasks": 36,
-    "doneTasks": 16,
-    "pendingTasks": 20,
-    "percent": 44,
+    "doneTasks": 17,
+    "pendingTasks": 19,
+    "percent": 47,
     "completedStations": 2,
     "totalStations": 8,
     "checkpointDone": 1,
@@ -470,15 +470,19 @@ window.MoonlightProgressData = {
           },
           {
             "code": "P24",
-            "done": false,
+            "done": true,
             "isCheckpoint": false,
             "isSubtask": false,
             "deps": "P21",
             "size": "M",
-            "files": [],
-            "title": "Ch11 动物园与衣帽间新客（Zoo & Clothes 完整版）：补齐剩余动物（zebra/polar bear/donkey/lizard/spider/bee/jellyfish）与服饰配饰（t-shirt/trousers/jeans/shorts/boots/baseball cap/handbag/watch/gray/grey），落实英美同义映射与双口音配音。",
+            "files": [
+              "art-manifest.json",
+              "tests/ch11-zoo-wardrobe.test.cjs",
+              "tests/ch11-zoo-wardrobe.cjs"
+            ],
+            "title": "Ch11 动物园与衣帽间新客（Zoo & Clothes 完整版）：补齐剩余动物（zebra/polar bear/donkey/lizard/spider/bee/jellyfish）与服饰配饰（t-shirt/trousers/jeans/shorts/boots/baseball cap/handbag/watch/gray/grey），落实英美同义映射与双口音配音（已完成 4 趟 2×2 无泄题 combo_delivery 航程 voyage-33..36、7 位新动物居民、7 项新服饰、GameState.cargoName 英美双口音 grey/gray 实时切换引擎、22 张无文字占位 .webp + 正式 art-manifest.json prompt 与 pending: true 语音占位；Ch11 27/28 词立刻上线，推动总覆盖率达 217/482（45.0%），仅 gray 诚实等待正式美音补录；并补充 tests/ch11-zoo-wardrobe.test.cjs 与 tests/ch11-zoo-wardrobe.cjs）。",
             "note": "",
-            "raw": "P24（P21，M）Ch11 动物园与衣帽间新客（Zoo & Clothes 完整版）：补齐剩余动物（zebra/polar bear/donkey/lizard/spider/bee/jellyfish）与服饰配饰（t-shirt/trousers/jeans/shorts/boots/baseball cap/handbag/watch/gray/grey），落实英美同义映射与双口音配音。"
+            "raw": "P24（P21，M）Ch11 动物园与衣帽间新客（Zoo & Clothes 完整版）：补齐剩余动物（zebra/polar bear/donkey/lizard/spider/bee/jellyfish）与服饰配饰（t-shirt/trousers/jeans/shorts/boots/baseball cap/handbag/watch/gray/grey），落实英美同义映射与双口音配音（已完成 4 趟 2×2 无泄题 combo_delivery 航程 voyage-33..36、7 位新动物居民、7 项新服饰、GameState.cargoName 英美双口音 grey/gray 实时切换引擎、22 张无文字占位 .webp + 正式 art-manifest.json prompt 与 pending: true 语音占位；Ch11 27/28 词立刻上线，推动总覆盖率达 217/482（45.0%），仅 gray 诚实等待正式美音补录；并补充 tests/ch11-zoo-wardrobe.test.cjs 与 tests/ch11-zoo-wardrobe.cjs）。"
           },
           {
             "code": "检查点 P2",
@@ -488,9 +492,9 @@ window.MoonlightProgressData = {
             "deps": "",
             "size": "检查点",
             "files": [],
-            "title": "vocab-coverage 门禁突破 230 / 482；Ch9–Ch11 全量单测、防泄题检查与 Playwright 回归通过；OPPO Pad Mini 增量打包试玩通过。",
+            "title": "vocab-coverage 门禁突破 230 / 482；Ch9–Ch11 全量单测、防泄题检查与 Playwright 回归通过；OPPO Pad Mini 增量打包试玩通过（本机工程与自动化验证已完成：Ch9 43/43 + Ch10 45/45 + Ch11 27/28 推动实证门禁由 102/482 增至 217/482（45.0%），已覆盖 Phase 2 规划全部 115/116 词；待补齐音画正式素材与 OPPO Pad Mini 增量打包真机试玩后勾闭）。",
             "note": "",
-            "raw": "检查点 P2 · vocab-coverage 门禁突破 230 / 482；Ch9–Ch11 全量单测、防泄题检查与 Playwright 回归通过；OPPO Pad Mini 增量打包试玩通过。"
+            "raw": "检查点 P2 · vocab-coverage 门禁突破 230 / 482；Ch9–Ch11 全量单测、防泄题检查与 Playwright 回归通过；OPPO Pad Mini 增量打包试玩通过（本机工程与自动化验证已完成：Ch9 43/43 + Ch10 45/45 + Ch11 27/28 推动实证门禁由 102/482 增至 217/482（45.0%），已覆盖 Phase 2 规划全部 115/116 词；待补齐音画正式素材与 OPPO Pad Mini 增量打包真机试玩后勾闭）。"
           }
         ],
         "biome": "forest-cabin",
@@ -498,9 +502,9 @@ window.MoonlightProgressData = {
         "badge": "Phase 2 生活美食渡",
         "color": "#95d97c",
         "total": 5,
-        "done": 3,
-        "pending": 2,
-        "percent": 60,
+        "done": 4,
+        "pending": 1,
+        "percent": 80,
         "status": "in_progress"
       },
       {
@@ -686,7 +690,7 @@ window.MoonlightProgressData = {
   },
   "plan": {
     "title": "月光邮局 · OPPO Pad Mini 原生壳与 Starters 482 词 100% 覆盖方案",
-    "intro": "状态：Phase 0/1 工程底座与护眼时间守护已合入 `master`；第二季 Phase 2 推进中（P21、P22 与 P23 · Ch10 河岸小屋大扫除已完成，当前覆盖 190/482，下一步推进 P24 · Ch11 动物园与衣帽间新客）。",
+    "intro": "状态：Phase 0/1、护眼时间守护与 Phase 2 全部工程任务（P21–P24：第二季 Ch9–Ch11，共 12 趟新航程，实证覆盖 217/482 · 45.0%）已合入 `master`；下一步推进 Phase 3（P31 · `src/near-far-desk.js` 与 Ch12 森林学校画室）。",
     "priorities": [
       {
         "rank": "目标 1",
@@ -6211,8 +6215,8 @@ window.MoonlightProgressData = {
     "milestonesArchived": 18,
     "archiveDeliveredTasks": 246,
     "allTasksTotal": 282,
-    "allTasksDone": 262,
-    "allTasksPending": 20,
+    "allTasksDone": 263,
+    "allTasksPending": 19,
     "allTasksPercent": 93
   }
 };
